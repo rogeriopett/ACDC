@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Beneficios;
 
 interface
@@ -19,11 +21,16 @@ const
   Campos='BEN_CODIGO, BEN_DTATUALIZACAO, BEN_DTCADASTRO, BEN_HRATUALIZACAO, BEN_TIPO, BEN_USUARIO';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/beneficios', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/beneficios','visualizar','Benefícios','Visualizar');
+  RegistrarFuncao('firenet/beneficios','atualizar', 'Benefícios','Editar');
+  RegistrarFuncao('firenet/beneficios','inserir',   'Benefícios','Incluir');
+  RegistrarFuncao('firenet/beneficios','excluir',   'Benefícios','Excluir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

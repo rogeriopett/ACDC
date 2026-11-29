@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -9,6 +11,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AgrupadoresLoc from '../../Componentes/Localizadores/AgrupadoresLoc';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -25,6 +28,7 @@ const mapaAgrupadores = { REC_AGRUPADOR: 'AGR_CODIGO', AGR_DESCRICAO: 'AGR_DESCR
 
 function Receitas() {
     const { logout } = useContext(AuthContext);
+    const { imprimir } = useRelatorio('firenet/receitas', 'Receitas imprimir');
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/receitas', 'Receitas listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ REC_CODIGO: '', REC_DESCRICAO: '' });
@@ -88,6 +92,7 @@ function Receitas() {
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
             <AtualizadoPor usuario={receita.REC_USUARIO} data={receita.REC_DTATUALIZACAO} hora={receita.REC_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 

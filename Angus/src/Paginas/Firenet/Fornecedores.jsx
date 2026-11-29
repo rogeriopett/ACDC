@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Botao Relatorios (FornecedoresRel: os 2 relatorios de fornecedores do Firenet); imports na ordem padrao.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -16,18 +18,19 @@ import { PettMensagem } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useLocalizar, ATIVIDADES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtividadesLoc from '../../Componentes/Localizadores/AtividadesLoc';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
 import ColunaCentral from '../../Componentes/ColunaCentral';
+import FornecedoresRel from './FornecedoresRel';
 import Loading from '../../Componentes/Loading';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
-import { selectAtivoInativo, selectEstadoCivil, selectPessoa } from '../../Combox';
 import { formatarDataStr, formatarDataFb, tratarCatch, getFoneMask } from '../../Funcoes';
-import { useLocalizar, ATIVIDADES } from '../../Hooks/useLocalizar';
+import { selectAtivoInativo, selectEstadoCivil, selectPessoa } from '../../Combox';
 
 const mapaAtividades = { FOR_ATIVIDADE: 'ATI_CODIGO', ATI_DESCRICAO: 'ATI_DESCRICAO' };
 
@@ -146,6 +149,7 @@ function Fornecedores() {
     };
 
     const [ showAtividadesLoc, setShowAtividadesLoc ] = useState(false);
+    const [ showRelatorios, setShowRelatorios ] = useState(false);
    
     const onRowSelect = (event) => {
         visualizar(event.FOR_CODIGO);
@@ -163,6 +167,7 @@ function Fornecedores() {
             <PettButton caption="Excluir"   icone="minus"     click={hExcluir}                     condicional={operacao==="visualizar"}/>
             <PettButton caption="Editar"    icone="pencil"    click={hEditar}                      condicional={operacao==="visualizar"}/>
             <PettButton caption="Anexos"    icone="attach"    click={ () => anexos() }             condicional={operacao==="visualizar"}/>
+            <PettButton caption="Relatórios" icone="print"    click={ () => setShowRelatorios(true) } condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}                      condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao}             condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}               condicional={operacao==="atualizar"}/>
@@ -260,6 +265,9 @@ function Fornecedores() {
         </PettIf>       
         <Rodape />
         <AtividadesLoc showModal={showAtividadesLoc} onCloseModal={(data) => { selecionar(data, setFornecedor, mapaAtividades); setShowAtividadesLoc(false); }}/>
+        <PettIf condicional={showRelatorios}>
+            <FornecedoresRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
+        </PettIf>
     </>
 }
 

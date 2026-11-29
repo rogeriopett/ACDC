@@ -14,19 +14,21 @@
 //2026.11.18 - Removida a classe mb-1 do size dos PettField* (o espacamento fica com o pett-componentes/row g-1).
 //2026.11.19 - Modais de formulario com a classe modal-campos (margem lateral menor, campos centralizados).
 //2026.11.27 - Mensagem de registro nao encontrado com o componente local NaoEncontrado (PettIcon no lugar do fa-record-vinyl; sem vh-100).
+//2026.11.28 - Dados so de leitura (ul/li/p/sup) trocados pelo PettFieldView dentro do PettFieldGroup do pett-componentes; valores em R$ com o formatarReais (no lugar do NumericFormat).
 import { useEffect, useState, useContext } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { NumericFormat } from 'react-number-format';
 import nl2br from 'nl2br';
 
 import { PettButton } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
 import { PettFieldFloat } from 'pett-componentes';
+import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldLoc } from 'pett-componentes';
 import { PettFieldMoney } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
 import { PettFieldTextArea } from 'pett-componentes';
+import { PettFieldView } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
 import { PettModal } from 'pett-componentes';
@@ -40,7 +42,16 @@ import NaoEncontrado from '../Componentes/NaoEncontrado';
 import ProdutosLoc from '../Componentes/ProdutosLoc';
 import ServicosItens from '../Componentes/ServicosItens';
 import VendedoresLoc from '../Componentes/VendedoresLoc';
-import { formatarDataFb, formatarDataIso, formatarDataStr, tratarCatch } from '../Funcoes';
+import { formatarDataFb, formatarDataIso, formatarDataStr, formatarReais, tratarCatch } from '../Funcoes';
+
+//cor do texto de cada andamento da O.S. (AGUARDANDO APROVACAO fica na cor normal).
+const CORES_ANDAMENTO = {
+    'AGUARDANDO INICIO': 'texto-azul',
+    'AGUARDANDO RETIRADA': 'texto-azul',
+    'EM TRABALHO': 'texto-amarelo',
+    'FINALIZADA': 'texto-verde',
+    'PAUSADA': 'texto-vermelho'
+};
 
 function Servico(props) {
     const { logout } = useContext(AuthContext);
@@ -341,119 +352,28 @@ function Servico(props) {
         <NaoEncontrado show={!carregando && servico.SER_CODIGO<=0} mensagem="Não foi possível localizar a O.S."/>
         <PettIf condicional={servico.SER_CODIGO>0}>
             <div className="container-fluid limit-width pt-2">
-                <ul className="list-group mb-3">  
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-3">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">CÓDIGO</sup></p><p className="lh-1 m-0">{servico.SER_CODIGO}</p>
-                            </div>      
-                            <div className="col-3">
-                                <PettIf condicional={servico.SER_STATUS==='A'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0 fw-bold texto-azul">ABERTO</p>
-                                </PettIf>
-                                <PettIf condicional={servico.SER_STATUS==='F'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0 fw-bold texto-verde">FINALIZADO</p>
-                                </PettIf>
-                                <PettIf condicional={servico.SER_STATUS==='B'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0 fw-bold texto-vermelho">BAIXADO</p>
-                                </PettIf>
-                            </div>
-                            <div className="col-6">
-                                <PettIf condicional={servico.SER_ANDAMENTO==="AGUARDANDO APROVACAO"}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">ANDAMENTO</sup></p><p className="lh-1 m-0 fw-bold">{servico.SER_ANDAMENTO}</p>
-                                </PettIf>
-                                <PettIf condicional={servico.SER_ANDAMENTO==="AGUARDANDO INICIO"}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">ANDAMENTO</sup></p><p className="lh-1 m-0 fw-bold texto-azul">{servico.SER_ANDAMENTO}</p>
-                                </PettIf>
-                                <PettIf condicional={servico.SER_ANDAMENTO==="AGUARDANDO RETIRADA"}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">ANDAMENTO</sup></p><p className="lh-1 m-0 fw-bold texto-azul">{servico.SER_ANDAMENTO}</p>
-                                </PettIf>
-                                <PettIf condicional={servico.SER_ANDAMENTO==="EM TRABALHO"}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">ANDAMENTO</sup></p><p className="lh-1 m-0 fw-bold texto-amarelo">{servico.SER_ANDAMENTO}</p>
-                                </PettIf>
-                                <PettIf condicional={servico.SER_ANDAMENTO==="FINALIZADA"}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">ANDAMENTO</sup></p><p className="lh-1 m-0 fw-bold texto-verde">{servico.SER_ANDAMENTO}</p>
-                                </PettIf>
-                                <PettIf condicional={servico.SER_ANDAMENTO==="PAUSADA"}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">ANDAMENTO</sup></p><p className="lh-1 m-0 fw-bold texto-vermelho">{servico.SER_ANDAMENTO}</p>
-                                </PettIf>
-                            </div>
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">CLIENTE</sup></p><p className="lh-1 m-0">{servico.SER_CLIENTE+' - '+servico.CLI_NOME}</p></li>  
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">TÉCNICO</sup></p><p className="lh-1 m-0">{servico.SER_TECNICO+' - '+servico.VEN_NOME}</p></li>  
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">EQUIPAMENTO</sup></p><p className="lh-1 m-0">{servico.SER_EQUIPAMENTO+' - '+servico.EQP_DESCRICAO}</p></li>  
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">MARCA</sup></p><p className="lh-1 m-0">{servico.EQP_MARCA}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">MODELO</sup></p><p className="lh-1 m-0">{servico.EQP_MODELO}</p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">SERIE / PLACA</sup></p><p className="lh-1 m-0">{servico.EQP_SERIE}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">ACESSÓRIOS</sup></p><p className="lh-1 m-0">{servico.SER_ACESSORIOS}</p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA ENTRADA</sup></p><p className="lh-1 m-0">{formatarDataStr(servico.SER_DTENTRADA)}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA PREVISÃO</sup></p><p className="lh-1 m-0">{formatarDataStr(servico.SER_DTPREVISAO)}</p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DESCONTO</sup></p>
-                                <p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(servico.SER_DESCVALOR)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">VALOR TOTAL (TABELA {servico.SER_TABELAPRECO})</sup></p>
-                                <p className="lh-1 m-0 texto-vermelho">
-                                    <NumericFormat 
-                                        value={parseFloat(servico.SER_VALORTOTAL)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">DEFEITO ALEGADO</sup></p><span className="lh-1 m-0"><section dangerouslySetInnerHTML={{ __html: nl2br(servico.SER_DEFEITO ?? '') || '-' }} /></span></li>
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">CONSERTO EFETUADO</sup></p><span className="lh-1 m-0"><section dangerouslySetInnerHTML={{ __html: nl2br(servico.SER_CONSERTO ?? '') || '-' }} /></span></li>
-                </ul>
+                <PettFieldGroup className="mb-3">
+                    <PettFieldView size="col-3" label="CÓDIGO" value={servico.SER_CODIGO}/>
+                    <PettFieldView size="col-3" label="STATUS">
+                        <PettIf condicional={servico.SER_STATUS==='A'}><span className="fw-bold texto-azul">ABERTO</span></PettIf>
+                        <PettIf condicional={servico.SER_STATUS==='F'}><span className="fw-bold texto-verde">FINALIZADO</span></PettIf>
+                        <PettIf condicional={servico.SER_STATUS==='B'}><span className="fw-bold texto-vermelho">BAIXADO</span></PettIf>
+                    </PettFieldView>
+                    <PettFieldView size="col-6" label="ANDAMENTO"><span className={'fw-bold '+(CORES_ANDAMENTO[servico.SER_ANDAMENTO] ?? '')}>{servico.SER_ANDAMENTO}</span></PettFieldView>
+                    <PettFieldView label="CLIENTE" value={servico.SER_CLIENTE+' - '+servico.CLI_NOME}/>
+                    <PettFieldView label="TÉCNICO" value={servico.SER_TECNICO+' - '+servico.VEN_NOME}/>
+                    <PettFieldView label="EQUIPAMENTO" value={servico.SER_EQUIPAMENTO+' - '+servico.EQP_DESCRICAO}/>
+                    <PettFieldView size="col-6" label="MARCA" value={servico.EQP_MARCA}/>
+                    <PettFieldView size="col-6" label="MODELO" value={servico.EQP_MODELO}/>
+                    <PettFieldView size="col-6" label="SERIE / PLACA" value={servico.EQP_SERIE}/>
+                    <PettFieldView size="col-6" label="ACESSÓRIOS" value={servico.SER_ACESSORIOS}/>
+                    <PettFieldView size="col-6" label="DATA ENTRADA" value={formatarDataStr(servico.SER_DTENTRADA)}/>
+                    <PettFieldView size="col-6" label="DATA PREVISÃO" value={formatarDataStr(servico.SER_DTPREVISAO)}/>
+                    <PettFieldView size="col-6" label="DESCONTO" value={formatarReais(servico.SER_DESCVALOR)}/>
+                    <PettFieldView size="col-6" label={`VALOR TOTAL (TABELA ${servico.SER_TABELAPRECO})`}><span className="texto-vermelho">{formatarReais(servico.SER_VALORTOTAL)}</span></PettFieldView>
+                    <PettFieldView label="DEFEITO ALEGADO"><section dangerouslySetInnerHTML={{ __html: nl2br(servico.SER_DEFEITO ?? '') || '-' }} /></PettFieldView>
+                    <PettFieldView label="CONSERTO EFETUADO"><section dangerouslySetInnerHTML={{ __html: nl2br(servico.SER_CONSERTO ?? '') || '-' }} /></PettFieldView>
+                </PettFieldGroup>
             </div>
         </PettIf>
 

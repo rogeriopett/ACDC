@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -8,6 +10,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -20,6 +23,7 @@ import { formatarDataStr, formatarDataStr2 } from '../../Funcoes';
 
 function Atividades() {
     const { logout } = useContext(AuthContext);
+    const { imprimir } = useRelatorio('firenet/atividades', 'Atividades imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/atividades', 'Atividades listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ ATI_CODIGO: '', ATI_DESCRICAO: '' });
     const vazio = { ATI_CODIGO: '', ATI_DESCRICAO: '', ATI_DTCADASTRO: '' }
@@ -70,6 +74,7 @@ function Atividades() {
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>                 
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
             <AtualizadoPor usuario={atividade.ATI_USUARIO} data={atividade.ATI_DTATUALIZACAO} hora={atividade.ATI_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 

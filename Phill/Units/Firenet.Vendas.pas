@@ -3,6 +3,7 @@
 //2026.11.23 - Reforma tributaria: Atualizar/Inserir leem VED_GOVERNAMENTAL, VED_GOVERNAMENTALOP, VED_GOVERNAMENTALALIQRED, VED_NOTADEBITO e VED_NOTACREDITO; GerarNfe copia esses campos e os totais de IBS/CBS/IS para a NF-e; CopiarItensVendaParaNfe copia os campos de IBS/CBS/IS dos itens, como no Firenet.
 //2026.11.23 - GerarNfe recalcula os totais da NF-e (CalcularTotaisNFe) e grava 0 no NFE_BASEIRRF/NFE_TOTALIRRF, como no Firenet.
 //2026.11.23 - Representante (VED_REPRESENTANTE) vem do Angus; no inserir, sem representante, assume o vendedor. A comissao do representante e recalculada quando ele muda.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Vendas;
 
 interface
@@ -37,11 +38,21 @@ const
   Campos='VED_CLIENTE, VED_CODIGO, VED_DTCADASTRO, VED_DTEMISSAO, VED_NFE, VED_NOME, VED_PEDIDOCLIENTE, VED_STATUS, VED_VALORTOTAL, VED_VENDEDOR, VED_VIAINTERNET, VED_VIAINTERNETSTATUS, VEN_NOME';
 
 implementation
-uses Funcoes, System.Math;
+uses Acessos, Funcoes, System.Math;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/vendas', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/vendas','visualizar',   'Vendas','Visualizar');
+  RegistrarFuncao('firenet/vendas','atualizar',    'Vendas','Editar');
+  RegistrarFuncao('firenet/vendas','inserir',      'Vendas','Incluir');
+  RegistrarFuncao('firenet/vendas','excluir',      'Vendas','Excluir');
+  RegistrarFuncao('firenet/vendas','inutilizar',   'Vendas','Inutilizar numeração');
+  RegistrarFuncao('firenet/vendas','gerarnfe',     'Vendas','Gerar NF-e');
+  RegistrarFuncao('firenet/vendas','atualizarItem','Vendas','Editar item');
+  RegistrarFuncao('firenet/vendas','inserirItem',  'Vendas','Incluir item');
+  RegistrarFuncao('firenet/vendas','excluirItem',  'Vendas','Excluir item');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

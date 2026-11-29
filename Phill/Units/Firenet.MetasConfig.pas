@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.MetasConfig;
 
 interface
@@ -18,11 +20,16 @@ const
   Campos='MTG_CODIGO, MTG_FIM, MTG_INICIO, MTG_PORCENTAGEM';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/metasconfig', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/metasconfig','visualizar','Configuração de Metas','Visualizar');
+  RegistrarFuncao('firenet/metasconfig','atualizar', 'Configuração de Metas','Editar');
+  RegistrarFuncao('firenet/metasconfig','inserir',   'Configuração de Metas','Incluir');
+  RegistrarFuncao('firenet/metasconfig','excluir',   'Configuração de Metas','Excluir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

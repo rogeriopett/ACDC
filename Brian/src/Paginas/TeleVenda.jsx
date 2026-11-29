@@ -15,16 +15,19 @@
 //2026.11.18 - Removida a classe mb-1 do size dos PettField* (o espacamento fica com o pett-componentes/row g-1).
 //2026.11.19 - Modais de formulario com a classe modal-campos (margem lateral menor, campos centralizados).
 //2026.11.27 - Mensagem de registro nao encontrado com o componente local NaoEncontrado (PettIcon no lugar do fa-record-vinyl; sem vh-100).
+//2026.11.28 - Dados so de leitura (ul/li/p/sup) trocados pelo PettFieldView dentro do PettFieldGroup do pett-componentes; valores em R$ com o formatarReais (no lugar do NumericFormat).
 import { useEffect, useState, useContext } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import nl2br from 'nl2br';
 
 import { PettButton } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
+import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldLoc } from 'pett-componentes';
 import { PettFieldMask } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
 import { PettFieldTextArea } from 'pett-componentes';
+import { PettFieldView } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
 import { PettModal } from 'pett-componentes';
@@ -213,38 +216,20 @@ function TeleVenda(props) {
         <NaoEncontrado show={!carregando && televenda.TEV_CODIGO<=0} mensagem="Não foi possível localizar o atendimento."/>
         <PettIf condicional={televenda.TEV_CODIGO>0}>
             <div className="container-fluid limit-width pt-2">
-                <ul className="list-group mb-3">  
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-3">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">CÓDIGO</sup></p><p className="lh-1 m-0">{televenda.TEV_CODIGO}</p>
-                            </div>      
-                            <div className="col-3">
-                                <PettIf condicional={televenda.TEV_STATUS==='A'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0 fw-bold texto-azul">ABERTO</p>
-                                </PettIf>
-                                <PettIf condicional={televenda.TEV_STATUS==='B'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0 fw-bold texto-verde">BAIXADO</p>
-                                </PettIf>
-                            </div>
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">CLIENTE</sup></p><p className="lh-1 m-0">{televenda.TEV_CLIENTE+' - '+televenda.CLI_NOME}</p></li>  
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">MOTIVO</sup></p><p className="lh-1 m-0">{televenda.TEV_MOTIVO+' - '+televenda.MOT_DESCRICAO}</p></li>  
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">VIA DE CONTATO</sup></p><p className="lh-1 m-0">{televenda.TEV_VIA+' - '+televenda.VIA_DESCRICAO}</p></li>
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">DESCRIÇÃO</sup></p><p className="lh-1 m-0">{televenda.TEV_DESCRICAO}</p></li>
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA PRÓX.</sup></p><p className="lh-1 m-0">{formatarDataStr(televenda.TEV_DATAPROX)}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">HORA PRÓX.</sup></p><p className="lh-1 m-0">{formatarHoraStr(televenda.TEV_HORAPROX)}</p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">OBSERVAÇÕES</sup></p><span className="lh-1 m-0"><section dangerouslySetInnerHTML={{ __html: nl2br(televenda.TEV_OBSERVACOES ?? '') || '-' }} /></span></li>
-                </ul>
+                <PettFieldGroup className="mb-3">
+                    <PettFieldView size="col-6" label="CÓDIGO" value={televenda.TEV_CODIGO}/>
+                    <PettFieldView size="col-6" label="STATUS">
+                        <PettIf condicional={televenda.TEV_STATUS==='A'}><span className="fw-bold texto-azul">ABERTO</span></PettIf>
+                        <PettIf condicional={televenda.TEV_STATUS==='B'}><span className="fw-bold texto-verde">BAIXADO</span></PettIf>
+                    </PettFieldView>
+                    <PettFieldView label="CLIENTE" value={televenda.TEV_CLIENTE+' - '+televenda.CLI_NOME}/>
+                    <PettFieldView label="MOTIVO" value={televenda.TEV_MOTIVO+' - '+televenda.MOT_DESCRICAO}/>
+                    <PettFieldView label="VIA DE CONTATO" value={televenda.TEV_VIA+' - '+televenda.VIA_DESCRICAO}/>
+                    <PettFieldView label="DESCRIÇÃO" value={televenda.TEV_DESCRICAO}/>
+                    <PettFieldView size="col-6" label="DATA PRÓX." value={formatarDataStr(televenda.TEV_DATAPROX)}/>
+                    <PettFieldView size="col-6" label="HORA PRÓX." value={formatarHoraStr(televenda.TEV_HORAPROX)}/>
+                    <PettFieldView label="OBSERVAÇÕES"><section dangerouslySetInnerHTML={{ __html: nl2br(televenda.TEV_OBSERVACOES ?? '') || '-' }} /></PettFieldView>
+                </PettFieldGroup>
                 <div>
                     <PettIf condicional={televenda.TEV_STATUS==="A"}>
                         <PettButton className="w-100 flex-fill" variant="green" size="lg" icone="done" caption="Baixar Atendimento" click={() => baixar()}/>
@@ -258,7 +243,7 @@ function TeleVenda(props) {
 
         <PettModal show={showModalTelevenda} fullscreen title="EDITAR ATENDIMENTO" fechar={false} className="modal-campos">
                 <div className="container limit-width p-0">
-                    <div className="row gx-1">
+                    <div className="row g-1">
                         <PettFieldLoc size="col-4" label="MOTIVO" name="TEV_MOTIVO" value={televendaModal.TEV_MOTIVO} keyfilter="int" set={setTelevendaModal} onClick={() => setShowMotivosLoc(true)} onBlur={(e) => motivosLocalizar(e)} readOnly={disableFields} disabled={disableFields}/>
                         <PettFieldText size="col-8" label="DESCRIÇÃO MOTIVO" name="MOT_DESCRICAO" value={televendaModal.MOT_DESCRICAO} readOnly disabled/>
                         <PettFieldLoc size="col-4" label="VIA DE CONTATO" name="TEV_VIA" value={televendaModal.TEV_VIA} keyfilter="int" set={setTelevendaModal} onClick={() => setShowViasLoc(true)} onBlur={(e) => viasLocalizar(e)} readOnly={disableFields} disabled={disableFields}/>

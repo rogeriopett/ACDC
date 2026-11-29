@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Botao Relatorios com menu (os 2 relatorios do CondicoesRel do Firenet, rel01/rel02 do Phill); imports na ordem padrao.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -10,6 +12,8 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useLocalizar, CONTAS } from '../../Hooks/useLocalizar';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -20,16 +24,22 @@ import ContasLoc from '../../Componentes/Localizadores/ContasLoc';
 import Loading from '../../Componentes/Loading';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
-import { selectAtivoInativo, selectFormaPagamento, selectMeioPagamento, selectSimNao } from '../../Combox';
 import { formatarAtivoInativo, formatarDataStr, formatarDataStr2 } from '../../Funcoes';
-import { useLocalizar, CONTAS } from '../../Hooks/useLocalizar';
+import { selectAtivoInativo, selectFormaPagamento, selectMeioPagamento, selectSimNao } from '../../Combox';
 
 const mapaContas = { CPG_CONTA: 'CON_CODIGO', CON_NOME: 'CON_NOME' };
 
 function Condicoes() {
     const { logout } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
+    const { imprimir } = useRelatorio('firenet/condicoes', 'Condicoes imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/condicoes', 'Condicoes listar', logout);
+
+    // relatorios do CondicoesRel do Firenet: sem filtros, por isso direto no menu do botao.
+    const menuRelatorios = [
+        { rotulo: 'Condições de pagamentos analítico', onClick: () => imprimir({ op: 'rel01' }) },
+        { rotulo: 'Condições de pagamentos sintético', onClick: () => imprimir({ op: 'rel02' }) },
+    ];
     const [ pesquisa, setPesquisa ] = useState({ CPG_CODIGO: '', CPG_DESCRICAO: '' });
     const vazio = {
         CPG_BAIXARPRIMEIRAPARC: 'S',
@@ -148,6 +158,7 @@ function Condicoes() {
             <PettButton caption="Novo"      icone="plus"      click={hInserir}         condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Excluir"   icone="minus"     click={hExcluir}         condicional={operacao==="visualizar"}/>
             <PettButton caption="Editar"    icone="pencil"    click={hEditar}          condicional={operacao==="visualizar"}/>
+            <PettButton caption="Relatórios" icone="print"    menu={menuRelatorios}    condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>

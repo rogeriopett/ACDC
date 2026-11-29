@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - onCloseModal devolve so os dados ({ LOC, ...registro }): ao clicar na empresa, os campos da tela nao eram preenchidos.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -34,18 +36,17 @@ function EmpresasLoc(props) {
         }
     } 
 
-    function cancelar(e) {
-        let d={ 'LOC': false };
-        props.onCloseModal(e,d);
-    }
-    
-    function selecionar(e,item) {
-        let d={ 'LOC': true, ...item }
-        props.onCloseModal(e,d);
+    // devolve so os dados, como os outros localizadores (a tela faz onCloseModal={(data) => selecionar(data, ...)}).
+    function cancelar() {
+        props.onCloseModal({ LOC: false });
     }
 
-    const onRowSelect = (event) => {
-        selecionar(event,event);
+    function selecionar(item) {
+        props.onCloseModal({ LOC: true, ...item });
+    }
+
+    const onRowSelect = (registro) => {
+        selecionar(registro);
     };
 
     return <>
@@ -69,7 +70,7 @@ function EmpresasLoc(props) {
             <Sentinela onIntersect={() => carregarMais('listar', pesquisa)} carregando={carregando} final={final} length={listagem.length} erro={erro} />
 
             <PettModal.Footer>
-                <PettButton caption="Cancelar" icone="cancel" click={(e) => cancelar(e) } />           
+                <PettButton caption="Cancelar" icone="cancel" click={cancelar} />
             </PettModal.Footer>
         </PettModal>
     </>

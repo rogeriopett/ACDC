@@ -1,25 +1,28 @@
+//Atualizacoes:
+//2026.11.29 - Link para os acessos do usuario em cada empresa (/admin/usuariosacessos).
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-import { PettButton, PettSwitch } from 'pett-componentes';
+import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldLoc } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
 import { PettGrid } from 'pett-componentes';
-import { PettIf } from 'pett-componentes';
 import { PettIcon } from 'pett-componentes';
+import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
 import { PettModal } from 'pett-componentes';
+import { PettSwitch } from 'pett-componentes';
 
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
+import { useLocalizar, EMPRESAS } from '../../Hooks/useLocalizar';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
 import ColunaCentral from '../../Componentes/ColunaCentral';
 import EmpresasLoc from './EmpresasLoc';
 import Rodape from '../../Componentes/Rodape';
 import { tratarCatch } from '../../Funcoes';
-import { useLocalizar, EMPRESAS } from '../../Hooks/useLocalizar';
 
 const mapaEmpresas = { USE_EMPRESA: 'EMP_CODIGO', EMP_NOME: 'EMP_NOME' };
 
@@ -190,7 +193,8 @@ function UsuariosEmpresas() {
 
     const opcoesRegistro = (rowData) => {
         return <>
-            <div className="d-flex justify-content-center align-items-center">
+            <div className="d-flex justify-content-center align-items-center gap-2">
+                <Link to={'/admin/usuariosacessos/'+rowData.USE_USUARIO+'/'+rowData.USE_EMPRESA} title="Acessos do Usuário na Empresa"><PettIcon name="key_security"/></Link>
                 <Link to="" onClick={() => excluir({USE_EMPRESA: rowData.USE_EMPRESA, USE_USUARIO: rowData.USE_USUARIO, EMP_NOME: rowData.EMP_NOME})} title="Excluir"><PettIcon name="trash"/></Link>
             </div>
         </>

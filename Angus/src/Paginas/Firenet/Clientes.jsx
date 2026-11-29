@@ -1,3 +1,8 @@
+//Atualizacoes:
+//2026.11.29 - Botao Relatorios (ClientesRel: os 13 relatorios de clientes do Firenet); imports na ordem padrao.
+//2026.11.29 - Anexos, Contatos e as alteracoes (limite, bloquear venda, reposicoes) num botao Opcoes com menu; formatarDadosFB lia as datas do estado (e com o nome errado) em vez dos dados recebidos.
+//2026.11.29 - Opcoes: Alterar Senha do Cliente (op alterarsenha) e Buscar do Cadastro de Fornecedores (op buscarfornecedor, abre um cliente novo com os dados do fornecedor); o botao aparece tambem na listagem.
+//2026.11.29 - CLI_PASSWORD fora do registro (a senha so muda pelo Alterar Senha, e o Phill nao devolve mais o hash).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -9,20 +14,24 @@ import { PettFieldFloat } from 'pett-componentes';
 import { PettFieldLoc } from 'pett-componentes';
 import { PettFieldMask } from 'pett-componentes';
 import { PettFieldMoney } from 'pett-componentes';
+import { PettFieldPass } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
 import { PettFieldTextArea } from 'pett-componentes';
 import { PettGrid } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
+import { PettModal } from 'pett-componentes';
 
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useLocalizar, ATIVIDADES, CONDICOES, FORNECEDORES, LOCAIS, MAILINGS, TAXAS, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtividadesLoc from '../../Componentes/Localizadores/AtividadesLoc';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
+import ClientesRel from './ClientesRel';
 import CondicoesLoc from '../../Componentes/Localizadores/CondicoesLoc';
 import ColunaCentral from '../../Componentes/ColunaCentral';
 import Contatos from './Contatos';
@@ -37,9 +46,6 @@ import TaxasLoc from '../../Componentes/Localizadores/TaxasLoc';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
 import { formatarDataFb, formatarDataStr, getFoneMask, tratarCatch } from '../../Funcoes';
 import { selectAtivoInativo, selectDiaVencimento, selectEnquadramento, selectEstadoCivil, selectFrete, selectPessoa, selectTipoConsumidor, selectSimNao } from '../../Combox';
-// import { localizarTaxa, selecionarTaxa } from '../../Localizar';
-
-import { useLocalizar, ATIVIDADES, CONDICOES, FORNECEDORES, LOCAIS, MAILINGS, TAXAS, VENDEDORES } from '../../Hooks/useLocalizar';
 
 const mapaAtividades      = { CLI_ATIVIDADE: 'ATI_CODIGO', ATI_DESCRICAO: 'ATI_DESCRICAO' };
 const mapaCondicoes       = { CLI_CONDICAO: 'CPG_CODIGO', CPG_DESCRICAO: 'CPG_DESCRICAO' };
@@ -60,9 +66,9 @@ function Clientes() {
     const formatarDadosFB = (dados) => {
         return {
             ...dados,
-            CLI_CONJUGEDTNASC: formatarDataFb(cliente.CLI_CONJUFEDTNASC), //Converte data de DD/MM/AAAA para AAAA-MM-DD
-            CLI_DTNASC: formatarDataFb(cliente.CLI_DTNASC), 
-            CLI_DTOBITO: formatarDataFb(cliente.CLI_DTOBITO),
+            CLI_CONJUGEDTNASC: formatarDataFb(dados.CLI_CONJUGEDTNASC), //Converte data de DD/MM/AAAA para AAAA-MM-DD
+            CLI_DTNASC: formatarDataFb(dados.CLI_DTNASC),
+            CLI_DTOBITO: formatarDataFb(dados.CLI_DTOBITO),
         };
     };
     
@@ -146,7 +152,6 @@ function Clientes() {
         CLI_PAISCOB: '',
         CLI_PAISCODIGO: 1058,
         CLI_PAISCODIGOCOB: 1058,
-        CLI_PASSWORD: '',
         CLI_PONTOS: '',
         CLI_PROFISSAO: '',
         CLI_RECEBEAVISOS: 'S',
@@ -203,6 +208,10 @@ function Clientes() {
     const [ showAlterarLimite, setShowAlterarLimite ] = useState(false);
     const [ showAlterarReposicoes, setShowAlterarReposicoes ] = useState(false);
     const [ showContatos, setShowContatos ] = useState(false);
+    const [ showRelatorios, setShowRelatorios ] = useState(false);
+    const [ showAlterarSenha, setShowAlterarSenha ] = useState(false);
+    const [ showBuscarFornecedor, setShowBuscarFornecedor ] = useState(false);
+    const [ senha, setSenha ] = useState({ SENHA: '', CONFIRMACAO: '' });
 
     const selectClassificacao = [
         { value: "A", label: "A" },
@@ -349,6 +358,70 @@ function Clientes() {
         }
     }
 
+    function abrirAlterarSenha() {
+        setSenha({ SENHA: '', CONFIRMACAO: '' });
+        setShowAlterarSenha(true);
+    }
+
+    // como o FormClientesAlterarSenha do Firenet: o Phill confere a confirmacao e grava o MD5.
+    async function alterarSenha() {
+        if (!senha.SENHA) {
+            PettMensagem.aviso('Atenção', 'Digite a nova senha.');
+            return;
+        }
+        if (senha.SENHA !== senha.CONFIRMACAO) {
+            PettMensagem.erro('Ah nãooooo!', 'Confirmação da nova senha não confere.');
+            return;
+        }
+        const formData = new FormData();
+        formData.set('op','alterarsenha');
+        formData.set('empresa',empresaSelecionada.value);
+        formData.set('CLI_CODIGO',cliente.CLI_CODIGO || '');
+        formData.set('SENHA',senha.SENHA);
+        formData.set('CONFIRMACAO',senha.CONFIRMACAO);
+        try {
+            const response = await Api.post('firenet/clientes',formData);
+            if (response.data.erro==='S') throw response;
+            setShowAlterarSenha(false);
+            setSenha({ SENHA: '', CONFIRMACAO: '' });
+            PettMensagem.sucesso('Yessss!', response.data.msg);
+        } catch (error) {
+            tratarCatch('Clientes alterarSenha',error,logout);
+        }
+    }
+
+    // "Buscar do Cadastro de Fornecedores" do Firenet: o Phill confere se o cliente ja existe e devolve os dados do
+    // fornecedor como CLI_*. Abre um cliente novo com eles (valores padrao + fornecedor); a gravacao e pelo Salvar.
+    async function buscarFornecedor(data) {
+        setShowBuscarFornecedor(false);
+        if (data.LOC !== true) return;
+        const formData = new FormData();
+        formData.set('op','buscarfornecedor');
+        formData.set('empresa',empresaSelecionada.value);
+        formData.set('FOR_CODIGO',data.FOR_CODIGO || '');
+        try {
+            const response = await Api.post('firenet/clientes',formData);
+            if (response.data.erro==='S') throw response;
+            const fornecedor = Object.fromEntries(Object.entries(response.data.msg).map(([campo, valor]) => [campo, valor ?? '']));
+            inserir({ ...valoresPadrao, ...fornecedor });
+        } catch (error) {
+            tratarCatch('Clientes buscarFornecedor',error,logout);
+        }
+    }
+
+    // itens do botao Opcoes (como o menu do cadastro de clientes do Firenet). Na listagem, so o que nao depende de um cliente aberto.
+    const semCliente = operacao !== 'visualizar';
+    const menuOpcoes = [
+        { rotulo: 'Anexos do Cliente',                  onClick: anexos,                                disabled: semCliente },
+        { rotulo: 'Contatos do Cliente',                onClick: () => setShowContatos(true),           disabled: semCliente },
+        { rotulo: 'Buscar do Cadastro de Fornecedores', onClick: () => setShowBuscarFornecedor(true) },
+        { divisor: true },
+        { rotulo: 'Alterar Senha do Cliente',           onClick: abrirAlterarSenha,                     disabled: semCliente },
+        { rotulo: 'Alterar Limite de Crédito',          onClick: () => setShowAlterarLimite(true),      disabled: semCliente },
+        { rotulo: 'Alterar Bloquear Venda',             onClick: setBloquearVenda,                      disabled: semCliente },
+        { rotulo: 'Alterar Número de Reposições',       onClick: () => setShowAlterarReposicoes(true),  disabled: semCliente },
+    ];
+
     return <>
         <BarraSuperior />
         <BarraOpcoes titulo="Cadastro de Clientes" linkBack="/">
@@ -356,11 +429,8 @@ function Clientes() {
             <PettButton caption="Novo"                   icone="plus"                click={() => inserir(valoresPadrao)}           condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Excluir"                icone="minus"               click={hExcluir}                               condicional={operacao==="visualizar"}/>
             <PettButton caption="Editar"                 icone="pencil"              click={hEditar}                                condicional={operacao==="visualizar"}/>
-            <PettButton caption="Anexos"                 icone="attach"              click={anexos}                                 condicional={operacao==="visualizar"}/>
-            <PettButton caption="Contatos"               icone="contacts"            click={ () => setShowContatos(true) }          condicional={operacao==="visualizar"}/>
-            <PettButton caption="Alterar Bloquear Venda" icone="clear_shopping_cart" click={setBloquearVenda}                       condicional={operacao==="visualizar"}/>
-            <PettButton caption="Alterar Limite"         icone="us_dollar_circled"   click={ () => setShowAlterarLimite(true) }     condicional={operacao==="visualizar"}/>
-            <PettButton caption="Alterar Reposições"     icone="numbers"             click={ () => setShowAlterarReposicoes(true) } condicional={operacao==="visualizar"}/>
+            <PettButton caption="Relatórios"             icone="print"               click={ () => setShowRelatorios(true) }        condicional={operacao==="visualizar" || operacao==="listar"}/>
+            <PettButton caption="Opções"                 icone="menu"                menu={menuOpcoes}                              condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"                 icone="checkmark"           click={hSalvar}                                condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"               icone="cancel"              click={cancelarInsercao}                       condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"               icone="cancel"              click={cancelarEdicao}                         condicional={operacao==="atualizar"}/>
@@ -526,6 +596,24 @@ function Clientes() {
         <VendedoresLoc   showModal={showVendedoresLoc}      onCloseModal={(data) => { selecionar(data, setCliente, mapaVendedores);      setShowVendedoresLoc(false); }}/>
         <VendedoresLoc   showModal={showTelevendasLoc}      onCloseModal={(data) => { selecionar(data, setCliente, mapaTelevendas);      setShowTelevendasLoc(false); }}/>
         <Contatos        showModal={showContatos}           onCloseModal={contatosClose} cliente={cliente}/>
+        <PettIf condicional={showBuscarFornecedor}>
+            <FornecedoresLoc showModal={showBuscarFornecedor} onCloseModal={buscarFornecedor}/>
+        </PettIf>
+        <PettModal show={showAlterarSenha} size="sm" title={'Alterar Senha - '+(cliente.CLI_NOME || '')} onHide={() => setShowAlterarSenha(false)}>
+            <div className="row g-1">
+                <PettFieldPass size="col-12" label="NOVA SENHA" name="SENHA" value={senha.SENHA} set={setSenha} autoComplete="new-password" autoFocus/>
+                <PettFieldPass size="col-12" label="CONFIRMAR NOVA SENHA" name="CONFIRMACAO" value={senha.CONFIRMACAO} set={setSenha} autoComplete="new-password"/>
+            </div>
+            <PettModal.Footer>
+                <div className="d-flex gap-1">
+                    <PettButton caption="Alterar" icone="checkmark" click={alterarSenha}/>
+                    <PettButton caption="Cancelar" icone="cancel" click={() => setShowAlterarSenha(false)}/>
+                </div>
+            </PettModal.Footer>
+        </PettModal>
+        <PettIf condicional={showRelatorios}>
+            <ClientesRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
+        </PettIf>
         <PettDialog      showModal={showAlterarLimite} titulo="Alterar Limite de Crédito" label="DIGITE O VALOR DESEJADO" onClose={alterarLimiteClose} value={cliente.CLI_LIMITECREDITO}/>
         <PettDialog      showModal={showAlterarReposicoes} titulo="Alterar Reposições" label="DIGITE O VALOR DESEJADO" onClose={alterarReposicoesClose} value={cliente.CLI_REPOSICOES} size="sm"/>
     </>

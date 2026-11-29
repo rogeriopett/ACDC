@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.19 - Logo dos relatorios pelo CarregarLogoSVGFast (EMP_LOGOSVG da base da empresa), no lugar da variavel LOGO (GetEmpresaLogo); removido o log do caminho da logo.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Consultas;
 
 interface
@@ -38,11 +39,30 @@ const
   Campos='COS_CLIENTE, COS_CODIGO, COS_CONVENIO, COS_MEDICO, COS_DATAFIM, COS_DATAINICIO, COS_DTCADASTRO, COS_HORAFIM, COS_HORAINICIO, COS_STATUS, COS_VALORTOTAL, COV_DESCRICAO, CLI_NOME, CLI_REPOSICOES, VEN_NOME';
 
 implementation
-uses Funcoes, DateUtils, SQLTimSt, System.Hash, ConsultasFast, System.Classes;
+uses Acessos, Funcoes, DateUtils, SQLTimSt, System.Hash, ConsultasFast, System.Classes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/consultas', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/consultas','visualizar',   'Consultas','Visualizar');
+  RegistrarFuncao('firenet/consultas','atualizar',    'Consultas','Editar');
+  RegistrarFuncao('firenet/consultas','inserir',      'Consultas','Incluir');
+  RegistrarFuncao('firenet/consultas','excluir',      'Consultas','Excluir');
+  RegistrarFuncao('firenet/consultas','baixar',       'Consultas','Baixar');
+  RegistrarFuncao('firenet/consultas','reabrir',      'Consultas','Reabrir');
+  RegistrarFuncao('firenet/consultas','cancelar',     'Consultas','Cancelar');
+  RegistrarFuncao('firenet/consultas','multiplicar',  'Consultas','Multiplicar');
+  RegistrarFuncao('firenet/consultas','reagendar',    'Consultas','Reagendar');
+  RegistrarFuncao('firenet/consultas','agenda',       'Consultas','Agenda');
+  RegistrarFuncao('firenet/consultas','atualizarItem','Consultas','Editar item');
+  RegistrarFuncao('firenet/consultas','inserirItem',  'Consultas','Incluir item');
+  RegistrarFuncao('firenet/consultas','excluirItem',  'Consultas','Excluir item');
+  RegistrarFuncao('firenet/consultas','rel01',        'Consultas','Relatório por cliente');
+  RegistrarFuncao('firenet/consultas','rel02',        'Consultas','Relatório por médico');
+  RegistrarFuncao('firenet/consultas','rel03',        'Consultas','Relatório por solicitante');
+  RegistrarFuncao('firenet/consultas','rel04',        'Consultas','Relatório por convênio');
+  RegistrarFuncao('firenet/consultas','rel07',        'Consultas','Relatório por tipo de exame');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -1203,6 +1223,8 @@ begin
     FormConsultasFast:=TFormConsultasFast.Create(nil);
     try
       {$REGION 'Variaveis report'}
+      FormConsultasFast.TR01.Connection:=DM.FDConnection1;
+      FormConsultasFast.QY01.Connection:=DM.FDConnection1;
       FormConsultasFast.QY01.Close;
       FormConsultasFast.QY01.SQL.Clear;
       FormConsultasFast.QY01.SQL.Add(
@@ -1296,6 +1318,8 @@ begin
     FormConsultasFast:=TFormConsultasFast.Create(nil);
     try
       {$REGION 'Variaveis report'}
+      FormConsultasFast.TR02.Connection:=DM.FDConnection1;
+      FormConsultasFast.QY02.Connection:=DM.FDConnection1;
       FormConsultasFast.QY02.Close;
       FormConsultasFast.QY02.SQL.Clear;
       FormConsultasFast.QY02.SQL.Add(
@@ -1388,6 +1412,8 @@ begin
     FormConsultasFast:=TFormConsultasFast.Create(nil);
     try
       {$REGION 'Variaveis report'}
+      FormConsultasFast.TR03.Connection:=DM.FDConnection1;
+      FormConsultasFast.QY03.Connection:=DM.FDConnection1;
       FormConsultasFast.QY03.Close;
       FormConsultasFast.QY03.SQL.Clear;
       FormConsultasFast.QY03.SQL.Add(
@@ -1480,6 +1506,8 @@ begin
     FormConsultasFast:=TFormConsultasFast.Create(nil);
     try
       {$REGION 'Variaveis report'}
+      FormConsultasFast.TR04.Connection:=DM.FDConnection1;
+      FormConsultasFast.QY04.Connection:=DM.FDConnection1;
       FormConsultasFast.QY04.Close;
       FormConsultasFast.QY04.SQL.Clear;
       FormConsultasFast.QY04.SQL.Add(
@@ -1574,6 +1602,8 @@ begin
     FormConsultasFast:=TFormConsultasFast.Create(nil);
     try
       {$REGION 'Variaveis report'}
+      FormConsultasFast.TR07.Connection:=DM.FDConnection1;
+      FormConsultasFast.QY07.Connection:=DM.FDConnection1;
       FormConsultasFast.QY07.Close;
       FormConsultasFast.QY07.SQL.Clear;
       FormConsultasFast.QY07.SQL.Add(

@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.29 - Relatorios do CondicoesRel do Firenet (rel01..rel02, CondicoesFast), em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Condicoes;
 
 interface
@@ -19,17 +22,28 @@ function AtualizarItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function InserirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function ExcluirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 procedure AtualizarTotaisCondicao(DM: TDMFirenet; CPI_CONDICAO: Integer);
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
 
 const
   PrefixLog='FIRENET.CONDICOES: ';
   Campos='CPG_CODIGO, CPG_DESCRICAO, CPG_DTATUALIZACAO, CPG_DTCADASTRO, CPG_FORMAPAGTO, CPG_MEIOPAGAMENTO, CPG_STATUS, CPG_TOTALPARCELAS, CPG_TOTALPORCENTAGEM, CPG_USUARIO';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, CondicoesFast, FireDAC.Comp.Client, frxClass;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/condicoes', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/condicoes','visualizar',   'Condições de Pagamento','Visualizar');
+  RegistrarFuncao('firenet/condicoes','atualizar',    'Condições de Pagamento','Editar');
+  RegistrarFuncao('firenet/condicoes','inserir',      'Condições de Pagamento','Incluir');
+  RegistrarFuncao('firenet/condicoes','excluir',      'Condições de Pagamento','Excluir');
+  RegistrarFuncao('firenet/condicoes','atualizarItem','Condições de Pagamento','Editar item');
+  RegistrarFuncao('firenet/condicoes','inserirItem',  'Condições de Pagamento','Incluir item');
+  RegistrarFuncao('firenet/condicoes','excluirItem',  'Condições de Pagamento','Excluir item');
+  RegistrarFuncao('firenet/condicoes','rel01','Condições de Pagamento','Relatório analítico');
+  RegistrarFuncao('firenet/condicoes','rel02','Condições de Pagamento','Relatório sintético');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -38,6 +52,7 @@ var
   DM: TDMFirenet;
   Retorno: TJSONObject;
   Operacao, Empresa: String;
+  NumRel: Integer;
 begin
   try
     try
@@ -53,6 +68,10 @@ begin
 
       DM.SetarBancoEmpresa(Empresa);
 
+      //relatorios: so rel01..rel02 exatos (cada um e uma funcao no controle de acessos).
+      NumRel:=StrToIntDef(Copy(Operacao,4,2),0);
+      if (NumRel<1) or (NumRel>2) or (Operacao<>Format('rel%.2d',[NumRel])) then NumRel:=0;
+
       if Operacao='listar'         then Res.Send( Listar(DM,Req)         ).Status(200) else
       if Operacao='visualizar'     then Res.Send( Visualizar(DM,Req)     ).Status(200) else
       if Operacao='atualizar'      then Res.Send( Atualizar(DM,Req)      ).Status(200) else
@@ -64,6 +83,7 @@ begin
       if Operacao='atualizarItem'  then Res.Send( AtualizarItem(DM,Req)  ).Status(200) else
       if Operacao='inserirItem'    then Res.Send( InserirItem(DM,Req)    ).Status(200) else
       if Operacao='excluirItem'    then Res.Send( ExcluirItem(DM,Req)    ).Status(200) else
+      if NumRel>0 then Res.Send( Relatorio(DM,Req,NumRel) ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -567,6 +587,77 @@ begin
   DM.Query2.ExecSQL;
 
   DM.Query1.Close;
+end;
+
+//###### RELATORIOS #######
+//rel01..rel02: os relatorios do CondicoesRel do Firenet, na mesma ordem (o SQL esta no CondicoesFast.dfm).
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  FormCondicoesFast: TFormCondicoesFast;
+  QY: TFDQuery;
+  Rel: TfrxReport;
+  i: Integer;
+
+  procedure V(const Nome, Valor: String);
+  begin
+    Rel.Variables[Nome]:=QuotedStr(Valor);
+  end;
+
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormCondicoesFast:=nil;
+  try
+    FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+')');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormCondicoesFast:=TFormCondicoesFast.Create(nil);
+    try
+      //conexao da requisicao em todas as queries e transacoes do form (a do .dfm aponta para o DM de projeto, que pode ser de outra empresa).
+      for i:=0 to FormCondicoesFast.ComponentCount-1 do
+        if FormCondicoesFast.Components[i] is TFDQuery then TFDQuery(FormCondicoesFast.Components[i]).Connection:=DM.FDConnection1 else
+        if FormCondicoesFast.Components[i] is TFDTransaction then TFDTransaction(FormCondicoesFast.Components[i]).Connection:=DM.FDConnection1;
+
+      QY :=FormCondicoesFast.FindComponent('QY'+Format('%.2d',[Numero])) as TFDQuery;
+      Rel:=FormCondicoesFast.FindComponent('frxReport'+Numero.ToString) as TfrxReport;
+      QY.Close;
+      QY.Open;
+
+      case Numero of
+        01: V('TITULO','Condições de Pagamentos analítico');
+        02: V('TITULO','Condições de Pagamentos sintético');
+      end;
+      CarregarLogoSVGFast(DM,Rel);
+      V('USUARIO',Usuario.GetValue<String>('USU_APELIDO'));
+      V('HEADER1',DM.TBEmpresaEMP_NOME.Value);
+      V('HEADER2',DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      V('HEADER3',DM.TBEmpresaEMP_CNPJ.Value);
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(Rel,FormCondicoesFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormCondicoesFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+') exception: '+ex.Message);
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
 end;
 
 end.

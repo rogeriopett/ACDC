@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.29 - Relatorios do EstoqueRel do Firenet (rel01..rel04, EstoqueFast), em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Estoque;
 
 interface
@@ -11,6 +14,7 @@ function Listar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Visualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Transferir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
 
 const
   PrefixLog='FIRENET.ESTOQUE: ';
@@ -18,11 +22,19 @@ const
     'EST_NUMDOCTO, EST_PRODUTO, EST_QUANTIDADE, EST_QUANTIDADEREAL, EST_TIPODOCTO, EST_TRANSACAO, PRO_NOME';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, EstoqueFast, FireDAC.Comp.Client, frxClass, System.StrUtils;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/estoque', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/estoque','visualizar','Estoque','Visualizar');
+  RegistrarFuncao('firenet/estoque','inserir',   'Estoque','Incluir');
+  RegistrarFuncao('firenet/estoque','transferir','Estoque','Transferir');
+  RegistrarFuncao('firenet/estoque','rel01','Estoque','Relatório por número do documento');
+  RegistrarFuncao('firenet/estoque','rel02','Estoque','Relatório por produto');
+  RegistrarFuncao('firenet/estoque','rel03','Estoque','Relatório por família');
+  RegistrarFuncao('firenet/estoque','rel04','Estoque','Relatório por grupo');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -31,6 +43,7 @@ var
   DM: TDMFirenet;
   Retorno: TJSONObject;
   Operacao, Empresa: String;
+  NumRel: Integer;
 begin
   try
     try
@@ -46,10 +59,15 @@ begin
 
       DM.SetarBancoEmpresa(Empresa);
 
+      //relatorios: so rel01..rel04 exatos (cada um e uma funcao no controle de acessos).
+      NumRel:=StrToIntDef(Copy(Operacao,4,2),0);
+      if (NumRel<1) or (NumRel>4) or (Operacao<>Format('rel%.2d',[NumRel])) then NumRel:=0;
+
       if Operacao='listar'     then Res.Send( Listar(DM,Req)     ).Status(200) else
       if Operacao='visualizar' then Res.Send( Visualizar(DM,Req) ).Status(200) else
       if Operacao='inserir'    then Res.Send( Inserir(DM,Req)    ).Status(200) else
       if Operacao='transferir' then Res.Send( Transferir(DM,Req) ).Status(200) else
+      if NumRel>0 then Res.Send( Relatorio(DM,Req,NumRel) ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -299,6 +317,152 @@ begin
 
   except on ex:exception do
     begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+//###### RELATORIOS #######
+//rel01..rel04: os relatorios do EstoqueRel do Firenet, na mesma ordem e com o mesmo SQL (BitBtn1Click).
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  FormEstoqueFast: TFormEstoqueFast;
+  QY: TFDQuery;
+  Rel: TfrxReport;
+  DataInicial, DataFinal: TDate;
+  NUMDOCTO, PRO_NOME, FAM_DESCRICAO, GRU_DESCRICAO, Where: String;
+  PRO_CODIGO, FAM_CODIGO, GRU_CODIGO, i: Integer;
+
+  procedure V(const Nome, Valor: String);
+  begin
+    Rel.Variables[Nome]:=QuotedStr(Valor);
+  end;
+
+  function Cod(Valor: Integer): String;
+  begin
+    Result:=IfThen(Valor<>0,Valor.ToString,'');
+  end;
+
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormEstoqueFast:=nil;
+  try
+    {$REGION 'Variaveis'}
+    DataInicial  :=Req.ContentFields.Field('datainicial').AsDate;
+    DataFinal    :=Req.ContentFields.Field('datafinal').AsDate;
+    NUMDOCTO     :=San(Req.ContentFields.Field('NUMDOCTO').AsString);
+    PRO_CODIGO   :=Req.ContentFields.Field('PRO_CODIGO').AsInteger;
+    PRO_NOME     :=San(Req.ContentFields.Field('PRO_NOME').AsString);
+    FAM_CODIGO   :=Req.ContentFields.Field('FAM_CODIGO').AsInteger;
+    FAM_DESCRICAO:=San(Req.ContentFields.Field('FAM_DESCRICAO').AsString);
+    GRU_CODIGO   :=Req.ContentFields.Field('GRU_CODIGO').AsInteger;
+    GRU_DESCRICAO:=San(Req.ContentFields.Field('GRU_DESCRICAO').AsString);
+
+    if (Numero=1) and (Trim(NUMDOCTO)='') then raise Exception.Create('Informe o numero do documento.');
+    {$ENDREGION}
+
+    FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+')');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormEstoqueFast:=TFormEstoqueFast.Create(nil);
+    try
+      //conexao da requisicao em todas as queries e transacoes do form (a do .dfm aponta para o DM de projeto, que pode ser de outra empresa).
+      for i:=0 to FormEstoqueFast.ComponentCount-1 do
+        if FormEstoqueFast.Components[i] is TFDQuery then TFDQuery(FormEstoqueFast.Components[i]).Connection:=DM.FDConnection1 else
+        if FormEstoqueFast.Components[i] is TFDTransaction then TFDTransaction(FormEstoqueFast.Components[i]).Connection:=DM.FDConnection1;
+
+      QY :=FormEstoqueFast.FindComponent('QY'+Format('%.2d',[Numero])) as TFDQuery;
+      Rel:=FormEstoqueFast.FindComponent('frxReport'+Numero.ToString) as TfrxReport;
+      QY.Close;
+      QY.SQL.Clear;
+
+      Where:='';
+      case Numero of
+        01: begin
+              {$REGION 'Movimentacao por numero do documento'}
+              QY.SQL.Add(
+                'select EST_CODIGO, EST_PRODUTO, EST_QUANTIDADE, EST_VALORUNIT, EST_ESTOQUEANTERIOR, EST_ESTOQUEPOSTERIOR, '+
+                'EST_DATA, EST_DESCRICAO, EST_NUMDOCTO, EST_TRANSACAO, EST_CLIENTE, PRO_NOME from ESTOQUE '+
+                'left join PRODUTOS on EST_PRODUTO=PRO_CODIGO '+
+                'where EST_DATA between :datainicial and :datafinal and EST_NUMDOCTO containing :numdocto order by EST_NUMDOCTO, EST_CODIGO');
+              QY.ParamByName('numdocto').AsString:=NUMDOCTO;
+              {$ENDREGION}
+            end;
+        02: begin
+              {$REGION 'Movimentacao no periodo por produto'}
+              if PRO_CODIGO<>0 then Where:=' and EST_PRODUTO='+PRO_CODIGO.ToString;
+              QY.SQL.Add(
+                'select EST_CODIGO, EST_PRODUTO, EST_QUANTIDADE, EST_VALORUNIT, EST_ESTOQUEANTERIOR, EST_ESTOQUEPOSTERIOR, '+
+                'EST_DATA, EST_DESCRICAO, EST_NUMDOCTO, EST_TRANSACAO, EST_CLIENTE, PRO_NOME from ESTOQUE '+
+                'left join PRODUTOS on EST_PRODUTO=PRO_CODIGO '+
+                'where EST_DATA between :datainicial and :datafinal '+Where+' order by PRO_NOME, EST_DATA, EST_CODIGO');
+              {$ENDREGION}
+            end;
+        03: begin
+              {$REGION 'Movimentacao no periodo por familia'}
+              if FAM_CODIGO<>0 then Where:=' and PRO_FAMILIA='+FAM_CODIGO.ToString;
+              QY.SQL.Add(
+                'select EST_CODIGO, EST_PRODUTO, EST_QUANTIDADE, EST_VALORUNIT, EST_ESTOQUEANTERIOR, EST_ESTOQUEPOSTERIOR, '+
+                'EST_DATA, EST_DESCRICAO, EST_NUMDOCTO, EST_TRANSACAO, EST_CLIENTE, FAM_DESCRICAO, PRO_FAMILIA, PRO_NOME from ESTOQUE '+
+                'left join PRODUTOS on EST_PRODUTO=PRO_CODIGO '+
+                'left join FAMILIAS on PRO_FAMILIA=FAM_CODIGO '+
+                'where EST_DATA between :datainicial and :datafinal '+Where+' order by FAM_DESCRICAO, PRO_NOME, EST_DATA, EST_CODIGO');
+              {$ENDREGION}
+            end;
+        04: begin
+              {$REGION 'Movimentacao no periodo por grupo'}
+              if GRU_CODIGO<>0 then Where:=' and PRO_GRUPO='+GRU_CODIGO.ToString;
+              QY.SQL.Add(
+                'select EST_CODIGO, EST_PRODUTO, EST_QUANTIDADE, EST_VALORUNIT, EST_ESTOQUEANTERIOR, EST_ESTOQUEPOSTERIOR, '+
+                'EST_DATA, EST_DESCRICAO, EST_NUMDOCTO, EST_TRANSACAO, EST_CLIENTE, GRU_DESCRICAO, PRO_GRUPO, PRO_NOME from ESTOQUE '+
+                'left join PRODUTOS on EST_PRODUTO=PRO_CODIGO '+
+                'left join GRUPOS on PRO_GRUPO=GRU_CODIGO '+
+                'where EST_DATA between :datainicial and :datafinal '+Where+' order by GRU_DESCRICAO, PRO_NOME, EST_DATA, EST_CODIGO');
+              {$ENDREGION}
+            end;
+      end;
+      QY.ParamByName('datainicial').AsDate:=DataInicial;
+      QY.ParamByName('datafinal').AsDate:=DataFinal;
+      QY.Open;
+
+      V('TITULO','Movimentação estoque.');
+      CarregarLogoSVGFast(DM,Rel);
+      V('USUARIO',Usuario.GetValue<String>('USU_APELIDO'));
+      V('HEADER1',DM.TBEmpresaEMP_NOME.Value);
+      V('HEADER2',DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      V('HEADER3',DM.TBEmpresaEMP_CNPJ.Value);
+      V('DATAINICIAL',DateToStr(DataInicial));
+      V('DATAFINAL',DateToStr(DataFinal));
+      case Numero of
+        01: V('NUMDOCTO',NUMDOCTO);
+        02: begin V('PRO_CODIGO',Cod(PRO_CODIGO)); V('PRO_NOME',PRO_NOME); end;
+        03: begin V('FAM_CODIGO',Cod(FAM_CODIGO)); V('FAM_DESCRICAO',FAM_DESCRICAO); end;
+        04: begin V('GRU_CODIGO',Cod(GRU_CODIGO)); V('GRU_DESCRICAO',GRU_DESCRICAO); end;
+      end;
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(Rel,FormEstoqueFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormEstoqueFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+') exception: '+ex.Message);
       Retorno:=TJSONObject.Create;
       Retorno.AddPair('erro','S');
       Retorno.AddPair('token','valido');

@@ -60,6 +60,11 @@ Use [src/Paginas/Firenet/Marcas.jsx](src/Paginas/Firenet/Marcas.jsx) como refer�
 - Campos: `<PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="RÓTULO" name="XXX_CAMPO" value={reg.XXX_CAMPO} set={setReg} readOnly={disableFields} disabled={disableFields}/>`. Labels em MAIÚSCULAS.
 - Confirmações e mensagens: `PettMensagem.confirmar/sucesso/erro/carregando/fechar`. Para entrada de dados extra (ex.: nova senha), use um `PettModal` com os `PettField*`. Exemplo: troca de senha em `Paginas/Admin/Usuarios.jsx`.
 
+### Relatórios (Imprimir)
+
+- Relatório FastReport do Phill: `const { imprimir } = useRelatorio('firenet/xxx', 'Xxx imprimir');` (`Hooks/useRelatorio.js`) e `<PettButton caption="Imprimir" icone="print" click={() => imprimir()} .../>`. Use sempre a arrow function: `click={imprimir}` passaria o evento como filtros. Filtros/opções vão no objeto: `imprimir({ ordem: 'codigo' })`.
+- Relatórios com vários filtros e opções seguem o modal `ConsultasRel.jsx`.
+
 ### Localizadores
 
 Os `Componentes/Localizadores/XxxLoc.jsx` são `PettModal`s com filtro + `PettGrid` e usam `useListagem`. Eles devolvem o resultado por `props.onCloseModal({ LOC: true, ...item })` ou `onCloseModal({ LOC: false })` ao cancelar. Siga o padrão de `MarcasLoc.jsx`.

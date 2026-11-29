@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.28 - op=relatorio: relatorio ClassFiscalFast (copiado do Firenet), todos os registros, em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.ClassFiscal;
 
 interface
@@ -13,6 +16,7 @@ function Atualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 
 const
   PrefixLog='FIRENET.CLASSFISCAL: ';
@@ -20,11 +24,17 @@ const
     'CLF_DESCRICAO, CLF_DTATUALIZACAO, CLF_DTCADASTRO, CLF_EXCECAO, CLF_USUARIO, CLF_VERSAO, CLF_VIGENCIAFIM, CLF_VIGENCIAINI';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, ClassFiscalFast;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/classfiscal', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/classfiscal','visualizar','Classificação Fiscal','Visualizar');
+  RegistrarFuncao('firenet/classfiscal','atualizar', 'Classificação Fiscal','Editar');
+  RegistrarFuncao('firenet/classfiscal','inserir',   'Classificação Fiscal','Incluir');
+  RegistrarFuncao('firenet/classfiscal','excluir',   'Classificação Fiscal','Excluir');
+  RegistrarFuncao('firenet/classfiscal','relatorio', 'Classificação Fiscal','Imprimir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -54,6 +64,7 @@ begin
       if Operacao='inserir'    then Res.Send( Inserir(DM,Req)    ).Status(200) else
       if Operacao='excluir'    then Res.Send( Excluir(DM,Req)    ).Status(200) else
       if Operacao='localizar'  then Res.Send( Localizar(DM,Req)  ).Status(200) else
+      if Operacao='relatorio'  then Res.Send( Relatorio(DM,Req)  ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -343,6 +354,59 @@ begin
 
   except on ex:exception do
     begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+//###### RELATORIOS #######
+function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  FormClassFiscalFast: TFormClassFiscalFast;
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormClassFiscalFast:=nil;
+  try
+    FormMain.Logar(PrefixLog+'(relatorio)');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormClassFiscalFast:=TFormClassFiscalFast.Create(nil);
+    try
+      //conexao da requisicao (a do .dfm aponta para o DM de projeto, que pode ser de outra empresa).
+      FormClassFiscalFast.TR01.Connection:=DM.FDConnection1;
+      FormClassFiscalFast.QY01.Connection:=DM.FDConnection1;
+      FormClassFiscalFast.QY01.Close;
+      FormClassFiscalFast.QY01.Open;
+      FormClassFiscalFast.frxReport1.Variables['TITULO'] :=QuotedStr('Classificações Fiscais');
+      CarregarLogoSVGFast(DM,FormClassFiscalFast.frxReport1);
+      FormClassFiscalFast.frxReport1.Variables['USUARIO']:=QuotedStr(Usuario.GetValue<String>('USU_APELIDO'));
+      FormClassFiscalFast.frxReport1.Variables['HEADER1']:=QuotedStr(DM.TBEmpresaEMP_NOME.Value);
+      FormClassFiscalFast.frxReport1.Variables['HEADER2']:=QuotedStr(DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      FormClassFiscalFast.frxReport1.Variables['HEADER3']:=QuotedStr(DM.TBEmpresaEMP_CNPJ.Value);
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(FormClassFiscalFast.frxReport1,FormClassFiscalFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormClassFiscalFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(relatorio) exception: '+ex.Message);
       Retorno:=TJSONObject.Create;
       Retorno.AddPair('erro','S');
       Retorno.AddPair('token','valido');

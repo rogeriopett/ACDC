@@ -15,18 +15,20 @@
 //2026.11.19 - Modais de formulario com a classe modal-campos (margem lateral menor, campos centralizados).
 //2026.11.27 - Mensagem de registro nao encontrado com o componente local NaoEncontrado (PettIcon no lugar do fa-record-vinyl; sem vh-100).
 //2026.11.27 - VerVenda liga o carregando (comecava com setCarregando(false) e o Loading nunca aparecia).
+//2026.11.28 - Dados so de leitura (ul/li/p/sup) trocados pelo PettFieldView dentro do PettFieldGroup do pett-componentes; valores em R$ com o formatarReais (no lugar do NumericFormat).
 import { useEffect, useState, useContext } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { NumericFormat } from 'react-number-format';
 import nl2br from 'nl2br';
 
 import { PettButton } from 'pett-componentes';
 import { PettFieldFloat } from 'pett-componentes';
+import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldLoc } from 'pett-componentes';
 import { PettFieldMoney } from 'pett-componentes';
 import { PettFieldSearch } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
 import { PettFieldTextArea } from 'pett-componentes';
+import { PettFieldView } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
 import { PettModal } from 'pett-componentes';
@@ -39,7 +41,7 @@ import Loading from '../Componentes/Loading';
 import NaoEncontrado from '../Componentes/NaoEncontrado';
 import ProdutosLoc from '../Componentes/ProdutosLoc';
 import VendasItens from '../Componentes/VendasItens';
-import { formatarDataStr, formatarHora, tratarCatch } from '../Funcoes';
+import { formatarDataStr, formatarHora, formatarReais, tratarCatch } from '../Funcoes';
 
 function Venda(props) {
     const { logout } = useContext(AuthContext);
@@ -380,89 +382,27 @@ function Venda(props) {
         <PettIf condicional={venda.VED_CODIGO>0}>
             
             <div className="container-fluid limit-width mt-2">
-                <ul className="list-group mb-3">  
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-4">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">CÓDIGO</sup></p><p className="lh-1 m-0">{venda.VED_CODIGO}</p>
-                            </div>      
-                            <div className="col-4">
-                                <PettIf condicional={venda.VED_STATUS==='A'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0 fw-bold texto-azul">ABERTO</p>
-                                </PettIf>
-                                <PettIf condicional={venda.VED_STATUS==='F'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0 fw-bold texto-verde">FINALIZADO</p>
-                                </PettIf>
-                                <PettIf condicional={venda.VED_STATUS==='C'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0 fw-bold texto-vermelho">CANCELADO</p>
-                                </PettIf>
-                                <PettIf condicional={venda.VED_STATUS==='I'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0 fw-bold texto-amarelo">INUTILIZADO</p>
-                                </PettIf>
-                            </div>      
-                            <div className="col-4">
-                                <PettIf condicional={venda.VED_VIAINTERNETSTATUS==='A'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS MOBILE</sup></p><p className="lh-1 m-0 fw-bold texto-azul">ABERTO</p>
-                                </PettIf>
-                                <PettIf condicional={venda.VED_VIAINTERNETSTATUS==='F'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS MOBILE</sup></p><p className="lh-1 m-0 fw-bold texto-verde">FINALIZADO</p>
-                                </PettIf>
-                            </div>
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">CLIENTE</sup></p><p className="lh-1 m-0">{venda.VED_CLIENTE+' - '+venda.VED_NOME}</p></li>  
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">CONDIÇÃO</sup></p><p className="lh-1 m-0">{venda.VED_CONDICAO+' - '+venda.CPG_DESCRICAO}</p></li>  
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">VENDEDOR</sup></p><p className="lh-1 m-0">{venda.VED_VENDEDOR+' - '+venda.VEN_NOME}</p></li>  
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA CADASTRO</sup></p><p className="lh-1 m-0">{formatarDataStr(venda.VED_DTCADASTRO)} {formatarHora(venda.VED_HRCADASTRO)}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA ATUALIZAÇÃO</sup></p><p className="lh-1 m-0">{formatarDataStr(venda.VED_DTATUALIZACAO)} {formatarHora(venda.VED_HRATUALIZACAO)}</p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DESCONTO</sup></p>
-                                <p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(venda.VED_DESCVALOR)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">VALOR TOTAL (TABELA {venda.VED_TABELAPRECO})</sup></p>
-                                <p className="lh-1 m-0 texto-vermelho">
-                                    <NumericFormat 
-                                        value={parseFloat(venda.VED_VALORTOTAL)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">OBSERVAÇÕES</sup></p><span className="lh-1 m-0"><section dangerouslySetInnerHTML={{ __html: nl2br(venda.VED_OBSERVACOES ?? '') || '-' }} /></span></li>
-                </ul>
+                <PettFieldGroup className="mb-3">
+                    <PettFieldView size="col-4" label="CÓDIGO" value={venda.VED_CODIGO}/>
+                    <PettFieldView size="col-4" label="STATUS">
+                        <PettIf condicional={venda.VED_STATUS==='A'}><span className="fw-bold texto-azul">ABERTO</span></PettIf>
+                        <PettIf condicional={venda.VED_STATUS==='F'}><span className="fw-bold texto-verde">FINALIZADO</span></PettIf>
+                        <PettIf condicional={venda.VED_STATUS==='C'}><span className="fw-bold texto-vermelho">CANCELADO</span></PettIf>
+                        <PettIf condicional={venda.VED_STATUS==='I'}><span className="fw-bold texto-amarelo">INUTILIZADO</span></PettIf>
+                    </PettFieldView>
+                    <PettFieldView size="col-4" label="STATUS MOBILE">
+                        <PettIf condicional={venda.VED_VIAINTERNETSTATUS==='A'}><span className="fw-bold texto-azul">ABERTO</span></PettIf>
+                        <PettIf condicional={venda.VED_VIAINTERNETSTATUS==='F'}><span className="fw-bold texto-verde">FINALIZADO</span></PettIf>
+                    </PettFieldView>
+                    <PettFieldView label="CLIENTE" value={venda.VED_CLIENTE+' - '+venda.VED_NOME}/>
+                    <PettFieldView label="CONDIÇÃO" value={venda.VED_CONDICAO+' - '+venda.CPG_DESCRICAO}/>
+                    <PettFieldView label="VENDEDOR" value={venda.VED_VENDEDOR+' - '+venda.VEN_NOME}/>
+                    <PettFieldView size="col-6" label="DATA CADASTRO" value={`${formatarDataStr(venda.VED_DTCADASTRO)} ${formatarHora(venda.VED_HRCADASTRO)}`}/>
+                    <PettFieldView size="col-6" label="DATA ATUALIZAÇÃO" value={`${formatarDataStr(venda.VED_DTATUALIZACAO)} ${formatarHora(venda.VED_HRATUALIZACAO)}`}/>
+                    <PettFieldView size="col-6" label="DESCONTO" value={formatarReais(venda.VED_DESCVALOR)}/>
+                    <PettFieldView size="col-6" label={`VALOR TOTAL (TABELA ${venda.VED_TABELAPRECO})`}><span className="texto-vermelho">{formatarReais(venda.VED_VALORTOTAL)}</span></PettFieldView>
+                    <PettFieldView label="OBSERVAÇÕES"><section dangerouslySetInnerHTML={{ __html: nl2br(venda.VED_OBSERVACOES ?? '') || '-' }} /></PettFieldView>
+                </PettFieldGroup>
             </div>
         </PettIf>
 

@@ -3,7 +3,7 @@ object FormConsultasFast: TFormConsultasFast
   Top = 0
   Caption = 'Relat'#243'rios de Consultas'
   ClientHeight = 410
-  ClientWidth = 828
+  ClientWidth = 1006
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -30,7 +30,7 @@ object FormConsultasFast: TFormConsultasFast
   object FileListBox1: TFileListBox
     Left = 687
     Top = 8
-    Width = 134
+    Width = 202
     Height = 249
     ItemHeight = 13
     Mask = '*.jpg'

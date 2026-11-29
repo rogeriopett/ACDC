@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.TabelaPrecos;
 
 interface
@@ -15,11 +17,14 @@ const
   Campos='TAB_CODIGO, TAB_DESCRICAO, TAB_DTATUALIZACAO, TAB_DTCADASTRO, TAB_STATUS, TAB_TIPO, TAB_USUARIO, TAB_VALOR';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/tabelaprecos', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/tabelaprecos','visualizar','Tabela de Preços','Visualizar');
+  RegistrarFuncao('firenet/tabelaprecos','atualizar', 'Tabela de Preços','Editar');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

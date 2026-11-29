@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
 import React, { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -11,6 +13,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -24,6 +27,7 @@ import { formatarAtivoInativo, formatarDataStr, formatarDataStr2 } from '../../F
 
 function Taxas() {
     const { logout } = useContext(AuthContext);
+    const { imprimir } = useRelatorio('firenet/taxas', 'Taxas imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/taxas', 'Taxas listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ TAX_CODIGO: '', TAX_DESCRICAO: '' });
     const vazio = { TAX_CODIGO: '', TAX_DESCRICAO: '', TAX_DTCADASTRO: '', TAX_STATUS: 'A', TAX_TIPO: 'V', TAX_VALOR: '0' };
@@ -103,6 +107,7 @@ function Taxas() {
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
             <AtualizadoPor usuario={taxa.TAX_USUARIO} data={taxa.TAX_DTATUALIZACAO} hora={taxa.TAX_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 

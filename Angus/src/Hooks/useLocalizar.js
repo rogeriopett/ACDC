@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - MOTIVOS e VIAS (tela de Televendas).
 import { useContext } from 'react';
 
 import Api from '../Api';
@@ -26,6 +28,7 @@ export const ISS           = { endpoint: 'firenet/iss',           chave: 'ISS_CO
 export const LOCAIS        = { endpoint: 'firenet/locais',        chave: 'LCA_CODIGO' };
 export const MAILINGS      = { endpoint: 'firenet/mailings',      chave: 'MAI_CODIGO' };
 export const MARCAS        = { endpoint: 'firenet/marcas',        chave: 'MAR_CODIGO' };
+export const MOTIVOS       = { endpoint: 'firenet/motivos',       chave: 'MOT_CODIGO' };
 export const NATUREZAS     = { endpoint: 'firenet/naturezas',     chave: 'NAT_CODIGO' };
 export const PAISES        = { endpoint: 'firenet/paises',        chave: 'PAI_CODIGO' };
 export const PISCOFINS     = { endpoint: 'firenet/piscofins',     chave: 'PIS_CODIGO' };
@@ -34,6 +37,7 @@ export const RECEITAS      = { endpoint: 'firenet/receitas',      chave: 'REC_CO
 export const TAXAS         = { endpoint: 'firenet/taxas',         chave: 'TAX_CODIGO' };
 export const UNIDADES      = { endpoint: 'firenet/unidades',      chave: 'UNI_CODIGO' };
 export const VENDEDORES    = { endpoint: 'firenet/vendedores',    chave: 'VEN_CODIGO' };
+export const VIAS          = { endpoint: 'firenet/vias',          chave: 'VIA_CODIGO' };
 
 export const EMPRESAS      = { endpoint: 'admin/empresas',        chave: 'EMP_CODIGO' };
 export const USUARIOS      = { endpoint: 'admin/usuarios',        chave: 'USU_CODIGO' };

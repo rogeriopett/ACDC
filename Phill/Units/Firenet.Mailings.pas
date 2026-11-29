@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.28 - op=relatorio: relatorio MailingsFast (copiado do Firenet), todos os registros, em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Mailings;
 
 interface
@@ -13,17 +16,24 @@ function Atualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 
 const
   PrefixLog='FIRENET.MAILINGS: ';
   Campos='MAI_CODIGO, MAI_DESCRICAO, MAI_DTATUALIZACAO, MAI_DTCADASTRO, MAI_USUARIO';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, MailingsFast;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/mailings', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/mailings','visualizar','Mailings','Visualizar');
+  RegistrarFuncao('firenet/mailings','atualizar', 'Mailings','Editar');
+  RegistrarFuncao('firenet/mailings','inserir',   'Mailings','Incluir');
+  RegistrarFuncao('firenet/mailings','excluir',   'Mailings','Excluir');
+  RegistrarFuncao('firenet/mailings','relatorio', 'Mailings','Imprimir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -53,6 +63,7 @@ begin
       if Operacao='inserir'    then Res.Send( Inserir(DM,Req)    ).Status(200) else
       if Operacao='excluir'    then Res.Send( Excluir(DM,Req)    ).Status(200) else
       if Operacao='localizar'  then Res.Send( Localizar(DM,Req)  ).Status(200) else
+      if Operacao='relatorio'  then Res.Send( Relatorio(DM,Req)  ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -307,6 +318,59 @@ begin
 
   except on ex:exception do
     begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+//###### RELATORIOS #######
+function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  FormMailingsFast: TFormMailingsFast;
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormMailingsFast:=nil;
+  try
+    FormMain.Logar(PrefixLog+'(relatorio)');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormMailingsFast:=TFormMailingsFast.Create(nil);
+    try
+      //conexao da requisicao (a do .dfm aponta para o DM de projeto, que pode ser de outra empresa).
+      FormMailingsFast.TR01.Connection:=DM.FDConnection1;
+      FormMailingsFast.QY01.Connection:=DM.FDConnection1;
+      FormMailingsFast.QY01.Close;
+      FormMailingsFast.QY01.Open;
+      FormMailingsFast.frxReport1.Variables['TITULO'] :=QuotedStr('Mailings');
+      CarregarLogoSVGFast(DM,FormMailingsFast.frxReport1);
+      FormMailingsFast.frxReport1.Variables['USUARIO']:=QuotedStr(Usuario.GetValue<String>('USU_APELIDO'));
+      FormMailingsFast.frxReport1.Variables['HEADER1']:=QuotedStr(DM.TBEmpresaEMP_NOME.Value);
+      FormMailingsFast.frxReport1.Variables['HEADER2']:=QuotedStr(DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      FormMailingsFast.frxReport1.Variables['HEADER3']:=QuotedStr(DM.TBEmpresaEMP_CNPJ.Value);
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(FormMailingsFast.frxReport1,FormMailingsFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormMailingsFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(relatorio) exception: '+ex.Message);
       Retorno:=TJSONObject.Create;
       Retorno.AddPair('erro','S');
       Retorno.AddPair('token','valido');

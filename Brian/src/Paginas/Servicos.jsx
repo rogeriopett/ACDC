@@ -368,15 +368,15 @@ function Servicos() {
         </PettModal>
 
         <PettModal show={showModalFiltros} fullscreen title="FILTROS" fechar={false} className="modal-campos">
-                <div className="container limit-width p-0">
-                    <div className="row g-1">
-                        <PettFieldDrop size="col-12" label="STATUS" name="status" value={filtros.status} set={setFiltros} options={selectStatus} readOnly={disableFields} disabled={disableFields}/>
-                        <PettFieldDrop size="col-12" label="ANDAMENTO" name="andamento" value={filtros.andamento} set={setFiltros} options={selectAndamento} readOnly={disableFields} disabled={disableFields}/>
-                        <PettFieldDate size="col-12" label="DATA INICIAL" name="dataInicial" value={filtros.dataInicial} set={setFiltros} readOnly={disableFields} disabled={disableFields}/>
-                        <PettFieldDate size="col-12" label="DATA FINAL" name="dataFinal" value={filtros.dataFinal} set={setFiltros} readOnly={disableFields} disabled={disableFields}/>
-                        <PettFieldText size="col-12" label="LOCALIZAR" name="pesquisa" value={filtros.pesquisa} set={setFiltros} onKeyDown={(e) => localizarKeyDown(e)} readOnly={disableFields} disabled={disableFields}/>                                               
-                    </div>
+            <div className="container limit-width p-0">
+                <div className="row g-1">
+                    <PettFieldDrop size="col-12" label="STATUS" name="status" value={filtros.status} set={setFiltros} options={selectStatus} readOnly={disableFields} disabled={disableFields}/>
+                    <PettFieldDrop size="col-12" label="ANDAMENTO" name="andamento" value={filtros.andamento} set={setFiltros} options={selectAndamento} readOnly={disableFields} disabled={disableFields}/>
+                    <PettFieldDate size="col-12" label="DATA INICIAL" name="dataInicial" value={filtros.dataInicial} set={setFiltros} readOnly={disableFields} disabled={disableFields}/>
+                    <PettFieldDate size="col-12" label="DATA FINAL" name="dataFinal" value={filtros.dataFinal} set={setFiltros} readOnly={disableFields} disabled={disableFields}/>
+                    <PettFieldText size="col-12" label="LOCALIZAR" name="pesquisa" value={filtros.pesquisa} set={setFiltros} onKeyDown={(e) => localizarKeyDown(e)} readOnly={disableFields} disabled={disableFields}/>                                               
                 </div>
+            </div>
             <PettModal.Footer>
                 <div className="container limit-width p-0">
                     <div className="d-flex gap-1 w-100">

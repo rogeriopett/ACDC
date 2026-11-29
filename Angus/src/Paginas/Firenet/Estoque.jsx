@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Botao Relatorios (EstoqueRel: os 4 relatorios de movimentacao do Firenet, rel01..rel04 do Phill); imports na ordem padrao.
 import React, { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -15,22 +17,23 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useLocalizar, ALMOXARIFADOS, CLIENTES, FORNECEDORES, PRODUTOS, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
-import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
-import BarraOpcoes from '../../Componentes/BarraOpcoes.jsx';
-import BarraSuperior from '../../Componentes/BarraSuperior';
 import AlmoxarifadosLoc from '../../Componentes/Localizadores/AlmoxarifadosLoc';
+import AtualizadoPor from '../../Componentes/AtualizadoPor';
+import BarraOpcoes from '../../Componentes/BarraOpcoes';
+import BarraSuperior from '../../Componentes/BarraSuperior';
 import ClientesLoc from '../../Componentes/Localizadores/ClientesLoc';
 import ColunaCentral from '../../Componentes/ColunaCentral';
+import EstoqueRel from './EstoqueRel';
 import FornecedoresLoc from '../../Componentes/Localizadores/FornecedoresLoc';
 import Loading from '../../Componentes/Loading';
 import ProdutosLoc from '../../Componentes/Localizadores/ProdutosLoc';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
-import { selectEntradaSaida, selectTipoDocto } from '../../Combox';
 import { primeiroDiaMesPassado, ultimoDiaMesSeguinte, formatarDataFb, formatarDataStr, formatarDataStr2, hoje } from '../../Funcoes';
-import { useLocalizar, ALMOXARIFADOS, CLIENTES, FORNECEDORES, PRODUTOS, VENDEDORES } from '../../Hooks/useLocalizar';
+import { selectEntradaSaida, selectTipoDocto } from '../../Combox';
 
 const mapaAlmoxarifados = { EST_ALMOXARIFADO: 'ALM_CODIGO', ALM_DESCRICAO: 'ALM_DESCRICAO' };
 const mapaClientes      = { EST_CLIENTE: 'CLI_CODIGO', CLI_NOME: 'CLI_NOME' };
@@ -133,7 +136,8 @@ function Estoque() {
     const [ showProdutosLoc, setShowProdutosLoc ] = useState(false);
     const [ showFornecedoresLoc, setShowFornecedoresLoc ] = useState(false);
     const [ showVendedoresLoc, setShowVendedoresLoc ] = useState(false);
-    
+    const [ showRelatorios, setShowRelatorios ] = useState(false);
+
     const onRowSelect = (event) => {
         visualizar(event.EST_CODIGO);
     };
@@ -156,6 +160,7 @@ function Estoque() {
         <BarraOpcoes titulo="Movimentação do Estoque" linkBack="/">
             <PettButton caption="Localizar" icone="search"    click={hListagem}        condicional={operacao==="visualizar"}/>
             <PettButton caption="Novo"      icone="plus"      click={inserir}          condicional={operacao==="visualizar" || operacao==="listar"}/>
+            <PettButton caption="Relatórios" icone="print"    click={ () => setShowRelatorios(true) } condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <AtualizadoPor usuario={estoque.EST_USUARIO} data={estoque.EST_DTATUALIZACAO} hora={estoque.EST_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
@@ -237,6 +242,9 @@ function Estoque() {
         <FornecedoresLoc showModal={showFornecedoresLoc} onCloseModal={(data) => { selecionar(data, setEstoque, mapaFornecedores); setShowFornecedoresLoc(false); }}/>
         <ProdutosLoc showModal={showProdutosLoc} onCloseModal={(data) => { selecionar(data, setEstoque, mapaProdutos); setShowProdutosLoc(false); }}/>
         <VendedoresLoc showModal={showVendedoresLoc} onCloseModal={(data) => { selecionar(data, setEstoque, mapaVendedores); setShowVendedoresLoc(false); }}/>
+        <PettIf condicional={showRelatorios}>
+            <EstoqueRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
+        </PettIf>
     </>
 }
 

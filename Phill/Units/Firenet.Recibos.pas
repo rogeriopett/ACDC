@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.29 - Relatorios do RecibosRel do Firenet (rel01, RecibosFast), em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Recibos;
 
 interface
@@ -13,17 +16,24 @@ function Atualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
 
 const
   PrefixLog='FIRENET.RECIBOS: ';
   Campos='RCB_CNOME, RCB_CODIGO, RCB_DATA, RCB_DTATUALIZACAO, RCB_PROVENIENTE, RCB_SNOME, RCB_USUARIO, RCB_VALOR';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, RecibosFast, FireDAC.Comp.Client, frxClass;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/recibos', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/recibos','visualizar','Recibos','Visualizar');
+  RegistrarFuncao('firenet/recibos','atualizar', 'Recibos','Editar');
+  RegistrarFuncao('firenet/recibos','inserir',   'Recibos','Incluir');
+  RegistrarFuncao('firenet/recibos','excluir',   'Recibos','Excluir');
+  RegistrarFuncao('firenet/recibos','rel01','Recibos','Relatório de recibos emitidos');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -32,6 +42,7 @@ var
   DM: TDMFirenet;
   Retorno: TJSONObject;
   Operacao, Empresa: String;
+  NumRel: Integer;
 begin
   try
     try
@@ -47,12 +58,17 @@ begin
 
       DM.SetarBancoEmpresa(Empresa);
 
+      //relatorios: so rel01..rel01 exatos (cada um e uma funcao no controle de acessos).
+      NumRel:=StrToIntDef(Copy(Operacao,4,2),0);
+      if (NumRel<1) or (NumRel>1) or (Operacao<>Format('rel%.2d',[NumRel])) then NumRel:=0;
+
       if Operacao='listar'     then Res.Send( Listar(DM,Req)     ).Status(200) else
       if Operacao='visualizar' then Res.Send( Visualizar(DM,Req) ).Status(200) else
       if Operacao='atualizar'  then Res.Send( Atualizar(DM,Req)  ).Status(200) else
       if Operacao='inserir'    then Res.Send( Inserir(DM,Req)    ).Status(200) else
       if Operacao='excluir'    then Res.Send( Excluir(DM,Req)    ).Status(200) else
       if Operacao='localizar'  then Res.Send( Localizar(DM,Req)  ).Status(200) else
+      if NumRel>0 then Res.Send( Relatorio(DM,Req,NumRel) ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -352,6 +368,82 @@ begin
 
   except on ex:exception do
     begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+//###### RELATORIOS #######
+//rel01: o relatorio do RecibosRel do Firenet (Recibos emitidos no periodo = frxReport2/QY02; o SQL esta no RecibosFast.dfm).
+//O frxReport1 do RecibosFast e a impressao do recibo, que nao faz parte do RecibosRel.
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  FormRecibosFast: TFormRecibosFast;
+  QY: TFDQuery;
+  Rel: TfrxReport;
+  DataInicial, DataFinal: TDate;
+  i: Integer;
+
+  procedure V(const Nome, Valor: String);
+  begin
+    Rel.Variables[Nome]:=QuotedStr(Valor);
+  end;
+
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormRecibosFast:=nil;
+  try
+    DataInicial:=Req.ContentFields.Field('datainicial').AsDate;
+    DataFinal  :=Req.ContentFields.Field('datafinal').AsDate;
+
+    FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+')');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormRecibosFast:=TFormRecibosFast.Create(nil);
+    try
+      //conexao da requisicao em todas as queries e transacoes do form (a do .dfm aponta para o DM de projeto, que pode ser de outra empresa).
+      for i:=0 to FormRecibosFast.ComponentCount-1 do
+        if FormRecibosFast.Components[i] is TFDQuery then TFDQuery(FormRecibosFast.Components[i]).Connection:=DM.FDConnection1 else
+        if FormRecibosFast.Components[i] is TFDTransaction then TFDTransaction(FormRecibosFast.Components[i]).Connection:=DM.FDConnection1;
+
+      QY :=FormRecibosFast.QY02;
+      Rel:=FormRecibosFast.frxReport2;
+      QY.Close;
+      QY.ParamByName('datainicial').AsDate:=DataInicial;
+      QY.ParamByName('datafinal').AsDate:=DataFinal;
+      QY.Open;
+
+      V('TITULO','Recibos por usuário');
+      CarregarLogoSVGFast(DM,Rel);
+      V('USUARIO',Usuario.GetValue<String>('USU_APELIDO'));
+      V('HEADER1',DM.TBEmpresaEMP_NOME.Value);
+      V('HEADER2',DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      V('HEADER3',DM.TBEmpresaEMP_CNPJ.Value);
+      V('USU_LOGIN','');
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(Rel,FormRecibosFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormRecibosFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+') exception: '+ex.Message);
       Retorno:=TJSONObject.Create;
       Retorno.AddPair('erro','S');
       Retorno.AddPair('token','valido');

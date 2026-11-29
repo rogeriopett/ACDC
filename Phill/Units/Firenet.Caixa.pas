@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Caixa;
 
 interface
@@ -17,11 +19,15 @@ const
   Campos='CAI_CLIENTE, CAI_CLIENTENOME, CAI_CODIGO, CAI_CONTA, CAI_DATA, CAI_DESCRICAO, CAI_ENTRADASAIDA, CAI_NUMDOCTO, CAI_SALDOANTERIOR, CAI_SALDOPOSTERIOR, CAI_TIPODOCTO, CAI_VALOR';
 
 implementation
-uses Funcoes, FuncoesFirenet;
+uses Acessos, Funcoes, FuncoesFirenet;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/caixa', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/caixa','visualizar','Caixa','Visualizar');
+  RegistrarFuncao('firenet/caixa','inserir',   'Caixa','Incluir');
+  RegistrarFuncao('firenet/caixa','transferir','Caixa','Transferir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

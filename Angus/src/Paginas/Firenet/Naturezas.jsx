@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.28 - Botoes Imprimir A-Z e Imprimir CFOP: relatorio do Firenet (op=relatorio no Phill, ordem alfabetica ou numerica) aberto em PDF pelo hook useRelatorio.
 import React, { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -10,6 +12,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -23,6 +26,7 @@ import { formatarSimNao, formatarDataStr, formatarDataStr2 } from '../../Funcoes
 
 function Naturezas() {
     const { logout } = useContext(AuthContext);
+    const { imprimir } = useRelatorio('firenet/naturezas', 'Naturezas imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/naturezas', 'Naturezas listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ NAT_CODIGO: '', NAT_DESCRICAO: '' });
     const vazio = {
@@ -104,6 +108,8 @@ function Naturezas() {
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir A-Z" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
+            <PettButton caption="Imprimir CFOP" icone="print" click={() => imprimir({ ordem: 'codigo' })} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
             <AtualizadoPor usuario={natureza.NAT_USUARIO} data={natureza.NAT_DTATUALIZACAO} hora={natureza.NAT_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 

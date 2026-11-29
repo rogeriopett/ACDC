@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Link para os perfis de acesso da empresa (/admin/empresasperfis).
 import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -11,7 +13,6 @@ import { PettGrid } from 'pett-componentes';
 import { PettIcon } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 
-// import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
 import { useTabela } from '../../Hooks/useTabela';
@@ -88,6 +89,7 @@ function Empresas() {
         return (
             <React.Fragment>
                 <Link to={'/admin/empresasusuarios/'+rowData.EMP_CODIGO} title="Usuários da Empresa"><PettIcon name="users"/></Link>
+                <Link to={'/admin/empresasperfis/'+rowData.EMP_CODIGO} title="Perfis de Acesso da Empresa" className="ms-2"><PettIcon name="key_security"/></Link>
             </React.Fragment>
         );
     }

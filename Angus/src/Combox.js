@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.23 - Opcoes da reforma tributaria: selectGovernamental, selectGovernamentalOp, selectNotaCredito e selectNotaDebito.
+//2026.11.29 - selectEstados (codigo IBGE) e selectMeses, para os relatorios de clientes.
 export const selectSimNao = [
     { value: "S", label: "SIM" },
     { value: "N", label: "NÃO" }
@@ -126,6 +127,38 @@ export const selectEspecieDoc = [
     { value: '99 - XX - OUTROS', label: '99 - XX - OUTROS' }
 ];
 
+// value = codigo IBGE do estado (ESD_CODIGO / CLI_ESTADOCODIGO).
+export const selectEstados = [
+    { value: "", label: "TODOS" },
+    { value: "12", label: "AC - ACRE" },
+    { value: "27", label: "AL - ALAGOAS" },
+    { value: "16", label: "AP - AMAPÁ" },
+    { value: "13", label: "AM - AMAZONAS" },
+    { value: "29", label: "BA - BAHIA" },
+    { value: "23", label: "CE - CEARÁ" },
+    { value: "53", label: "DF - DISTRITO FEDERAL" },
+    { value: "32", label: "ES - ESPÍRITO SANTO" },
+    { value: "52", label: "GO - GOIÁS" },
+    { value: "21", label: "MA - MARANHÃO" },
+    { value: "51", label: "MT - MATO GROSSO" },
+    { value: "50", label: "MS - MATO GROSSO DO SUL" },
+    { value: "31", label: "MG - MINAS GERAIS" },
+    { value: "15", label: "PA - PARÁ" },
+    { value: "25", label: "PB - PARAÍBA" },
+    { value: "41", label: "PR - PARANÁ" },
+    { value: "26", label: "PE - PERNAMBUCO" },
+    { value: "22", label: "PI - PIAUÍ" },
+    { value: "33", label: "RJ - RIO DE JANEIRO" },
+    { value: "24", label: "RN - RIO GRANDE DO NORTE" },
+    { value: "43", label: "RS - RIO GRANDE DO SUL" },
+    { value: "11", label: "RO - RONDÔNIA" },
+    { value: "14", label: "RR - RORAIMA" },
+    { value: "42", label: "SC - SANTA CATARINA" },
+    { value: "35", label: "SP - SÃO PAULO" },
+    { value: "28", label: "SE - SERGIPE" },
+    { value: "17", label: "TO - TOCANTINS" },
+];
+
 export const selectEstadoCivil = [
     { value: "CASADO", label: "CASADO" },
     { value: "DIVORCIADO", label: "DIVORCIADO" },
@@ -221,6 +254,21 @@ export const selectMeioPagamento = [
     { value: "19 - PROG. FIDELIDADE, CASHBACK, CREDITO VIRTUAL", label: "19 - PROG. FIDELIDADE, CASHBACK, CREDITO VIRTUAL" },
     { value: "90 - SEM PAGAMENTO", label: "90 - SEM PAGAMENTO" },
     { value: "99 - OUTROS", label: "99 - OUTROS" },
+];
+
+export const selectMeses = [
+    { value: "1", label: "JANEIRO" },
+    { value: "2", label: "FEVEREIRO" },
+    { value: "3", label: "MARÇO" },
+    { value: "4", label: "ABRIL" },
+    { value: "5", label: "MAIO" },
+    { value: "6", label: "JUNHO" },
+    { value: "7", label: "JULHO" },
+    { value: "8", label: "AGOSTO" },
+    { value: "9", label: "SETEMBRO" },
+    { value: "10", label: "OUTUBRO" },
+    { value: "11", label: "NOVEMBRO" },
+    { value: "12", label: "DEZEMBRO" },
 ];
 
 export const selectModalidade = [

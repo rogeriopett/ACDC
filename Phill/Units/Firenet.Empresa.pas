@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Empresa;
 
 interface
@@ -15,11 +17,15 @@ const
   PrefixLog='FIRENET.EMPRESA: ';
 
 implementation
-uses Funcoes, System.Classes, DataModAngus, Imagens.Utils;
+uses Acessos, Funcoes, System.Classes, DataModAngus, Imagens.Utils;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/empresa', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/empresa','visualizar','Empresa','Visualizar');
+  RegistrarFuncao('firenet/empresa','atualizar', 'Empresa','Editar');
+  RegistrarFuncao('firenet/empresa','logo',      'Empresa','Alterar logo');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

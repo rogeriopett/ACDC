@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.28 - op=relatorio: relatorio AlmoxarifadosFast (copiado do Firenet), todos os registros, em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Almoxarifados;
 
 interface
@@ -15,17 +18,24 @@ function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 
 function CriarAlmoxarifadosProdutos(DM: TDMFirenet; Almoxarifado: Integer): Boolean;
+function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 
 const
   PrefixLog='FIRENET.ALMOXARIFADOS: ';
   Campos='ALM_CODIGO, ALM_DESCRICAO, ALM_DTATUALIZACAO, ALM_DTCADASTRO, ALM_STATUS, ALM_USUARIO';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, AlmoxarifadosFast;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/almoxarifados', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/almoxarifados','visualizar','Almoxarifados','Visualizar');
+  RegistrarFuncao('firenet/almoxarifados','atualizar', 'Almoxarifados','Editar');
+  RegistrarFuncao('firenet/almoxarifados','inserir',   'Almoxarifados','Incluir');
+  RegistrarFuncao('firenet/almoxarifados','excluir',   'Almoxarifados','Excluir');
+  RegistrarFuncao('firenet/almoxarifados','relatorio', 'Almoxarifados','Imprimir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -55,6 +65,7 @@ begin
       if Operacao='inserir'    then Res.Send( Inserir(DM,Req)    ).Status(200) else
       if Operacao='excluir'    then Res.Send( Excluir(DM,Req)    ).Status(200) else
       if Operacao='localizar'  then Res.Send( Localizar(DM,Req)  ).Status(200) else
+      if Operacao='relatorio'  then Res.Send( Relatorio(DM,Req)  ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -335,6 +346,59 @@ begin
 
   except on ex:exception do
     begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+//###### RELATORIOS #######
+function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  FormAlmoxarifadosFast: TFormAlmoxarifadosFast;
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormAlmoxarifadosFast:=nil;
+  try
+    FormMain.Logar(PrefixLog+'(relatorio)');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormAlmoxarifadosFast:=TFormAlmoxarifadosFast.Create(nil);
+    try
+      //conexao da requisicao (a do .dfm aponta para o DM de projeto, que pode ser de outra empresa).
+      FormAlmoxarifadosFast.TR01.Connection:=DM.FDConnection1;
+      FormAlmoxarifadosFast.QY01.Connection:=DM.FDConnection1;
+      FormAlmoxarifadosFast.QY01.Close;
+      FormAlmoxarifadosFast.QY01.Open;
+      FormAlmoxarifadosFast.frxReport1.Variables['TITULO'] :=QuotedStr('Almoxarifados');
+      CarregarLogoSVGFast(DM,FormAlmoxarifadosFast.frxReport1);
+      FormAlmoxarifadosFast.frxReport1.Variables['USUARIO']:=QuotedStr(Usuario.GetValue<String>('USU_APELIDO'));
+      FormAlmoxarifadosFast.frxReport1.Variables['HEADER1']:=QuotedStr(DM.TBEmpresaEMP_NOME.Value);
+      FormAlmoxarifadosFast.frxReport1.Variables['HEADER2']:=QuotedStr(DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      FormAlmoxarifadosFast.frxReport1.Variables['HEADER3']:=QuotedStr(DM.TBEmpresaEMP_CNPJ.Value);
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(FormAlmoxarifadosFast.frxReport1,FormAlmoxarifadosFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormAlmoxarifadosFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(relatorio) exception: '+ex.Message);
       Retorno:=TJSONObject.Create;
       Retorno.AddPair('erro','S');
       Retorno.AddPair('token','valido');

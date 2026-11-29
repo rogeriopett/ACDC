@@ -4,6 +4,7 @@
 //2026.11.23 - NFI_COMISSAO/NFI_COMISSAOREP pelo SetarComissaoItem (NFE_COMISSAOPOR), no lugar do valor vindo do Angus, como na venda.
 //2026.11.23 - Representante (NFE_REPRESENTANTE) vem do Angus; no inserir, sem representante, assume o vendedor. A comissao do representante e recalculada quando ele muda.
 //2026.11.23 - Reforma tributaria: Atualizar/Inserir leem NFE_GOVERNAMENTAL, NFE_GOVERNAMENTALOP, NFE_GOVERNAMENTALALIQRED, NFE_NOTADEBITO e NFE_NOTACREDITO, como na venda.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Nfes;
 
 interface
@@ -34,11 +35,20 @@ const
   Campos='NFE_CLIENTE, NFE_CODIGO, NFE_DTCADASTRO, NFE_DTEMISSAO, NFE_NOME, NFE_PEDIDOCLIENTE, NFE_STATUS, NFE_VALORTOTAL, NFE_VENDEDOR, VEN_NOME';
 
 implementation
-uses Funcoes, System.Math, NFe_Util_2G_TLB, ComCtrls, ComObj, Winapi.ActiveX;
+uses Acessos, Funcoes, System.Math, NFe_Util_2G_TLB, ComCtrls, ComObj, Winapi.ActiveX;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/nfes', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/nfes','visualizar',   'NF-e','Visualizar');
+  RegistrarFuncao('firenet/nfes','atualizar',    'NF-e','Editar');
+  RegistrarFuncao('firenet/nfes','inserir',      'NF-e','Incluir');
+  RegistrarFuncao('firenet/nfes','excluir',      'NF-e','Excluir');
+  RegistrarFuncao('firenet/nfes','inutilizar',   'NF-e','Inutilizar numeração');
+  RegistrarFuncao('firenet/nfes','atualizarItem','NF-e','Editar item');
+  RegistrarFuncao('firenet/nfes','inserirItem',  'NF-e','Incluir item');
+  RegistrarFuncao('firenet/nfes','excluirItem',  'NF-e','Excluir item');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

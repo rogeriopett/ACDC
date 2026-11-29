@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.29 - Relatorios do FornecedoresRel do Firenet (rel01 e rel02, FornecedoresFast), em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Fornecedores;
 
 interface
@@ -14,17 +17,25 @@ function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Parametros(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
 
 const
   PrefixLog='FIRENET.FORNECEDORES: ';
   Campos='FOR_CODIGO, FOR_CONTATO, FOR_CNPJ, FOR_CPF, FOR_EMAIL, FOR_FANTASIA, FOR_FONE1, FOR_FONE2, FOR_FONE3, FOR_NOME';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, FornecedoresFast, System.StrUtils, FireDAC.Comp.Client, frxClass;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/fornecedores', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/fornecedores','visualizar','Fornecedores','Visualizar');
+  RegistrarFuncao('firenet/fornecedores','atualizar', 'Fornecedores','Editar');
+  RegistrarFuncao('firenet/fornecedores','inserir',   'Fornecedores','Incluir');
+  RegistrarFuncao('firenet/fornecedores','excluir',   'Fornecedores','Excluir');
+  RegistrarFuncao('firenet/fornecedores','rel01',     'Fornecedores','Relatório de fornecedores');
+  RegistrarFuncao('firenet/fornecedores','rel02',     'Fornecedores','Relatório por atividade');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -33,6 +44,7 @@ var
   DM: TDMFirenet;
   Retorno: TJSONObject;
   Operacao, Empresa: String;
+  NumRel: Integer;
 begin
   try
     try
@@ -48,6 +60,10 @@ begin
 
       DM.SetarBancoEmpresa(Empresa);
 
+      //relatorios: so rel01 e rel02 exatos (cada um e uma funcao no controle de acessos).
+      NumRel:=StrToIntDef(Copy(Operacao,4,2),0);
+      if (NumRel<1) or (NumRel>2) or (Operacao<>Format('rel%.2d',[NumRel])) then NumRel:=0;
+
       if Operacao='listar'     then Res.Send( Listar(DM,Req)     ).Status(200) else
       if Operacao='visualizar' then Res.Send( Visualizar(DM,Req) ).Status(200) else
       if Operacao='atualizar'  then Res.Send( Atualizar(DM,Req)  ).Status(200) else
@@ -55,6 +71,7 @@ begin
       if Operacao='excluir'    then Res.Send( Excluir(DM,Req)    ).Status(200) else
       if Operacao='localizar'  then Res.Send( Localizar(DM,Req)  ).Status(200) else
       if Operacao='parametros' then Res.Send( Parametros(DM,Req) ).Status(200) else
+      if NumRel>0              then Res.Send( Relatorio(DM,Req,NumRel) ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -427,6 +444,115 @@ begin
 
   except on ex:Exception do
     begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+//###### RELATORIOS #######
+//rel01..rel02: os relatorios do FornecedoresRel do Firenet, na mesma ordem e com o mesmo SQL (BitBtn1Click).
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  FormFornecedoresFast: TFormFornecedoresFast;
+  QY: TFDQuery;
+  TR: TFDTransaction;
+  Rel: TfrxReport;
+  DataInicial, DataFinal: TDate;
+  FOR_STATUS, ATI_DESCRICAO, Where: String;
+  FOR_ATIVIDADE: Integer;
+
+  procedure V(const Nome, Valor: String);
+  begin
+    Rel.Variables[Nome]:=QuotedStr(Valor);
+  end;
+
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormFornecedoresFast:=nil;
+  try
+    {$REGION 'Variaveis'}
+    DataInicial  :=Req.ContentFields.Field('datainicial').AsDate;
+    DataFinal    :=Req.ContentFields.Field('datafinal').AsDate;
+    FOR_STATUS   :=San(Req.ContentFields.Field('FOR_STATUS').AsString);
+    FOR_ATIVIDADE:=Req.ContentFields.Field('FOR_ATIVIDADE').AsInteger;
+    ATI_DESCRICAO:=San(Req.ContentFields.Field('ATI_DESCRICAO').AsString);
+
+    Where:='';
+    if FOR_STATUS='ATIVOS'   then Where:=' and FOR_STATUS='+QuotedStr('A') else
+    if FOR_STATUS='INATIVOS' then Where:=' and FOR_STATUS='+QuotedStr('I');
+    if (Numero=2) and (FOR_ATIVIDADE<>0) then Where:=Where+' and FOR_ATIVIDADE='+FOR_ATIVIDADE.ToString;
+    {$ENDREGION}
+
+    FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+')');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormFornecedoresFast:=TFormFornecedoresFast.Create(nil);
+    try
+      QY :=FormFornecedoresFast.FindComponent('QY'+Format('%.2d',[Numero])) as TFDQuery;
+      TR :=FormFornecedoresFast.FindComponent('TR'+Format('%.2d',[Numero])) as TFDTransaction;
+      Rel:=FormFornecedoresFast.FindComponent('frxReport'+Numero.ToString) as TfrxReport;
+
+      //conexao da requisicao (a do .dfm aponta para o DM de projeto, que pode ser de outra empresa).
+      TR.Connection:=DM.FDConnection1;
+      QY.Connection:=DM.FDConnection1;
+      QY.Close;
+      QY.SQL.Clear;
+
+      case Numero of
+        01: begin
+              QY.SQL.Add(
+                'select FOR_CNPJ, FOR_CODIGO, FOR_NOME, FOR_FONE1, FOR_FONE2, FOR_FONE3, FOR_EMAIL, FOR_STATUS, FOR_DTCADASTRO '+
+                'from FORNECEDORES where FOR_DTCADASTRO between :datainicial and :datafinal '+Where+' '+
+                'order by FOR_NOME');
+              V('TITULO','Fornecedores');
+            end;
+        02: begin
+              QY.SQL.Add(
+                'select FOR_ATIVIDADE, FOR_CODIGO, FOR_DTATUALIZACAO, FOR_DTCADASTRO, FOR_FONE1, FOR_FONE2, FOR_FONE3, FOR_NOME, '+
+                'FOR_STATUS, ATI_DESCRICAO from FORNECEDORES left join ATIVIDADES on FOR_ATIVIDADE=ATI_CODIGO '+
+                'where FOR_DTCADASTRO between :datainicial and :datafinal '+Where+' '+
+                'order by ATI_DESCRICAO, FOR_NOME');
+              V('TITULO','Fornecedores por Atividade');
+              V('ATI_CODIGO',IfThen(FOR_ATIVIDADE<>0,FOR_ATIVIDADE.ToString,''));
+              V('ATI_DESCRICAO',ATI_DESCRICAO);
+            end;
+      end;
+      QY.ParamByName('datainicial').AsDate:=DataInicial;
+      QY.ParamByName('datafinal').AsDate:=DataFinal;
+      QY.Open;
+
+      CarregarLogoSVGFast(DM,Rel);
+      V('USUARIO',Usuario.GetValue<String>('USU_APELIDO'));
+      V('HEADER1',DM.TBEmpresaEMP_NOME.Value);
+      V('HEADER2',DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      V('HEADER3',DM.TBEmpresaEMP_CNPJ.Value);
+      V('DATAINICIAL',DateToStr(DataInicial));
+      V('DATAFINAL',DateToStr(DataFinal));
+      V('FOR_STATUS',FOR_STATUS);
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(Rel,FormFornecedoresFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormFornecedoresFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+') exception: '+ex.Message);
       Retorno:=TJSONObject.Create;
       Retorno.AddPair('erro','S');
       Retorno.AddPair('token','valido');

@@ -1,4 +1,5 @@
 //Atualizacoes:
+//2026.11.29 - TBTelevendas, TRTelevendas e UPTelevendas (copiadas do DataModFirenet do Cliff) para a rota /firenet/televendas.
 //2026.11.23 - Representante e comissao do representante (VED_/NFE_REPRESENTANTE, *_COMISSAOREP, *_TOTALCOMISSAOREP, *_VALORCOMISSAOREP) nas vendas e NF-e; CalcularTotaisVenda/VendaItens como no DataMod do Firenet (comissao do representante e credito SN pelo TBIcms).
 //2026.11.23 - CalcularTotaisNFe, CalcularTotaisNFeItens (TBNfeItensBeforePost) e SimularCondicaoNfe trazidas do DataMod do Firenet; NFE_BASEIRRF/NFE_TOTALIRRF e CPG_SOMENTEDIASUTEIS no TBNfe/TBCondicoes e vencimento em dia util no SimularCondicaoVenda, como no Firenet.
 //2026.11.23 - TBNfeAfterInsert e TBNfeItensAfterInsert trazidos do DataMod do Firenet; AbrirEmpresaParametros (EMPRESA e PARAMETROS codigo 1, como no Firenet) chamado nos calculos e nos AfterInsert.
@@ -1333,7 +1334,6 @@ type
     TBParametrosPAR_LOCALFOTOSIMOVEIS: TStringField;
     TBParametrosPAR_LOCALFOTOSPRODUTOS: TStringField;
     TBParametrosPAR_LOCALIMAGENSCONSULTAS: TStringField;
-    TBParametrosPAR_LOCALLOGOMARCA: TStringField;
     TBParametrosPAR_LOCALMODELOSDOC: TStringField;
     TBParametrosPAR_LOCALPADRAO: TIntegerField;
     TBParametrosPAR_LOCALPRONTUARIOS: TStringField;
@@ -2388,6 +2388,38 @@ type
     UPVendasItens: TFDUpdateSQL;
     UPVendedores: TFDUpdateSQL;
     UPVias: TFDUpdateSQL;
+    TBTelevendas: TFDQuery;
+    TRTelevendas: TFDTransaction;
+    UPTelevendas: TFDUpdateSQL;
+    TBTelevendasTEV_BAIXADOPOR: TStringField;
+    TBTelevendasTEV_CLIENTE: TIntegerField;
+    TBTelevendasTEV_CODIGO: TIntegerField;
+    TBTelevendasTEV_DATA: TDateField;
+    TBTelevendasTEV_DATABAIXA: TDateField;
+    TBTelevendasTEV_DATAPROX: TDateField;
+    TBTelevendasTEV_DEMODATA: TDateField;
+    TBTelevendasTEV_DEMOHORA: TTimeField;
+    TBTelevendasTEV_DESCRICAO: TStringField;
+    TBTelevendasTEV_DTATUALIZACAO: TDateField;
+    TBTelevendasTEV_DTCADASTRO: TDateField;
+    TBTelevendasTEV_FIXA: TStringField;
+    TBTelevendasTEV_HORAPROX: TTimeField;
+    TBTelevendasTEV_HRATUALIZACAO: TTimeField;
+    TBTelevendasTEV_HRCADASTRO: TTimeField;
+    TBTelevendasTEV_MOTIVO: TIntegerField;
+    TBTelevendasTEV_OBSERVACOES: TMemoField;
+    TBTelevendasTEV_REAGENDADO: TStringField;
+    TBTelevendasTEV_STATUS: TStringField;
+    TBTelevendasTEV_TEMPERATURA: TStringField;
+    TBTelevendasTEV_TEMPERATURADATA: TDateField;
+    TBTelevendasTEV_USUARIO: TStringField;
+    TBTelevendasTEV_VENDA: TIntegerField;
+    TBTelevendasTEV_VENDEDOR: TIntegerField;
+    TBTelevendasTEV_VIA: TIntegerField;
+    TBTelevendasMOT_DESCRICAO: TStringField;
+    TBTelevendasVEN_NOME: TStringField;
+    TBTelevendasVIA_DESCRICAO: TStringField;
+    TBTelevendasCLI_NOME: TStringField;
     procedure DataModuleCreate(Sender: TObject);
     procedure TBVendasAfterInsert(DataSet: TDataSet);
     procedure TBVendasItensAfterInsert(DataSet: TDataSet);

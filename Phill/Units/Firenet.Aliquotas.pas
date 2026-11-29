@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Aliquotas;
 
 interface
@@ -16,11 +18,14 @@ const
   Campos='*';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/aliquotas', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/aliquotas','visualizar','Alíquotas','Visualizar');
+  RegistrarFuncao('firenet/aliquotas','atualizar', 'Alíquotas','Editar');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

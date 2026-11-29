@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Receber;
 
 interface
@@ -23,11 +25,20 @@ const
     'REE_RECEITA, REE_STATUS, REE_PARCELANUM, REE_PARCELAQTDE, REE_VALOR, REE_VALORPAGO, CLI_NOME, CON_NOME, REC_DESCRICAO';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/receber', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/receber','visualizar', 'Contas a Receber','Visualizar');
+  RegistrarFuncao('firenet/receber','atualizar',  'Contas a Receber','Editar');
+  RegistrarFuncao('firenet/receber','inserir',    'Contas a Receber','Incluir');
+  RegistrarFuncao('firenet/receber','excluir',    'Contas a Receber','Excluir');
+  RegistrarFuncao('firenet/receber','baixar',     'Contas a Receber','Baixar');
+  RegistrarFuncao('firenet/receber','estornar',   'Contas a Receber','Estornar');
+  RegistrarFuncao('firenet/receber','cancelar',   'Contas a Receber','Cancelar');
+  RegistrarFuncao('firenet/receber','multiplicar','Contas a Receber','Multiplicar');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

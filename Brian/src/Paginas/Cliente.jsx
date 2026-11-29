@@ -13,6 +13,7 @@
 //2026.11.19 - Modais de formulario com a classe modal-campos (margem lateral menor, campos centralizados).
 //2026.11.27 - Dados do cliente com o componente local CampoInfo dentro de um div campo-info-grupo (como os PettField*), no lugar do ul/li/p/sup.
 //2026.11.27 - Mensagem de registro nao encontrado com o componente local NaoEncontrado (PettIcon no lugar do fa-record-vinyl; sem vh-100).
+//2026.11.28 - CampoInfo local (e o div campo-info-grupo) trocado pelo PettFieldView dentro do PettFieldGroup do pett-componentes.
 import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import moment from 'moment';
@@ -20,8 +21,10 @@ import moment from 'moment';
 import { PettButton } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
+import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldMask } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
+import { PettFieldView } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
 import { PettModal } from 'pett-componentes';
@@ -29,7 +32,6 @@ import { PettModal } from 'pett-componentes';
 import Api from '../Api';
 import { AuthContext } from '../Contextos/Auth';
 import { ParametrosContext } from '../Contextos/Parametros';
-import CampoInfo from '../Componentes/CampoInfo';
 import Loading from '../Componentes/Loading';
 import NaoEncontrado from '../Componentes/NaoEncontrado';
 import { formatarDataIso, formatarDataStr, tratarCatch } from '../Funcoes';
@@ -189,33 +191,33 @@ function Cliente(props) {
         <NaoEncontrado show={!carregando && cliente.CLI_CODIGO<=0} mensagem="Não foi possível localizar o cliente."/>
         <PettIf condicional={cliente.CLI_CODIGO>0}>
             <div className="container-fluid limit-width py-2">
-                <div className="campo-info-grupo mb-3">
-                    <CampoInfo size="col-6" label="CÓDIGO" value={cliente.CLI_CODIGO}/>
-                    <CampoInfo size="col-6" label="STATUS" value={cliente.CLI_STATUS}/>
-                    <CampoInfo label="NOME / RAZÃO SOCIAL" value={cliente.CLI_NOME}/>
-                    <CampoInfo label="CONTATO" value={cliente.CLI_CONTATO}/>
-                    <CampoInfo label="EMAIL" value={cliente.CLI_EMAIL}/>
-                    <CampoInfo size="col-6" label="CNPJ" value={cliente.CLI_CNPJ}/>
-                    <CampoInfo size="col-6" label="CPF" value={cliente.CLI_CPF}/>
-                    <CampoInfo size="col-6" label="INSCRIÇÃO ESTADUAL" value={cliente.CLI_IE}/>
-                    <CampoInfo size="col-6" label="RG" value={cliente.CLI_RG}/>
-                    <CampoInfo size="col-6" label="FONE 01" value={cliente.CLI_FONE1}/>
-                    <CampoInfo size="col-6" label="FONE 02" value={cliente.CLI_FONE2}/>
-                    <CampoInfo size="col-6" label="FONE 03" value={cliente.CLI_FONE3}/>
-                    <CampoInfo size="col-6" label="DT. NASC." value={formatarDataStr(cliente.CLI_DTNASC)}/>
-                    <CampoInfo label="ENDEREÇO" value={cliente.CLI_ENDERECO}/>
-                    <CampoInfo size="col-4" label="NÚMERO" value={cliente.CLI_NUMERO}/>
-                    <CampoInfo size="col-8" label="COMPLEMENTO" value={cliente.CLI_COMPLEMENTO}/>
-                    <CampoInfo label="BAIRRO" value={cliente.CLI_BAIRRO}/>
-                    <CampoInfo label="CIDADE" value={cliente.CLI_CIDADE}/>
-                    <CampoInfo size="col-6" label="ESTADO" value={cliente.CLI_ESTADO}/>
-                    <CampoInfo size="col-6" label="CEP" value={cliente.CLI_CEP}/>
-                    <CampoInfo size="col-6" label="TIPO PESSOA" value={cliente.CLI_TIPOPESSOA}/>
-                    <CampoInfo size="col-6" label="TABELA DE PREÇO" value={cliente.CLI_TABELAPRECO}/>
-                    <CampoInfo size="col-6" label="DATA ATUALIZAÇÃO" value={formatarDataStr(cliente.CLI_DTATUALIZACAO)}/>
-                    <CampoInfo size="col-6" label="USUÁRIO" value={cliente.CLI_USUARIO}/>
-                    <CampoInfo label="OBSERVAÇÕES"><section dangerouslySetInnerHTML={{ __html: cliente.CLI_OBSERVACOES || '-' }} /></CampoInfo>
-                </div>        
+                <PettFieldGroup className="mb-3">
+                    <PettFieldView size="col-6" label="CÓDIGO" value={cliente.CLI_CODIGO}/>
+                    <PettFieldView size="col-6" label="STATUS" value={cliente.CLI_STATUS}/>
+                    <PettFieldView label="NOME / RAZÃO SOCIAL" value={cliente.CLI_NOME}/>
+                    <PettFieldView label="CONTATO" value={cliente.CLI_CONTATO}/>
+                    <PettFieldView label="EMAIL" value={cliente.CLI_EMAIL}/>
+                    <PettFieldView size="col-6" label="CNPJ" value={cliente.CLI_CNPJ}/>
+                    <PettFieldView size="col-6" label="CPF" value={cliente.CLI_CPF}/>
+                    <PettFieldView size="col-6" label="INSCRIÇÃO ESTADUAL" value={cliente.CLI_IE}/>
+                    <PettFieldView size="col-6" label="RG" value={cliente.CLI_RG}/>
+                    <PettFieldView size="col-6" label="FONE 01" value={cliente.CLI_FONE1}/>
+                    <PettFieldView size="col-6" label="FONE 02" value={cliente.CLI_FONE2}/>
+                    <PettFieldView size="col-6" label="FONE 03" value={cliente.CLI_FONE3}/>
+                    <PettFieldView size="col-6" label="DT. NASC." value={formatarDataStr(cliente.CLI_DTNASC)}/>
+                    <PettFieldView label="ENDEREÇO" value={cliente.CLI_ENDERECO}/>
+                    <PettFieldView size="col-4" label="NÚMERO" value={cliente.CLI_NUMERO}/>
+                    <PettFieldView size="col-8" label="COMPLEMENTO" value={cliente.CLI_COMPLEMENTO}/>
+                    <PettFieldView label="BAIRRO" value={cliente.CLI_BAIRRO}/>
+                    <PettFieldView label="CIDADE" value={cliente.CLI_CIDADE}/>
+                    <PettFieldView size="col-6" label="ESTADO" value={cliente.CLI_ESTADO}/>
+                    <PettFieldView size="col-6" label="CEP" value={cliente.CLI_CEP}/>
+                    <PettFieldView size="col-6" label="TIPO PESSOA" value={cliente.CLI_TIPOPESSOA}/>
+                    <PettFieldView size="col-6" label="TABELA DE PREÇO" value={cliente.CLI_TABELAPRECO}/>
+                    <PettFieldView size="col-6" label="DATA ATUALIZAÇÃO" value={formatarDataStr(cliente.CLI_DTATUALIZACAO)}/>
+                    <PettFieldView size="col-6" label="USUÁRIO" value={cliente.CLI_USUARIO}/>
+                    <PettFieldView label="OBSERVAÇÕES"><section dangerouslySetInnerHTML={{ __html: cliente.CLI_OBSERVACOES || '-' }} /></PettFieldView>
+                </PettFieldGroup>        
             </div>
         </PettIf>
 

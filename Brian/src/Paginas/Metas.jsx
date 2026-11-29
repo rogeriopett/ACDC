@@ -7,10 +7,13 @@
 //2026.11.18 - Percentual dentro da barra de progresso na listagem das metas anteriores (removido o texto do percentual que ficava acima da barra).
 //2026.11.18 - Barras de progresso em laranja, com o que passa da meta em verde (corExcedente).
 //2026.11.18 - Faixas "Meta Atual"/"Metas Anteriores" (bg-success/bg-info fixos) trocadas pelo titulo-secao do Global.css (acento do tema).
+//2026.11.28 - Dados so de leitura (ul/li/p/sup) trocados pelo PettFieldView dentro do PettFieldGroup do pett-componentes; valores em R$ com o formatarReais (no lugar do NumericFormat).
 import { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { NumericFormat } from 'react-number-format';
 
+import { PettFieldGroup } from 'pett-componentes';
+import { PettFieldView } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettProgressBar } from 'pett-componentes';
 
@@ -18,7 +21,7 @@ import Api from '../Api';
 import { AuthContext } from '../Contextos/Auth';
 import { useListagem } from '../Hooks/useListagem';
 import Sentinela from '../Componentes/Sentinela';
-import { formatarDataStr, tratarCatch } from '../Funcoes';
+import { formatarDataStr, formatarReais, tratarCatch } from '../Funcoes';
 
 function Metas() {
     const { logout } = useContext(AuthContext);
@@ -78,55 +81,16 @@ function Metas() {
         <PettIf condicional={meta.MET_CODIGO!==0}>
 
             <div className="container limit-width">
-                <ul className="list-group mb-3">
-                    <li className="list-group-item p-2">
-                        <div className="row">      
-                            <div className="col-6"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA INICIAL</sup></p><p className="lh-1 m-0">{formatarDataStr(meta.MET_DTINICIO)}</p></div> 
-                            <div className="col-6"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA FINAL</sup></p><p className="lh-1 m-0">{formatarDataStr(meta.MET_DTFIM)}</p></div> 
-                        </div>
-                    </li>
-                    <li className="list-group-item p-2">
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">META VALOR</sup></p><p className="lh-1 m-0">
-                                    <NumericFormat className="texto-azul"
-                                        value={parseFloat(meta.MET_METAVALOR)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div> 
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">TOTAL VENDAS</sup></p><p className="lh-1 m-0">
-                                    <NumericFormat className="texto-verde"
-                                        value={parseFloat(meta.MET_TOTALVENDAS)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div> 
-                        </div>
-                    </li>
-                    <li className="list-group-item p-2">
-                        {/* <p className="lh-1 m-0 mt-1"><sup className="texto-suave">META VALOR</sup></p><p className="lh-1 m-0">{meta.MET_METAVALOR}</p> */}
+                <PettFieldGroup className="mb-3">
+                    <PettFieldView size="col-6" label="DATA INICIAL" value={formatarDataStr(meta.MET_DTINICIO)}/>
+                    <PettFieldView size="col-6" label="DATA FINAL" value={formatarDataStr(meta.MET_DTFIM)}/>
+                    <PettFieldView size="col-6" label="META VALOR"><span className="texto-azul">{formatarReais(meta.MET_METAVALOR)}</span></PettFieldView>
+                    <PettFieldView size="col-6" label="TOTAL VENDAS"><span className="texto-verde">{formatarReais(meta.MET_TOTALVENDAS)}</span></PettFieldView>
+                    <PettFieldView>
                         <p className="text-center fs-5 fw-bold lh-1">META ATINGIDA: {meta.MET_METAATINGIDA} %</p>
                         <PettProgressBar className="fs-5" valor={Number(meta.MET_METAATINGIDA) || 0} variant="orange" corExcedente="green" animado altura={30} texto={meta.MET_METAATINGIDA+' %'} rotulo="Meta atingida"/>
-                    </li>
-                </ul>           
+                    </PettFieldView>
+                </PettFieldGroup>
             </div>
         </PettIf>
 

@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Botao Relatorios (RecibosRel: recibos emitidos no periodo, rel01 do Phill); imports na ordem padrao.
 import { useContext, useEffect, useState } from 'react';
 import extenso from 'extenso';
 
@@ -13,12 +15,13 @@ import { PettIf } from 'pett-componentes';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
 import { useTabela } from '../../Hooks/useTabela';
-import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
-import BarraOpcoes from '../../Componentes/BarraOpcoes.jsx';
+import AtualizadoPor from '../../Componentes/AtualizadoPor';
+import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
 import ClientesLoc from '../../Componentes/Localizadores/ClientesLoc';
 import ColunaCentral from '../../Componentes/ColunaCentral';
 import Loading from '../../Componentes/Loading';
+import RecibosRel from './RecibosRel';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
 import { primeiroDiaMesPassado, ultimoDiaMesSeguinte, formatarDataFb, formatarDataStr, formatarMoeda, hoje, formatarDataStr2 } from '../../Funcoes';
@@ -34,8 +37,9 @@ function Recibos() {
         RCB_DATA: '',
         RCB_SNOME: '',
     });
+    
     const formatarDadosFB = (dados) => {
-        let valor=String(recibo.RCB_VALOR).replace('.', ',');
+        let valor=String(dados.RCB_VALOR).replace('.', ',');
         return {
             ...dados,
             RCB_VALOREXTENSO: extenso(valor, {  mode: 'currency' }) ?? '',
@@ -109,6 +113,7 @@ function Recibos() {
 
     const [ showSacadosLoc, setShowSacadosLoc ] = useState(false);
     const [ showCedentesLoc, setShowCedentesLoc ] = useState(false);
+    const [ showRelatorios, setShowRelatorios ] = useState(false);
     
         // let valor=String(recibo.RCB_VALOR).replace('.', ',');
         // formData.set('RCB_VALOREXTENSO', extenso(valor, {  mode: 'currency' }) || '');
@@ -186,6 +191,7 @@ function Recibos() {
             <PettButton caption="Novo"      icone="plus"        click={inserir}                          condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Excluir"   icone="minus"       click={hExcluir}                         condicional={operacao==="visualizar"}/>
             <PettButton caption="Editar"    icone="pencil"      click={hEditar}                          condicional={operacao==="visualizar"}/>
+            <PettButton caption="Relatórios" icone="print"      click={ () => setShowRelatorios(true) }  condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"    icone="checkmark"   click={hSalvar}                          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"      click={cancelarInsercao}                 condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"      click={cancelarEdicao}                   condicional={operacao==="atualizar"}/>
@@ -265,6 +271,9 @@ function Recibos() {
         <Rodape />
         <ClientesLoc showModal={showSacadosLoc} onCloseModal={sacadosLocClose}/>
         <ClientesLoc showModal={showCedentesLoc} onCloseModal={cedentesLocClose}/>
+        <PettIf condicional={showRelatorios}>
+            <RecibosRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
+        </PettIf>
     </>
 }
 

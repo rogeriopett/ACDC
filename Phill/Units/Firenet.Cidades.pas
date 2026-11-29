@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Cidades;
 
 interface
@@ -19,11 +21,16 @@ const
   Campos='*';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/cidades', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/cidades','visualizar','Cidades','Visualizar');
+  RegistrarFuncao('firenet/cidades','atualizar', 'Cidades','Editar');
+  RegistrarFuncao('firenet/cidades','inserir',   'Cidades','Incluir');
+  RegistrarFuncao('firenet/cidades','excluir',   'Cidades','Excluir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Pagar;
 
 interface
@@ -22,11 +24,19 @@ const
     'PAG_DESPESA, PAG_STATUS, PAG_PARCELANUM, PAG_PARCELAQTDE, PAG_VALOR, PAG_VALORPAGO, FOR_NOME, CON_NOME, DES_DESCRICAO';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/pagar', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/pagar','visualizar','Contas a Pagar','Visualizar');
+  RegistrarFuncao('firenet/pagar','atualizar', 'Contas a Pagar','Editar');
+  RegistrarFuncao('firenet/pagar','inserir',   'Contas a Pagar','Incluir');
+  RegistrarFuncao('firenet/pagar','excluir',   'Contas a Pagar','Excluir');
+  RegistrarFuncao('firenet/pagar','baixar',    'Contas a Pagar','Baixar');
+  RegistrarFuncao('firenet/pagar','estornar',  'Contas a Pagar','Estornar');
+  RegistrarFuncao('firenet/pagar','cancelar',  'Contas a Pagar','Cancelar');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

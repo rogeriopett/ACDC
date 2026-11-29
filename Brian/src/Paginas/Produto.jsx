@@ -6,11 +6,13 @@
 //2026.11.18 - Imports reorganizados (externos; pett-componentes em ordem alfabetica; Api, contextos, hooks, componentes, outros e CSS).
 //2026.11.27 - Mensagem de registro nao encontrado com o componente local NaoEncontrado (PettIcon no lugar do fa-record-vinyl; sem vh-100).
 //2026.11.27 - Loading tirado de dentro da barra do topo (sticky), onde cobria a tela; fica abaixo da barra, como nas outras telas.
+//2026.11.28 - Dados so de leitura (ul/li/p/sup) trocados pelo PettFieldView dentro do PettFieldGroup do pett-componentes; valores em R$ com o formatarReais (no lugar do NumericFormat).
 import { useEffect, useState, useContext } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { NumericFormat } from 'react-number-format';
 
 import { PettButton } from 'pett-componentes';
+import { PettFieldGroup } from 'pett-componentes';
+import { PettFieldView } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 
 import Api from '../Api';
@@ -19,7 +21,7 @@ import Carrossel from '../Componentes/Carrossel';
 import ProdutoHeader from '../Componentes/ProdutoHeader';
 import Loading from '../Componentes/Loading';
 import NaoEncontrado from '../Componentes/NaoEncontrado';
-import { formatarDataStr, tratarCatch } from '../Funcoes';
+import { formatarDataStr, formatarReais, tratarCatch } from '../Funcoes';
 
 function Produto(props) {
     const { logout } = useContext(AuthContext);
@@ -104,159 +106,21 @@ function Produto(props) {
                     PRO_PRECOVENDA={produto.PRO_PRECOVENDA}
                     PRO_UNIDADE={produto.PRO_UNIDADE}
                 />
-                <ul className="list-group mb-3">  
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">FAMÍLIA</sup></p><p className="lh-1 m-0">{produto.FAM_DESCRICAO}</p></li>  
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">GRUPO</sup></p><p className="lh-1 m-0">{produto.GRU_DESCRICAO}</p></li>  
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p><p className="lh-1 m-0">{produto.PRO_STATUS}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">PREÇO DE VENDA</sup></p>
-                                <p className="lh-1 m-0 fw-bold texto-vermelho">
-                                    <NumericFormat 
-                                        value={parseFloat(produto.PRO_PRECOVENDA)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">TABELA 01</sup></p>
-                                <p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(produto.PRO_PRECO1)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">TABELA 02</sup></p>
-                                <p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(produto.PRO_PRECO2)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">TABELA 03</sup></p>
-                                <p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(produto.PRO_PRECO3)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">TABELA 04</sup></p>
-                                <p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(produto.PRO_PRECO4)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">TABELA 05</sup></p>
-                                <p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(produto.PRO_PRECO5)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">TABELA 06</sup></p>
-                                <p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(produto.PRO_PRECO6)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA CADASTRO</sup></p><p className="lh-1 m-0">{formatarDataStr(produto.PRO_DTCADASTRO)} {produto.PRO_HRCADASTRO}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA ATUALIZAÇÃO</sup></p><p className="lh-1 m-0">{formatarDataStr(produto.PRO_DTATUALIZACAO)} {produto.PRO_HRATUALIZACAO}</p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">DETALHES</sup></p><span className="lh-1 m-0"><section dangerouslySetInnerHTML={{ __html: produto.PRO_DESCRICAO || '-' }} /></span></li>
-                </ul>
+                <PettFieldGroup className="mb-3">
+                    <PettFieldView label="FAMÍLIA" value={produto.FAM_DESCRICAO}/>
+                    <PettFieldView label="GRUPO" value={produto.GRU_DESCRICAO}/>
+                    <PettFieldView size="col-6" label="STATUS" value={produto.PRO_STATUS}/>
+                    <PettFieldView size="col-6" label="PREÇO DE VENDA"><span className="fw-bold texto-vermelho">{formatarReais(produto.PRO_PRECOVENDA)}</span></PettFieldView>
+                    <PettFieldView size="col-6" label="TABELA 01" value={formatarReais(produto.PRO_PRECO1)}/>
+                    <PettFieldView size="col-6" label="TABELA 02" value={formatarReais(produto.PRO_PRECO2)}/>
+                    <PettFieldView size="col-6" label="TABELA 03" value={formatarReais(produto.PRO_PRECO3)}/>
+                    <PettFieldView size="col-6" label="TABELA 04" value={formatarReais(produto.PRO_PRECO4)}/>
+                    <PettFieldView size="col-6" label="TABELA 05" value={formatarReais(produto.PRO_PRECO5)}/>
+                    <PettFieldView size="col-6" label="TABELA 06" value={formatarReais(produto.PRO_PRECO6)}/>
+                    <PettFieldView size="col-6" label="DATA CADASTRO" value={`${formatarDataStr(produto.PRO_DTCADASTRO)} ${produto.PRO_HRCADASTRO ?? ''}`}/>
+                    <PettFieldView size="col-6" label="DATA ATUALIZAÇÃO" value={`${formatarDataStr(produto.PRO_DTATUALIZACAO)} ${produto.PRO_HRATUALIZACAO ?? ''}`}/>
+                    <PettFieldView label="DETALHES"><section dangerouslySetInnerHTML={{ __html: produto.PRO_DESCRICAO || '-' }} /></PettFieldView>
+                </PettFieldGroup>
                 <div className="row gx-2 mb-5">
                     <Botoes1 />
                 </div>             

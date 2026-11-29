@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.29 - Rota /televendas (Televendas).
+//2026.11.29 - Rotas do controle de acessos: /admin/usuariosacessos, /admin/empresasperfis e /admin/perfisacessos.
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import { PettMensagemProvider } from 'pett-componentes';
@@ -70,6 +73,7 @@ import Receitas from './Paginas/Firenet/Receitas';
 import Recibos from './Paginas/Firenet/Recibos';
 import TabelaPrecos from './Paginas/Firenet/TabelaPrecos';
 import Taxas from './Paginas/Firenet/Taxas';
+import Televendas from './Paginas/Firenet/Televendas';
 import CaixaTransferencias from './Paginas/Firenet/CaixaTransferencias';
 import Unidades from './Paginas/Firenet/Unidades';
 import Vendas from './Paginas/Firenet/Vendas';
@@ -78,13 +82,16 @@ import Vias from './Paginas/Firenet/Vias';
 
 //paginas do admin.
 import Empresas from './Paginas/Admin/Empresas';
+import EmpresasPerfis from './Paginas/Admin/EmpresasPerfis';
 import EmpresasUsuarios from './Paginas/Admin/EmpresasUsuarios';
 import MenuAdmin from './Paginas/Admin/Menu/MenuAdmin';
 import MenuDrop from './Paginas/Admin/Menu/MenuDrop';
 import MenuGestor from './Paginas/Admin/Menu/MenuGestor';
 import MenuUsuario from './Paginas/Admin/Menu/MenuUsuario';
 import Parametros from './Paginas/Admin/Parametros';
+import PerfisAcessos from './Paginas/Admin/PerfisAcessos';
 import Usuarios from './Paginas/Admin/Usuarios';
+import UsuariosAcessos from './Paginas/Admin/UsuariosAcessos';
 import UsuariosEmpresas from './Paginas/Admin/UsuariosEmpresas';
 
 //outras importações.
@@ -209,7 +216,8 @@ function App() {
                     <Route exact path='/receitas' element={<Privado><Empresa><Receitas /></Empresa></Privado>} /> 
                     <Route exact path='/recibos' element={<Privado><Empresa><Recibos /></Empresa></Privado>} /> 
                     <Route exact path='/tabelaprecos' element={<Privado><Empresa><TabelaPrecos /></Empresa></Privado>} /> 
-                    <Route exact path='/taxas' element={<Privado><Empresa><Taxas /></Empresa></Privado>} /> 
+                    <Route exact path='/taxas' element={<Privado><Empresa><Taxas /></Empresa></Privado>} />
+                    <Route exact path='/televendas' element={<Privado><Empresa><Televendas /></Empresa></Privado>} />
                     <Route exact path='/unidades' element={<Privado><Empresa><Unidades /></Empresa></Privado>} /> 
                     <Route exact path='/vendedores' element={<Privado><Empresa><Vendedores /></Empresa></Privado>} /> 
                     <Route exact path='/vendas' element={<Privado><Empresa><Vendas /></Empresa></Privado>} /> 
@@ -217,14 +225,17 @@ function App() {
                     
                     {/* Páginas do admin. */}
                     <Route exact path='/admin/empresas' element={<Privado><Admin><Empresas /></Admin></Privado>} /> 
-                    <Route exact path='/admin/empresasusuarios/:empresa_id' element={<Privado><Admin><EmpresasUsuarios /></Admin></Privado>} /> 
+                    <Route exact path='/admin/empresasperfis/:empresa_id' element={<Privado><Admin><EmpresasPerfis /></Admin></Privado>} />
+                    <Route exact path='/admin/empresasusuarios/:empresa_id' element={<Privado><Admin><EmpresasUsuarios /></Admin></Privado>} />
                     <Route exact path='/admin/menuadmin' element={<Privado><Admin><MenuAdmin /></Admin></Privado>} /> 
                     <Route exact path='/admin/menudrop' element={<Privado><Admin><MenuDrop /></Admin></Privado>} /> 
                     <Route exact path='/admin/menugestor' element={<Privado><Admin><MenuGestor /></Admin></Privado>} /> 
                     <Route exact path='/admin/menuusuario' element={<Privado><Admin><MenuUsuario /></Admin></Privado>} /> 
                     <Route exact path='/admin/parametros' element={<Privado><Admin><Parametros /></Admin></Privado>} /> 
                     <Route exact path='/admin/usuarios' element={<Privado><Admin><Usuarios /></Admin></Privado>} /> 
-                    <Route exact path='/admin/usuariosempresas/:usuario_id' element={<Privado><Admin><UsuariosEmpresas /></Admin></Privado>} /> 
+                    <Route exact path='/admin/perfisacessos/:perfil_id' element={<Privado><Admin><PerfisAcessos /></Admin></Privado>} />
+                    <Route exact path='/admin/usuariosacessos/:usuario_id/:empresa_id' element={<Privado><Admin><UsuariosAcessos /></Admin></Privado>} />
+                    <Route exact path='/admin/usuariosempresas/:usuario_id' element={<Privado><Admin><UsuariosEmpresas /></Admin></Privado>} />
                     
                     <Route path='*' element={<ErrorPage />} />
                 </Routes>

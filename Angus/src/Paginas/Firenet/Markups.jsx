@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
 import { useContext, useEffect, useState } from 'react';
 
 
@@ -10,6 +12,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -23,6 +26,7 @@ import { formatarDataStr, formatarDataStr2 } from '../../Funcoes';
 
 function Markups() {
     const { logout } = useContext(AuthContext);
+    const { imprimir } = useRelatorio('firenet/markups', 'Markups imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/markups', 'Markups listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ MKP_CODIGO: '', MKP_DESCRICAO: '' });
     const vazio = { MKP_CODIGO: '', MKP_DESCRICAO: '', MKP_DTCADASTRO: '' };
@@ -118,6 +122,7 @@ function Markups() {
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
             <AtualizadoPor usuario={markup.MKP_USUARIO} data={markup.MKP_DTATUALIZACAO} hora={markup.MKP_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 

@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.29 - Botao Relatorios (MetasRel: os 2 relatorios de metas do Firenet, rel01/rel02 do Phill); imports na ordem padrao.
+//2026.11.29 - Meta atingida com o PettProgressBar (corExcedente acima de 100%); o vendedor (localizar e VendedoresLoc) volta a trazer comissao, tipo e salario base pelo mapaVendedores; removidas vendedoresLocalizar/vendedoresLocClose, que nao eram usadas.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -11,10 +14,12 @@ import { PettFieldText } from 'pett-componentes';
 import { PettGrid } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
+import { PettProgressBar } from 'pett-componentes';
 
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useLocalizar, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -22,13 +27,20 @@ import BarraSuperior from '../../Componentes/BarraSuperior';
 import ColunaCentral from '../../Componentes/ColunaCentral';
 import Loading from '../../Componentes/Loading';
 import MetasConfig from './MetasConfig';
+import MetasRel from './MetasRel';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
 import { formatarDataFb, formatarDataStr, formatarDataStr2, formatarMoeda, hoje, primeiroDiaMes, tratarCatch, ultimoDiaMes } from '../../Funcoes';
-import { useLocalizar, VENDEDORES } from '../../Hooks/useLocalizar';
 
-const mapaVendedores = { MET_VENDEDOR: 'VEN_CODIGO', VEN_NOME: 'VEN_NOME' };
+// alem do nome, o vendedor traz a comissao, o tipo de comissao e o salario base da meta (localizar e VendedoresLoc).
+const mapaVendedores = {
+    MET_VENDEDOR: 'VEN_CODIGO',
+    VEN_NOME: 'VEN_NOME',
+    MET_COMISSAO: 'VEN_COMISSAO',
+    MET_COMISSAOTIPO: 'VEN_COMISSAOTIPO',
+    MET_SALARIOBASE: 'VEN_SALARIOBASE',
+};
 
 function Metas() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
@@ -91,6 +103,7 @@ function Metas() {
 
     const [ showMetasConfig, setShowMetasConfig ] = useState(false);
     const [ showVendedoresLoc, setShowVendedoresLoc ] = useState(false);
+    const [ showRelatorios, setShowRelatorios ] = useState(false);
 
     const selectStatus = [
         { value: "A", label: "ABERTA" },
@@ -118,54 +131,19 @@ function Metas() {
         </>
     }
 
-    const bodyMetaAtingida = (rowData) => {
-        //if (rowData.MET_ATINGIDA > '1') {
-            return <>
-                <PettIf condicional={rowData.MET_STATUS==='B'}>
-                    <PettIf condicional={rowData.MET_METAATINGIDA < 100}>
-                        <div className="progress-stacked position-relative">
-                            <div className="progress" role="progressbar" aria-label="10" aria-valuenow={rowData.MET_METAATINGIDA} aria-valuemin="0" aria-valuemax='100' style={{width: `${rowData.MET_METAATINGIDA}%`}}>
-                                <div className="progress-bar bg-success"></div>
-                            </div>
-                            <span className="progress-text">{rowData.MET_METAATINGIDA}%</span>
-                        </div>
-                    </PettIf>
-                    <PettIf condicional={rowData.MET_METAATINGIDA >= 100}>
-                        <div className="progress-stacked position-relative">
-                            <div className="progress" role="progressbar" aria-label="100" aria-valuenow="100" aria-valuemin="0" aria-valuemax={rowData.MET_METAATINGIDA} style={{width: '100%'}}>
-                                <div className="progress-bar bg-success"></div>
-                            </div>
-                            <div className="progress" role="progressbar" aria-label="100+" aria-valuenow="30" aria-valuemin="0" aria-valuemax={rowData.MET_METAATINGIDA} style={{width: `${rowData.MET_METAATINGIDA - 100}%`}}>
-                                <div className="progress-bar bg-danger"></div>
-                            </div>
-                            <span className="progress-text">{rowData.MET_METAATINGIDA}%</span>
-                        </div>
-                    </PettIf>
-                </PettIf>
-                <PettIf condicional={rowData.MET_STATUS==='A'}>
-                    <PettIf condicional={rowData.MET_METAATINGIDA < 100}>
-                        <div className="progress-stacked position-relative">
-                            <div className="progress" role="progressbar" aria-label="10" aria-valuenow={rowData.MET_METAATINGIDA} aria-valuemin="0" aria-valuemax='100' style={{width: `${rowData.MET_METAATINGIDA}%`}}>
-                                <div className="progress-bar progress-bar-striped progress-bar-animated bg-primary"></div>
-                            </div>
-                            <span className="progress-text">{rowData.MET_METAATINGIDA}%</span>
-                        </div>
-                    </PettIf>
-                    <PettIf condicional={rowData.MET_METAATINGIDA >= 100}>
-                        <div className="progress-stacked position-relative">
-                            <div className="progress" role="progressbar" aria-label="100" aria-valuenow="100" aria-valuemin="0" aria-valuemax={rowData.MET_METAATINGIDA} style={{width: '100%'}}>
-                                <div className="progress-bar progress-bar-striped progress-bar-animated bg-primary"></div>
-                            </div>
-                            <div className="progress" role="progressbar" aria-label="100+" aria-valuenow="30" aria-valuemin="0" aria-valuemax={rowData.MET_METAATINGIDA} style={{width: `${rowData.MET_METAATINGIDA - 100}%`}}>
-                                <div className="progress-bar progress-bar-striped progress-bar-animated bg-danger"></div>
-                            </div>
-                            <span className="progress-text">{rowData.MET_METAATINGIDA}%</span>
-                        </div>
-                    </PettIf>
-                </PettIf>
-                
-            </>
-    }
+    // percentual da meta atingida: verde na baixada, azul com listras andando na aberta; o que passa de 100% sai em vermelho.
+    const bodyMetaAtingida = (rowData) => (
+        <PettProgressBar
+            valor={Number(rowData.MET_METAATINGIDA) || 0}
+            max={100}
+            corExcedente="red"
+            variant={rowData.MET_STATUS==='B' ? 'green' : 'blue'}
+            animado={rowData.MET_STATUS==='A'}
+            mostrarValor
+            casas={2}
+            rotulo="Meta atingida"
+        />
+    );
 
     async function baixar() {
         const confirmou = await PettMensagem.confirmar('Baixar Meta?','Tem certeza que deseja baixar a meta '+meta.MET_CODIGO+'?');
@@ -216,46 +194,9 @@ function Metas() {
                 PettMensagem.sucesso('Yessss!','Meta recalculada com sucesso.');
                 setMeta(response.data.msg);
             } catch (error) {
-                tratarCatch('Meta reabrir',error,logout);
+                tratarCatch('Meta recalcular',error,logout);
             }
         }
-    }
-
-    //funcoes do campo vendedor
-    async function vendedoresLocalizar(e) {
-        const formData = new FormData();
-        formData.set('op','localizar');
-        formData.set('empresa',empresaSelecionada.value);
-        formData.set('VEN_CODIGO',e.target.value);
-        try {
-            const response = await Api.post('firenet/vendedores',formData);
-            if (response.data.erro==='S') throw response;
-            const novo = {...meta, 
-                MET_VENDEDOR: e.target.value, 
-                VEN_NOME: response.data.msg.VEN_NOME, 
-                MET_COMISSAO: response.data.msg.VEN_COMISSAO, 
-                MET_COMISSAOTIPO: response.data.msg.VEN_COMISSAOTIPO, 
-                MET_SALARIOBASE: response.data.msg.VEN_SALARIOBASE 
-            };
-            setMeta(novo);
-        } catch(error) {
-            const novo = {...meta, MET_VENDEDOR: '', VEN_NOME: '', MET_COMISSAOTIPO: '', MET_SALARIOBASE: '' };
-            setMeta(novo);
-            tratarCatch('Metas vendedoresLocalizar',error,logout);
-        }
-    }
-
-    function vendedoresLocClose(event, data) {
-        if (data.LOC===true) {
-            setMeta({...meta, 
-                MET_VENDEDOR: data.VEN_CODIGO, 
-                VEN_NOME: data.VEN_NOME, 
-                MET_COMISSAO: data.VEN_COMISSAO, 
-                MET_COMISSAOTIPO: data.VEN_COMISSAOTIPO, 
-                MET_SALARIOBASE: data.VEN_SALARIOBASE 
-            });
-        }
-        setShowVendedoresLoc(false);
     }
 
     function metasConfigClose(event, data) {
@@ -270,6 +211,7 @@ function Metas() {
             <PettButton caption="Excluir"       icone="minus"       click={hExcluir}                            condicional={operacao==="visualizar"}/>
             <PettButton caption="Editar"        icone="pencil"      click={hEditar}                             condicional={operacao==="visualizar"}/>
             <PettButton caption="Configurações" icone="gear"        click={ () => setShowMetasConfig(true) }    condicional={operacao==="visualizar" || operacao==="listar"}/>
+            <PettButton caption="Relatórios"    icone="print"       click={ () => setShowRelatorios(true) }     condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Recalcular"    icone="reset"       click={ () => recalcular(meta.MET_CODIGO) } condicional={operacao==="visualizar"}/>
             <PettButton caption="Reabrir"       icone="undo"        click={ () => reabrir(meta.MET_CODIGO) }    condicional={operacao==="visualizar"}/>
             <PettButton caption="Baixar"        icone="flash_green" click={ () => baixar(meta.MET_CODIGO) }     condicional={operacao==="visualizar"}/>
@@ -350,6 +292,9 @@ function Metas() {
 
         <MetasConfig showModal={showMetasConfig} onCloseModal={metasConfigClose}/>
         <VendedoresLoc showModal={showVendedoresLoc} onCloseModal={(data) => { selecionar(data, setMeta, mapaVendedores); setShowVendedoresLoc(false); }}/>
+        <PettIf condicional={showRelatorios}>
+            <MetasRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
+        </PettIf>
     </>
 }
 

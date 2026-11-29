@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.10.19 - colapso medindo o espaco real (em vez do breakpoint md) e menu lateral com PettSideBar.
+//2026.11.29 - no menu lateral, o botao com menu (aria-haspopup) nao fecha mais o painel ao abrir o menu.
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -6,9 +9,6 @@ import { PettIcon } from 'pett-componentes';
 import { PettSideBar } from 'pett-componentes';
 
 import './BarraOpcoes.css';
-
-//Atualizacoes:
-//2026.10.19 - colapso medindo o espaco real (em vez do breakpoint md) e menu lateral com PettSideBar.
 
 function BarraOpcoes(props) {
     const { children, linkBack, titulo } = props;
@@ -37,9 +37,11 @@ function BarraOpcoes(props) {
         if (!colapsado) setLateralAberta(false);
     }, [colapsado]);
 
-    //fecha o menu lateral depois de clicar em um botao ou link.
+    //fecha o menu lateral depois de clicar em um botao ou link. O botao que so abre um menu (PettButton com a prop menu)
+    //nao fecha: o menu dele abre dentro do painel, e o clique no item e que fecha.
     const clickLateral = (e) => {
-        if (e.target.closest('button, a')) setLateralAberta(false);
+        const alvo = e.target.closest('button, a');
+        if (alvo && alvo.getAttribute('aria-haspopup') !== 'menu') setLateralAberta(false);
     };
 
     return <>

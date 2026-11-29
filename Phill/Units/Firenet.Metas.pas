@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.29 - Relatorios do MetasRel do Firenet (rel01..rel02, MetasFast), em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Metas;
 
 interface
@@ -16,17 +19,28 @@ function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Recalcular(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Baixar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Reabrir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
 
 const
   PrefixLog='FIRENET.METAS: ';
   Campos='MET_CODIGO, MET_DTATUALIZACAO, MET_DTCADASTRO, MET_DTFIM, MET_DTINICIO, MET_METAATINGIDA, MET_METAVALOR, MET_STATUS, MET_VENDEDOR, VEN_NOME';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, MetasFast, FireDAC.Comp.Client, frxClass, System.StrUtils;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/metas', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/metas','visualizar','Metas','Visualizar');
+  RegistrarFuncao('firenet/metas','atualizar', 'Metas','Editar');
+  RegistrarFuncao('firenet/metas','inserir',   'Metas','Incluir');
+  RegistrarFuncao('firenet/metas','excluir',   'Metas','Excluir');
+  RegistrarFuncao('firenet/metas','recalcular','Metas','Recalcular');
+  RegistrarFuncao('firenet/metas','baixar',    'Metas','Baixar');
+  RegistrarFuncao('firenet/metas','reabrir',   'Metas','Reabrir');
+  RegistrarFuncao('firenet/metas','rel01','Metas','Relatório de metas');
+  RegistrarFuncao('firenet/metas','rel02','Metas','Relatório por vendedor analítico');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -35,6 +49,7 @@ var
   DM: TDMFirenet;
   Retorno: TJSONObject;
   Operacao, Empresa: String;
+  NumRel: Integer;
 begin
   try
     try
@@ -50,6 +65,10 @@ begin
 
       DM.SetarBancoEmpresa(Empresa);
 
+      //relatorios: so rel01..rel02 exatos (cada um e uma funcao no controle de acessos).
+      NumRel:=StrToIntDef(Copy(Operacao,4,2),0);
+      if (NumRel<1) or (NumRel>2) or (Operacao<>Format('rel%.2d',[NumRel])) then NumRel:=0;
+
       if Operacao='listar'     then Res.Send( Listar(DM,Req)     ).Status(200) else
       if Operacao='visualizar' then Res.Send( Visualizar(DM,Req) ).Status(200) else
       if Operacao='atualizar'  then Res.Send( Atualizar(DM,Req)  ).Status(200) else
@@ -59,6 +78,7 @@ begin
       if Operacao='recalcular' then Res.Send( Recalcular(DM,Req) ).Status(200) else
       if Operacao='baixar'     then Res.Send( Baixar(DM,Req)     ).Status(200) else
       if Operacao='reabrir'    then Res.Send( Reabrir(DM,Req)    ).Status(200) else
+      if NumRel>0 then Res.Send( Relatorio(DM,Req,NumRel) ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -88,12 +108,12 @@ begin
   try
     Pagina       :=SoNumeros(Req.ContentFields.Field('pagina').AsString);
     MET_CODIGO   :=Req.ContentFields.Field('MET_CODIGO').AsInteger;
-    MET_VENDEDOR :=Req.ContentFields.Field('MET_CODIGO').AsInteger;
+    MET_VENDEDOR :=Req.ContentFields.Field('MET_VENDEDOR').AsInteger;
     VEN_NOME     :=San(Req.ContentFields.Field('VEN_NOME').AsString);
 
     Where:='';
     if MET_CODIGO<>0   then Where:=Where+' and MET_CODIGO='+MET_CODIGO.ToString;
-    if MET_VENDEDOR<>0 then Where:=Where+' and MET_VENDEDOR='+MET_CODIGO.ToString;
+    if MET_VENDEDOR<>0 then Where:=Where+' and MET_VENDEDOR='+MET_VENDEDOR.ToString;
     if VEN_NOME<>''    then Where:=Where+' and VEN_NOME like '+QuotedStr(VEN_NOME+'%');
 
     FormMain.Logar(PrefixLog+'(listar) Pagina: '+Pagina.ToString+', CODIGO: '+MET_CODIGO.ToString+', VENDEDOR: '+MET_CODIGO.ToString+', NOME: '+VEN_NOME);
@@ -548,6 +568,119 @@ begin
     DM.TBMetas.Close;
   except on ex:exception do
     begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+//###### RELATORIOS #######
+//rel01..rel02: os relatorios do MetasRel do Firenet, na mesma ordem e com o mesmo SQL (PngBitBtn1Click).
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  FormMetasFast: TFormMetasFast;
+  QY: TFDQuery;
+  Rel: TfrxReport;
+  DataInicial, DataFinal: TDate;
+  MET_STATUS, TIPODATA, VEN_NOME, Where: String;
+  MET_VENDEDOR, i: Integer;
+
+  procedure V(const Nome, Valor: String);
+  begin
+    Rel.Variables[Nome]:=QuotedStr(Valor);
+  end;
+
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormMetasFast:=nil;
+  try
+    {$REGION 'Variaveis'}
+    DataInicial :=Req.ContentFields.Field('datainicial').AsDate;
+    DataFinal   :=Req.ContentFields.Field('datafinal').AsDate;
+    MET_STATUS  :=San(Req.ContentFields.Field('MET_STATUS').AsString);
+    TIPODATA    :=San(Req.ContentFields.Field('TIPODATA').AsString);
+    MET_VENDEDOR:=Req.ContentFields.Field('MET_VENDEDOR').AsInteger;
+    VEN_NOME    :=San(Req.ContentFields.Field('VEN_NOME').AsString);
+
+    //como no Firenet, o periodo vale para a data de cadastro ou para a data de baixa.
+    if (TIPODATA<>'DATA CADASTRO') and (TIPODATA<>'DATA BAIXA') then TIPODATA:='DATA CADASTRO';
+
+    Where:='';
+    if MET_VENDEDOR<>0           then Where:=Where+' and MET_VENDEDOR='+MET_VENDEDOR.ToString;
+    if MET_STATUS='ABERTAS'      then Where:=Where+' and MET_STATUS='+QuotedStr('A');
+    if MET_STATUS='BAIXADAS'     then Where:=Where+' and MET_STATUS='+QuotedStr('B');
+    if TIPODATA='DATA CADASTRO'  then Where:=Where+' and MET_DTCADASTRO between :datainicial and :datafinal';
+    if TIPODATA='DATA BAIXA'     then Where:=Where+' and MET_DTBAIXA between :datainicial and :datafinal';
+    {$ENDREGION}
+
+    FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+')');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormMetasFast:=TFormMetasFast.Create(nil);
+    try
+      //conexao da requisicao em todas as queries e transacoes do form, inclusive as de detalhe do rel02
+      //(QY02a/QY02b). A do .dfm aponta para o DM de projeto, que pode ser de outra empresa.
+      for i:=0 to FormMetasFast.ComponentCount-1 do
+        if FormMetasFast.Components[i] is TFDQuery then TFDQuery(FormMetasFast.Components[i]).Connection:=DM.FDConnection1 else
+        if FormMetasFast.Components[i] is TFDTransaction then TFDTransaction(FormMetasFast.Components[i]).Connection:=DM.FDConnection1;
+
+      QY :=FormMetasFast.FindComponent('QY'+Format('%.2d',[Numero])) as TFDQuery;
+      Rel:=FormMetasFast.FindComponent('frxReport'+Numero.ToString) as TfrxReport;
+      QY.Close;
+      QY.SQL.Clear;
+      QY.SQL.Add(
+        'select MET_BONUSPORC, MET_BONUSVALOR, MET_CODIGO, MET_COMISSAO, MET_COMISSAOTIPO, MET_DTBAIXA, MET_DTCADASTRO, '+
+        'MET_DTFIM, MET_DTINICIO, MET_METAATINGIDA, MET_METAVALOR, MET_SALARIOBASE, MET_STATUS, MET_TOTALCOMISSAO, '+
+        'MET_TOTALLIQUIDADO, MET_TOTALVENDAS, MET_VENDEDOR, VEN_NOME from METAS '+
+        'left join VENDEDORES on MET_VENDEDOR=VEN_CODIGO '+
+        'where 1=1 '+Where+' order by VEN_NOME, MET_CODIGO desc');
+      QY.ParamByName('datainicial').AsDate:=DataInicial;
+      QY.ParamByName('datafinal').AsDate:=DataFinal;
+      QY.Open;
+      if Numero=2 then
+      begin
+        FormMetasFast.QY02a.Open;
+        FormMetasFast.QY02b.Open;
+      end;
+
+      case Numero of
+        01: V('TITULO','Metas');
+        02: V('TITULO','Metas por vendedor analítico');
+      end;
+      CarregarLogoSVGFast(DM,Rel);
+      V('USUARIO',Usuario.GetValue<String>('USU_APELIDO'));
+      V('HEADER1',DM.TBEmpresaEMP_NOME.Value);
+      V('HEADER2',DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      V('HEADER3',DM.TBEmpresaEMP_CNPJ.Value);
+      V('DATA',TIPODATA);
+      V('DATAINICIAL',DateToStr(DataInicial));
+      V('DATAFINAL',DateToStr(DataFinal));
+      V('MET_STATUS',MET_STATUS);
+      V('VEN_CODIGO',IfThen(MET_VENDEDOR<>0,MET_VENDEDOR.ToString,''));
+      V('VEN_NOME',VEN_NOME);
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(Rel,FormMetasFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormMetasFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+') exception: '+ex.Message);
       Retorno:=TJSONObject.Create;
       Retorno.AddPair('erro','S');
       Retorno.AddPair('token','valido');

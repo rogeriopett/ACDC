@@ -1,3 +1,7 @@
+//Atualizacoes:
+//2026.11.29 - Rota /firenet/televendas (Firenet.Televendas).
+//2026.11.29 - Controle de acessos: o Privado chama Acessos.VerificarAcesso depois de validar o token, e o IniciarServidor sincroniza a FUNCOES.
+//2026.11.29 - Rotas /admin/acessos e /admin/perfis (Admin.Acessos e Admin.Perfis).
 unit Main;
 
 interface
@@ -101,7 +105,7 @@ var
   PASTA_TEMP: String;
 
 implementation
-uses IniFiles, Horse.Jhonson, Horse.CORS, Horse.Request, System.JSON, DataModAngus, Admin.Usuarios, Usuario.Login,
+uses IniFiles, Horse.Jhonson, Horse.CORS, Horse.Request, System.JSON, DataModAngus, Acessos, Admin.Acessos, Admin.Perfis, Admin.Usuarios, Usuario.Login,
   Root.Menu, Firenet.Aliquotas, Usuario.Empresas, Firenet.Agrupadores, Usuario.Profile, Usuario.Reset,
   Firenet.Receitas, Firenet.Despesas, Firenet.Bancos, Firenet.Almoxarifados,
   Firenet.Atividades, Firenet.Beneficios, Firenet.Cidades, Firenet.Convenios, Firenet.Familias,
@@ -117,7 +121,7 @@ uses IniFiles, Horse.Jhonson, Horse.CORS, Horse.Request, System.JSON, DataModAng
   Admin.UsuariosEmpresas, Admin.Parametros, Firenet.Empresa, Root.Arquivos, Root.Unidades,
   Parametros, Firenet.Vendas, NFe_Util_2G_TLB, Funcoes, Firenet.Nfes,
   System.UITypes, Firenet.Metas, Firenet.MetasConfig, Usuario.Cadastro,
-  Firenet.Paises;
+  Firenet.Paises, Firenet.Televendas;
 
 {$R *.dfm}
 
@@ -199,11 +203,20 @@ begin
     Token:=Trim(Copy(Header, 8, Length(Header) - 7));
     try
       // Verifique se o token é válido usando o pacote JWT.
-      HorseJWT(CHAVESECRETA)(Req, Res, Next);  // Aqui ele vai validar o token
+      // Aqui ele vai validar o token. O HorseJWT chama o Next recebido: antes da rota, confere o acesso
+      // do usuario a rota + op (Acessos.pas), que devolve 403 e interrompe quando nao tem permissao.
+      HorseJWT(CHAVESECRETA)(Req, Res,
+        procedure
+        begin
+          Acessos.VerificarAcesso(Req, Res);
+          Next;
+        end);
 
       // Se o token for válido, chama o próximo middleware ou rota
       Next;
     except
+      on E: EHorseCallbackInterrupted do
+        raise; //resposta ja enviada (ex.: acesso negado), nao pode virar token invalido.
       on E: Exception do
       begin
         // Se o token for inválido, retorne erro com a mensagem
@@ -318,6 +331,7 @@ begin
   CheckBox2.Checked:=MOSTRAR_LOGS='S';
   CheckBox3.Checked:=EXCLUIR_TEMP='S';
   FormatSettings.ShortDateFormat:='dd/mm/yyyy';
+//  FormMain.Caption:='Phill Server - Versão: '+versa
 
   if CheckBox1.Checked then IniciarServidor1.Click;
 end;
@@ -346,11 +360,13 @@ begin
   Usuario.Profile.RegistrarRotas;
   Usuario.Reset.RegistrarRotas;
 
+  Admin.Acessos.RegistrarRotas;
   Admin.Blocos.RegistrarRotas;
   Admin.Empresas.RegistrarRotas;
   Admin.EmpresasUsuarios.RegistrarRotas;
   Admin.Menus.RegistrarRotas;
   Admin.Parametros.RegistrarRotas;
+  Admin.Perfis.RegistrarRotas;
   Admin.Unidades.RegistrarRotas;
   Admin.Usuarios.RegistrarRotas;
   Admin.UsuariosEmpresas.RegistrarRotas;
@@ -399,10 +415,13 @@ begin
   Firenet.Recibos.RegistrarRotas;
   Firenet.TabelaPrecos.RegistrarRotas;
   Firenet.Taxas.RegistrarRotas;
+  Firenet.Televendas.RegistrarRotas;
   Firenet.Unidades.RegistrarRotas;
   Firenet.Vendas.RegistrarRotas;
   Firenet.Vendedores.RegistrarRotas;
   Firenet.Vias.RegistrarRotas;
+
+  Acessos.SincronizarFuncoes; //grava na FUNCOES as funcoes registradas pelas rotas (RegistrarFuncao).
 
   THorse.Listen(StrToInt(Edit1.Text));
 

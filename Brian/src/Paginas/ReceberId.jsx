@@ -11,13 +11,15 @@
 //2026.11.18 - Removida a classe mb-1 do size dos PettField* (o espacamento fica com o pett-componentes/row g-1).
 //2026.11.19 - Modais de formulario com a classe modal-campos (margem lateral menor, campos centralizados).
 //2026.11.27 - Mensagem de registro nao encontrado com o componente local NaoEncontrado (PettIcon no lugar do fa-record-vinyl; sem vh-100).
+//2026.11.28 - Dados so de leitura (ul/li/p/sup) trocados pelo PettFieldView dentro do PettFieldGroup do pett-componentes; valores em R$ com o formatarReais (no lugar do NumericFormat).
 import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { NumericFormat } from "react-number-format";
 
 import { PettButton } from 'pett-componentes';
+import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldMoney } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
+import { PettFieldView } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
 import { PettModal } from 'pett-componentes';
@@ -28,7 +30,7 @@ import { ParametrosContext } from '../Contextos/Parametros';
 import Formata from '../Componentes/Formata';
 import Loading from '../Componentes/Loading';
 import NaoEncontrado from '../Componentes/NaoEncontrado';
-import { formatarDataStr, tratarCatch } from '../Funcoes';
+import { formatarDataStr, formatarReais, tratarCatch } from '../Funcoes';
 
 function ReceberId(props) {
     const { logout } = useContext(AuthContext);
@@ -148,101 +150,28 @@ function ReceberId(props) {
         <NaoEncontrado show={!carregando && receber.REE_CODIGO<=0} mensagem="Não foi possível localizar a conta a receber."/>
         <PettIf condicional={receber.REE_CODIGO>0}>
             <div className="container-fluid limit-width py-2">
-                <ul className="list-group mb-3">  
-                    <li className="list-group-item p-2">    
-                        <div className="row">
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">CÓDIGO</sup></p><p className="lh-1 m-0">{receber.REE_CODIGO}</p>
-                            </div>    
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">STATUS</sup></p>
-                                <PettIf condicional={receber.REE_STATUS==='A'}>
-                                    <p className="m-0 badge bg-danger">ABERTO</p>
-                                </PettIf>
-                                <PettIf condicional={receber.REE_STATUS==='B'}>
-                                    <p className="m-0 badge bg-success">BAIXADO</p>
-                                </PettIf>
-                                <PettIf condicional={receber.REE_STATUS==='C'}>
-                                    <p className="m-0 badge bg-secondary">CANCELADO</p>
-                                </PettIf>
-                                <PettIf condicional={receber.REE_STATUS==='P'}>
-                                    <p className="m-0 badge bg-primary">PRE BAIXADO</p>
-                                </PettIf>
-                            </div>      
-                        </div>  
-                    </li>                 
-                    <li className="list-group-item p-2"><div className="row"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">NOME / RAZÃO SOCIAL</sup></p><p className="lh-1 m-0">{receber.CLI_NOME}</p></div></li>  
-                    <li className="list-group-item p-2"><div className="row"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">RECEITA</sup></p><p className="lh-1 m-0">{receber.REC_DESCRICAO}</p></div></li>  
-                    <li className="list-group-item p-2"><div className="row"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">CONTA</sup></p><p className="lh-1 m-0">{receber.CON_NOME}</p></div></li>  
-                    <li className="list-group-item p-2"><div className="row"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">DESCRIÇÃO</sup></p><p className="lh-1 m-0">{receber.REE_DESCRICAO}</p></div></li>  
-                    <li className="list-group-item p-2">    
-                        <div className="row">
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA CADASTRO</sup></p><p className="lh-1 m-0">{formatarDataStr(receber.REE_DTCADASTRO)}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">BOLETO</sup></p><p className="lh-1 m-0">{receber.REE_BOLETO}</p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA VENCIMENTO</sup></p><p className="lh-1 m-0">{formatarDataStr(receber.REE_DTVENCIMENTO)}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA PAGAMENTO</sup></p><p className="lh-1 m-0">{formatarDataStr(receber.REE_DTPAGAMENTO)}</p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">PARCELA NÚMERO</sup></p><p className="lh-1 m-0"><Formata formato="0000">{receber.REE_PARCELANUM}</Formata></p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">TOTAL PARCELAS</sup></p><p className="lh-1 m-0"><Formata formato="0000">{receber.REE_PARCELAQTDE}</Formata></p>
-                            </div>    
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">VALOR</sup></p><p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(receber.REE_VALOR)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">VALOR PAGO</sup></p><p className="lh-1 m-0">
-                                    <NumericFormat 
-                                        value={parseFloat(receber.REE_VALORPAGO)}
-                                        // isNumericString={true}
-                                        displayType="text"
-                                        prefix="R$ "
-                                        thousandsGroupStyle="thousand"
-                                        decimalSeparator=","
-                                        decimalScale={2}
-                                        fixedDecimalScale={true}
-                                        thousandSeparator="."
-                                        allowNegative={true}
-                                    />
-                                </p>
-                            </div>    
-                        </div>  
-                    </li>
-                    <li className="list-group-item p-2"><div className="row"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">BAIXADO POR</sup></p><p className="lh-1 m-0">{receber.REE_BAIXADOPOR}</p></div></li>
-                </ul>
+                <PettFieldGroup className="mb-3">
+                    <PettFieldView size="col-6" label="CÓDIGO" value={receber.REE_CODIGO}/>
+                    <PettFieldView size="col-6" label="STATUS">
+                        <PettIf condicional={receber.REE_STATUS==='A'}><span className="badge bg-danger">ABERTO</span></PettIf>
+                        <PettIf condicional={receber.REE_STATUS==='B'}><span className="badge bg-success">BAIXADO</span></PettIf>
+                        <PettIf condicional={receber.REE_STATUS==='C'}><span className="badge bg-secondary">CANCELADO</span></PettIf>
+                        <PettIf condicional={receber.REE_STATUS==='P'}><span className="badge bg-primary">PRE BAIXADO</span></PettIf>
+                    </PettFieldView>
+                    <PettFieldView label="NOME / RAZÃO SOCIAL" value={receber.CLI_NOME}/>
+                    <PettFieldView label="RECEITA" value={receber.REC_DESCRICAO}/>
+                    <PettFieldView label="CONTA" value={receber.CON_NOME}/>
+                    <PettFieldView label="DESCRIÇÃO" value={receber.REE_DESCRICAO}/>
+                    <PettFieldView size="col-6" label="DATA CADASTRO" value={formatarDataStr(receber.REE_DTCADASTRO)}/>
+                    <PettFieldView size="col-6" label="BOLETO" value={receber.REE_BOLETO}/>
+                    <PettFieldView size="col-6" label="DATA VENCIMENTO" value={formatarDataStr(receber.REE_DTVENCIMENTO)}/>
+                    <PettFieldView size="col-6" label="DATA PAGAMENTO" value={formatarDataStr(receber.REE_DTPAGAMENTO)}/>
+                    <PettFieldView size="col-6" label="PARCELA NÚMERO"><Formata formato="0000">{receber.REE_PARCELANUM}</Formata></PettFieldView>
+                    <PettFieldView size="col-6" label="TOTAL PARCELAS"><Formata formato="0000">{receber.REE_PARCELAQTDE}</Formata></PettFieldView>
+                    <PettFieldView size="col-6" label="VALOR" value={formatarReais(receber.REE_VALOR)}/>
+                    <PettFieldView size="col-6" label="VALOR PAGO" value={formatarReais(receber.REE_VALORPAGO)}/>
+                    <PettFieldView label="BAIXADO POR" value={receber.REE_BAIXADOPOR}/>
+                </PettFieldGroup>
                 <div className="row gx-2 mb-5">
                     
                 </div>             

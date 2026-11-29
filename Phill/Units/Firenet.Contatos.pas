@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Contatos;
 
 interface
@@ -19,11 +21,16 @@ const
   Campos='CTT_CLIENTE, CTT_CODIGO, CTT_DTATUALIZACAO, CTT_DTCADASTRO, CTT_EMAIL, CTT_FONE, CTT_NOME, CTT_USUARIO, CLI_NOME';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/contatos', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/contatos','visualizar','Contatos','Visualizar');
+  RegistrarFuncao('firenet/contatos','atualizar', 'Contatos','Editar');
+  RegistrarFuncao('firenet/contatos','inserir',   'Contatos','Incluir');
+  RegistrarFuncao('firenet/contatos','excluir',   'Contatos','Excluir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.29 - Relatorios do AgrupadoresRel do Firenet (rel01..rel03, AgrupadoresFast), em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Agrupadores;
 
 interface
@@ -13,17 +16,26 @@ function Atualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
 
 const
   PrefixLog='FIRENET.AGRUPADORES: ';
   Campos='*';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, AgrupadoresFast, FireDAC.Comp.Client, frxClass;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/agrupadores', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/agrupadores','visualizar','Agrupadores','Visualizar');
+  RegistrarFuncao('firenet/agrupadores','atualizar', 'Agrupadores','Editar');
+  RegistrarFuncao('firenet/agrupadores','inserir',   'Agrupadores','Incluir');
+  RegistrarFuncao('firenet/agrupadores','excluir',   'Agrupadores','Excluir');
+  RegistrarFuncao('firenet/agrupadores','rel01','Agrupadores','Relatório de agrupadores');
+  RegistrarFuncao('firenet/agrupadores','rel02','Agrupadores','Relatório de agrupadores e receitas');
+  RegistrarFuncao('firenet/agrupadores','rel03','Agrupadores','Relatório de agrupadores e despesas');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -32,6 +44,7 @@ var
   DM: TDMFirenet;
   Retorno: TJSONObject;
   Operacao, Empresa: String;
+  NumRel: Integer;
 begin
   try
     try
@@ -44,12 +57,17 @@ begin
 
       DM.SetarBancoEmpresa(Empresa);
 
+      //relatorios: so rel01..rel03 exatos (cada um e uma funcao no controle de acessos).
+      NumRel:=StrToIntDef(Copy(Operacao,4,2),0);
+      if (NumRel<1) or (NumRel>3) or (Operacao<>Format('rel%.2d',[NumRel])) then NumRel:=0;
+
       if Operacao='listar'     then Res.Send( Listar(DM,Req)     ).Status(200) else
       if Operacao='visualizar' then Res.Send( Visualizar(DM,Req) ).Status(200) else
       if Operacao='atualizar'  then Res.Send( Atualizar(DM,Req)  ).Status(200) else
       if Operacao='inserir'    then Res.Send( Inserir(DM,Req)    ).Status(200) else
       if Operacao='excluir'    then Res.Send( Excluir(DM,Req)    ).Status(200) else
       if Operacao='localizar'  then Res.Send( Localizar(DM,Req)  ).Status(200) else
+      if NumRel>0 then Res.Send( Relatorio(DM,Req,NumRel) ).Status(200) else
       raise Exception.Create('Recurso não encontrado.');
 
     except on ex:Exception do
@@ -302,6 +320,78 @@ begin
 
   except on ex:exception do
     begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+//###### RELATORIOS #######
+//rel01..rel03: os relatorios do AgrupadoresRel do Firenet, na mesma ordem (o SQL esta no AgrupadoresFast.dfm).
+function Relatorio(DM: TDMFirenet; Req: THorseRequest; Numero: Integer): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  FormAgrupadoresFast: TFormAgrupadoresFast;
+  QY: TFDQuery;
+  Rel: TfrxReport;
+  i: Integer;
+
+  procedure V(const Nome, Valor: String);
+  begin
+    Rel.Variables[Nome]:=QuotedStr(Valor);
+  end;
+
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormAgrupadoresFast:=nil;
+  try
+    FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+')');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormAgrupadoresFast:=TFormAgrupadoresFast.Create(nil);
+    try
+      //conexao da requisicao em todas as queries e transacoes do form (a do .dfm aponta para o DM de projeto, que pode ser de outra empresa).
+      for i:=0 to FormAgrupadoresFast.ComponentCount-1 do
+        if FormAgrupadoresFast.Components[i] is TFDQuery then TFDQuery(FormAgrupadoresFast.Components[i]).Connection:=DM.FDConnection1 else
+        if FormAgrupadoresFast.Components[i] is TFDTransaction then TFDTransaction(FormAgrupadoresFast.Components[i]).Connection:=DM.FDConnection1;
+
+      QY :=FormAgrupadoresFast.FindComponent('QY'+Format('%.2d',[Numero])) as TFDQuery;
+      Rel:=FormAgrupadoresFast.FindComponent('frxReport'+Numero.ToString) as TfrxReport;
+      QY.Close;
+      QY.Open;
+
+      case Numero of
+        01: V('TITULO','Agrupadores');
+        02: V('TITULO','Receitas e Agrupadores');
+        03: V('TITULO','Despesas e Agrupadores');
+      end;
+      CarregarLogoSVGFast(DM,Rel);
+      V('USUARIO',Usuario.GetValue<String>('USU_APELIDO'));
+      V('HEADER1',DM.TBEmpresaEMP_NOME.Value);
+      V('HEADER2',DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      V('HEADER3',DM.TBEmpresaEMP_CNPJ.Value);
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(Rel,FormAgrupadoresFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormAgrupadoresFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(rel'+Format('%.2d',[Numero])+') exception: '+ex.Message);
       Retorno:=TJSONObject.Create;
       Retorno.AddPair('erro','S');
       Retorno.AddPair('token','valido');

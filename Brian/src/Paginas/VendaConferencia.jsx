@@ -9,12 +9,15 @@
 //2026.11.18 - Imports reorganizados (externos; pett-componentes em ordem alfabetica; Api, contextos, hooks, componentes, outros e CSS).
 //2026.11.27 - Mensagem de registro nao encontrado com o componente local NaoEncontrado (PettIcon no lugar do fa-record-vinyl; sem vh-100).
 //2026.11.27 - Loading enquanto busca o pedido (a tela nao tinha nenhum).
+//2026.11.28 - Dados so de leitura (ul/li/p/sup) trocados pelo PettFieldView dentro do PettFieldGroup do pett-componentes; valores em R$ com o formatarReais (no lugar do NumericFormat).
 import { useCallback, useEffect, useState, useContext } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
+import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldSpin } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
+import { PettFieldView } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
 
@@ -157,37 +160,17 @@ function VendaConferencia(props) {
         <NaoEncontrado show={!carregando && venda.VED_CODIGO<=0} mensagem="Não foi possível localizar o pedido."/>
         <PettIf condicional={venda.VED_CODIGO>0}>
             <div className="container-fluid limit-width pt-2">
-                <ul className="list-group mb-3">  
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-4">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">CÓDIGO</sup></p><p className="lh-1 m-0">{venda.VED_CODIGO}</p>
-                            </div>      
-                            <div className="col-4">
-                                <PettIf condicional={venda.VED_CONFERIDO==='N'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">CONFERIDO</sup></p><p className="lh-1 m-0 fw-bold texto-azul">NÃO</p>
-                                </PettIf>
-                                <PettIf condicional={venda.VED_CONFERIDO==='S'}>
-                                    <p className="lh-1 m-0 mt-1"><sup className="texto-suave">CONFERIDO</sup></p><p className="lh-1 m-0 fw-bold texto-verde">SIM</p>
-                                </PettIf>
-                            </div>      
-                            <div className="col-4">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">CONFERIDO POR</sup></p><p className="lh-1 m-0 fw-bold texto-azul">{venda.VED_CONFERIDOPOR}</p>
-                            </div>
-                        </div>  
-                    </li> 
-                    <li className="list-group-item p-2"><p className="lh-1 m-0 mt-1"><sup className="texto-suave">CLIENTE</sup></p><p className="lh-1 m-0">{venda.VED_CLIENTE+' - '+venda.VED_NOME}</p></li>  
-                    <li className="list-group-item p-2">    
-                        <div className="row">      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA CADASTRO</sup></p><p className="lh-1 m-0">{formatarDataStr(venda.VED_DTCADASTRO)} {venda.VED_HRCADASTRO}</p>
-                            </div>      
-                            <div className="col-6">
-                                <p className="lh-1 m-0 mt-1"><sup className="texto-suave">DATA CONFERENCIA</sup></p><p className="lh-1 m-0">{formatarDataStr(venda.VED_CONFERIDODATA)}</p>
-                            </div>    
-                        </div>  
-                    </li> 
-                </ul>
+                <PettFieldGroup className="mb-3">
+                    <PettFieldView size="col-4" label="CÓDIGO" value={venda.VED_CODIGO}/>
+                    <PettFieldView size="col-4" label="CONFERIDO">
+                        <PettIf condicional={venda.VED_CONFERIDO==='N'}><span className="fw-bold texto-azul">NÃO</span></PettIf>
+                        <PettIf condicional={venda.VED_CONFERIDO==='S'}><span className="fw-bold texto-verde">SIM</span></PettIf>
+                    </PettFieldView>
+                    <PettFieldView size="col-4" label="CONFERIDO POR"><span className="fw-bold texto-azul">{venda.VED_CONFERIDOPOR}</span></PettFieldView>
+                    <PettFieldView label="CLIENTE" value={venda.VED_CLIENTE+' - '+venda.VED_NOME}/>
+                    <PettFieldView size="col-6" label="DATA CADASTRO" value={`${formatarDataStr(venda.VED_DTCADASTRO)} ${venda.VED_HRCADASTRO ?? ''}`}/>
+                    <PettFieldView size="col-6" label="DATA CONFERENCIA" value={formatarDataStr(venda.VED_CONFERIDODATA)}/>
+                </PettFieldGroup>
             </div>
         </PettIf>
 

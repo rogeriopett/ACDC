@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Baixar/Reabrir/Cancelar atualizam a linha da listagem; Limpar volta ao periodo inicial (hoje +-15 dias); grade do Multiplicar sem rowSelect (abria consulta inexistente); formatarDadosFB le dos dados recebidos; Reagendar nao envia mais a listagem do Multiplicar; um so botao Relatorios; imports na ordem padrao.
 import React, { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -16,21 +18,21 @@ import { PettModal } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useLocalizar, CLIENTES, CONVENIOS, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
-import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
+import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
 import ClientesLoc from '../../Componentes/Localizadores/ClientesLoc';
-import ConveniosLoc from '../../Componentes/Localizadores/ConveniosLoc';
 import ColunaCentral from '../../Componentes/ColunaCentral';
 import ConsultasItens from './ConsultasItens';
-import ConsultasRel from './ConsultasRel.jsx';
+import ConsultasRel from './ConsultasRel';
+import ConveniosLoc from '../../Componentes/Localizadores/ConveniosLoc';
 import Loading from '../../Componentes/Loading';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
-import { primeiroDiaMes, ultimoDiaMes, formatarData, formatarDataFb, formatarDataStr, formatarDataStr2, hoje, formatarMoeda, tratarCatch, formatarHora, hojeMenosDias, hojeMaisDias } from '../../Funcoes';
-import { useLocalizar, CLIENTES, CONVENIOS, VENDEDORES } from '../../Hooks/useLocalizar';
+import { formatarData, formatarDataFb, formatarDataStr, formatarDataStr2, formatarHora, formatarMoeda, hoje, hojeMaisDias, hojeMenosDias, tratarCatch } from '../../Funcoes';
 
 const mapaClientes     = { COS_CLIENTE: 'CLI_CODIGO', CLI_NOME: 'CLI_NOME' };
 const mapaConvenios    = { COS_CONVENIO: 'COV_CODIGO', COV_DESCRICAO: 'COV_DESCRICAO' };
@@ -44,9 +46,6 @@ function Consultas() {
     const [ pesquisa, setPesquisa ] = useState({
         datainicial: formatarDataFb(hojeMenosDias(15)),
         datafinal: formatarDataFb(hojeMaisDias(15)),
-
-        // datainicial: formatarDataFb(primeiroDiaMes()),
-        // datafinal: formatarDataFb(ultimoDiaMes()),
         COS_CODIGO: '',
         COS_STATUS: 'T',
         CLI_NOME: '',
@@ -56,8 +55,8 @@ function Consultas() {
     const formatarDadosFB = (dados) => {
         return {
             ...dados,
-            COS_DATAFIM: formatarDataFb(consulta.COS_DATAFIM), //Converte data de DD/MM/AAAA para AAAA-MM-DD
-            COS_DATAINICIO: formatarDataFb(consulta.COS_DATAINICIO), 
+            COS_DATAFIM: formatarDataFb(dados.COS_DATAFIM), //Converte data de DD/MM/AAAA para AAAA-MM-DD
+            COS_DATAINICIO: formatarDataFb(dados.COS_DATAINICIO),
         };
     };
     
@@ -110,7 +109,7 @@ function Consultas() {
     const hExcluir   = () => excluir(consulta, () => listar(pesquisa, true));
     const hEditar    = () => editar(consulta);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); console.log('sssss',pesquisa)}
+    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
 
     const [ listagemMultiplicacao, setListagemMultiplicacao ] = useState([]);
     const [ reagendar, setReagendar ] = useState({ COS_DATAINICIO: '', COS_DATAFIM: '', COS_HORAINICIO: '', COS_HORAFIM: '' });
@@ -155,9 +154,9 @@ function Consultas() {
     },[consulta]);
 
     function reset() {
-        const pesquisaVazia = { 
-            datainicial: formatarDataFb(primeiroDiaMes()),
-            datafinal: formatarDataFb(ultimoDiaMes()),
+        const pesquisaVazia = {
+            datainicial: formatarDataFb(hojeMenosDias(15)),
+            datafinal: formatarDataFb(hojeMaisDias(15)),
             COS_CODIGO: '',
             COS_STATUS: 'T',
             CLI_NOME: '',
@@ -166,6 +165,13 @@ function Consultas() {
         setPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
+
+    // atualiza a linha da consulta na listagem (status, valor, reposicoes...) com o registro devolvido pela API.
+    function atualizarNaListagem(registro) {
+        setListagem(atual => atual.map(item => item.COS_CODIGO === registro.COS_CODIGO
+            ? Object.fromEntries(Object.keys(item).map(campo => [campo, registro[campo] ?? item[campo]]))
+            : item));
+    }
 
     async function baixar(item) {
         const confirmou = await PettMensagem.confirmar('Baixar consulta?', `Tem certeza que deseja baixar a consulta de ${item.nome}?`);
@@ -179,7 +185,7 @@ function Consultas() {
                 if (response.data.erro==='S') throw response;
                 PettMensagem.sucesso('Yessss!','Consulta baixada com sucesso.');
                 setConsulta(response.data.msg);
-                //continha a mesma listagem... setConsultaItens(response.data.msg.ITENS);
+                atualizarNaListagem(response.data.msg);
             } catch (error) {
                 tratarCatch('Consultas baixar',error,logout);
             }
@@ -198,7 +204,7 @@ function Consultas() {
                 if (response.data.erro==='S') throw response;
                 PettMensagem.sucesso('Yessss!','Consulta reaberta com sucesso.');
                 setConsulta(response.data.msg);
-                //continha a mesma listagem... setConsultaItens(response.data.msg.ITENS);
+                atualizarNaListagem(response.data.msg);
             } catch (error) {
                 tratarCatch('Consultas reabrir',error,logout);
             }
@@ -220,9 +226,8 @@ function Consultas() {
                 if (response.data.erro==='S') throw response;
                 PettMensagem.sucesso('Yessss!','Consulta cancelada com sucesso.');
 
-                const registroAtualizado = response.data.msg;
-                setConsulta(registroAtualizado);
-                // setConsultaItens(registroAtualizado.ITENS);
+                setConsulta(response.data.msg);
+                atualizarNaListagem(response.data.msg);
             } catch (error) {
                 tratarCatch('Consultas cancelar',error,logout);
             }
@@ -351,7 +356,6 @@ function Consultas() {
             formData.set('COS_DATAINICIO',formatarDataFb(reagendar.COS_DATAINICIO) || '');
             formData.set('COS_HORAFIM',reagendar.COS_HORAFIM || '');
             formData.set('COS_HORAINICIO',reagendar.COS_HORAINICIO || '');
-            formData.set('listagem',JSON.stringify(listagemMultiplicacao) || '');
             try {
                 const response = await Api.post('firenet/consultas',formData);
                 if (response.data.erro==='S') throw response;
@@ -389,21 +393,16 @@ function Consultas() {
             <PettButton caption="Localizar" icone="search"                click={hListagem} condicional={operacao==="visualizar"}/>
             <PettButton caption="Novo"      icone="plus"                  click={hInserir}  condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Excluir"   icone="minus"                 click={hExcluir}  condicional={operacao==="visualizar"}/>
-            {/* <PettIf condicional={consulta.COS_STATUS==="A"}> */}
             <PettButton caption="Editar"    icone="pencil"                click={hEditar}   condicional={operacao==="visualizar" && consulta.COS_STATUS==="A"}/>
             <PettButton caption="Baixar"    icone="flash_green"           click={ () => baixar({codigo: consulta.COS_CODIGO, nome: consulta.CLI_NOME}) } condicional={operacao==="visualizar" && consulta.COS_STATUS==="A"}/>
             <PettButton caption="Cancelar"  icone="flash_red"             click={ () => cancelar({codigo: consulta.COS_CODIGO, nome: consulta.CLI_NOME}) } condicional={operacao==="visualizar" && consulta.COS_STATUS==="A"}/>
             <PettButton caption="Reagendar" icone="flash_yellow"          click={ () => setShowModalReagendar(true) } condicional={operacao==="visualizar" && consulta.COS_STATUS==="A"}/>
-            {/* </PettIf> */}
-            {/* <PettIf condicional={consulta.COS_STATUS==="B"}> */}
             <PettButton caption="Reabrir"             icone="undo"        click={ () => reabrir({codigo: consulta.COS_CODIGO, nome: consulta.CLI_NOME}) } condicional={operacao==="visualizar" && consulta.COS_STATUS==="B"} />
-            {/* </PettIf> */}
             <PettButton caption="Multiplicar"         icone="copy"        click={ () => setShowModalMultiplicar(true) } condicional={operacao==="visualizar"}/>
-            <PettButton caption="Relatórios"          icone="print"       click={ () => setShowRelatorios(true) }       condicional={operacao==="visualizar"}/>
+            <PettButton caption="Relatórios"          icone="print"       click={ () => setShowRelatorios(true) }       condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"              icone="checkmark"   click={hSalvar}                               condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"            icone="cancel"      click={cancelarInsercao}                      condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"            icone="cancel"      click={cancelarEdicao}                        condicional={operacao==="atualizar"}/>
-            <PettButton caption="Relatórios"          icone="print"       click={() => setShowRelatorios(true)}         condicional={operacao==="listar"}/>
             <PettButton caption="Agenda de Consultas" icone="calendar_10" link="/consultasagenda"                       condicional={operacao==="listar"}/>
             <AtualizadoPor usuario={consulta.COS_USUARIO} data={consulta.COS_DTATUALIZACAO} hora={consulta.COS_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
@@ -503,7 +502,9 @@ function Consultas() {
         <ConveniosLoc showModal={showConveniosLoc} onCloseModal={(data) => { selecionar(data, setConsulta, mapaConvenios); setShowConveniosLoc(false); }}/>
         <VendedoresLoc showModal={showMedicosLoc} onCloseModal={(data) => { selecionar(data, setConsulta, mapaVendedores); setShowMedicosLoc(false); }}/>
         <ConsultasItens showModal={showItem} onCloseModal={itemClose} consulta={consulta} item={consultaItem} operacao={operacaoItem} /> 
-        <ConsultasRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)} /> 
+        <PettIf condicional={showRelatorios}>
+            <ConsultasRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)} /> 
+        </PettIf>
 
         <PettModal show={showModalMultiplicar} onHide={() => setShowModalMultiplicar(false)} title="Multiplicar Consulta" size="md" position="top">
             <div className="row gx-1">
@@ -514,7 +515,7 @@ function Consultas() {
                 <PettFieldText size="col-6 mb-1" label="CRIAR MAIS" name="quantidade" value={multiplicar.quantidade} set={setMultiplicar} keyfilter="int"/>
                 <PettFieldDrop size="col-6 mb-1" label="PERÍODO" name="periodo" value={multiplicar.periodo} set={setMultiplicar} options={selectPeriodo}/>
             </div>
-            <PettGrid className="mt-4" listagem={listagemMultiplicacao} rowSelect={onRowSelect}>
+            <PettGrid className="mt-4" listagem={listagemMultiplicacao}>
                 <PettColumn field="COS_SEQUENCIA" header="#" align="center" alignHeader="center"></PettColumn>
                 <PettColumn field="COS_DATAINICIO" header="Data Início" body={(rowData) => formatarDataStr2(rowData,'COS_DATAINICIO')} align="center" alignHeader="center"></PettColumn>
                 <PettColumn field="COS_DATAFIM" header="Data Fim" body={(rowData) => formatarDataStr2(rowData,'COS_DATAFIM')} align="center" alignHeader="center"></PettColumn>

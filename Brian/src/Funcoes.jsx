@@ -2,6 +2,7 @@
 //2026.11.17 - Trocado o IfComponent local pelo PettIf do pett-componentes.
 //2026.11.18 - PettMensagem local (sweetalert2) trocado pelo PettMensagem do pett-componentes.
 //2026.11.18 - Imports reorganizados (externos; pett-componentes em ordem alfabetica; Api, contextos, hooks, componentes, outros e CSS).
+//2026.11.28 - formatarReais: valor em R$ para exibicao nos PettFieldView (vazio quando nao e numero).
 import React from "react";
 
 import { PettIf } from 'pett-componentes';
@@ -209,6 +210,12 @@ export const formatarMoedaStr = (valor) => {
         style: 'currency',
         currency: 'BRL'
     });
+};
+
+//valor em R$ para exibicao (PettFieldView); vazio quando o valor nao e numero (null/undefined), como fazia o NumericFormat.
+export const formatarReais = (valor) => {
+    const numero = parseFloat(valor);
+    return isNaN(numero) ? '' : numero.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 };
 
 export const formatarAtivoInativo = (rowData,campo) => {

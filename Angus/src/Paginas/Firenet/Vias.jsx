@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -9,6 +11,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -22,6 +25,7 @@ import { formatarAtivoInativo, formatarDataStr, formatarDataStr2 } from '../../F
 
 function Vias() {
     const { logout } = useContext(AuthContext);
+    const { imprimir } = useRelatorio('firenet/vias', 'Vias imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/vias', 'Vias listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ VIA_CODIGO: '', VIA_DESCRICAO: '' });
     const vazio = { VIA_CODIGO: '', VIA_DESCRICAO: '', VIA_DTCADASTRO: '', VIA_STATUS: 'A' };
@@ -73,6 +77,7 @@ function Vias() {
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
             <AtualizadoPor usuario={via.VIA_USUARIO} data={via.VIA_DTATUALIZACAO} hora={via.VIA_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 

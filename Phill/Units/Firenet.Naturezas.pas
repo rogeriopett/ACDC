@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.11.28 - op=relatorio: relatorio NaturezasFast (copiado do Firenet), todos os registros, em PDF base64.
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Naturezas;
 
 interface
@@ -13,6 +16,7 @@ function Atualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 
 const
   PrefixLog='FIRENET.NATUREZAS: ';
@@ -20,11 +24,17 @@ const
     'NAT_DTCADASTRO, NAT_ENTRADASAIDA, NAT_INFORMADIFAL, NAT_MOVIMENTAESTOQUE, NAT_MOVIMENTAFINANCEIRO, NAT_USUARIO';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes, NaturezasFast, System.StrUtils;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/naturezas', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/naturezas','visualizar','Naturezas de Operação','Visualizar');
+  RegistrarFuncao('firenet/naturezas','atualizar', 'Naturezas de Operação','Editar');
+  RegistrarFuncao('firenet/naturezas','inserir',   'Naturezas de Operação','Incluir');
+  RegistrarFuncao('firenet/naturezas','excluir',   'Naturezas de Operação','Excluir');
+  RegistrarFuncao('firenet/naturezas','relatorio', 'Naturezas de Operação','Imprimir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -54,6 +64,7 @@ begin
       if Operacao='inserir'    then Res.Send( Inserir(DM,Req)    ).Status(200) else
       if Operacao='excluir'    then Res.Send( Excluir(DM,Req)    ).Status(200) else
       if Operacao='localizar'  then Res.Send( Localizar(DM,Req)  ).Status(200) else
+      if Operacao='relatorio'  then Res.Send( Relatorio(DM,Req)  ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -330,6 +341,67 @@ begin
 
   except on ex:exception do
     begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+//###### RELATORIOS #######
+function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+var Retorno, Usuario: TJSONObject;
+  Ordem: String;
+  FormNaturezasFast: TFormNaturezasFast;
+begin
+  Result:=nil;
+  Retorno:=nil;
+  Usuario:=nil;
+  FormNaturezasFast:=nil;
+  try
+    //ordem: 'codigo' = ordem numerica (CFOP); vazio = alfabetica (como os dois relatorios do Firenet).
+    Ordem:=San(Req.ContentFields.Field('ordem').AsString);
+    FormMain.Logar(PrefixLog+'(relatorio)');
+
+    Usuario:=GetUserFromToken(Req);
+
+    DM.TBEmpresa.Close;
+    DM.TBEmpresa.ParamByName('codigo').AsInteger:=1;
+    DM.TBEmpresa.Open;
+
+    FormNaturezasFast:=TFormNaturezasFast.Create(nil);
+    try
+      //conexao da requisicao (a do .dfm aponta para o DM de projeto, que pode ser de outra empresa).
+      FormNaturezasFast.TR01.Connection:=DM.FDConnection1;
+      FormNaturezasFast.QY01.Connection:=DM.FDConnection1;
+      FormNaturezasFast.QY01.Close;
+      FormNaturezasFast.QY01.SQL.Clear;
+      FormNaturezasFast.QY01.SQL.Add(
+        'select NAT_CALCULACOMISSAO, NAT_CALCULACREDITOSN, NAT_CODIGO, NAT_DESCRICAO, '+
+        'NAT_DESTACARIMPOSTOS, NAT_ENTRADASAIDA, NAT_INFORMADIFAL from NATUREZAS order by '+
+        IfThen(Ordem='codigo','NAT_CODIGO','NAT_DESCRICAO'));
+      FormNaturezasFast.QY01.Open;
+      FormNaturezasFast.frxReport1.Variables['TITULO'] :=QuotedStr('Naturezas de Operações (CFOP)');
+      CarregarLogoSVGFast(DM,FormNaturezasFast.frxReport1);
+      FormNaturezasFast.frxReport1.Variables['USUARIO']:=QuotedStr(Usuario.GetValue<String>('USU_APELIDO'));
+      FormNaturezasFast.frxReport1.Variables['HEADER1']:=QuotedStr(DM.TBEmpresaEMP_NOME.Value);
+      FormNaturezasFast.frxReport1.Variables['HEADER2']:=QuotedStr(DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);
+      FormNaturezasFast.frxReport1.Variables['HEADER3']:=QuotedStr(DM.TBEmpresaEMP_CNPJ.Value);
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',ExportarRelatorioBase64(FormNaturezasFast.frxReport1,FormNaturezasFast.frxPDFExport1));
+      Result:=Retorno;
+    finally
+      FreeAndNil(FormNaturezasFast);
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(relatorio) exception: '+ex.Message);
       Retorno:=TJSONObject.Create;
       Retorno.AddPair('erro','S');
       Retorno.AddPair('token','valido');

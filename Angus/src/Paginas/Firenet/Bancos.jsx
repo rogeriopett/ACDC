@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -9,6 +11,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -22,6 +25,7 @@ import { formatarAtivoInativo, formatarDataStr, formatarDataStr2 } from '../../F
 
 function Bancos() {
     const { logout } = useContext(AuthContext);
+    const { imprimir } = useRelatorio('firenet/bancos', 'Bancos imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/bancos', 'Bancos listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ BAN_CODIGO: '', BAN_NOME: '' });
     const vazio = { BAN_CODIGO: '', BAN_NOME: '', BAN_DTCADASTRO: '', BAN_STATUS: 'A' }
@@ -72,6 +76,7 @@ function Bancos() {
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}           condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao}  condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}    condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
             <AtualizadoPor usuario={banco.BAN_USUARIO} data={banco.BAN_DTATUALIZACAO} hora={banco.BAN_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 

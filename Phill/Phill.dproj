@@ -146,11 +146,14 @@
             <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
+        <DCCReference Include="Units\Acessos.pas"/>
+        <DCCReference Include="Units\Admin.Acessos.pas"/>
         <DCCReference Include="Units\Admin.Blocos.pas"/>
         <DCCReference Include="Units\Admin.Empresas.pas"/>
         <DCCReference Include="Units\Admin.EmpresasUsuarios.pas"/>
         <DCCReference Include="Units\Admin.Menus.pas"/>
         <DCCReference Include="Units\Admin.Parametros.pas"/>
+        <DCCReference Include="Units\Admin.Perfis.pas"/>
         <DCCReference Include="Units\Admin.Unidades.pas"/>
         <DCCReference Include="Units\Admin.Usuarios.pas"/>
         <DCCReference Include="Units\Admin.UsuariosEmpresas.pas"/>
@@ -193,6 +196,7 @@
         <DCCReference Include="Units\Firenet.Recibos.pas"/>
         <DCCReference Include="Units\Firenet.TabelaPrecos.pas"/>
         <DCCReference Include="Units\Firenet.Taxas.pas"/>
+        <DCCReference Include="Units\Firenet.Televendas.pas"/>
         <DCCReference Include="Units\Firenet.Unidades.pas"/>
         <DCCReference Include="Units\Firenet.Vendedores.pas"/>
         <DCCReference Include="Units\Firenet.Vias.pas"/>
@@ -208,6 +212,138 @@
         <DCCReference Include="Units\Usuario.Reset.pas"/>
         <DCCReference Include="Units\ConsultasFast.pas">
             <Form>FormConsultasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\ConveniosFast.pas">
+            <Form>FormConveniosFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\ClientesFast.pas">
+            <Form>FormClientesFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\FornecedoresFast.pas">
+            <Form>FormFornecedoresFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\CondicoesFast.pas">
+            <Form>FormCondicoesFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\MetasFast.pas">
+            <Form>FormMetasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\RecibosFast.pas">
+            <Form>FormRecibosFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\AgrupadoresFast.pas">
+            <Form>FormAgrupadoresFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\EstoqueFast.pas">
+            <Form>FormEstoqueFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\TeleVendasFast.pas">
+            <Form>FormTeleVendasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\AlmoxarifadosFast.pas">
+            <Form>FormAlmoxarifadosFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\AtividadesFast.pas">
+            <Form>FormAtividadesFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\BancosFast.pas">
+            <Form>FormBancosFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\ClassFiscalFast.pas">
+            <Form>FormClassFiscalFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\ContasFast.pas">
+            <Form>FormContasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\DespesasFast.pas">
+            <Form>FormDespesasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\ExamesTiposFast.pas">
+            <Form>FormExamesTiposFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\FamiliasFast.pas">
+            <Form>FormFamiliasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\GruposFast.pas">
+            <Form>FormGruposFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\IcmsFast.pas">
+            <Form>FormIcmsFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\IpiFast.pas">
+            <Form>FormIpiFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\IssFast.pas">
+            <Form>FormIssFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\LocaisFast.pas">
+            <Form>FormLocaisFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\MailingsFast.pas">
+            <Form>FormMailingsFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\MarcasFast.pas">
+            <Form>FormMarcasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\MarkupsFast.pas">
+            <Form>FormMarkupsFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\MotivosFast.pas">
+            <Form>FormMotivosFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\NaturezasFast.pas">
+            <Form>FormNaturezasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\PiscofinsFast.pas">
+            <Form>FormPiscofinsFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\ReceitasFast.pas">
+            <Form>FormReceitasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\TaxasFast.pas">
+            <Form>FormTaxasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\UnidadesFast.pas">
+            <Form>FormUnidadesFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\VendedoresFast.pas">
+            <Form>FormVendedoresFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\ViasFast.pas">
+            <Form>FormViasFast</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Units\Parametros.pas">

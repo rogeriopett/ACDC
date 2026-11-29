@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -11,6 +13,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
@@ -24,6 +27,7 @@ import AtualizadoPor from '../../Componentes/AtualizadoPor';
 
 function ExamesTipos() {
     const { logout } = useContext(AuthContext);
+    const { imprimir } = useRelatorio('firenet/examestipos', 'ExamesTipos imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/examestipos', 'ExamesTipos listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ EXT_CODIGO: '', EXT_DESCRICAO: '', EXT_SIGLA: '' });
     const vazio = {
@@ -85,6 +89,7 @@ function ExamesTipos() {
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
             <AtualizadoPor usuario={exameTipo.EXT_USUARIO} data={exameTipo.EXT_DTATUALIZACAO} hora={exameTipo.EXT_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 

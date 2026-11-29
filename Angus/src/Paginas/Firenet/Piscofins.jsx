@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -8,6 +10,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -20,6 +23,7 @@ import { formatarDataStr, formatarDataStr2 } from '../../Funcoes';
 
 function Piscofins() {
     const { logout } = useContext(AuthContext);
+    const { imprimir } = useRelatorio('firenet/piscofins', 'Piscofins imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/piscofins', 'Piscofins listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ PIS_CODIGO: '', PIS_DESCRICAO: '' });
     const vazio = { PIS_CODIGO: '', PIS_DESCRICAO: '', PIS_DTCADASTRO: '' };
@@ -70,6 +74,7 @@ function Piscofins() {
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
             <AtualizadoPor usuario={piscofins.PIS_USUARIO} data={piscofins.PIS_DTATUALIZACAO} hora={piscofins.PIS_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 

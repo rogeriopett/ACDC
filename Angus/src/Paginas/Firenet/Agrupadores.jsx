@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Botao Relatorios com menu (os 3 relatorios do AgrupadoresRel do Firenet, rel01..rel03 do Phill).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -8,6 +10,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -21,6 +24,14 @@ import { formatarDataStr, formatarDataStr2 } from '../../Funcoes';
 function Agrupadores() {
     const { logout } = useContext(AuthContext);
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/agrupadores', 'Agrupadores listar', logout);
+    const { imprimir } = useRelatorio('firenet/agrupadores', 'Agrupadores imprimir');
+
+    // relatorios do AgrupadoresRel do Firenet: sem filtros, por isso direto no menu do botao.
+    const menuRelatorios = [
+        { rotulo: 'Agrupadores',            onClick: () => imprimir({ op: 'rel01' }) },
+        { rotulo: 'Agrupadores e receitas', onClick: () => imprimir({ op: 'rel02' }) },
+        { rotulo: 'Agrupadores e despesas', onClick: () => imprimir({ op: 'rel03' }) },
+    ];
     const [ pesquisa, setPesquisa ] = useState({ AGR_CODIGO: '', AGR_DESCRICAO: '' });
     const vazio = { AGR_CODIGO: '', AGR_DESCRICAO: '', AGR_DTCADASTRO: '' }
     const {
@@ -67,6 +78,7 @@ function Agrupadores() {
             <PettButton caption="Novo"      icone="plus"      click={inserir}          condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Excluir"   icone="minus"     click={hExcluir}         condicional={operacao==="visualizar"}/>
             <PettButton caption="Editar"    icone="pencil"    click={hEditar}          condicional={operacao==="visualizar"}/>
+            <PettButton caption="Relatórios" icone="print"    menu={menuRelatorios}    condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>

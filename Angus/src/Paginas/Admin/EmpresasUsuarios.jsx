@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Link para os acessos do usuario na empresa (/admin/usuariosacessos, voltando para esta tela).
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
@@ -14,13 +16,13 @@ import { PettSwitch } from 'pett-componentes';
 
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
+import { useLocalizar, USUARIOS } from '../../Hooks/useLocalizar';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
 import ColunaCentral from '../../Componentes/ColunaCentral';
 import Rodape from '../../Componentes/Rodape';
 import UsuariosLoc from './UsuariosLoc';
 import { tratarCatch } from '../../Funcoes';
-import { useLocalizar, USUARIOS } from '../../Hooks/useLocalizar';
 
 const mapaUsuarios = { USE_USUARIO: 'USU_CODIGO', USU_NOME: 'USU_NOME' };
 
@@ -190,7 +192,8 @@ function EmpresasUsuarios() {
 
     const opcoesRegistro = (rowData) => {
         return <>
-            <div className="d-flex justify-content-center align-items-center">
+            <div className="d-flex justify-content-center align-items-center gap-1">
+                <Link to={'/admin/usuariosacessos/'+rowData.USE_USUARIO+'/'+rowData.USE_EMPRESA+'?origem=empresa'} title="Acessos do Usuário na Empresa"><PettIcon name="key_security"/></Link>
                 <Link to="" onClick={() => excluir({USE_EMPRESA: rowData.USE_EMPRESA, USE_USUARIO: rowData.USE_USUARIO, EMP_NOME: rowData.EMP_NOME})} title="Excluir"><PettIcon name="trash"/></Link>
             </div>
         </>

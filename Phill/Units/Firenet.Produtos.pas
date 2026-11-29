@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.Produtos;
 
 interface
@@ -28,11 +30,17 @@ const
     'ISS_DESCRICAO, PIS.PIS_DESCRICAO as PIS_DESCRICAO, COFINS.PIS_DESCRICAO as PIS_DESCRICAO1';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/produtos', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/produtos','visualizar','Produtos','Visualizar');
+  RegistrarFuncao('firenet/produtos','atualizar', 'Produtos','Editar');
+  RegistrarFuncao('firenet/produtos','inserir',   'Produtos','Incluir');
+  RegistrarFuncao('firenet/produtos','excluir',   'Produtos','Excluir');
+  RegistrarFuncao('firenet/produtos','duplicar',  'Produtos','Duplicar');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 

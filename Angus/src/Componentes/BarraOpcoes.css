@@ -1,7 +1,16 @@
 /* BarraOpcoes: titulo + botoes; colapsa para o PettSideBar quando os botoes nao cabem. */
+/* Atualizacoes: */
+/* 2026.11.29 - overflow-x: clip no espaco dos botoes (o overflow: hidden cortava o menu dos botoes com a prop menu); o mesmo na barra (.barra2.barra-opcoes). */
 .barra-opcoes {
     position: relative;
     gap: 0.25rem;
+}
+
+/* o .barra2 (Global.css) tem overflow: hidden, que cortava o menu dos botoes. clip (e nao visible) na horizontal
+   para a copia invisivel de medida nao gerar rolagem lateral na pagina. */
+.barra2.barra-opcoes {
+    overflow-x: clip;
+    overflow-y: visible;
 }
 
 .barra-opcoes-titulo {
@@ -17,7 +26,9 @@
     gap: 0.25rem;
     flex: 1 1 0%;
     min-width: 0;
-    overflow: hidden;
+    /* corta so na horizontal: o menu do PettButton (prop menu) desce abaixo da barra e nao pode ser cortado. */
+    overflow-x: clip;
+    overflow-y: visible;
 }
 
 .barra-opcoes-medida {

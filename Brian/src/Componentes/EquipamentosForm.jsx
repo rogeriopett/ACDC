@@ -241,7 +241,7 @@ function EquipamentosForm({show,registro,fechar,salvar}) {
                     <PettFieldText size="col-6" label="ACESSÓRIOS" name="EQP_ACESSORIOS" value={equipamento.EQP_ACESSORIOS} set={setEquipamento}/>
                     <PettFieldText size="col-6" label="LOCALIZAÇÃO" name="EQP_LOCALIZACAO" value={equipamento.EQP_LOCALIZACAO} set={setEquipamento}/>
                     <PettFieldText size="col-6" label="REVENDEDOR" name="EQP_REVENDEDOR" value={equipamento.EQP_REVENDEDOR} set={setEquipamento}/>
-                    <PettFieldText size="col-6" label="TAMANHO" name="EQP_TAMANHO" value={equipamento.EQP_TAMANHO} set={setEquipamento}/>
+                    <PettFieldText size="col-12" label="TAMANHO" name="EQP_TAMANHO" value={equipamento.EQP_TAMANHO} set={setEquipamento}/>
                     <PettFieldLoc size="col-4" label="CLIENTE" name="EQP_CLIENTE" value={equipamento.EQP_CLIENTE} keyfilter="int" set={setEquipamento} onClick={() => setShowClientesLoc(true)} onBlur={(e) => clientesLocalizar(e)}/>
                     <PettFieldText size="col-8" label="NOME CLIENTE" name="CLI_NOME" value={equipamento.CLI_NOME} readOnly disabled/>
                 </div>

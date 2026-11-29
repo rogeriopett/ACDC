@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
 unit Firenet.EmailsContas;
 
 interface
@@ -19,11 +21,16 @@ const
   Campos='EMC_CODIGO, EMC_NOME, EMC_EMAIL, EMC_DTATUALIZACAO, EMC_STATUS';
 
 implementation
-uses Funcoes;
+uses Acessos, Funcoes;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/emailscontas', VerificarOperacao);
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  RegistrarFuncao('firenet/emailscontas','visualizar','Contas de E-mail','Visualizar');
+  RegistrarFuncao('firenet/emailscontas','atualizar', 'Contas de E-mail','Editar');
+  RegistrarFuncao('firenet/emailscontas','inserir',   'Contas de E-mail','Incluir');
+  RegistrarFuncao('firenet/emailscontas','excluir',   'Contas de E-mail','Excluir');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
