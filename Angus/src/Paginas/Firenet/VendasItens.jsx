@@ -1,4 +1,7 @@
-import { useEffect, useState } from 'react';
+//Atualizacoes:
+//2026.11.30 - Abas IBS/CBS e IS (reforma tributaria), como no FormVendasItens do Firenet; ao trocar o produto, aplica a regra fiscal dele (op regrafiscal); imports na ordem padrao.
+//2026.11.30 - Botao "Aplicar outra regra fiscal" na aba IBS/CBS (RegrasFiscaisLoc + op regrafiscal com RGF_CODIGO).
+import { useContext, useEffect, useRef, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -14,6 +17,10 @@ import { PettModal } from 'pett-componentes';
 import { PettTab } from 'pett-componentes';
 import { PettTabPanel } from 'pett-componentes';
 
+import Api from '../../Api';
+import { AuthContext } from '../../Contextos/Auth';
+import { useLocalizar, ALMOXARIFADOS, CIDADES, CLASSFISCAL, ICMS, IPI, ISS, NATUREZAS, PAISES, PISCOFINS, PRODUTOS  } from '../../Hooks/useLocalizar';
+import { useTabela } from '../../Hooks/useTabela';
 import AlmoxarifadosLoc from '../../Componentes/Localizadores/AlmoxarifadosLoc';
 import BeneficiosLoc from '../../Componentes/Localizadores/BeneficiosLoc';
 import CidadesLoc from '../../Componentes/Localizadores/CidadesLoc';
@@ -21,13 +28,13 @@ import ClassFiscalLoc from '../../Componentes/Localizadores/ClassFiscalLoc';
 import IcmsLoc from '../../Componentes/Localizadores/IcmsLoc';
 import IpiLoc from '../../Componentes/Localizadores/IpiLoc';
 import IssLoc from '../../Componentes/Localizadores/IssLoc';
+import NaturezasLoc from '../../Componentes/Localizadores/NaturezasLoc';
 import PaisesLoc from '../../Componentes/Localizadores/PaisesLoc';
 import PisCofinsLoc from '../../Componentes/Localizadores/PisCofinsLoc';
 import ProdutosLoc from '../../Componentes/Localizadores/ProdutosLoc';
-import NaturezasLoc from '../../Componentes/Localizadores/NaturezasLoc';
+import RegrasFiscaisLoc from '../../Componentes/Localizadores/RegrasFiscaisLoc';
 import { selectOrigem, selectDesoneracao, selectIndicadorIss, selectIntermedio, selectModalidade, selectModalidadeST, selectSimNao, selectViaTransporte } from '../../Combox';
-import { useTabela } from '../../Hooks/useTabela';
-import { useLocalizar, ALMOXARIFADOS, CIDADES, CLASSFISCAL, ICMS, IPI, ISS, NATUREZAS, PAISES, PISCOFINS, PRODUTOS  } from '../../Hooks/useLocalizar';
+import { tratarCatch } from '../../Funcoes';
 
 const mapaAlmoxarifados = { VEI_ALMOXARIFADO: 'ALM_CODIGO', ALM_DESCRICAO: 'ALM_DESCRICAO' };
 const mapaBeneficios    = { VEI_BENEFICIO: 'BEN_CODIGO' };
@@ -233,6 +240,46 @@ const vazio = {
     VEI_VALORTRIBUTOSMUN: '0',
     VEI_VALORUNIT: '0',
     VEI_VENDA: '',
+    // reforma tributaria (IBS/CBS/IS).
+    VEI_ALIQCBS: '0',
+    VEI_ALIQCBSCREDPRES: '0',
+    VEI_ALIQCBSDIF: '0',
+    VEI_ALIQCBSEFE: '0',
+    VEI_ALIQCBSRED: '0',
+    VEI_ALIQIBSCREDPRES: '0',
+    VEI_ALIQIBSMUN: '0',
+    VEI_ALIQIBSMUNDIF: '0',
+    VEI_ALIQIBSMUNEFE: '0',
+    VEI_ALIQIBSMUNRED: '0',
+    VEI_ALIQIBSUF: '0',
+    VEI_ALIQIBSUFDIF: '0',
+    VEI_ALIQIBSUFEFE: '0',
+    VEI_ALIQIBSUFRED: '0',
+    VEI_ALIQIS: '0',
+    VEI_ALIQISESP: '0',
+    VEI_BASEIBSCBS: '0',
+    VEI_BASEIS: '0',
+    VEI_CBSCREDITOPRES: '',
+    VEI_CLASSTRIBIBSCBS: '',
+    VEI_CLASSTRIBIS: '',
+    VEI_DFEREF: '',
+    VEI_DFEREFITEM: '',
+    VEI_IBSCREDITOPRES: '',
+    VEI_VALORCBS: '0',
+    VEI_VALORCBSCREDPRES: '0',
+    VEI_VALORCBSCREDPRESSUS: '0',
+    VEI_VALORCBSDEV: '0',
+    VEI_VALORCBSDIF: '0',
+    VEI_VALORIBS: '0',
+    VEI_VALORIBSCREDPRES: '0',
+    VEI_VALORIBSCREDPRESSUS: '0',
+    VEI_VALORIBSMUN: '0',
+    VEI_VALORIBSMUNDEV: '0',
+    VEI_VALORIBSMUNDIF: '0',
+    VEI_VALORIBSUF: '0',
+    VEI_VALORIBSUFDEV: '0',
+    VEI_VALORIBSUFDIF: '0',
+    VEI_VALORIS: '0',
 };
 
 // Campos enviados ao salvar.
@@ -372,6 +419,33 @@ const transformarDados = (dados) => ({
     VEI_VALORTRIBUTOSMUN: dados.VEI_VALORTRIBUTOSMUN || '',
     VEI_VALORUNIT: dados.VEI_VALORUNIT || '',
     VEI_VENDA: dados.VEI_VENDA || '',
+    // reforma tributaria: so os campos digitados (base, aliquotas efetivas e valores sao calculados no Phill).
+    VEI_ALIQCBS: dados.VEI_ALIQCBS || '',
+    VEI_ALIQCBSCREDPRES: dados.VEI_ALIQCBSCREDPRES || '',
+    VEI_ALIQCBSDIF: dados.VEI_ALIQCBSDIF || '',
+    VEI_ALIQCBSRED: dados.VEI_ALIQCBSRED || '',
+    VEI_ALIQIBSCREDPRES: dados.VEI_ALIQIBSCREDPRES || '',
+    VEI_ALIQIBSMUN: dados.VEI_ALIQIBSMUN || '',
+    VEI_ALIQIBSMUNDIF: dados.VEI_ALIQIBSMUNDIF || '',
+    VEI_ALIQIBSMUNRED: dados.VEI_ALIQIBSMUNRED || '',
+    VEI_ALIQIBSUF: dados.VEI_ALIQIBSUF || '',
+    VEI_ALIQIBSUFDIF: dados.VEI_ALIQIBSUFDIF || '',
+    VEI_ALIQIBSUFRED: dados.VEI_ALIQIBSUFRED || '',
+    VEI_ALIQIS: dados.VEI_ALIQIS || '',
+    VEI_ALIQISESP: dados.VEI_ALIQISESP || '',
+    VEI_CBSCREDITOPRES: dados.VEI_CBSCREDITOPRES ?? '',
+    VEI_CLASSTRIBIBSCBS: dados.VEI_CLASSTRIBIBSCBS || '',
+    VEI_CLASSTRIBIS: dados.VEI_CLASSTRIBIS || '',
+    VEI_DFEREF: dados.VEI_DFEREF || '',
+    VEI_DFEREFITEM: dados.VEI_DFEREFITEM ?? '',
+    VEI_IBSCREDITOPRES: dados.VEI_IBSCREDITOPRES ?? '',
+    VEI_VALORCBSCREDPRES: dados.VEI_VALORCBSCREDPRES || '',
+    VEI_VALORCBSCREDPRESSUS: dados.VEI_VALORCBSCREDPRESSUS || '',
+    VEI_VALORCBSDEV: dados.VEI_VALORCBSDEV || '',
+    VEI_VALORIBSCREDPRES: dados.VEI_VALORIBSCREDPRES || '',
+    VEI_VALORIBSCREDPRESSUS: dados.VEI_VALORIBSCREDPRESSUS || '',
+    VEI_VALORIBSMUNDEV: dados.VEI_VALORIBSMUNDEV || '',
+    VEI_VALORIBSUFDEV: dados.VEI_VALORIBSUFDEV || '',
 });
 
 function VendasItens(props) {
@@ -390,6 +464,54 @@ function VendasItens(props) {
         ops: { visualizar: 'visualizarItem', inserir: 'inserirItem', atualizar: 'atualizarItem', excluir: 'excluirItem' },
         aoSalvar: onCloseModal, //devolve a venda atualizada para a tela de vendas.
     });
+
+    const { logout, empresaSelecionada } = useContext(AuthContext);
+    // produto cuja regra fiscal ja esta no item: so reaplica a regra quando o produto muda (como no Firenet).
+    const produtoRegra = useRef('');
+
+    const [ showRegrasFiscaisLoc, setShowRegrasFiscaisLoc ] = useState(false);
+
+    // Campos da reforma tributaria pela regra fiscal (op regrafiscal do Phill): a do produto ou, com regra, a escolhida no botao.
+    async function buscarRegraFiscal(campos) {
+        const formData = new FormData();
+        formData.set('op','regrafiscal');
+        formData.set('empresa',empresaSelecionada.value);
+        formData.set('VED_CODIGO',venda.VED_CODIGO);
+        for (const campo in campos) formData.set(campo, campos[campo]);
+        try {
+            const response = await Api.post('firenet/vendas',formData);
+            if (response.data.erro==='S') throw response;
+            setVendaItemModal(prev => ({ ...prev, ...response.data.msg }));
+        } catch (error) {
+            tratarCatch('VendasItens regrafiscal',error,logout);
+        }
+    }
+
+    // regra do produto: so quando o produto muda (como no Firenet).
+    function aplicarRegraFiscal(produto) {
+        const codigo = String(produto ?? '');
+        if (codigo==='' || codigo===produtoRegra.current) return;
+        produtoRegra.current = codigo;
+        buscarRegraFiscal({ PRO_CODIGO: codigo });
+    }
+
+    // "Aplicar outra regra fiscal": so CBS, reducoes e classificacoes (PngBitBtn1Click do Firenet).
+    function regrasFiscaisLocClose(data) {
+        setShowRegrasFiscaisLoc(false);
+        if (data.LOC===true) buscarRegraFiscal({ RGF_CODIGO: data.RGF_CODIGO });
+    }
+
+    async function produtoBlur(e) {
+        const codigo = e.target.value;
+        await localizar(PRODUTOS, codigo, setVendaItemModal, mapaProdutos);
+        aplicarRegraFiscal(codigo);
+    }
+
+    function produtosLocClose(data) {
+        selecionar(data, setVendaItemModal, mapaProdutos);
+        setShowProdutosLoc(false);
+        if (data.LOC===true) aplicarRegraFiscal(data.PRO_CODIGO);
+    }
 
     // Handlers que chamam os métodos do Hook passando contexto local
     const hExcluir  = () => excluir({ ...vendaItemModal, VED_CODIGO: venda.VED_CODIGO }, onCloseModal);
@@ -410,6 +532,7 @@ function VendasItens(props) {
 
     // Ao abrir o modal: item existente é carregado (editável só se a venda estiver em aberto), item novo recebe os padrões da venda.
     useEffect(() => {
+        produtoRegra.current = String(item.VEI_PRODUTO ?? '');
         if (item.VEI_CODIGO!=="") {
             const chave = { VED_CODIGO: venda.VED_CODIGO, VEI_CODIGO: item.VEI_CODIGO };
             venda.VED_STATUS==="A" ? editar(chave) : visualizar(chave);
@@ -427,7 +550,7 @@ function VendasItens(props) {
                     <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="VENDA" name="VEI_VENDA" value={vendaItemModal.VEI_VENDA} readOnly disabled/>
                     <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="PEDIDO CLIENTE" name="VEI_PEDIDOCLIENTE" value={vendaItemModal.VEI_PEDIDOCLIENTE} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                     <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="ITEM PEDIDO CLIENTE" name="VEI_PEDIDOCLIENTEITEM" value={vendaItemModal.VEI_PEDIDOCLIENTEITEM} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="PRODUTO" name="VEI_PRODUTO" value={vendaItemModal.VEI_PRODUTO} set={setVendaItemModal} onClick={() => setShowProdutosLoc(true)} onBlur={(e) => localizar(PRODUTOS, e.target.value, setVendaItemModal, mapaProdutos)} readOnly={disableFields} disabled={disableFields}/>
+                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="PRODUTO" name="VEI_PRODUTO" value={vendaItemModal.VEI_PRODUTO} set={setVendaItemModal} onClick={() => setShowProdutosLoc(true)} onBlur={produtoBlur} readOnly={disableFields} disabled={disableFields}/>
                     <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="NOME PRODUTO" name="VEI_DESCRICAO" value={vendaItemModal.VEI_DESCRICAO} readOnly disabled/>
                     <PettFieldText size="col-lg-6 col-md-6 col-sm-12" label="COMPLEMENTO" name="VEI_COMPLEMENTO" value={vendaItemModal.VEI_COMPLEMENTO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                     <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="CÓDIGO FAB." name="VEI_CODIGOFAB" value={vendaItemModal.VEI_CODIGOFAB} readOnly disabled/>
@@ -529,17 +652,77 @@ function VendasItens(props) {
                             <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="TIPO SERVIÇO" name="VEI_TIPOISS" value={vendaItemModal.VEI_TIPOISS} set={setVendaItemModal} onClick={() => setShowIssLoc(true)} onBlur={(e) => localizar(ISS, e.target.value, setVendaItemModal, mapaIss)} mask="999999" readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="DESCRIÇÃO TIPO SERVIÇO" name="ISS_DESCRICAO" value={vendaItemModal.ISS_DESCRICAO} readOnly disabled/>
                             <PettFieldDrop size="col-lg-6 col-md-6 col-sm-12" label="INDICADOR ISS" name="VEI_INDICADORISS" value={vendaItemModal.VEI_INDICADORISS} set={setVendaItemModal} options={selectIndicadorIss} readOnly={disableFields} disabled={disableFields}/>
-                            <PettFieldDrop size="col-lg-6 col-md-6 col-sm-12" label="INCENTIVO FISCAL" name="VEI_INCENTIVOFSICAL" value={vendaItemModal.VEI_INCENTIVOFSICAL} set={setVendaItemModal} options={selectSimNao} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldDrop size="col-lg-6 col-md-6 col-sm-12" label="INCENTIVO FISCAL" name="VEI_INCENTIVOFISCAL" value={vendaItemModal.VEI_INCENTIVOFISCAL} set={setVendaItemModal} options={selectSimNao} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. ISS" name="VEI_ALIQISS" value={vendaItemModal.VEI_ALIQISS} set={setVendaItemModal} minDigits={2} maxDigits={2} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="BASE CALC." name="VEI_BASEISS" value={vendaItemModal.VEI_BASEISS} readOnly disabled/>
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR ISS" name="VEI_VALORISS" value={vendaItemModal.VEI_VALORISS} readOnly disabled/>
-                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR DEDUÇÃO" name="VEI_VALORDEDUCAO" value={vendaItemModal.VEI_VALORDEDUCAO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR RENTENÇÃO" name="VEI_VALORRETENCAO" value={vendaItemModal.VEI_VALORRETENCAO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR DEDUÇÃO" name="VEI_VALORISSDEDUCAO" value={vendaItemModal.VEI_VALORISSDEDUCAO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR RETENÇÃO" name="VEI_VALORISSRETENCAO" value={vendaItemModal.VEI_VALORISSRETENCAO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR OUTROS" name="VEI_VALORISSOUTROS" value={vendaItemModal.VEI_VALORISSOUTROS} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR DESC. COND." name="VEI_VALORISSDESCCOND" value={vendaItemModal.VEI_VALORISSDESCCOND} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR DESC. INCOND." name="VEI_VALORISSDESCINCOND" value={vendaItemModal.VEI_VALORISSDESCINCOND} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldLoc size="col-lg-2 col-md-3 col-sm-4" label="CIDADE FG" name="VEI_CIDADEISS" value={vendaItemModal.VEI_CIDADEISS} set={setVendaItemModal} onClick={() => setShowCidadesLoc(true)} readOnly disabled={disableFields}/>
                             <PettFieldLoc size="col-lg-2 col-md-3 col-sm-4" label="PAIS FG" name="VEI_PAISISS" value={vendaItemModal.VEI_PAISISS} set={setVendaItemModal} onClick={() => setShowPaisesLoc(true)} readOnly disabled={disableFields}/>
+                        </div>
+                    </PettTabPanel>
+                    <PettTabPanel header="IBS/CBS">
+                        <PettIf condicional={!disableFields}>
+                            <div className="mb-2">
+                                <PettButton caption="Aplicar outra regra fiscal" icone="search" click={() => setShowRegrasFiscaisLoc(true)}/>
+                            </div>
+                        </PettIf>
+                        <div className="row g-1">
+                            <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="CLASS. TRIBUTÁRIA" name="VEI_CLASSTRIBIBSCBS" value={vendaItemModal.VEI_CLASSTRIBIBSCBS} set={setVendaItemModal} keyfilter="int" readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="CRÉD. PRES. IBS" name="VEI_IBSCREDITOPRES" value={vendaItemModal.VEI_IBSCREDITOPRES} set={setVendaItemModal} keyfilter="int" readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="CRÉD. PRES. CBS" name="VEI_CBSCREDITOPRES" value={vendaItemModal.VEI_CBSCREDITOPRES} set={setVendaItemModal} keyfilter="int" readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldText size="col-lg-4 col-md-6 col-sm-8" label="DFE REF" name="VEI_DFEREF" value={vendaItemModal.VEI_DFEREF} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="DFE REF ITEM" name="VEI_DFEREFITEM" value={vendaItemModal.VEI_DFEREFITEM} set={setVendaItemModal} keyfilter="int" readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="BASE IBS/CBS" name="VEI_BASEIBSCBS" value={vendaItemModal.VEI_BASEIBSCBS} readOnly disabled/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR TOTAL IBS" name="VEI_VALORIBS" value={vendaItemModal.VEI_VALORIBS} readOnly disabled/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR CBS" name="VEI_VALORCBS" value={vendaItemModal.VEI_VALORCBS} readOnly disabled/>
+                        </div>
+                        <div className="row g-1 mt-2">
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IBS MUN." name="VEI_ALIQIBSMUN" value={vendaItemModal.VEI_ALIQIBSMUN} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IBS MUN. DIF." name="VEI_ALIQIBSMUNDIF" value={vendaItemModal.VEI_ALIQIBSMUNDIF} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IBS MUN. RED." name="VEI_ALIQIBSMUNRED" value={vendaItemModal.VEI_ALIQIBSMUNRED} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IBS MUN. EFET." name="VEI_ALIQIBSMUNEFE" value={vendaItemModal.VEI_ALIQIBSMUNEFE} minDigits={2} maxDigits={4} readOnly disabled/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IBS MUN. DEV." name="VEI_VALORIBSMUNDEV" value={vendaItemModal.VEI_VALORIBSMUNDEV} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IBS MUN. DIF." name="VEI_VALORIBSMUNDIF" value={vendaItemModal.VEI_VALORIBSMUNDIF} readOnly disabled/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IBS MUN." name="VEI_VALORIBSMUN" value={vendaItemModal.VEI_VALORIBSMUN} readOnly disabled/>
+                        </div>
+                        <div className="row g-1 mt-2">
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IBS UF" name="VEI_ALIQIBSUF" value={vendaItemModal.VEI_ALIQIBSUF} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IBS UF DIF." name="VEI_ALIQIBSUFDIF" value={vendaItemModal.VEI_ALIQIBSUFDIF} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IBS UF RED." name="VEI_ALIQIBSUFRED" value={vendaItemModal.VEI_ALIQIBSUFRED} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IBS UF EFET." name="VEI_ALIQIBSUFEFE" value={vendaItemModal.VEI_ALIQIBSUFEFE} minDigits={2} maxDigits={4} readOnly disabled/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IBS UF DEV." name="VEI_VALORIBSUFDEV" value={vendaItemModal.VEI_VALORIBSUFDEV} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IBS UF DIF." name="VEI_VALORIBSUFDIF" value={vendaItemModal.VEI_VALORIBSUFDIF} readOnly disabled/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IBS UF" name="VEI_VALORIBSUF" value={vendaItemModal.VEI_VALORIBSUF} readOnly disabled/>
+                        </div>
+                        <div className="row g-1 mt-2">
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. CBS" name="VEI_ALIQCBS" value={vendaItemModal.VEI_ALIQCBS} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. CBS DIF." name="VEI_ALIQCBSDIF" value={vendaItemModal.VEI_ALIQCBSDIF} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. CBS RED." name="VEI_ALIQCBSRED" value={vendaItemModal.VEI_ALIQCBSRED} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. CBS EFET." name="VEI_ALIQCBSEFE" value={vendaItemModal.VEI_ALIQCBSEFE} minDigits={2} maxDigits={4} readOnly disabled/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR CBS DEV." name="VEI_VALORCBSDEV" value={vendaItemModal.VEI_VALORCBSDEV} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR CBS DIF." name="VEI_VALORCBSDIF" value={vendaItemModal.VEI_VALORCBSDIF} readOnly disabled/>
+                        </div>
+                        <div className="row g-1 mt-2">
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IBS CRÉD. PRES." name="VEI_ALIQIBSCREDPRES" value={vendaItemModal.VEI_ALIQIBSCREDPRES} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IBS CRÉD. PRES." name="VEI_VALORIBSCREDPRES" value={vendaItemModal.VEI_VALORIBSCREDPRES} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="IBS CRÉD. PRES. SUSP." name="VEI_VALORIBSCREDPRESSUS" value={vendaItemModal.VEI_VALORIBSCREDPRESSUS} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. CBS CRÉD. PRES." name="VEI_ALIQCBSCREDPRES" value={vendaItemModal.VEI_ALIQCBSCREDPRES} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR CBS CRÉD. PRES." name="VEI_VALORCBSCREDPRES" value={vendaItemModal.VEI_VALORCBSCREDPRES} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="CBS CRÉD. PRES. SUSP." name="VEI_VALORCBSCREDPRESSUS" value={vendaItemModal.VEI_VALORCBSCREDPRESSUS} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                        </div>
+                    </PettTabPanel>
+                    <PettTabPanel header="IS">
+                        <div className="row g-1">
+                            <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="CLASS. TRIBUTÁRIA IS" name="VEI_CLASSTRIBIS" value={vendaItemModal.VEI_CLASSTRIBIS} set={setVendaItemModal} keyfilter="int" readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="BASE IS" name="VEI_BASEIS" value={vendaItemModal.VEI_BASEIS} readOnly disabled/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IS" name="VEI_ALIQIS" value={vendaItemModal.VEI_ALIQIS} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. IS ESPECÍFICA" name="VEI_ALIQISESP" value={vendaItemModal.VEI_ALIQISESP} set={setVendaItemModal} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IS" name="VEI_VALORIS" value={vendaItemModal.VEI_VALORIS} readOnly disabled/>
                         </div>
                     </PettTabPanel>
                     <PettTabPanel header="Importação">
@@ -550,7 +733,7 @@ function VendasItens(props) {
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR ADUANA" name="VEI_VALORADUANA" value={vendaItemModal.VEI_VALORADUANA} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IOF" name="VEI_VALORIOF" value={vendaItemModal.VEI_VALORIOF} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="NUM. REGISTRO DI" name="VEI_DINUMERO" value={vendaItemModal.VEI_DINUMERO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields} keyfilter="int"/>
-                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR AFRMM" name="VEI_VALORADRMM" value={vendaItemModal.VEI_VALORADRMM} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR AFRMM" name="VEI_VALORAFRMM" value={vendaItemModal.VEI_VALORAFRMM} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldDate size="col-lg-2 col-md-3 col-sm-4" label="DATA DI" name="VEI_DIDATA" value={vendaItemModal.VEI_DIDATA} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="LOCAL DESEMBARAÇO" name="VEI_DIDESEMBARACOLOCAL" value={vendaItemModal.VEI_DIDESEMBARACOLOCAL} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldDate size="col-lg-2 col-md-3 col-sm-4" label="DATA DESEMBARAÇO" name="VEI_DIDESEMBARACODATA" value={vendaItemModal.VEI_DIDESEMBARACODATA} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
@@ -577,9 +760,9 @@ function VendasItens(props) {
                     </PettTabPanel>
                     <PettTabPanel header="ICMS Retido">
                         <div className="row g-1">
-                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="BASE CALC." name="VEI_BASEICMSRET" value={vendaItemModal.VEI_BASEICMSRET} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. ST RETIDO" name="VEI_ALIQICMSRET" value={vendaItemModal.VEI_ALIQICMSRET} set={setVendaItemModal} minDigits={2} maxDigits={2} readOnly={disableFields} disabled={disableFields}/>
-                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR ST RETIDO" name="VEI_VALORICMSRET" value={vendaItemModal.VEI_VALORICMSRET} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="BASE CALC." name="VEI_BASEICMSSTRET" value={vendaItemModal.VEI_BASEICMSSTRET} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. ST RETIDO" name="VEI_ALIQICMSSTRET" value={vendaItemModal.VEI_ALIQICMSSTRET} set={setVendaItemModal} minDigits={2} maxDigits={2} readOnly={disableFields} disabled={disableFields}/>
+                            <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR ST RETIDO" name="VEI_VALORICMSSTRET" value={vendaItemModal.VEI_VALORICMSSTRET} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR ICMS SUBSTITUTO" name="VEI_VALORICMSSUBSTITUTO" value={vendaItemModal.VEI_VALORICMSSUBSTITUTO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR ICMS DESONERADO" name="VEI_VALORICMSDESONERADO" value={vendaItemModal.VEI_VALORICMSDESONERADO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldDrop size="col-lg-6 col-md-6 col-sm-12" label="MOTIVO DESONERACAO" name="VEI_DESONERACAO" value={vendaItemModal.VEI_DESONERACAO} set={setVendaItemModal} options={selectDesoneracao} readOnly={disableFields} disabled={disableFields}/>
@@ -614,7 +797,10 @@ function VendasItens(props) {
             <PaisesLoc showModal={showPaisesLoc} onCloseModal={(data) => { selecionar(data, setVendaItemModal, mapaPaises); setShowPaisesLoc(false); }}/>
             <PisCofinsLoc showModal={showPisLoc} onCloseModal={(data) => { selecionar(data, setVendaItemModal, mapaPis); setShowPisLoc(false); }}/>
             <PisCofinsLoc showModal={showCofinsLoc} onCloseModal={(data) => { selecionar(data, setVendaItemModal, mapaCofins); setShowCofinsLoc(false); }}/>
-            <ProdutosLoc showModal={showProdutosLoc} onCloseModal={(data) => { selecionar(data, setVendaItemModal, mapaProdutos); setShowProdutosLoc(false); }}/>
+            <ProdutosLoc showModal={showProdutosLoc} onCloseModal={produtosLocClose}/>
+            <PettIf condicional={showRegrasFiscaisLoc}>
+                <RegrasFiscaisLoc showModal={showRegrasFiscaisLoc} onCloseModal={regrasFiscaisLocClose}/>
+            </PettIf>
         </PettIf>
     </>
 }

@@ -261,3 +261,24 @@ export function pdfViewer(base64Pdf) {
     const pdfUrl = URL.createObjectURL(blob);
     window.open(pdfUrl); // Abre o PDF em uma nova aba
 }
+
+// base64 (com ou sem quebras de linha) -> bytes.
+export function base64ParaBytes(base64) {
+    const binario = atob(String(base64 ?? '').replace(/\s/g, ''));
+    const bytes = new Uint8Array(binario.length);
+    for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
+    return bytes;
+}
+
+// Baixa um arquivo que veio da API em base64 (PDF, XML, ZIP...).
+export function baixarBase64(base64, nome, tipo = 'application/octet-stream') {
+    const blob = new Blob([base64ParaBytes(base64)], { type: tipo });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = nome || 'arquivo';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+}

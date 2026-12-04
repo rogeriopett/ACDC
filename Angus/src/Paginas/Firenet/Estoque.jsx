@@ -1,6 +1,8 @@
 //Atualizacoes:
 //2026.11.29 - Botao Relatorios (EstoqueRel: os 4 relatorios de movimentacao do Firenet, rel01..rel04 do Phill); imports na ordem padrao.
+//2026.12.04 - Rota /estoque/:id abre direto a movimentacao (usada pelo Localizar na movimentacao do estoque da NF-e).
 import React, { useContext, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -43,6 +45,7 @@ const mapaVendedores    = { EST_VENDEDOR: 'VEN_CODIGO', VEN_NOME: 'VEN_NOME' };
 
 function Estoque() {
     const { logout } = useContext(AuthContext);
+    const { id } = useParams();
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/estoque', 'Estoque listar', logout);
     const [ pesquisa, setPesquisa ] = useState({
@@ -113,9 +116,10 @@ function Estoque() {
     const hListagem  = () => setOperacao('listar');
     const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
 
+    // /estoque/:id abre a movimentação direto (Localizar na movimentação do estoque da NF-e).
     useEffect(() => {
-        listar(pesquisa, true);  
-    },[]);
+        if (Number(id) > 0) visualizar(id); else listar(pesquisa, true);
+    },[id]);
 
     function reset() {
         const pesquisaVazia = { 

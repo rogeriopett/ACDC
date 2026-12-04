@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.04 - Lista quando o modal abre (useEffect no showModal); antes listava ao montar a tela, mesmo com o modal fechado.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -20,8 +22,10 @@ function ProdutosLoc(props) {
     const hPesquisar = () => { listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
-    },[]);
+        // lista so quando o modal abre (montado na tela, ele ficava fechado e listava a toa).
+        if (props.showModal) listar(pesquisa, true);
+        //eslint-disable-next-line
+    },[props.showModal]);
 
     function reset() {
         const pesquisaVazia = { PRO_CODIGO: '', PRO_NOME: '', PRO_LOCALIZACAO: '', GRU_DESCRICAO: '', FAM_DESCRICAO: '' };

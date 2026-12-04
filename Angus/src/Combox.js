@@ -1,6 +1,10 @@
 //Atualizacoes:
 //2026.11.23 - Opcoes da reforma tributaria: selectGovernamental, selectGovernamentalOp, selectNotaCredito e selectNotaDebito.
 //2026.11.29 - selectEstados (codigo IBGE) e selectMeses, para os relatorios de clientes.
+//2026.12.01 - selectPeriodoMensalidade (Mensalidades).
+//2026.12.01 - Opcoes do boleto (itens dos DBComboBox do FormBoletos): selectAceite, selectMoraTipo, selectMultaTipo, selectProtestoTipo, selectDescontoBoleto e selectStatusBoletos.
+//2026.12.03 - Opcoes da NF-e (itens dos DBComboBox do FormNfe): selectFinalidadeNfe, selectTipoEmissaoNfe e selectIntermediador.
+//2026.12.04 - selectFrete: opcoes 3 - REMETENTE (PROPRIO) e 4 - DESTINATARIO (PROPRIO), como no Firenet.
 export const selectSimNao = [
     { value: "S", label: "SIM" },
     { value: "N", label: "NÃO" }
@@ -9,6 +13,49 @@ export const selectSimNao = [
 export const selectAtivoInativo = [
     { value: "A", label: "ATIVO" },
     { value: "I", label: "INATIVO" }
+];
+
+// opcoes do boleto: os valores sao os gravados pelo Firenet (DBComboBox do FormBoletos).
+export const selectAceite = [
+    { value: "A", label: "A - ACEITE" },
+    { value: "N", label: "N - NÃO ACEITE" },
+];
+
+export const selectMoraTipo = [
+    { value: "ISENTO", label: "ISENTO" },
+    { value: "TAXA DIARIA", label: "TAXA DIÁRIA" },
+    { value: "TAXA MENSAL", label: "TAXA MENSAL" },
+    { value: "VALOR DIA", label: "VALOR DIA" },
+    { value: "VALOR MENSAL", label: "VALOR MENSAL" },
+];
+
+export const selectMultaTipo = [
+    { value: "ISENTO", label: "ISENTO" },
+    { value: "PERCENTUAL", label: "PERCENTUAL" },
+    { value: "VALOR FIXO", label: "VALOR FIXO" },
+];
+
+export const selectProtestoTipo = [
+    { value: "CANCELAMENTO", label: "CANCELAMENTO" },
+    { value: "NAO NEGATIVAR", label: "NÃO NEGATIVAR" },
+    { value: "NAO PROTESTAR", label: "NÃO PROTESTAR" },
+    { value: "NEGATIVAR CORRIDO", label: "NEGATIVAR CORRIDO" },
+    { value: "NEGATIVAR UTEIS", label: "NEGATIVAR ÚTEIS" },
+    { value: "NENHUM", label: "NENHUM" },
+    { value: "PROTESTAR CORRIDO", label: "PROTESTAR CORRIDO" },
+    { value: "PROTESTAR UTEIS", label: "PROTESTAR ÚTEIS" },
+];
+
+export const selectDescontoBoleto = [
+    { value: "0 - SEM DESCONTO", label: "0 - SEM DESCONTO" },
+    { value: "1 - VALOR FIXO ATE A DATA INFORMADA", label: "1 - VALOR FIXO ATÉ A DATA INFORMADA" },
+    { value: "2 - PERCENTUAL ATE A DATA INFORMADA", label: "2 - PERCENTUAL ATÉ A DATA INFORMADA" },
+];
+
+export const selectStatusBoletos = [
+    { value: "A", label: "ABERTO" },
+    { value: "B", label: "BAIXADO" },
+    { value: "C", label: "CANCELADO" },
 ];
 
 export const selectAliquotaPor = [
@@ -171,6 +218,8 @@ export const selectFrete = [
     { value: "0 - EMITENTE", label: "0 - EMITENTE" },
     { value: "1 - DEST/REM", label: "1 - DEST/REM" },
     { value: "2 - TERCEIROS", label: "2 - TERCEIROS" },
+    { value: "3 - REMETENTE (PROPRIO)", label: "3 - REMETENTE (PROPRIO)" },
+    { value: "4 - DESTINATARIO (PROPRIO)", label: "4 - DESTINATARIO (PROPRIO)" },
     { value: "9 - SEM FRETE", label: "9 - SEM FRETE" },
 ];
 
@@ -271,6 +320,22 @@ export const selectMeses = [
     { value: "12", label: "DEZEMBRO" },
 ];
 
+// MNS_PERIODO: os valores sao os do Firenet (MARCO sem cedilha).
+export const selectPeriodoMensalidade = [
+    { value: "MENSAL", label: "MENSAL" },
+    { value: "JANEIRO", label: "JANEIRO" },
+    { value: "FEVEREIRO", label: "FEVEREIRO" },
+    { value: "MARCO", label: "MARÇO" },
+    { value: "ABRIL", label: "ABRIL" },
+    { value: "MAIO", label: "MAIO" },
+    { value: "JUNHO", label: "JUNHO" },
+    { value: "JULHO", label: "JULHO" },
+    { value: "AGOSTO", label: "AGOSTO" },
+    { value: "SETEMBRO", label: "SETEMBRO" },
+    { value: "OUTUBRO", label: "OUTUBRO" },
+    { value: "NOVEMBRO", label: "NOVEMBRO" },
+    { value: "DEZEMBRO", label: "DEZEMBRO" },
+];
 export const selectModalidade = [
     { value: "0 - MARGEM VALOR AGREGADO (%)", label: "0 - MARGEM VALOR AGREGADO (%)" },
     { value: "1 - PAUTA (VALOR)", label: "1 - PAUTA (VALOR)" },
@@ -441,4 +506,29 @@ export const selectViaTransporte = [
     { value: "11 - COURIER", label: "11 - COURIER" },
     { value: "12 - HANDCARRY", label: "12 - HANDCARRY" },
     { value: "13 - POR REBOQUE", label: "13 - POR REBOQUE" },
+];
+
+export const selectFinalidadeNfe = [
+    { value: "1 - NFE NORMAL", label: "1 - NFE NORMAL" },
+    { value: "2 - NFE COMPLEMENTAR", label: "2 - NFE COMPLEMENTAR" },
+    { value: "3 - NFE DE AJUSTE", label: "3 - NFE DE AJUSTE" },
+    { value: "4 - DEVOLUCAO DE MERCADORIA", label: "4 - DEVOLUCAO DE MERCADORIA" },
+    { value: "5 - NOTA DE CREDITO", label: "5 - NOTA DE CREDITO" },
+    { value: "6 - NOTA DE DEBITO", label: "6 - NOTA DE DEBITO" },
+];
+
+export const selectTipoEmissaoNfe = [
+    { value: "1 - NORMAL", label: "1 - NORMAL" },
+    { value: "2 - CONTINGENCIA FS", label: "2 - CONTINGENCIA FS" },
+    { value: "3 - CONTINGENCIA SCAN", label: "3 - CONTINGENCIA SCAN" },
+    { value: "4 - CONTINGENCIA DPEC", label: "4 - CONTINGENCIA DPEC" },
+    { value: "5 - CONTINGENCIA FS-DA", label: "5 - CONTINGENCIA FS-DA" },
+    { value: "6 - CONTINGENCIA SVC-AN", label: "6 - CONTINGENCIA SVC-AN" },
+    { value: "7 - CONTINGENCIA SVC-RS", label: "7 - CONTINGENCIA SVC-RS" },
+    { value: "9 - CONTINGENCIA OFF-LINE DA NFC-E", label: "9 - CONTINGENCIA OFF-LINE DA NFC-E" },
+];
+
+export const selectIntermediador = [
+    { value: "0 - OPERACAO SEM INTERMEDIADOR", label: "0 - OPERACAO SEM INTERMEDIADOR" },
+    { value: "1 - OPERACAO EM SITE OU PLATAFORMA DE TERCEIROS", label: "1 - OPERACAO EM SITE OU PLATAFORMA DE TERCEIROS" },
 ];

@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.04 - Lista quando o modal abre (useEffect no showModal); antes listava ao montar a tela, mesmo com o modal fechado.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -9,6 +11,7 @@ import { PettModal } from 'pett-componentes';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
 import Sentinela from '../Sentinela';
+import { formatarDataStr2 } from '../../Funcoes';
 
 function ClientesLoc(props) {
     const { logout } = useContext(AuthContext);
@@ -19,8 +22,10 @@ function ClientesLoc(props) {
     const hPesquisar = () => { listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
-    },[]);
+        // lista so quando o modal abre (montado na tela, ele ficava fechado e listava a toa).
+        if (props.showModal) listar(pesquisa, true);
+        //eslint-disable-next-line
+    },[props.showModal]);
 
     function reset() {
         const pesquisaVazia = { CLI_CNPJ: '', CLI_CODIGO: '', CLI_CONTATO: '', CLI_CPF: '', CLI_EMAIL: '', CLI_NOME: '' };
@@ -62,7 +67,7 @@ function ClientesLoc(props) {
             <PettGrid className="mt-4" listagem={listagem} rowSelect={onRowSelect}>
                 <PettColumn field="CLI_CODIGO" header="Código" sortable></PettColumn>
                 <PettColumn field="CLI_NOME" header="Nome" sortable></PettColumn>
-                <PettColumn field="CLI_DTATUALIZACAO" header="Dt. Atualização" sortable align="center" alignHeader="center"></PettColumn>
+                <PettColumn field="CLI_DTATUALIZACAO" header="Dt. Atualização" body={(rowData) => formatarDataStr2(rowData,'CLI_DTATUALIZACAO')} sortable align="center" alignHeader="center"></PettColumn>
                 {/* <PettColumn body={opcoesRegistro} header="Opções" exportable={false} style={{ minWidth: '4rem' }}></PettColumn> */}
             </PettGrid>
             <Sentinela onIntersect={() => carregarMais('listar', pesquisa)} carregando={carregando} final={final} length={listagem.length} erro={erro} />

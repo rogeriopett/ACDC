@@ -29,11 +29,11 @@ function AcessosFuncoes({ listagem, alterar }) {
     );
 
     return <>
-        <div className="mx-auto" style={{ maxWidth: '800px' }}>
+        <div className="mx-auto" style={{ maxWidth: '1000px' }}>
             <div className="row g-1 mb-2">
                 <PettFieldSearch size="col-12" name="FILTRO" placeholder="Filtrar por tela ou função" value={filtro.FILTRO} set={setFiltro}/>
             </div>
-            <PettGrid listagem={filtrada} stripedRows emptyMessage="Nenhuma função encontrada.">
+            <PettGrid className="mb-5" listagem={filtrada} stripedRows emptyMessage="Nenhuma função encontrada.">
                 <PettColumn field="FUN_TELA" header="Tela" sortable></PettColumn>
                 <PettColumn field="FUN_DESCRICAO" header="Função" sortable></PettColumn>
                 <PettColumn field="FUN_ROTA" header="Rota"></PettColumn>

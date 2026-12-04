@@ -26,14 +26,8 @@ function Principal() {
                 <Link to="/caixatransferencias"><div className="atalho-box"><PettIcon name="initiate_money_transfer" size="36"/><span >Transferências de Saldos</span></div></Link>
                 <Link to="/consultas"><div className="atalho-box"><PettIcon name="today" size="36"/><span >Consultas</span></div></Link>
                 <Link to="/consultasagenda"><div className="atalho-box"><PettIcon name="calendar_10" size="36"/><span >Agenda</span></div></Link>
+                <Link to="/iasmin"><div className="atalho-box"><PettIcon name="intelligence" size="36"/><span >IAsmin</span></div></Link>
             </div>
-        </div>
-        <div>
-            {/* <List dividersIos outlineIos strongIos>
-                <ListItem title="Link 1" link="#" />
-                <ListItem title="Link 2" link="#" />
-                <ListItem title="Link 3" link="#" />
-            </List> */}
         </div>
         <Rodape/>
     </>

@@ -3,7 +3,10 @@
 //2026.11.29 - Anexos, Contatos e as alteracoes (limite, bloquear venda, reposicoes) num botao Opcoes com menu; formatarDadosFB lia as datas do estado (e com o nome errado) em vez dos dados recebidos.
 //2026.11.29 - Opcoes: Alterar Senha do Cliente (op alterarsenha) e Buscar do Cadastro de Fornecedores (op buscarfornecedor, abre um cliente novo com os dados do fornecedor); o botao aparece tambem na listagem.
 //2026.11.29 - CLI_PASSWORD fora do registro (a senha so muda pelo Alterar Senha, e o Phill nao devolve mais o hash).
+//2026.12.02 - Opcoes: Conversas no WhatsApp (abre o Atendimento com as conversas do cliente).
+//2026.12.04 - Conversas no WhatsApp abre a rota /atendimentos (era /atendimento).
 import { useContext, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -173,6 +176,7 @@ function Clientes() {
         CLI_USUARIO: '',
         CLI_VENDEDOR: 0,
     };
+    const navigate = useNavigate();
     const {
         cancelarEdicao,
         cancelarInsercao,
@@ -412,6 +416,8 @@ function Clientes() {
     // itens do botao Opcoes (como o menu do cadastro de clientes do Firenet). Na listagem, so o que nao depende de um cliente aberto.
     const semCliente = operacao !== 'visualizar';
     const menuOpcoes = [
+        { rotulo: 'Conversas no WhatsApp',              onClick: () => navigate('/atendimentos?cliente='+cliente.CLI_CODIGO), disabled: semCliente },
+        { divisor: true },
         { rotulo: 'Anexos do Cliente',                  onClick: anexos,                                disabled: semCliente },
         { rotulo: 'Contatos do Cliente',                onClick: () => setShowContatos(true),           disabled: semCliente },
         { rotulo: 'Buscar do Cadastro de Fornecedores', onClick: () => setShowBuscarFornecedor(true) },

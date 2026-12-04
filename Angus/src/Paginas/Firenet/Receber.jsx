@@ -1,4 +1,7 @@
+//Atualizacoes:
+//2026.12.04 - Rota /receber/:id abre direto a conta a receber (usada pelo Localizar no contas a receber da NF-e); imports na ordem padrao.
 import React, { useContext, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -17,6 +20,7 @@ import { PettModal } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useLocalizar, CLIENTES, CONTAS, RECEITAS, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -32,7 +36,6 @@ import Sentinela from '../../Componentes/Sentinela';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
 import { selectTipoDocto } from '../../Combox';
 import { primeiroDiaMesPassado, ultimoDiaMesSeguinte, formatarData, formatarDataFb, formatarDataStr, hoje, formatarMoeda, formatarDataStr2, tratarCatch } from '../../Funcoes';
-import { useLocalizar, CLIENTES, CONTAS, RECEITAS, VENDEDORES } from '../../Hooks/useLocalizar';
 
 const mapaClientes   = { REE_CLIENTE: 'CLI_CODIGO', CLI_NOME: 'CLI_NOME' };
 const mapaContas     = { REE_CONTA: 'CON_CODIGO', CON_NOME: 'CON_NOME' };
@@ -41,6 +44,7 @@ const mapaVendedores = { REE_VENDEDOR: 'VEN_CODIGO', VEN_NOME: 'VEN_NOME' };
 
 function Receber() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
+    const { id } = useParams();
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/receber', 'Receber listar', logout);
     const [ pesquisa, setPesquisa ] = useState({
@@ -124,9 +128,10 @@ function Receber() {
     const hListagem  = () => setOperacao('listar');
     const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
 
+    // /receber/:id abre a conta direto (Localizar no contas a receber da NF-e).
     useEffect(() => {
-        listar(pesquisa, true);  
-    },[]);
+        if (Number(id) > 0) visualizar(id); else listar(pesquisa, true);
+    },[id]);
 
     function reset() {
         const pesquisaVazia = {

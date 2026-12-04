@@ -1,0 +1,61 @@
+/* Atualizacoes:
+   2026.12.02 - Criado: layout da tela de atendimento (lista de conversas + conversa), uma coluna de cada vez no celular.
+   2026.12.02 - Menu do botao Opcoes alinhado pela direita (era cortado na borda).
+   2026.12.03 - Saiu a regra do menu do Opcoes: o PettButton tem a prop side.
+   2026.12.04 - Altura menor (com-aviso) quando aparece o aviso de WhatsApp desconectado.
+   2026.12.04 - Alturas 36px menores por causa do rodape padrao (fixo na base).
+   2026.12.04 - Renomeado de Atendimento.css para Atendimentos.css. */
+
+.atendimento {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    height: calc(100vh - 186px);
+    min-height: 420px;
+    border: 1px solid var(--pett-color-border);
+    border-radius: var(--pett-radius);
+    overflow: hidden;
+    background: var(--pett-color-bg);
+}
+.atendimento-lateral {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-right: 1px solid var(--pett-color-border);
+}
+.atendimento-filtros {
+    padding: 8px;
+    border-bottom: 1px solid var(--pett-color-border);
+}
+/* com o aviso de WhatsApp desconectado acima, a tela diminui para caber sem rolar a pagina. */
+.atendimento.com-aviso { height: calc(100vh - 246px); }
+.atendimento-lista { flex: 1; min-height: 0; }
+.atendimento-principal { min-width: 0; min-height: 0; }
+.atendimento-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 100%;
+    color: var(--pett-color-text-muted);
+    background: var(--pett-page-bg);
+    text-align: center;
+    padding: 20px;
+}
+.atendimento-titulo { flex: 1; min-width: 0; }
+.atendimento-titulo div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.atendimento-titulo .nome { font-weight: 600; }
+.atendimento-titulo .detalhe { font-size: .8rem; color: var(--pett-color-text-muted); }
+.atendimento-voltar { display: none; }
+@media (max-width: 767.98px) {
+    .atendimento { grid-template-columns: 1fr; height: calc(100vh - 166px); }
+    .atendimento.com-aviso { height: calc(100vh - 266px); }
+    .atendimento .atendimento-principal { display: none; }
+    .atendimento.com-conversa .atendimento-lateral { display: none; }
+    .atendimento.com-conversa .atendimento-principal { display: block; }
+    .atendimento-voltar { display: inline-flex; }
+}

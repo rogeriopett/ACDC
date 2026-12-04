@@ -1,11 +1,13 @@
 //Atualizacoes:
 //2026.11.29 - Link para os perfis de acesso da empresa (/admin/empresasperfis).
+//2026.12.02 - RESPONSÁVEL: PettFieldLoc com o localizador dos usuarios do Angus (UsuariosLoc) e o nome ao lado.
 import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
+import { PettFieldLoc } from 'pett-componentes';
 import { PettFieldMask } from 'pett-componentes';
 import { PettFieldPass } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
@@ -15,6 +17,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useLocalizar, USUARIOS } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -23,11 +26,17 @@ import ColunaCentral from '../../Componentes/ColunaCentral';
 import Rodape from '../../Componentes/Rodape';
 import Loading from '../../Componentes/Loading';
 import Sentinela from '../../Componentes/Sentinela';
+import UsuariosLoc from './UsuariosLoc';
 import { selectStatusEmpresas } from '../../Combox';
 import { formatarDataStr, formatarDataStr2, formatarHora, getFoneMask } from '../../Funcoes';
 
+// o USU_NOME da empresa e o nome do responsavel (o visualizar e o listar do Phill trazem pelo join com USUARIOS).
+const mapaResponsavel = { EMP_RESPONSAVEL: 'USU_CODIGO', USU_NOME: 'USU_NOME' };
+
 function Empresas() {
     const { logout } = useContext(AuthContext);
+    const { localizar, selecionar } = useLocalizar();
+    const [ showUsuariosLoc, setShowUsuariosLoc ] = useState(false);
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('admin/empresas', 'Empresas listar', logout);
     const [ pesquisa, setPesquisa ] = useState({ EMP_CODIGO: '', EMP_CNPJ: '', EMP_NOME: '' });
     const vazio = { 
@@ -129,7 +138,7 @@ function Empresas() {
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
             <PettButton caption="Novo"      icone="plus"      click={inserir}          condicional={operacao==="listar" || operacao===""}/>
-            <AtualizadoPor usuario={empresa.USU_NOME} data={empresa.EMP_DTATUALIZACAO} hora={empresa.EMP_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
+            <AtualizadoPor usuario={''} data={empresa.EMP_DTATUALIZACAO} hora={empresa.EMP_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 
         <PettIf condicional={operacao==="inserir" || operacao==="atualizar" || operacao==="visualizar"}>
@@ -143,10 +152,11 @@ function Empresas() {
                         <PettFieldText size="col-lg-2 col-md-2 col-sm-6" label="DATA ATUALIZAÇÃO" name="EMP_DTATUALIZACAO" value={formatarDataStr(empresa.EMP_DTATUALIZACAO)} readOnly disabled/>
                         <PettFieldText size="col-lg-2 col-md-2 col-sm-6" label="HORA ATUALIZAÇÃO" name="EMP_HRATUALIZACAO" value={formatarHora(empresa.EMP_HRATUALIZACAO)} readOnly disabled/>
                         <PettFieldDrop size="col-lg-2 col-md-2 col-sm-6" label="STATUS" name="EMP_STATUS" value={empresa.EMP_STATUS} set={setEmpresa} readOnly={disableFields} disabled={disableFields} options={selectStatusEmpresas}/>
-                        <PettFieldText size="col-lg-6 col-md-6 col-sm-12" label="NOME" name="EMP_NOME" value={empresa.EMP_NOME} set={setEmpresa} readOnly={disableFields} disabled={disableFields} upper={false}/>
+                        <PettFieldText size="col-lg-4 col-md-6 col-sm-12" label="NOME" name="EMP_NOME" value={empresa.EMP_NOME} set={setEmpresa} readOnly={disableFields} disabled={disableFields} upper={false}/>
                         <PettFieldMask size="col-lg-2 col-md-2 col-sm-6" label="CNPJ" name="EMP_CNPJ" value={empresa.EMP_CNPJ} set={setEmpresa} readOnly={disableFields} disabled={disableFields} mask="99.999.999/9999-99"/>
                         <PettFieldMask size="col-lg-2 col-md-2 col-sm-6" label="FONE" name="EMP_FONE1" value={empresa.EMP_FONE1} set={setEmpresa} readOnly={disableFields} disabled={disableFields} mask={getFoneMask(empresa.EMP_FONE1)}/>
-                        <PettFieldText size="col-lg-2 col-md-2 col-sm-6" label="RESPONSÁVEL" name="EMP_RESPONSAVEL" value={empresa.EMP_RESPONSAVEL} set={setEmpresa} readOnly={disableFields} disabled={disableFields} />
+                        <PettFieldLoc size="col-lg-1 col-md-2 col-sm-3" label="RESPONSÁVEL" name="EMP_RESPONSAVEL" value={empresa.EMP_RESPONSAVEL} set={setEmpresa} keyfilter="int" onClick={() => setShowUsuariosLoc(true)} onBlur={(e) => localizar(USUARIOS, e.target.value, setEmpresa, mapaResponsavel)} readOnly={disableFields} disabled={disableFields}/>
+                        <PettFieldText size="col-lg-3 col-md-4 col-sm-9" label="NOME RESPONSÁVEL" name="USU_NOME" value={empresa.USU_NOME} readOnly disabled/>
                         <PettFieldText size="col-lg-6 col-md-6 col-sm-6" label="BASE DE DADOS" name="EMP_BASEDADOS" value={empresa.EMP_BASEDADOS} set={setEmpresa} readOnly={disableFields} disabled={disableFields} upper={false}/>
                         <PettFieldText size="col-lg-3 col-md-3 col-sm-6" label="DB USER" name="EMP_DBUSER" value={empresa.EMP_DBUSER} set={setEmpresa} readOnly={disableFields} disabled={disableFields} upper={false}/>
                         <PettFieldPass size="col-lg-3 col-md-3 col-sm-6" label="DB PASS" name="EMP_DBPASS" value={empresa.EMP_DBPASS} set={setEmpresa} readOnly={disableFields} disabled={disableFields}/>
@@ -186,6 +196,7 @@ function Empresas() {
             </ColunaCentral>
         </PettIf>
         <Rodape />
+        <UsuariosLoc showModal={showUsuariosLoc} onCloseModal={(data) => { selecionar(data, setEmpresa, mapaResponsavel); setShowUsuariosLoc(false); }}/>
     </>
 }
 

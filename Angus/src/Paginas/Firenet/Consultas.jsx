@@ -1,5 +1,7 @@
 //Atualizacoes:
 //2026.11.29 - Baixar/Reabrir/Cancelar atualizam a linha da listagem; Limpar volta ao periodo inicial (hoje +-15 dias); grade do Multiplicar sem rowSelect (abria consulta inexistente); formatarDadosFB le dos dados recebidos; Reagendar nao envia mais a listagem do Multiplicar; um so botao Relatorios; imports na ordem padrao.
+//2026.12.03 - Botao Lembrete WhatsApp (consulta em aberto): manda ao cliente o lembrete com data, hora e medico pelo WhatsApp da empresa
+//             (WhatsAppEnviar, op enviartexto); a mensagem pode ser editada antes de enviar.
 import React, { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -32,12 +34,38 @@ import Loading from '../../Componentes/Loading';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
+import WhatsAppEnviar from '../../Componentes/WhatsAppEnviar';
 import { formatarData, formatarDataFb, formatarDataStr, formatarDataStr2, formatarHora, formatarMoeda, hoje, hojeMaisDias, hojeMenosDias, tratarCatch } from '../../Funcoes';
 
 const mapaClientes     = { COS_CLIENTE: 'CLI_CODIGO', CLI_NOME: 'CLI_NOME' };
 const mapaConvenios    = { COS_CONVENIO: 'COV_CODIGO', COV_DESCRICAO: 'COV_DESCRICAO' };
 const mapaSolicitantes = { COS_SOLICITANTE: 'CLI_CODIGO', CLI_SOLICITANTE: 'CLI_NOME' };
 const mapaVendedores   = { COS_MEDICO: 'VEN_CODIGO', VEN_NOME: 'VEN_NOME' };
+const diasSemana       = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const minusculas       = ['da', 'das', 'de', 'do', 'dos', 'e'];
+
+// nome do cadastro (em maiusculas) para a mensagem: MARIA DA SILVA -> Maria da Silva. Nome com minusculas fica como esta.
+function nomeProprio(nome) {
+    const texto = String(nome ?? '').trim();
+    if (texto !== texto.toUpperCase()) return texto;
+    return texto.toLowerCase().split(/\s+/)
+        .map((p, i) => (i > 0 && minusculas.includes(p)) ? p : p.charAt(0).toUpperCase() + p.slice(1))
+        .join(' ');
+}
+
+// mensagem padrao do lembrete da consulta (o usuario pode editar no WhatsAppEnviar).
+function mensagemLembrete(consulta) {
+    const data = formatarDataStr(consulta.COS_DATAINICIO);
+    const [ dia, mes, ano ] = data.split('/');
+    const semana = dia ? diasSemana[new Date(Number(ano), Number(mes) - 1, Number(dia)).getDay()] : '';
+    const hora = formatarHora(consulta.COS_HORAINICIO).slice(0, 5);
+    const primeiroNome = nomeProprio(consulta.CLI_NOME).split(' ')[0] ?? '';
+    let texto = 'Olá' + (primeiroNome ? ', ' + primeiroNome : '') + '!\n' +
+        'Lembramos que sua consulta está marcada para ' + data + (semana ? ' (' + semana + ')' : '') + (hora ? ', às ' + hora : '');
+    if (consulta.VEN_NOME) texto += ', com ' + nomeProprio(consulta.VEN_NOME);
+    texto += '.\n\nCaso não possa comparecer, por favor, avise-nos com antecedência.';
+    return texto;
+}
 
 function Consultas() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
@@ -132,7 +160,8 @@ function Consultas() {
     const [ showModalReagendar, setShowModalReagendar ] = useState(false);
     const [ showRelatorios, setShowRelatorios ] = useState(false);
     const [ showItem, setShowItem ] = useState(false);
-    
+    const [ showWhatsApp, setShowWhatsApp ] = useState(false);
+
     const selectPeriodo = [
         { value: "SEMANAL", label: "SEMANAL" },
         { value: "MENSAL", label: "MENSAL" },
@@ -399,6 +428,7 @@ function Consultas() {
             <PettButton caption="Reagendar" icone="flash_yellow"          click={ () => setShowModalReagendar(true) } condicional={operacao==="visualizar" && consulta.COS_STATUS==="A"}/>
             <PettButton caption="Reabrir"             icone="undo"        click={ () => reabrir({codigo: consulta.COS_CODIGO, nome: consulta.CLI_NOME}) } condicional={operacao==="visualizar" && consulta.COS_STATUS==="B"} />
             <PettButton caption="Multiplicar"         icone="copy"        click={ () => setShowModalMultiplicar(true) } condicional={operacao==="visualizar"}/>
+            <PettButton caption="Lembrete WhatsApp"   icone="paper_plane" click={ () => setShowWhatsApp(true) }         condicional={operacao==="visualizar" && consulta.COS_STATUS==="A"}/>
             <PettButton caption="Relatórios"          icone="print"       click={ () => setShowRelatorios(true) }       condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"              icone="checkmark"   click={hSalvar}                               condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"            icone="cancel"      click={cancelarInsercao}                      condicional={operacao==="inserir"}/>
@@ -503,7 +533,12 @@ function Consultas() {
         <VendedoresLoc showModal={showMedicosLoc} onCloseModal={(data) => { selecionar(data, setConsulta, mapaVendedores); setShowMedicosLoc(false); }}/>
         <ConsultasItens showModal={showItem} onCloseModal={itemClose} consulta={consulta} item={consultaItem} operacao={operacaoItem} /> 
         <PettIf condicional={showRelatorios}>
-            <ConsultasRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)} /> 
+            <ConsultasRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)} />
+        </PettIf>
+        <PettIf condicional={showWhatsApp}>
+            <WhatsAppEnviar showModal={showWhatsApp} titulo={'Lembrete da consulta '+consulta.COS_CODIGO+' por WhatsApp'} cliente={consulta.COS_CLIENTE}
+                mensagem={mensagemLembrete(consulta)} op="enviartexto" dados={{}}
+                onCloseModal={() => setShowWhatsApp(false)}/>
         </PettIf>
 
         <PettModal show={showModalMultiplicar} onHide={() => setShowModalMultiplicar(false)} title="Multiplicar Consulta" size="md" position="top">

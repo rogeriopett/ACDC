@@ -1,5 +1,7 @@
 //Atualizacoes:
 //2026.11.29 - Link para os acessos do usuario na empresa (/admin/usuariosacessos, voltando para esta tela).
+//2026.12.02 - Vendedor do usuario na empresa (USE_VENDEDOR, localizador VendedoresEmpresaLoc), edicao da associacao (op atualizar)
+//             e colunas de vendedor na grade.
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
@@ -22,9 +24,12 @@ import BarraSuperior from '../../Componentes/BarraSuperior';
 import ColunaCentral from '../../Componentes/ColunaCentral';
 import Rodape from '../../Componentes/Rodape';
 import UsuariosLoc from './UsuariosLoc';
+import VendedoresEmpresaLoc, { buscarVendedorEmpresa } from './VendedoresEmpresaLoc';
 import { tratarCatch } from '../../Funcoes';
 
 const mapaUsuarios = { USE_USUARIO: 'USU_CODIGO', USU_NOME: 'USU_NOME' };
+
+const registroVazio = { USE_ACESSO: '', USE_FIRENET: '', USE_EMPRESA: '', USE_USUARIO: '', USE_VENDEDOR: '', VEN_NOME: '', USU_NOME: '' };
 
 function EmpresasUsuarios() {
     const { empresa_id } = useParams();
@@ -33,14 +38,11 @@ function EmpresasUsuarios() {
     const [ listagem, setListagem ] = useState([]);
     const [ carregando, setCarregando ] = useState(true);
     const [ empresa, setEmpresa ] = useState({});
-    const [ empresaUsuario, setEmpresaUsuario ] = useState({ 
-        USE_ACESSO: 'S', 
-        USE_FIRENET: '', 
-        USE_EMPRESA: '', 
-        USE_USUARIO: '', 
-    });
+    const [ empresaUsuario, setEmpresaUsuario ] = useState({ ...registroVazio, USE_ACESSO: 'S' });
     const [ showNovo, setShowNovo ] = useState(false);
+    const [ editando, setEditando ] = useState(false);
     const [ showUsuariosLoc, setShowUsuariosLoc ] = useState(false);
+    const [ showVendedoresLoc, setShowVendedoresLoc ] = useState(false);
 
     async function listar() {
         setCarregando(true);    
@@ -85,17 +87,36 @@ function EmpresasUsuarios() {
     },[]);
 
     function registroNulo() {
-        setEmpresaUsuario({
-            USE_ACESSO: '', 
-            USE_FIRENET: '', 
-            USE_EMPRESA: '', 
-            USE_USUARIO: '', 
-        });
+        setEmpresaUsuario(registroVazio);
     }
 
     function novo() {
         registroNulo();
+        setEditando(false);
         setShowNovo(true);
+    }
+
+    // edita a associacao: login no Firenet e vendedor (o usuario nao muda).
+    function editar(rowData) {
+        setEmpresaUsuario({ ...registroVazio, ...rowData, USE_FIRENET: rowData.USE_FIRENET ?? '', USE_VENDEDOR: rowData.USE_VENDEDOR ?? '', VEN_NOME: rowData.USE_VENDEDOR ? rowData.VEN_NOME : '' });
+        setEditando(true);
+        setShowNovo(true);
+    }
+
+    // vendedor digitado: busca o nome na base da empresa.
+    async function aplicarVendedor(codigo) {
+        if (!codigo) { setEmpresaUsuario(prev => ({ ...prev, USE_VENDEDOR: '', VEN_NOME: '' })); return; }
+        try {
+            const vendedor = await buscarVendedorEmpresa(empresa_id, codigo);
+            if (!vendedor) {
+                PettMensagem.aviso('Ooops!', 'Vendedor ' + codigo + ' não encontrado na empresa.');
+                setEmpresaUsuario(prev => ({ ...prev, USE_VENDEDOR: '', VEN_NOME: '' }));
+                return;
+            }
+            setEmpresaUsuario(prev => ({ ...prev, USE_VENDEDOR: vendedor.VEN_CODIGO, VEN_NOME: vendedor.VEN_NOME }));
+        } catch (error) {
+            tratarCatch('EmpresasUsuarios vendedor', error, logout);
+        }
     }
     
     async function excluir(item) {
@@ -122,27 +143,15 @@ function EmpresasUsuarios() {
 
     async function salvar() {
         const formData = new FormData();
-        formData.set('op','inserir');
+        formData.set('op',editando ? 'atualizar' : 'inserir');
         formData.set('USE_EMPRESA',empresa.EMP_CODIGO || '');
         formData.set('USE_FIRENET',empresaUsuario.USE_FIRENET || '');
+        formData.set('USE_VENDEDOR',empresaUsuario.USE_VENDEDOR || '');
         formData.set('USE_USUARIO',empresaUsuario.USE_USUARIO || '');
         try {
             const response = await Api.post('admin/empresasusuarios',formData);
             if (response.data.erro==='N') {
-                PettMensagem.sucesso('Yessss!','Usuário cadastrado com sucesso.');
-
-                let novaListagem = [];
-                novaListagem.push(...listagem);
-                novaListagem.push(response.data.msg);
-
-                //ordena a listagem.
-                const novaListagemSort = novaListagem.sort(function(c1,c2) {
-                    if (c1.USU_NOME > c2.USU_NOME) return  1;
-                    if (c1.USU_NOME < c2.USU_NOME) return -1;
-                    return 0;
-                });
-
-                setListagem(novaListagemSort);
+                PettMensagem.sucesso('Yessss!',editando ? 'Associação alterada com sucesso.' : 'Usuário cadastrado com sucesso.');
                 registroNulo();
                 setShowNovo(false);
                 listar();
@@ -193,6 +202,7 @@ function EmpresasUsuarios() {
     const opcoesRegistro = (rowData) => {
         return <>
             <div className="d-flex justify-content-center align-items-center gap-1">
+                <Link to="" onClick={() => editar(rowData)} title="Editar (login no Firenet e vendedor)"><PettIcon name="pencil"/></Link>
                 <Link to={'/admin/usuariosacessos/'+rowData.USE_USUARIO+'/'+rowData.USE_EMPRESA+'?origem=empresa'} title="Acessos do Usuário na Empresa"><PettIcon name="key_security"/></Link>
                 <Link to="" onClick={() => excluir({USE_EMPRESA: rowData.USE_EMPRESA, USE_USUARIO: rowData.USE_USUARIO, EMP_NOME: rowData.EMP_NOME})} title="Excluir"><PettIcon name="trash"/></Link>
             </div>
@@ -229,11 +239,13 @@ function EmpresasUsuarios() {
                     >
                         <PettColumn field="USE_ACESSO" header="Acesso" body={opcoesAcesso} align="center" alignHeader="center"></PettColumn>
                         <PettColumn field="EMP_STATUS" body={bodyStatus} header="Status Emp" align="center" alignHeader="center"></PettColumn>
-                        <PettColumn field="USE_FIRENET" header="Usuário no Firenet" sortable ></PettColumn>
                         <PettColumn field="USE_USUARIO" header="Usuário" sortable ></PettColumn>
                         <PettColumn field="USU_NOME" header="Nome Usuário" sortable ></PettColumn>
                         <PettColumn field="USU_EMAIL" header="Email" sortable ></PettColumn>
                         <PettColumn field="USU_FONE1" header="Fone" ></PettColumn>
+                        <PettColumn field="USE_FIRENET" header="Usuário no Firenet" sortable ></PettColumn>
+                        <PettColumn field="USE_VENDEDOR" header="Vendedor" sortable ></PettColumn>
+                        <PettColumn field="VEN_NOME" header="Nome Vendedor" sortable ></PettColumn>
                         <PettColumn body={opcoesRegistro} header="Opções" exportable={false} align="center" alignHeader="center"></PettColumn>
                     </PettGrid>
                 </PettIf>
@@ -241,11 +253,16 @@ function EmpresasUsuarios() {
         </ColunaCentral>
         <Rodape />
 
-        <PettModal show={showNovo} size="lg" title="Associar Usuários..." position="top">
-            <div className="row g-1">
-                <PettFieldLoc size="col-2" label="USUÁRIO" name="USE_USUARIO" value={empresaUsuario.USE_USUARIO} set={setEmpresaUsuario} onClick={() => setShowUsuariosLoc(true)} onBlur={(e) => localizar(USUARIOS, e.target.value, setEmpresaUsuario, mapaUsuarios)} />
+        <PettModal show={showNovo} size="lg" title={editando ? 'Editar Associação' : 'Associar Usuários...'} position="top">
+            <div className="row g-1 mb-1">
+                <PettFieldLoc size="col-2" label="USUÁRIO" name="USE_USUARIO" value={empresaUsuario.USE_USUARIO} set={setEmpresaUsuario} keyfilter="int" onClick={() => setShowUsuariosLoc(true)} onBlur={(e) => localizar(USUARIOS, e.target.value, setEmpresaUsuario, mapaUsuarios)} disabled={editando}/>
                 <PettFieldText size="col-10" label="NOME USUARIO" name="USU_NOME" value={empresaUsuario.USU_NOME} readOnly disabled/>
-                {/* <PettFieldLoc size="col-12" label="USUÁRIO" name1="USE_USUARIO" name2="USU_NOME" value1={empresaUsuario.USE_USUARIO} value2={empresaUsuario.USU_NOME} set={setEmpresaUsuario} onClick={() => setShowUsuariosLoc(true)} onBlur={(e) => usuariosLocalizar(e)} /> */}
+            </div>
+            <div className="row g-1 mb-1">
+                <PettFieldLoc size="col-2" label="VENDEDOR" name="USE_VENDEDOR" value={empresaUsuario.USE_VENDEDOR} set={setEmpresaUsuario} keyfilter="int" onClick={() => setShowVendedoresLoc(true)} onBlur={(e) => aplicarVendedor(e.target.value)}/>
+                <PettFieldText size="col-10" label="NOME VENDEDOR (VAZIO = NÃO É VENDEDOR NA EMPRESA)" name="VEN_NOME" value={empresaUsuario.VEN_NOME} readOnly disabled/>
+            </div>
+            <div className="row g-1 mb-1">
                 <PettFieldText size="col-12" label="LOGIN NO FIRENET" name="USE_FIRENET" value={empresaUsuario.USE_FIRENET} set={setEmpresaUsuario} />
             </div>
             <PettModal.Footer>
@@ -257,6 +274,10 @@ function EmpresasUsuarios() {
 
         </PettModal>
         <UsuariosLoc showModal={showUsuariosLoc} onCloseModal={(data) => { selecionar(data, setEmpresaUsuario, mapaUsuarios); setShowUsuariosLoc(false); }}/>
+        <PettIf condicional={showVendedoresLoc}>
+            <VendedoresEmpresaLoc showModal={showVendedoresLoc} empresa={empresa_id}
+                onCloseModal={(data) => { setShowVendedoresLoc(false); if (data.LOC) setEmpresaUsuario(prev => ({ ...prev, USE_VENDEDOR: data.VEN_CODIGO, VEN_NOME: data.VEN_NOME })); }}/>
+        </PettIf>
     </>
 }
 

@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
+//2026.12.01 - Botao Certificado API: envio do .crt/.key da API do banco (modal ContasCertificadoAPI). Imports na ordem padrao.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -15,6 +16,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { useLocalizar, BANCOS } from '../../Hooks/useLocalizar';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -22,12 +24,12 @@ import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
 import BancosLoc from '../../Componentes/Localizadores/BancosLoc';
 import ColunaCentral from '../../Componentes/ColunaCentral';
+import ContasCertificadoAPI from './ContasCertificadoAPI';
 import Loading from '../../Componentes/Loading';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
-import { selectAtivoInativo, selectEspecieDoc, selectLayoutCnab, selectSimNao, selectTipoChave, selectTipoCobranca }from '../../Combox'; 
+import { selectAtivoInativo, selectEspecieDoc, selectLayoutCnab, selectSimNao, selectTipoChave, selectTipoCobranca } from '../../Combox';
 import { formatarDataStr, formatarDataStr2, formatarMoeda, getFoneMask } from '../../Funcoes';
-import { useLocalizar, BANCOS } from '../../Hooks/useLocalizar';
 
 const mapaBancos = { CON_BANCO: 'BAN_CODIGO', BAN_NOME: 'BAN_NOME' };
 
@@ -105,6 +107,7 @@ function Contas() {
     } = useTabela('firenet/contas', vazio, 'CON_CODIGO', 'CON_NOME');
 
     const [ showBancosLoc, setShowBancosLoc ] = useState(false);
+    const [ showCertificadoAPI, setShowCertificadoAPI ] = useState(false);
 
     // Handlers que chamam os métodos do Hook passando contexto local
     const hSalvar    = () => salvar(listagem, setListagem);
@@ -138,6 +141,7 @@ function Contas() {
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
             <PettButton caption="Imprimir" icone="print" click={() => imprimir()} condicional={operacao==="visualizar" || operacao==="listar" || operacao===""}/>
+            <PettButton caption="Certificado API" icone="key_security" click={() => setShowCertificadoAPI(true)} condicional={operacao==="visualizar"}/>
             <AtualizadoPor usuario={conta.CON_USUARIO} data={conta.CON_DTATUALIZACAO} hora={conta.CON_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 
@@ -233,6 +237,9 @@ function Contas() {
         </PettIf>
         <Rodape />
         <BancosLoc showModal={showBancosLoc} onCloseModal={(data) => { selecionar(data, setConta, mapaBancos); setShowBancosLoc(false); }}/>
+        <PettIf condicional={showCertificadoAPI}>
+            <ContasCertificadoAPI showModal={showCertificadoAPI} conta={conta} onCloseModal={(registro) => { if (registro) setConta(registro); setShowCertificadoAPI(false); }}/>
+        </PettIf>
     </>
 }
 

@@ -182,7 +182,7 @@ function MenuDrop() {
                             {item.MEN_VISIBLE==="S"?<PettIcon name="eye"/>:<PettIcon name="invisible"/>}
                             <Link to="" onClick={ () => visualizar(String(item.MEN_CODIGO)) }><PettIcon name="pencil" className="mx-1"/></Link>
                             <Link to="" onClick={ () => hExcluirRow(item) }><PettIcon name="trash" className="me-2"/></Link>
-                            {item.MEN_CODIGO+' - '+item.MEN_DESCRICAO} {item.MEN_VISIBLE}
+                            {item.MEN_CODIGO+' - '+item.MEN_DESCRICAO}
                         </div>
                     )}
                 />

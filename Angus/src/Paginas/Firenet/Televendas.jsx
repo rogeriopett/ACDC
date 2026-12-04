@@ -1,7 +1,11 @@
 //Atualizacoes:
 //2026.11.29 - Criada a partir do FormTeleVendas do Firenet (rota firenet/televendas do Phill): atendimentos, quadro do cliente (saldo, atendimento fixo e historico), baixar, reabrir, transferir, fixar e reagendar os atrasados.
 //2026.11.29 - Botao Relatorios (TelevendasRel: os 6 relatorios do TeleVendasRel do Firenet, rel01..rel06 do Phill).
+//2026.12.02 - Vendedor do usuario (useVendedorUsuario): padrao do atendimento novo (op parametros) e do reagendar sem vendedor no filtro.
+//2026.12.02 - Opcoes: Conversas no WhatsApp (abre o Atendimento com as conversas do cliente; o que for enviado fica ligado ao atendimento).
+//2026.12.04 - Conversas no WhatsApp abre a rota /atendimentos (era /atendimento).
 import { useContext, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -22,6 +26,7 @@ import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
 import { useLocalizar, MOTIVOS, VENDEDORES, VIAS } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
+import { useVendedorUsuario } from '../../Hooks/useVendedorUsuario';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
@@ -117,6 +122,8 @@ function Televendas() {
     const [ showRelatorios, setShowRelatorios ] = useState(false);
     // o VendedoresLoc serve para o vendedor do atendimento, o do filtro e o da transferencia.
     const [ destinoVendedores, setDestinoVendedores ] = useState('');
+    const { vendedor: vendedorUsuario } = useVendedorUsuario();
+    const navigate = useNavigate();
 
     const aposVisualizar = (dados) => {
         setTelevenda(prev => ajustarHoras(prev));
@@ -198,7 +205,8 @@ function Televendas() {
         }
     }
 
-    // como no Firenet, o atendimento novo comeca pelo cliente. O vendedor vem do filtro, se houver.
+    // como no Firenet, o atendimento novo comeca pelo cliente. O vendedor e o do usuario (op parametros) e, se ele nao
+    // for vendedor, o do filtro.
     async function novoParaCliente(dadosCliente) {
         const formData = new FormData();
         formData.set('op','parametros');
@@ -206,12 +214,14 @@ function Televendas() {
         try {
             const response = await Api.post(ENDPOINT,formData);
             if (response.data.erro==='S') throw response;
+            const padroes = response.data.msg;
+            const doUsuario = Number(padroes.TEV_VENDEDOR) > 0;
             inserir({
-                ...response.data.msg,
+                ...padroes,
                 TEV_CLIENTE: dadosCliente.CLI_CODIGO,
                 CLI_NOME: dadosCliente.CLI_NOME,
-                TEV_VENDEDOR: pesquisa.TEV_VENDEDOR,
-                VEN_NOME: pesquisa.VEN_NOME,
+                TEV_VENDEDOR: doUsuario ? padroes.TEV_VENDEDOR : pesquisa.TEV_VENDEDOR,
+                VEN_NOME: doUsuario ? padroes.VEN_NOME : pesquisa.VEN_NOME,
             });
             carregarCliente(dadosCliente.CLI_CODIGO);
         } catch (error) {
@@ -270,17 +280,21 @@ function Televendas() {
     const desafixar = () => executar('fixar', cliente?.FIXA?.TEV_CODIGO, '', '', '', { FIXA: 'N' });
 
     // FormCreate do Firenet: os contatos abertos e atrasados do vendedor passam para hoje.
+    // Vendedor: o do filtro ou, sem ele, o do usuario logado (no Firenet era sempre o do usuario).
     async function reagendar() {
-        if (!pesquisa.TEV_VENDEDOR) {
+        const alvo = pesquisa.TEV_VENDEDOR
+            ? { codigo: pesquisa.TEV_VENDEDOR, nome: pesquisa.VEN_NOME }
+            : (vendedorUsuario ? { codigo: vendedorUsuario.VEN_CODIGO, nome: vendedorUsuario.VEN_NOME } : null);
+        if (!alvo) {
             PettMensagem.aviso('Reagendar','Informe o vendedor no filtro para reagendar os contatos atrasados dele.');
             return;
         }
-        const confirmou = await PettMensagem.confirmar('Reagendar contatos?','Os contatos abertos e atrasados de '+(pesquisa.VEN_NOME || 'vendedor '+pesquisa.TEV_VENDEDOR)+' serão reagendados para hoje. Confirma?');
+        const confirmou = await PettMensagem.confirmar('Reagendar contatos?','Os contatos abertos e atrasados de '+(alvo.nome || 'vendedor '+alvo.codigo)+' serão reagendados para hoje. Confirma?');
         if (!confirmou) return;
         const formData = new FormData();
         formData.set('op','reagendar');
         formData.set('empresa',empresaSelecionada.value);
-        formData.set('TEV_VENDEDOR',pesquisa.TEV_VENDEDOR);
+        formData.set('TEV_VENDEDOR',alvo.codigo);
         try {
             const response = await Api.post(ENDPOINT,formData);
             if (response.data.erro==='S') throw response;
@@ -295,7 +309,9 @@ function Televendas() {
 
     // itens do botao Opcoes (menu Arquivo do FormTeleVendas e o popup do grid).
     const menuOpcoes = [
-        { rotulo: 'Baixar Atendimento',                           onClick: baixar,                                   disabled: baixado },
+        { rotulo: 'Conversas no WhatsApp', onClick: () => navigate('/atendimentos?cliente='+televenda.TEV_CLIENTE+'&televendas='+televenda.TEV_CODIGO), disabled: !televenda.TEV_CLIENTE },
+        { divisor: true },
+        { rotulo: 'Baixar Atendimento',                          onClick: baixar,                                   disabled: baixado },
         { rotulo: 'Reabrir Atendimento',                          onClick: reabrir,                                  disabled: !baixado },
         { rotulo: 'Transferir atendimento para outro televenda',  onClick: () => setDestinoVendedores('transferir'), disabled: baixado },
         { divisor: true },

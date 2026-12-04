@@ -1,7 +1,16 @@
 //Atualizacoes:
 //2026.11.23 - Aba Reforma Tributaria (IBS/CBS/IS, ente governamental e nota de debito/credito); imports reorganizados.
 //2026.11.23 - Envia o representante (VED_REPRESENTANTE) ao salvar.
+//2026.11.30 - Botao Opcoes: alterar os campos movimentacao estoque e movimentacao financeiro, como no FormVendas do Firenet (op movestoque/movfinanceiro).
+//2026.11.30 - Opcoes: Duplicar Pedido (op duplicar), como no Firenet; o botao aparece em qualquer status e os itens de movimentacao ficam desabilitados fora do aberto.
+//2026.11.30 - Opcoes: Marcar Pedido como Entregue (op entregar), como no Firenet; Duplicar e Inutilizar ficam como botoes na barra.
+//2026.11.30 - Opcoes: Gerar DAV (op gerardav), como no Firenet.
+//2026.11.30 - Opcoes: Recalcular e Cancelar Comissao (menu Comissao do Firenet, ops recalcularcomissao/cancelarcomissao).
+//2026.12.02 - Botoes Imprimir (menu Imprimir do Firenet, op imprimir) e Relatorios (VendasRel, ops rel01..rel31).
+//2026.12.02 - Botao Enviar: pedido ou orcamento em PDF por WhatsApp (WhatsAppEnviar, op enviarvenda) ou por e-mail (EmailsEnviar com o PDF anexado).
+//2026.12.04 - Gerar NFe: depois de gerar, abre a NF-e (/nfes/:id); com o VED_NFE preenchido, so abre a nota (botao "Abrir NFe").
 import React, { useContext, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -22,6 +31,7 @@ import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
 import { useLocalizar, CLIENTES, CONDICOES, FORNECEDORES, NATUREZAS, VENDEDORES  } from '../../Hooks/useLocalizar';
+import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -29,13 +39,16 @@ import BarraSuperior from '../../Componentes/BarraSuperior';
 import ClientesLoc from '../../Componentes/Localizadores/ClientesLoc';
 import CondicoesLoc from '../../Componentes/Localizadores/CondicoesLoc';
 import ColunaCentral from '../../Componentes/ColunaCentral';
+import EmailsEnviar from './EmailsEnviar';
 import FornecedoresLoc from '../../Componentes/Localizadores/FornecedoresLoc';
 import Loading from '../../Componentes/Loading';
 import NaturezasLoc from '../../Componentes/Localizadores/NaturezasLoc';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
 import VendasItens from './VendasItens';
+import VendasRel from './VendasRel';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
+import WhatsAppEnviar from '../../Componentes/WhatsAppEnviar';
 import { selectDiaVencimento, selectFormaPagamento, selectFrete, selectGovernamental, selectGovernamentalOp, selectNotaCredito, selectNotaDebito, selectStatusVendas, selectTipoAtendimento, selectTipoConsumidor, selectTipoOperacao } from '../../Combox.js';
 import { primeiroDiaMes, ultimoDiaMes, formatarDataStr, formatarDataStr2, formatarMoeda, tratarCatch, formatarDataFb, hoje, formatarMoedaStr } from '../../Funcoes';
 
@@ -338,6 +351,7 @@ const transformarDados = (dados) => ({
 
 function Vendas() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
+    const navigate = useNavigate();
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/vendas', 'Vendas listar', logout);
     const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
@@ -379,6 +393,10 @@ function Vendas() {
     const [ showVendedoresLoc, setShowVendedoresLoc ] = useState(false);
     const [ showTransportadorasLoc, setShowTransportadorasLoc ] = useState(false);
     const [ showItem, setShowItem ] = useState(false);
+    const [ showRelatorios, setShowRelatorios ] = useState(false);
+    const [ envioWhatsApp, setEnvioWhatsApp ] = useState(null); // TIPO (PEDIDO/ORCAMENTO) do envio por WhatsApp aberto
+    const [ envioEmail, setEnvioEmail ] = useState(null);       // { arquivo } do envio por e-mail aberto
+    const { imprimir } = useRelatorio('firenet/vendas', 'Vendas imprimir');
 
     useEffect(() => {
         listar(filtros(pesquisa), true);
@@ -420,7 +438,12 @@ function Vendas() {
         }
     }
 
+    // Pedido que já tem NF-e (VED_NFE): só abre a nota. Senão, gera e abre a nota gerada.
     async function gerarNFe(item) {
+        if (Number(item.nfe) > 0) {
+            navigate('/nfes/'+item.nfe);
+            return;
+        }
         const confirmou = await PettMensagem.confirmar('Gerar NFe?','Tem certeza que deseja gerar a NFe '+item.nome+'?');
         if (confirmou) {
             const formData = new FormData();
@@ -430,10 +453,15 @@ function Vendas() {
             try {
                 const response = await Api.post('firenet/vendas',formData);
                 if (response.data.erro==='N') {
-                    PettMensagem.sucesso('Yessss!','NFe gerada com sucesso.');
-                    setVenda(response.data.msg);
-                    //setVendaItens(response.data.msg.ITENS);
-                    setVendaItens([]);
+                    const nfe = response.data.NFE_CODIGO;
+                    if (nfe) {
+                        PettMensagem.sucesso('Yessss!','NFe '+nfe+' gerada com sucesso.');
+                        navigate('/nfes/'+nfe);
+                    } else {
+                        // Phill sem o NFE_CODIGO na resposta: mostra a mensagem e recarrega o pedido.
+                        PettMensagem.sucesso('Yessss!',response.data.msg);
+                        visualizar(item.codigo);
+                    }
                 } else {
                     response.data.token==='expirado'?logout():PettMensagem.erro('Ah nãooooo!',response.data.msg);
                 }
@@ -443,27 +471,137 @@ function Vendas() {
         }
     }
 
-    async function inutilizar(item) {
-        const confirmou = await PettMensagem.confirmar('Inutilizar pedido de venda?','Tem certeza que deseja inutilizar a venda de '+item.nome+'?');
-        if (confirmou) {
-            const formData = new FormData();
-            formData.set('op','inutilizar');
-            formData.set('empresa',empresaSelecionada.value);
-            formData.set('VED_CODIGO',item.codigo);
-            try {
-                const response = await Api.post('firenet/vendas',formData);
-                if (response.data.erro==='N') {
-                    PettMensagem.sucesso('Yessss!','Venda inutilizada com suceeso.');
-                    setVenda(response.data.msg);
-                    setVendaItens(response.data.msg.ITENS);
-                } else {
-                    response.data.token==='expirado'?logout():PettMensagem.erro('Ah nãooooo!',response.data.msg);
-                }
-            } catch (error) {
-                tratarCatch('Vendas inutilizar',error,logout);
-            }
+    // Opcoes que mudam o pedido aberto (inutilizar, entregar): confirma, chama a op e mostra o pedido devolvido pelo Phill.
+    async function executarOpcao(op, titulo, pergunta, mensagem) {
+        const confirmou = await PettMensagem.confirmar(titulo, pergunta);
+        if (!confirmou) return;
+        const formData = new FormData();
+        formData.set('op',op);
+        formData.set('empresa',empresaSelecionada.value);
+        formData.set('VED_CODIGO',venda.VED_CODIGO);
+        try {
+            const response = await Api.post('firenet/vendas',formData);
+            if (response.data.erro==='S') throw response;
+            const dados = response.data.msg;
+            setVenda(dados);
+            setVendaItens(dados.ITENS || []);
+            setListagem(prev => prev.map(item => item.VED_CODIGO===dados.VED_CODIGO ? { ...item, VED_STATUS: dados.VED_STATUS } : item));
+            PettMensagem.sucesso('Yessss!',mensagem);
+        } catch (error) {
+            tratarCatch('Vendas '+op,error,logout);
         }
     }
+
+    const inutilizar = () => executarOpcao('inutilizar','Inutilizar pedido de venda?','Deseja inutilizar este pedido de venda?','Pedido de venda inutilizado com sucesso.');
+    const entregar   = () => executarOpcao('entregar','Marcar como entregue?','Marcar pedido de venda como entregue?','Pedido de venda marcado como entregue.');
+    const gerarDav   = () => executarOpcao('gerardav','Gerar DAV?','Deseja gerar o DAV deste pedido?','DAV gerado com sucesso.');
+    // menu Comissao do Firenet: valem para qualquer status do pedido.
+    const recalcularComissao = () => executarOpcao('recalcularcomissao','Recalcular comissão?','Deseja recalcular a comissão dessa venda?','Comissão recalculada.');
+    const cancelarComissao   = () => executarOpcao('cancelarcomissao','Cancelar comissão?','Deseja cancelar a comissão dessa venda?','Comissão cancelada.');
+
+    // Alterna o campo Mov. Estoque (op=movestoque) ou Mov. Financeiro (op=movfinanceiro) do pedido em aberto, como no Firenet.
+    async function alterarMovimentacao(op, campo, rotulo) {
+        const para = venda[campo]==='S' ? 'Não' : 'Sim';
+        const confirmou = await PettMensagem.confirmar('Alterar '+rotulo+'?','Deseja alterar o campo '+rotulo+' para '+para+'?');
+        if (!confirmou) return;
+        const formData = new FormData();
+        formData.set('op',op);
+        formData.set('empresa',empresaSelecionada.value);
+        formData.set('VED_CODIGO',venda.VED_CODIGO);
+        try {
+            const response = await Api.post('firenet/vendas',formData);
+            if (response.data.erro==='S') throw response;
+            setVenda(prev => ({ ...prev, [campo]: response.data.msg[campo] }));
+            PettMensagem.sucesso('Yessss!','Campo '+rotulo+' alterado para '+para+'.');
+        } catch (error) {
+            tratarCatch('Vendas '+op,error,logout);
+        }
+    }
+
+    // Duplica o pedido (capa e itens), como no Firenet, e abre o pedido novo.
+    async function duplicar() {
+        const confirmou = await PettMensagem.confirmar('Duplicar pedido de venda?','Deseja duplicar o pedido de venda '+venda.VED_CODIGO+'?');
+        if (!confirmou) return;
+        const formData = new FormData();
+        formData.set('op','duplicar');
+        formData.set('empresa',empresaSelecionada.value);
+        formData.set('VED_CODIGO',venda.VED_CODIGO);
+        try {
+            PettMensagem.carregando('Duplicando pedido...');
+            const response = await Api.post('firenet/vendas',formData);
+            PettMensagem.fechar();
+            if (response.data.erro==='S') throw response;
+            const novoCodigo = response.data.msg.VED_CODIGO;
+            await visualizar(novoCodigo);
+            PettMensagem.sucesso('Yessss!','Pedido de venda duplicado com sucesso! Código: '+novoCodigo);
+        } catch (error) {
+            PettMensagem.fechar();
+            tratarCatch('Vendas duplicar',error,logout);
+        }
+    }
+
+    const aberto = venda.VED_STATUS==='A';
+    const menuOpcoes = [
+        { rotulo: 'Alterar Campo Movimentação Estoque',    onClick: () => alterarMovimentacao('movestoque','VED_MOVIMENTAESTOQUE','Mov. Estoque'),          disabled: !aberto },
+        { rotulo: 'Alterar Campo Movimentação Financeiro', onClick: () => alterarMovimentacao('movfinanceiro','VED_MOVIMENTAFINANCEIRO','Mov. Financeiro'), disabled: !aberto },
+        { divisor: true },
+        { rotulo: 'Marcar Pedido como Entregue',           onClick: entregar,   disabled: venda.VED_STATUS==='I' || venda.VED_STATUS==='C' || venda.VED_ENTREGUE==='S' },
+        { rotulo: 'Gerar DAV',                             onClick: gerarDav,   disabled: venda.VED_STATUS==='I' || venda.VED_STATUS==='C' || (venda.VED_STATUS==='F' && (venda.VED_NFCE > 0 || venda.VED_NFE > 0 || venda.VED_NOTA > 0)) },
+        { divisor: true },
+        { rotulo: 'Recalcular Comissão',                   onClick: recalcularComissao },
+        { rotulo: 'Cancelar Comissão',                     onClick: cancelarComissao },
+    ];
+
+    // menu Imprimir do FormVendas do Firenet (op imprimir de firenet/vendas, TIPO). As etiquetas PPLB (impressora termica),
+    // a ordem de separacao por NFs e o contrato (modelo .rtf local) nao foram portados.
+    const imprimirPedido = (tipo) => imprimir({ op: 'imprimir', VED_CODIGO: venda.VED_CODIGO, TIPO: tipo });
+    const menuImprimir = [
+        { rotulo: 'Pedido de Vendas',                        onClick: () => imprimirPedido('PEDIDO') },
+        { rotulo: 'Pedido de Vendas A5',                     onClick: () => imprimirPedido('A5') },
+        { rotulo: 'Pedido de Vendas como Orçamento',         onClick: () => imprimirPedido('ORCAMENTO'), disabled: !aberto },
+        { rotulo: 'Pedido de Vendas com Ordem de Produção',  onClick: () => imprimirPedido('PRODUCAO') },
+        { divisor: true },
+        { rotulo: 'Ordem de Separação',                      onClick: () => imprimirPedido('SEPARACAO') },
+        { rotulo: 'Etiqueta para Embalagem Modelo 2',        onClick: () => imprimirPedido('ETIQUETA') },
+    ];
+
+    const nomeDocumento = (tipo) => (tipo==='ORCAMENTO' ? 'orçamento' : 'pedido') + ' ' + venda.VED_CODIGO;
+
+    // mensagem padrao do WhatsApp (legenda do PDF; o usuario pode editar).
+    const mensagemWhatsApp = (tipo) =>
+        'Olá, ' + (venda.VED_NOME || '') + '!\n' +
+        'Segue o ' + nomeDocumento(tipo) + ' no valor de ' + formatarMoedaStr(venda.VED_VALORTOTAL ?? 0) + '.';
+
+    // e-mail: gera o PDF (op imprimir) e abre o envio com ele anexado, o cliente e o vendedor do pedido.
+    async function enviarEmail(tipo) {
+        const formData = new FormData();
+        formData.set('op', 'imprimir');
+        formData.set('empresa', empresaSelecionada.value);
+        formData.set('VED_CODIGO', venda.VED_CODIGO);
+        formData.set('TIPO', tipo);
+        PettMensagem.carregando('Processando...', 'Gerando o PDF...');
+        try {
+            const response = await Api.post('firenet/vendas', formData);
+            if (response.data.erro === 'S') throw response;
+            PettMensagem.fechar();
+            const binario = atob(response.data.msg);
+            const bytes = new Uint8Array(binario.length);
+            for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
+            const nome = (tipo==='ORCAMENTO' ? 'Orcamento_' : 'Pedido_') + venda.VED_CODIGO + '.pdf';
+            setEnvioEmail({ arquivo: new File([bytes], nome, { type: 'application/pdf' }) });
+        } catch (error) {
+            PettMensagem.fechar();
+            tratarCatch('Vendas enviar e-mail', error, logout);
+        }
+    }
+
+    const menuEnviar = [
+        { rotulo: 'Pedido por WhatsApp',     onClick: () => setEnvioWhatsApp('PEDIDO') },
+        { rotulo: 'Orçamento por WhatsApp',  onClick: () => setEnvioWhatsApp('ORCAMENTO'), disabled: !aberto },
+        { divisor: true },
+        { rotulo: 'Pedido por e-mail',       onClick: () => enviarEmail('PEDIDO') },
+        { rotulo: 'Orçamento por e-mail',    onClick: () => enviarEmail('ORCAMENTO'), disabled: !aberto },
+    ];
 
     async function status(item) {
         const formData = new FormData();
@@ -502,7 +640,6 @@ function Vendas() {
     async function itemClose(item) {
         // if (typeof item === 'object' && item !== null) {
         if (Object.keys(item).length > 0) {
-            console.log('áaaa',item);
             setVenda(item);
             setVendaItens(item.ITENS);
         }
@@ -544,9 +681,14 @@ function Vendas() {
             <PettButton caption="Localizar"       icone="search"      click={hListagem}                                                            condicional={operacao==="visualizar"}/>
             <PettButton caption="Novo"            icone="plus"        click={novo}                                                                 condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Editar"          icone="pencil"      click={hEditar}                                                              condicional={operacao==="visualizar" && venda.VED_STATUS==="A"}/>
-            <PettButton caption="Gerar NFe"       icone="flash_green" click={ () => gerarNFe({codigo: venda.VED_CODIGO, nome: venda.VED_NOME}) }   condicional={operacao==="visualizar" && venda.VED_STATUS==="A"}/>
-            <PettButton caption="Inutilizar"      icone="flash_red"   click={ () => inutilizar({codigo: venda.VED_CODIGO, nome: venda.VED_NOME}) } condicional={operacao==="visualizar" && venda.VED_STATUS==="A"}/>
-            <PettButton caption="Salvar"          icone="checkmark"   click={hSalvar}                                                              condicional={operacao==="inserir" || operacao==="atualizar"}/>
+            <PettButton caption={Number(venda.VED_NFE) > 0 ? "Abrir NFe" : "Gerar NFe"} icone="flash_green" click={ () => gerarNFe({codigo: venda.VED_CODIGO, nome: venda.VED_NOME, nfe: venda.VED_NFE}) } condicional={operacao==="visualizar" && (venda.VED_STATUS==="A" || Number(venda.VED_NFE) > 0)}/>
+            <PettButton caption="Duplicar"        icone="copy"        click={duplicar}                                                             condicional={operacao==="visualizar"}/>
+            <PettButton caption="Inutilizar"      icone="flash_red"   click={inutilizar}                                                           condicional={operacao==="visualizar" && venda.VED_STATUS==="A"}/>
+            <PettButton caption="Opções"          icone="menu"        menu={menuOpcoes}                                                            condicional={operacao==="visualizar"}/>
+            <PettButton caption="Imprimir"        icone="print"       menu={menuImprimir}                                                          condicional={operacao==="visualizar"}/>
+            <PettButton caption="Enviar"          icone="paper_plane" menu={menuEnviar}                                                            condicional={operacao==="visualizar"}/>
+            <PettButton caption="Relatórios"      icone="print"       click={() => setShowRelatorios(true)}                                        condicional={operacao==="visualizar" || operacao==="listar"}/>
+            <PettButton caption="Salvar"         icone="checkmark"   click={hSalvar}                                                              condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"        icone="cancel"      click={cancelarInsercao}                                                     condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"        icone="cancel"      click={cancelarEdicao}                                                       condicional={operacao==="atualizar"}/>
             <PettButton caption="Consulta Status" icone="eye"         click={status}                                                               condicional={operacao==="listar"}/>
@@ -893,6 +1035,19 @@ function Vendas() {
         <VendedoresLoc showModal={showExpedidoresLoc} onCloseModal={(data) => { selecionar(data, setVenda, mapaExpedidores); setShowExpedidoresLoc(false); }}/>
         <VendedoresLoc showModal={showRepresentantesLoc} onCloseModal={(data) => { selecionar(data, setVenda, mapaRepresentantes); setShowRepresentantesLoc(false); }}/>
         <VendasItens showModal={showItem} onCloseModal={itemClose} venda={venda} item={vendaItem} />
+        <PettIf condicional={showRelatorios}>
+            <VendasRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
+        </PettIf>
+        <PettIf condicional={!!envioWhatsApp}>
+            <WhatsAppEnviar showModal={!!envioWhatsApp} titulo={'Enviar o ' + nomeDocumento(envioWhatsApp) + ' por WhatsApp'} cliente={venda.VED_CLIENTE}
+                mensagem={mensagemWhatsApp(envioWhatsApp)} op="enviarvenda" dados={{ VED_CODIGO: venda.VED_CODIGO, TIPO: envioWhatsApp }}
+                onCloseModal={() => setEnvioWhatsApp(null)}/>
+        </PettIf>
+        <PettIf condicional={!!envioEmail}>
+            <EmailsEnviar showModal={!!envioEmail} anexosFixos={envioEmail ? [envioEmail.arquivo] : []}
+                inicial={{ EMA_CLIENTE: venda.VED_CLIENTE, EMA_VENDEDOR: venda.VED_VENDEDOR, VEN_NOME: venda.VEN_NOME }}
+                onCloseModal={() => setEnvioEmail(null)}/>
+        </PettIf>
     </>
 }
 

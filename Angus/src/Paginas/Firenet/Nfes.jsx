@@ -1,6 +1,24 @@
 //Atualizacoes:
 //2026.11.23 - Representante (NFE_REPRESENTANTE) e aba Reforma Tributaria (IBS/CBS/IS, ente governamental e nota de debito/credito); envia o representante ao salvar; imports reorganizados.
+//2026.12.03 - Botao Funcoes: Recriar chave de acesso (op recriarchave, nota em aberto e sem protocolo) e Consultar status do servico
+//             (op status, com os parametros e o certificado da empresa).
+//2026.12.03 - Botao Imprimir (DANFE e Baixar PDF do DANFE, op danfe), Relatorios (NfesRel, rel01..rel08) e, no Funcoes, Arquivos XML
+//             da NF-e (NfesArquivos), Baixar ZIP dos XMLs (op zip) e Zipar os XMLs do mes (NfesZipar).
+//2026.12.03 - Emissao na SEFAZ (Funcoes): Enviar NF-e (op enviar), Consultar NF-e (consultar), Informar protocolo (protocolo) e
+//             Recriar XML procNFe (recriarprocnfe); o retorno da SEFAZ aparece numa janela.
+//2026.12.03 - Campos do FormNfe que faltavam: destinatario (so leitura, copiado do cliente pelo Phill ao salvar), data de emissao,
+//             finalidade, tipo de emissao, intermediador, dados da transportadora, IRRF, custo/lucro, aba Exportacao e, em Outros,
+//             venda, tabela de preco e cartas de correcao. Corrigidos os nomes NFE_DTBAIXA, NFE_CONFERIDOEM e NFE_VALORDESPACESS (nao
+//             existem: NFE_BAIXADATA, NFE_CONFERIDODATA e NFE_VALORDESPACES) e a coluna Venda da grade dos itens.
+//2026.12.03 - Funcoes: Finalizar NF-e (op finalizar: pedido de venda, estoque, contas a receber e pontos), com o log do processo.
+//2026.12.04 - Editar, Inserir Item e Recriar chave so com a NF-e em aberto e sem protocolo de autorizacao (nfeAberta); antes a nota
+//             autorizada podia ser editada.
+//2026.12.04 - Rota /nfes/:id abre direto a NF-e (usada pelo Gerar/Abrir NFe de Vendas).
+//2026.12.04 - Funcoes: Alterar campo movimentacao estoque/financeiro (nota em aberto) e Alterar calculos para manual/automatico (em
+//             aberto e sem protocolo), ops movestoque, movfinanceiro e manual, como no FormNfe do Firenet.
+//2026.12.04 - Funcoes: Localizar a NF-e no contas a receber e na movimentacao do estoque (NfesMovimentos, ops receber e estoque).
 import React, { useContext, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -8,12 +26,14 @@ import { PettFieldDate } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
 import { PettFieldFloat } from 'pett-componentes';
 import { PettFieldLoc } from 'pett-componentes';
+import { PettFieldMask } from 'pett-componentes';
 import { PettFieldMoney } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
 import { PettFieldTextArea } from 'pett-componentes';
 import { PettGrid } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
+import { PettModal } from 'pett-componentes';
 import { PettTab } from 'pett-componentes';
 import { PettTabPanel } from 'pett-componentes';
 
@@ -31,10 +51,14 @@ import Loading from '../../Componentes/Loading';
 import NaturezasLoc from '../../Componentes/Localizadores/NaturezasLoc';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
+import NfesArquivos from './NfesArquivos';
 import NfesItens from './NfesItens';
+import NfesMovimentos from './NfesMovimentos';
+import NfesRel from './NfesRel';
+import NfesZipar from './NfesZipar';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
-import { selectDiaVencimento, selectFormaPagamento, selectFrete, selectGovernamental, selectGovernamentalOp, selectNotaCredito, selectNotaDebito, selectStatusVendas, selectTipoAtendimento, selectTipoConsumidor, selectTipoOperacao } from '../../Combox.js';
-import { primeiroDiaMes, ultimoDiaMes, formatarDataStr, formatarDataStr2, formatarMoeda, tratarCatch, formatarDataFb, hoje, formatarMoedaStr } from '../../Funcoes';
+import { selectDiaVencimento, selectFinalidadeNfe, selectFormaPagamento, selectFrete, selectGovernamental, selectGovernamentalOp, selectIntermediador, selectNotaCredito, selectNotaDebito, selectStatusVendas, selectTipoAtendimento, selectTipoConsumidor, selectTipoEmissaoNfe, selectTipoOperacao } from '../../Combox.js';
+import { baixarBase64, pdfViewer, primeiroDiaMes, ultimoDiaMes, formatarDataStr, formatarDataStr2, formatarMoeda, tratarCatch, formatarDataFb, hoje, formatarMoedaStr } from '../../Funcoes';
 
 const mapaClientes        = { NFE_CLIENTE: 'CLI_CODIGO', NFE_CONDICAO: 'CLI_CONDICAO', NFE_CONTATO: 'CLI_CONTATO', NFE_FORMAPAGTO: 'CPG_FORMAPAGTO', NFE_NOME: 'CLI_NOME', NFE_TIPOCONSUMIDOR: 'CLI_TIPOCONSUMIDOR', CPG_DESCRICAO: 'CPG_DESCRICAO', CPG_MEIOPAGAMENTO: 'CPG_MEIOPAGAMENTO' };
 const mapaCondicoes       = { NFE_CONDICAO: 'CPG_CODIGO', NFE_FORMAPAGTO: 'CPG_FORMAPAGTO', CPG_DESCRICAO: 'CPG_DESCRICAO', CPG_MEIOPAGAMENTO: 'CPG_MEIOPAGAMENTO' };
@@ -46,6 +70,7 @@ const mapaVendedores      = { NFE_VENDEDOR: 'VEN_CODIGO', VEN_NOME: 'VEN_NOME' }
 
 function Nfes() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
+    const { id } = useParams();
     const { localizar, selecionar } = useLocalizar();
     const [ listagem, setListagem ] = useState([]);
     const [ carregando, setCarregando ] = useState(false);
@@ -73,6 +98,12 @@ function Nfes() {
         NFI_CODIGO: '',
     });
     const [ nfeItens, setNfeItens ] = useState([]);
+    const [ showRelatorios, setShowRelatorios ] = useState(false);
+    const [ showArquivos, setShowArquivos ] = useState(false);
+    const [ showZipar, setShowZipar ] = useState(false);
+    const [ movimentos, setMovimentos ] = useState(''); // '' | 'receber' | 'estoque' (NfesMovimentos)
+    const [ retornoSefaz, setRetornoSefaz ] = useState(null); // { titulo, texto }
+    const [ protocolo, setProtocolo ] = useState(null);       // { PROTOCOLO, DATAHORA } com o modal aberto
     const [ operacao, setOperacao ] = useState('inserir');
     const [ operacaoItem, setOperacaoItem ] = useState('inserir');
     const [ showClientesLoc, setShowClientesLoc ] = useState(false);
@@ -140,9 +171,10 @@ function Nfes() {
         }
     }
 
+    // /nfes/:id abre a nota direto (Gerar/Abrir NFe de Vendas).
     useEffect(() => {
-        setOperacao('');
-    },[]);
+        if (Number(id) > 0) visualizar(id); else setOperacao('');
+    },[id]);
 
     function carregarMais() {
         listar(pagina,final,false);
@@ -322,6 +354,16 @@ function Nfes() {
             NFE_VIAINTERNETSTATUS: 'F',
             NFE_VOLUMES: '',
             NFE_VOLUMESNUM: '',
+            // vazios: o Phill mantem os padroes do AfterInsert (parametros).
+            NFE_FINALIDADE: '',
+            NFE_TIPOEMISSAO: '',
+            NFE_INTERMEDIADOR: '',
+            NFE_INTERMEDIADORCNPJ: '',
+            NFE_INTERMEDIADORCAD: '',
+            NFE_MODELO: '',
+            NFE_SERIE: '',
+            NFE_BASEIRRF: '',
+            NFE_TOTALIRRF: '',
         });
         setNfeItens([]);
     }
@@ -543,6 +585,15 @@ function Nfes() {
         // formData.set('NFE_VIAINTERNETSTATUS', nfe.NFE_VIAINTERNETSTATUS || '');
         formData.set('NFE_VOLUMES', nfe.NFE_VOLUMES || '');
         formData.set('NFE_VOLUMESNUM', nfe.NFE_VOLUMESNUM || '');
+        formData.set('NFE_FINALIDADE', nfe.NFE_FINALIDADE || '');
+        formData.set('NFE_TIPOEMISSAO', nfe.NFE_TIPOEMISSAO || '');
+        formData.set('NFE_INTERMEDIADOR', nfe.NFE_INTERMEDIADOR || '');
+        formData.set('NFE_INTERMEDIADORCNPJ', nfe.NFE_INTERMEDIADORCNPJ || '');
+        formData.set('NFE_INTERMEDIADORCAD', nfe.NFE_INTERMEDIADORCAD || '');
+        formData.set('NFE_MODELO', nfe.NFE_MODELO ?? '');
+        formData.set('NFE_SERIE', nfe.NFE_SERIE ?? '');
+        formData.set('NFE_BASEIRRF', nfe.NFE_BASEIRRF ?? '');
+        formData.set('NFE_TOTALIRRF', nfe.NFE_TOTALIRRF ?? '');
         try {
             const response = await Api.post('firenet/nfes',formData);
             if (response.data.erro==='N') {
@@ -589,51 +640,6 @@ function Nfes() {
         getRegistro(codigo);
     }
 
-    async function gerarNFe(item) {
-        const confirmou = await PettMensagem.confirmar('Gerar NFe?','Tem certeza que deseja gerar a NFe '+item.nome+'?');
-        if (confirmou) {
-            const formData = new FormData();
-            formData.set('op','gerarnfe');
-            formData.set('empresa',empresaSelecionada.value);
-            formData.set('NFE_CODIGO',item.codigo);
-            try {
-                const response = await Api.post('firenet/nfes',formData);
-                if (response.data.erro==='N') {
-                    PettMensagem.sucesso('Yessss!','NFe gerada com sucesso.');
-                    setNfe(response.data.msg);
-                    //setNfeItens(response.data.msg.ITENS);
-                    setNfeItens([]);
-                } else {
-                    response.data.token==='expirado'?logout():PettMensagem.erro('Ah nãooooo!',response.data.msg);
-                }
-            } catch (error) {
-                tratarCatch('Nfes finalizar',error,logout);
-            }
-        }
-    }
-
-    async function inutilizar(item) {
-        const confirmou = await PettMensagem.confirmar('Inutilizar pedido de nfe?','Tem certeza que deseja inutilizar a NFe '+item.codigo+'?');
-        if (confirmou) {
-            const formData = new FormData();
-            formData.set('op','inutilizar');
-            formData.set('empresa',empresaSelecionada.value);
-            formData.set('NFE_CODIGO',item.codigo);
-            try {
-                const response = await Api.post('firenet/nfes',formData);
-                if (response.data.erro==='N') {
-                    PettMensagem.sucesso('Yessss!','Venda inutilizada com suceeso.');
-                    setNfe(response.data.msg);
-                    setNfeItens(response.data.msg.ITENS);
-                } else {
-                    response.data.token==='expirado'?logout():PettMensagem.erro('Ah nãooooo!',response.data.msg);
-                }
-            } catch (error) {
-                tratarCatch('Nfes inutilizar',error,logout);
-            }
-        }
-    }
-
     const onRowSelect = (event) => {
         visualizar(event.NFE_CODIGO);
         // toast.current.show({ severity: 'info', summary: 'Product Selected', detail: `Name: ${event.data.name}`, life: 3000 });
@@ -677,6 +683,179 @@ function Nfes() {
         }
     };
 
+    // ###### FUNCOES (NF-e na SEFAZ) ######
+
+    async function chamarFuncao(op, extras = {}) {
+        const formData = new FormData();
+        formData.set('op', op);
+        formData.set('empresa', empresaSelecionada.value);
+        for (const campo in extras) formData.set(campo, extras[campo] ?? '');
+        const response = await Api.post('firenet/nfes', formData);
+        if (response.data.erro==='S') throw response;
+        return response.data;
+    }
+
+    // ###### EMISSAO NA SEFAZ ######
+
+    // chama a op com a mensagem de espera; erro vai para o tratarCatch e devolve null.
+    async function operacaoSefaz(op, espera, extras = {}) {
+        PettMensagem.carregando('Processando...', espera);
+        try {
+            const data = await chamarFuncao(op, { NFE_CODIGO: nfe.NFE_CODIGO, ...extras });
+            PettMensagem.fechar();
+            return data.msg;
+        } catch (error) {
+            PettMensagem.fechar();
+            tratarCatch('Nfes ' + op, error, logout);
+            return null;
+        }
+    }
+
+    async function enviarNfe() {
+        const confirmou = await PettMensagem.confirmar('Enviar a NF-e?', 'A NF-e ' + nfe.NFE_CODIGO + ' será enviada para a SEFAZ.');
+        if (!confirmou) return;
+        const r = await operacaoSefaz('enviar', 'Enviando a NF-e para a SEFAZ...');
+        if (!r) return;
+        getRegistro(nfe.NFE_CODIGO);
+        const linhas = [ 'Retorno: ' + r.CSTAT + ' - ' + r.MOTIVO ];
+        if (r.PROTOCOLO) linhas.push('Protocolo: ' + r.PROTOCOLO, 'Data/hora: ' + r.PROTOCOLODH);
+        if (r.ERROS) linhas.push('', r.ERROS);
+        setRetornoSefaz({ titulo: r.AUTORIZADA === 'S' ? 'NF-e autorizada' : 'NF-e não autorizada', texto: linhas.join('\n') });
+    }
+
+    async function finalizarNfe() {
+        const confirmou = await PettMensagem.confirmar('Finalizar a NF-e?', 'A NF-e ' + nfe.NFE_CODIGO + ' será finalizada: o pedido de venda é atualizado, o estoque é movimentado e as contas a receber são geradas.');
+        if (!confirmou) return;
+        const r = await operacaoSefaz('finalizar', 'Finalizando a NF-e...');
+        if (!r) return;
+        setNfe(r.NFE);
+        setNfeItens(r.NFE.ITENS ?? []);
+        setRetornoSefaz({ titulo: 'NF-e ' + nfe.NFE_CODIGO + ' finalizada', texto: r.LOG });
+    }
+
+    async function consultarNfe() {
+        const r = await operacaoSefaz('consultar', 'Consultando a NF-e na SEFAZ...');
+        if (!r) return;
+        const linhas = [ r.MOTIVO ];
+        if (r.PROTOCOLO) linhas.push('', 'Protocolo: ' + r.PROTOCOLO, 'Data/hora: ' + r.PROTOCOLODH);
+        setRetornoSefaz({ titulo: 'Consulta da NF-e ' + nfe.NFE_CODIGO, texto: linhas.join('\n') });
+    }
+
+    async function recriarProcNfe() {
+        const r = await operacaoSefaz('recriarprocnfe', 'Buscando o protocolo na SEFAZ...');
+        if (!r) return;
+        getRegistro(nfe.NFE_CODIGO);
+        setRetornoSefaz({ titulo: 'XML procNFe recriado', texto: 'Mensagem retorno: ' + r.MOTIVO + '\nProtocolo: ' + r.PROTOCOLO });
+    }
+
+    async function gravarProtocolo() {
+        const r = await operacaoSefaz('protocolo', 'Gravando o protocolo...', protocolo);
+        if (!r) return;
+        setProtocolo(null);
+        getRegistro(nfe.NFE_CODIGO);
+        PettMensagem.sucesso('Yessss!', 'Protocolo gravado.');
+    }
+
+    async function recriarChave() {
+        const confirmou = await PettMensagem.confirmar('Recriar chave de acesso?', 'A chave de acesso da NF-e '+nfe.NFE_CODIGO+' será criada de novo com a data de emissão, a série, o modelo e o tipo de emissão atuais.');
+        if (!confirmou) return;
+        try {
+            const data = await chamarFuncao('recriarchave', { NFE_CODIGO: nfe.NFE_CODIGO });
+            setNfe(prev => ({ ...prev, NFE_CHAVEACESSO: data.msg.NFE_CHAVEACESSO, NFE_CODIGONUMERICO: data.msg.NFE_CODIGONUMERICO }));
+            PettMensagem.sucesso('Yessss!', 'Chave de acesso: '+data.msg.NFE_CHAVEACESSO);
+        } catch (error) {
+            tratarCatch('Nfes recriarchave', error, logout);
+        }
+    }
+
+    // Alterna S/N do campo (ops movestoque, movfinanceiro e manual), como no FormNfe do Firenet; o Phill devolve a nota como o visualizar.
+    async function alterarCampo(op, campo, pergunta) {
+        const confirmou = await PettMensagem.confirmar('Confirma?', pergunta);
+        if (!confirmou) return;
+        try {
+            const data = await chamarFuncao(op, { NFE_CODIGO: nfe.NFE_CODIGO });
+            setNfe(data.msg);
+            setNfeItens(data.msg.ITENS ?? []);
+            PettMensagem.sucesso('Yessss!', 'Campo alterado para '+(data.msg[campo]==='S' ? 'Sim' : 'Não')+'.');
+        } catch (error) {
+            tratarCatch('Nfes '+op, error, logout);
+        }
+    }
+
+    async function consultarStatus() {
+        PettMensagem.carregando('Consultando a SEFAZ...');
+        try {
+            const data = await chamarFuncao('status');
+            PettMensagem.fechar();
+            PettMensagem.info('Status do serviço ('+(data.AMBIENTE ?? '')+')', data.msg);
+        } catch (error) {
+            PettMensagem.fechar();
+            tratarCatch('Nfes status', error, logout);
+        }
+    }
+
+    // DANFE (op danfe): abre o PDF ou baixa ("Salvar PDF DANFE como..." do Firenet).
+    async function danfe(baixar) {
+        PettMensagem.carregando('Processando...', 'Gerando o DANFE...');
+        try {
+            const data = await chamarFuncao('danfe', { NFE_CODIGO: nfe.NFE_CODIGO });
+            PettMensagem.fechar();
+            if (baixar) baixarBase64(data.msg, 'NFe-' + nfe.NFE_CODIGO + '.pdf', 'application/pdf');
+            else pdfViewer(data.msg);
+        } catch (error) {
+            PettMensagem.fechar();
+            tratarCatch('Nfes danfe', error, logout);
+        }
+    }
+
+    async function baixarZip() {
+        PettMensagem.carregando('Processando...', 'Gerando o ZIP dos XMLs...');
+        try {
+            const data = await chamarFuncao('zip', { NFE_CODIGO: nfe.NFE_CODIGO });
+            PettMensagem.fechar();
+            baixarBase64(data.msg.ARQUIVO, data.msg.NOME, 'application/zip');
+        } catch (error) {
+            PettMensagem.fechar();
+            tratarCatch('Nfes zip', error, logout);
+        }
+    }
+
+    // Depois de autorizada (protocolo), finalizada, cancelada ou inutilizada, a NF-e não pode mais ser alterada.
+    const nfeAberta = nfe.NFE_STATUS==="A" && !nfe.NFE_PROTOCOLO;
+    const visualizando = operacao==="visualizar";
+    const podeRecriarChave = visualizando && nfeAberta;
+    const podeEnviar = visualizando && nfeAberta;
+    const podeInformarProtocolo = visualizando && nfe.NFE_STATUS!=="F" && nfe.NFE_STATUS!=="C" && !nfe.NFE_PROTOCOLO;
+    const menuFuncoes = [
+        { rotulo: 'Enviar NF-e para a SEFAZ', onClick: enviarNfe, disabled: !podeEnviar },
+        { rotulo: 'Finalizar NF-e', onClick: finalizarNfe, disabled: !(visualizando && nfe.NFE_STATUS==="A" && nfe.NFE_PROTOCOLO) },
+        { rotulo: 'Consultar NF-e na SEFAZ', onClick: consultarNfe, disabled: !visualizando || !nfe.NFE_CHAVEACESSO },
+        { rotulo: 'Informar protocolo de autorização', onClick: () => setProtocolo({ PROTOCOLO: '', DATAHORA: '' }), disabled: !podeInformarProtocolo },
+        { rotulo: 'Recriar XML procNFe', onClick: recriarProcNfe, disabled: !visualizando },
+        { divisor: true },
+        { rotulo: 'Recriar chave de acesso', onClick: recriarChave, disabled: !podeRecriarChave },
+        { rotulo: 'Alterar campo movimentação estoque', disabled: !(visualizando && nfe.NFE_STATUS==="A"),
+          onClick: () => alterarCampo('movestoque', 'NFE_MOVIMENTAESTOQUE', 'Deseja alterar o campo Mov. Estoque para '+(nfe.NFE_MOVIMENTAESTOQUE==='S' ? 'Não' : 'Sim')+'?') },
+        { rotulo: 'Alterar campo movimentação financeiro', disabled: !(visualizando && nfe.NFE_STATUS==="A"),
+          onClick: () => alterarCampo('movfinanceiro', 'NFE_MOVIMENTAFINANCEIRO', 'Deseja alterar o campo Mov. Financeiro para '+(nfe.NFE_MOVIMENTAFINANCEIRO==='S' ? 'Não' : 'Sim')+'?') },
+        { rotulo: nfe.NFE_MANUAL==='S' ? 'Alterar cálculos para automático' : 'Alterar cálculos para manual', disabled: !(visualizando && nfeAberta),
+          onClick: () => alterarCampo('manual', 'NFE_MANUAL', nfe.NFE_MANUAL==='S' ? 'Alterar a forma de cálculo dos valores da nota para automático?' : 'Alterar a forma de cálculo dos valores da nota para manual?') },
+        { divisor: true },
+        { rotulo: 'Localizar a NF-e no contas a receber', onClick: () => setMovimentos('receber'), disabled: !visualizando || nfe.NFE_STATUS==="A" },
+        { rotulo: 'Localizar a NF-e na movimentação do estoque', onClick: () => setMovimentos('estoque'), disabled: !visualizando || nfe.NFE_STATUS==="A" },
+        { divisor: true },
+        { rotulo: 'Arquivos XML da NF-e', onClick: () => setShowArquivos(true), disabled: operacao!=="visualizar" },
+        { rotulo: 'Baixar ZIP dos XMLs da NF-e', onClick: baixarZip, disabled: operacao!=="visualizar" || nfe.NFE_STATUS==="A" },
+        { rotulo: 'Zipar os XMLs do mês', onClick: () => setShowZipar(true) },
+        { divisor: true },
+        { rotulo: 'Consultar status do serviço', onClick: consultarStatus },
+    ];
+
+    const menuImprimir = [
+        { rotulo: 'DANFE', onClick: () => danfe(false) },
+        { rotulo: 'Baixar PDF do DANFE', onClick: () => danfe(true) },
+    ];
+
     const bodyStatus = (rowData) => {
         return (
             <React.Fragment>
@@ -699,14 +878,15 @@ function Nfes() {
     return <>
         <BarraSuperior />
         <BarraOpcoes titulo="Notas Fiscais Eletrônicas" linkBack="/">
-            <PettButton caption="Localizar"  icone="search"     click={pesquisar}                          condicional={operacao==="visualizar"}/>
-            <PettButton caption="Novo"       icone="plus"       click={novo}                               condicional={operacao==="visualizar" || operacao==="listar"}/>
-            <PettButton caption="Editar"     icone="pencil"     click={ () => editar(nfe.NFE_CODIGO) } condicional={operacao==="visualizar" && nfe.NFE_STATUS==="A"}/>
-            <PettButton caption="Gerar NFe"  icone="flashgreen" click={ () => gerarNFe({codigo: nfe.NFE_CODIGO, nome: nfe.NFE_NOME}) } condicional={operacao==="visualizar" && nfe.NFE_STATUS==="A"}/>
-            <PettButton caption="Inutilizar" icone="flashred"   click={ () => inutilizar({codigo: nfe.NFE_CODIGO, nome: nfe.NFE_NOME}) } condicional={operacao==="visualizar" && nfe.NFE_STATUS==="A"}/>
-            <PettButton caption="Salvar"     icone="checkmark"  click={salvar} condicional={operacao==="inserir" || operacao==="atualizar"}/>
-            <PettButton caption="Cancelar"   icone="cancel"     click={cancelarInsercao} condicional={operacao==="inserir"}/>
-            <PettButton caption="Cancelar"   icone="cancel"     click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Localizar"  icone="search"      click={pesquisar}                          condicional={operacao==="visualizar"}/>
+            <PettButton caption="Novo"       icone="plus"        click={novo}                               condicional={operacao==="visualizar" || operacao==="listar"}/>
+            <PettButton caption="Editar"     icone="pencil"      click={ () => editar(nfe.NFE_CODIGO) } condicional={visualizando && nfeAberta}/>
+            <PettButton caption="Salvar"     icone="checkmark"   click={salvar} condicional={operacao==="inserir" || operacao==="atualizar"}/>
+            <PettButton caption="Cancelar"   icone="cancel"      click={cancelarInsercao} condicional={operacao==="inserir"}/>
+            <PettButton caption="Cancelar"   icone="cancel"      click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Imprimir"   icone="print"       menu={menuImprimir}      condicional={operacao==="visualizar"}/>
+            <PettButton caption="Relatórios" icone="print"       click={ () => setShowRelatorios(true) } condicional={operacao==="visualizar" || operacao==="listar"}/>
+            <PettButton caption="Funções"    icone="menu"        menu={menuFuncoes}       condicional={operacao==="visualizar" || operacao==="listar"}/>
             <AtualizadoPor usuario={nfe.NFE_USUARIO} data={nfe.NFE_DTATUALIZACAO} hora={nfe.NFE_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
 
@@ -715,22 +895,15 @@ function Nfes() {
                 <Loading status={carregando}/>
                 <PettIf condicional={!carregando}>
                     <div className="row g-1">
-                        {/* <PettFieldText size="col-lg-2 col-md-4 col-sm-6 mb-1" label="CÓDIGO" name="NFE_CODIGO" value={nfe.NFE_CODIGO} readOnly disabled/>
-                        <PettFieldText size="col-lg-2 col-md-4 col-sm-6 mb-1" label="NOTA" name="NFE_NOTA" value={nfe.NFE_NOTA} readOnly disabled/>
-                        <PettFieldText size="col-lg-2 col-md-4 col-sm-6 mb-1" label="NFE" name="NFE_NFE" value={nfe.NFE_NFE} readOnly disabled/>
-                        <PettFieldText size="col-lg-2 col-md-4 col-sm-6 mb-1" label="STATUS" name="NFE_STATUS" value={nfe.NFE_STATUS} readOnly disabled/>
-                        <PettFieldText size="col-lg-2 col-md-4 col-sm-6 mb-1" label="DATA EMISSÃO" name="NFE_DTEMISSAO" value={formatarDataStr(nfe.NFE_DTEMISSAO)} readOnly disabled/>
-                        <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6 mb-1" label="VALOR TOTAL" name="NFE_VALORTOTAL" value={nfe.NFE_VALORTOTAL} readOnly disabled/> */}
-
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Código: <span className="fw-bold">{nfe.NFE_CODIGO}</span></div>
+                        <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Pedido: <span className="fw-bold">{nfe.NFE_VENDA}</span></div>
+                        <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Emissão: <span className="fw-bold">{formatarDataStr(nfe.NFE_DTEMISSAO)}</span></div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Status:&nbsp;
                             <PettIf condicional={nfe.NFE_STATUS==='A'}><span className="badge bg-primary">ABERTO</span></PettIf>
                             <PettIf condicional={nfe.NFE_STATUS==='C'}><span className="badge bg-danger">CANCELADO</span></PettIf>
                             <PettIf condicional={nfe.NFE_STATUS==='F'}><span className="badge bg-success">FINALIZADO</span></PettIf>
                             <PettIf condicional={nfe.NFE_STATUS==='I'}><span className="badge bg-warning">INUTILIZADO</span></PettIf>
                         </div>
-                        <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Emissão: <span className="fw-bold">{formatarDataStr(nfe.NFE_DTEMISSAO)}</span></div>
-                        <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Valor Total: <span className="fw-bold">{formatarMoedaStr(nfe.NFE_VALORTOTAL)}</span></div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Entrada/Saída:&nbsp;
                             <PettIf condicional={nfe.NFE_ENTRADASAIDA==='E'}><span className="badge bg-primary">ENTRADA</span></PettIf>
                             <PettIf condicional={nfe.NFE_ENTRADASAIDA==='S'}><span className="badge bg-success">SAÍDA</span></PettIf>
@@ -743,7 +916,16 @@ function Nfes() {
                             <PettIf condicional={nfe.NFE_MOVIMENTAFINANCEIRO==='S'}><span className="badge bg-success">SIM</span></PettIf>
                             <PettIf condicional={nfe.NFE_MOVIMENTAFINANCEIRO==='N'}><span className="badge bg-danger">NÃO</span></PettIf>
                         </div>
+                        <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Modo Manual:&nbsp;
+                            <PettIf condicional={nfe.NFE_MANUAL==='S'}><span className="badge bg-danger">SIM</span></PettIf>
+                            <PettIf condicional={nfe.NFE_MANUAL==='N'}><span className="badge bg-success">NÃO</span></PettIf>
+                        </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Qtde CCe: <span className="fw-bold">{nfe.NFE_TOTALCCE}</span></div>
+                        <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Tabela: <span className="fw-bold">{nfe.NFE_TABELAPRECO}</span></div>
+                        <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Valor Total: <span className="fw-bold text-primary">{formatarMoedaStr(nfe.NFE_VALORTOTAL)}</span></div>
+                        <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Valor Total RTC: <span className="fw-bold text-primary">{formatarMoedaStr(nfe.NFE_VALORTOTALRTC)}</span></div>
+                       
+                        <div className="col-lg-12 col-md-4 col-sm-6 fs-6">Cliente: <span className="fw-bold">{nfe.NFE_CLIENTE+' - '+nfe.NFE_NOME}</span></div>
                     </div>
 
                     <PettTab className="mb-5 mt-3">
@@ -759,6 +941,29 @@ function Nfes() {
                                 <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="NOME EXPEDIDO POR" name="VEN_NOME1" value={nfe.VEN_NOME1} readOnly disabled/>
                                 <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="REPRESENTANTE" name="NFE_REPRESENTANTE" value={nfe.NFE_REPRESENTANTE} set={setNfe} onClick={() => setShowRepresentantesLoc(true)} onBlur={(e) => localizar(VENDEDORES, e.target.value, setNfe, mapaRepresentantes)} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="NOME REPRESENTANTE" name="VEN_NOME2" value={nfe.VEN_NOME2} readOnly disabled/>
+                                <PettFieldDate size="col-lg-2 col-md-3 col-sm-6" label="DATA EMISSÃO" name="NFE_DTEMISSAO" value={nfe.NFE_DTEMISSAO} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldDrop size="col-lg-3 col-md-4 col-sm-6" label="FINALIDADE" name="NFE_FINALIDADE" value={nfe.NFE_FINALIDADE} set={setNfe} options={selectFinalidadeNfe} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldDrop size="col-lg-3 col-md-5 col-sm-12" label="TIPO EMISSÃO" name="NFE_TIPOEMISSAO" value={nfe.NFE_TIPOEMISSAO} set={setNfe} options={selectTipoEmissaoNfe} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                            <strong>Destinatário</strong> <span className="small">(copiado do cadastro do cliente ao salvar)</span>
+                            <div className="row mb-3 g-1 pt-1">
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="CNPJ" name="NFE_CNPJ" value={nfe.NFE_CNPJ} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="CPF" name="NFE_CPF" value={nfe.NFE_CPF} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="INSCRIÇÃO ESTADUAL" name="NFE_IE" value={nfe.NFE_IE} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="RG" name="NFE_RG" value={nfe.NFE_RG} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="FONE" name="NFE_FONE1" value={nfe.NFE_FONE1} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="SUFRAMA" name="NFE_SUFRAMA" value={nfe.NFE_SUFRAMA} readOnly disabled/>
+                                <PettFieldText size="col-lg-5 col-md-6 col-sm-12" label="ENDEREÇO" name="NFE_ENDERECO" value={nfe.NFE_ENDERECO} readOnly disabled/>
+                                <PettFieldText size="col-lg-1 col-md-2 col-sm-4" label="NÚMERO" name="NFE_NUMERO" value={nfe.NFE_NUMERO} readOnly disabled/>
+                                <PettFieldText size="col-lg-3 col-md-4 col-sm-8" label="COMPLEMENTO" name="NFE_COMPLEMENTO" value={nfe.NFE_COMPLEMENTO} readOnly disabled/>
+                                <PettFieldText size="col-lg-3 col-md-4 col-sm-12" label="BAIRRO" name="NFE_BAIRRO" value={nfe.NFE_BAIRRO} readOnly disabled/>
+                                <PettFieldText size="col-lg-3 col-md-4 col-sm-8" label="CIDADE" name="NFE_CIDADE" value={nfe.NFE_CIDADE} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="CÓD. CIDADE" name="NFE_CIDADECODIGO" value={nfe.NFE_CIDADECODIGO} readOnly disabled/>
+                                <PettFieldText size="col-lg-1 col-md-2 col-sm-4" label="UF" name="NFE_ESTADO" value={nfe.NFE_ESTADO} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="CEP" name="NFE_CEP" value={nfe.NFE_CEP} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="PAÍS" name="NFE_PAIS" value={nfe.NFE_PAIS} readOnly disabled/>
+                            </div>
+                            <div className="row mb-3 g-1">
                                 <PettFieldText size="col-lg-3 col-md-3 col-sm-6" label="CONTATO" name="NFE_CONTATO" value={nfe.NFE_CONTATO} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldDrop size="col-lg-3 col-md-3 col-sm-6" label="TIPO ATENDIMENTO" name="NFE_TIPOATENDIMENTO" value={nfe.NFE_TIPOATENDIMENTO} set={setNfe} options={selectTipoAtendimento} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldDrop size="col-lg-3 col-md-3 col-sm-6" label="TIPO OPERAÇÃO" name="NFE_TIPOOPERACAO" value={nfe.NFE_TIPOOPERACAO} set={setNfe} options={selectTipoOperacao} readOnly={disableFields} disabled={disableFields}/>
@@ -770,9 +975,9 @@ function Nfes() {
                                 <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="DATA CADASTRO" name="NFE_DTCADASTRO" value={formatarDataStr(nfe.NFE_DTCADASTRO)} readOnly disabled/>
                                 {/* <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="ENTREGUE" name="NFE_ENTREGUE" value={nfe.NFE_ENTREGUE} readOnly disabled/> */}
                                 <PettFieldDate size="col-lg-2 col-md-4 col-sm-6" label="DATA SAÍDA" name="NFE_DTSAIDA" value={nfe.NFE_DTSAIDA} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
-                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="DATA BAIXA" name="NFE_DTBAIXA" value={formatarDataStr(nfe.NFE_DTBAIXA)} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="DATA BAIXA" name="NFE_BAIXADATA" value={formatarDataStr(nfe.NFE_BAIXADATA)} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="BAIXADO POR" name="NFE_BAIXAPOR" value={nfe.NFE_BAIXAPOR} readOnly disabled/>
-                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="CONFERIDO EM" name="NFE_CONFERIDOEM" value={nfe.NFE_CONFERIDOEM} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="CONFERIDO EM" name="NFE_CONFERIDODATA" value={formatarDataStr(nfe.NFE_CONFERIDODATA)} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="CONFERIDO POR" name="NFE_CONFERIDOPOR" value={nfe.NFE_CONFERIDOPOR} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="MANUAL" name="NFE_MANUAL" value={nfe.NFE_MANUAL} readOnly disabled/>
                                 {/* <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="VIA INTERNET" name="NFE_VIAINTERNET" value={nfe.NFE_VIAINTERNET} readOnly disabled/> */}
@@ -782,20 +987,19 @@ function Nfes() {
                                 <PettFieldTextArea size="col-lg-12 col-md-12 col-sm-12" label="INFORMAÇÕES COMPLEMENTARES" name="NFE_INFOCOMPLEMENTAR" value={nfe.NFE_INFOCOMPLEMENTAR} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
                             </div>
 
-                            <div className="barra3 mb-1">
-                                <PettIf condicional={operacao==="visualizar" && nfe.NFE_STATUS==="A"}>
+                            <div className="box shadow-sm">
+                                <PettIf condicional={visualizando && nfeAberta}>
                                     <PettButton caption="Inserir Item" icone="plus" click={novoItem} />
                                 </PettIf>
-                                <PettIf condicional={operacao==="visualizar" && nfe.NFE_STATUS!=="A"}>
-                                    <span className="ms-2">Este pedido não está em aberto.</span>
+                                <PettIf condicional={visualizando && !nfeAberta}>
+                                    <span className="ms-2">{nfe.NFE_STATUS==="A" ? 'Esta NF-e já foi autorizada e não pode ser alterada.' : 'Esta NF-e não está em aberto.'}</span>
                                 </PettIf>
                                 <PettIf condicional={operacao==="inserir" || operacao==="atualizar"}>
                                     <span className="ms-2">Salve ou Cancele as alterações antes de inserir/alterar itens</span>
                                 </PettIf>
                             </div>
-                            <PettGrid className="mt-4" listagem={nfeItens} rowSelect={onRowSelectItem}>
+                            <PettGrid className="mt-2" listagem={nfeItens} rowSelect={onRowSelectItem}>
                                 <PettColumn field="NFI_CODIGO" header="Código"></PettColumn>
-                                <PettColumn field="NFI_VENDA" header="Venda"></PettColumn>
                                 <PettColumn field="NFI_SEQUENCIA" header="Seq" align="right" alignHeader="right"></PettColumn>
                                 <PettColumn field="NFI_PRODUTO" header="Produto" align="right" alignHeader="right"></PettColumn>
                                 <PettColumn field="NFI_DESCRICAO" header="Descrição"></PettColumn>
@@ -815,6 +1019,14 @@ function Nfes() {
                                 <PettFieldDrop size="col-lg-2 col-md-4 col-sm-4" label="FRETE" name="NFE_FRETE" value={nfe.NFE_FRETE} set={setNfe} options={selectFrete} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="TRANSPORTADORA" name="NFE_TRANSPORTADORA" value={nfe.NFE_TRANSPORTADORA} set={setNfe} onClick={() => setShowTransportadorasLoc(true)} onBlur={(e) => localizar(FORNECEDORES, e.target.value, setNfe, mapaTransportadoras)} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="NOME TRANSPORTADORA" name="NFE_TRANSPNOME" value={nfe.NFE_TRANSPNOME} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="CNPJ" name="NFE_TRANSPCNPJ" value={nfe.NFE_TRANSPCNPJ} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="CPF" name="NFE_TRANSPCPF" value={nfe.NFE_TRANSPCPF} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="INSCRIÇÃO ESTADUAL" name="NFE_TRANSPIE" value={nfe.NFE_TRANSPIE} readOnly disabled/>
+                                <PettFieldText size="col-lg-4 col-md-6 col-sm-12" label="ENDEREÇO" name="NFE_TRANSPENDERECO" value={nfe.NFE_TRANSPENDERECO} readOnly disabled/>
+                                <PettFieldText size="col-lg-3 col-md-4 col-sm-8" label="CIDADE" name="NFE_TRANSPCIDADE" value={nfe.NFE_TRANSPCIDADE} readOnly disabled/>
+                                <PettFieldText size="col-lg-1 col-md-2 col-sm-4" label="UF" name="NFE_TRANSPESTADO" value={nfe.NFE_TRANSPESTADO} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="FONE" name="NFE_TRANSPFONE" value={nfe.NFE_TRANSPFONE} readOnly disabled/>
+                                <PettFieldText size="col-lg-4 col-md-6 col-sm-12" label="E-MAIL" name="NFE_TRANSPEMAIL" value={nfe.NFE_TRANSPEMAIL} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="VOLUMES" name="NFE_VOLUMES" value={nfe.NFE_VOLUMES} set={setNfe} readOnly={disableFields} disabled={disableFields} keyfilter="int"/>
                                 <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="NUMERAÇÃO VOLUMES" name="NFE_VOLUMESNUM" value={nfe.NFE_VOLUMESNUM} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="ESPÉCIE" name="NFE_ESPECIE" value={nfe.NFE_ESPECIE} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
@@ -837,6 +1049,9 @@ function Nfes() {
                                 <PettFieldText size="col-lg-6 col-md-6 col-sm-12" label="MEIO PAGAMENTO" name="CPG_MEIOPAGAMENTO" value={nfe.CPG_MEIOPAGAMENTO} readOnly disabled/>
                                 <PettFieldDrop size="col-lg-6 col-md-6 col-sm-6" label="FORMA PAGAMENTO" name="NFE_FORMAPAGTO" value={nfe.NFE_FORMAPAGTO} set={setNfe} options={selectFormaPagamento} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldDrop size="col-lg-3 col-md-3 col-sm-6" label="DIA PREFERENCIAL" name="NFE_DIAPREFERENCIAL" value={nfe.NFE_DIAPREFERENCIAL} set={setNfe} options={selectDiaVencimento} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldDrop size="col-lg-6 col-md-6 col-sm-12" label="INTERMEDIADOR" name="NFE_INTERMEDIADOR" value={nfe.NFE_INTERMEDIADOR} set={setNfe} options={selectIntermediador} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMask size="col-lg-3 col-md-3 col-sm-6" label="CNPJ INTERMEDIADOR" name="NFE_INTERMEDIADORCNPJ" value={nfe.NFE_INTERMEDIADORCNPJ} set={setNfe} mask="99.999.999/9999-99" readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-lg-3 col-md-3 col-sm-6" label="CADASTRO NO INTERMEDIADOR" name="NFE_INTERMEDIADORCAD" value={nfe.NFE_INTERMEDIADORCAD} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldTextArea size="col-lg-12 col-md-12 col-sm-12" label="SIMULAÇÃO" name="NFE_CONDICAOMEMO" value={nfe.NFE_CONDICAOMEMO} rows={10} autoResize readOnly disabled font="font-monospace"/>
                             </div>
                         </PettTabPanel>
@@ -848,14 +1063,23 @@ function Nfes() {
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL BRUTO" name="NFE_TOTALBRUTO" value={nfe.NFE_TOTALBRUTO} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="VALOR FRETE" name="NFE_VALORFRETE" value={nfe.NFE_VALORFRETE} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="VALOR SEGURO" name="NFE_VALORSEGURO" value={nfe.NFE_VALORSEGURO} readOnly disabled/>
-                                <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="VALOR DESP. ACESSÓRIAS" name="NFE_VALORDESPACESS" value={nfe.NFE_VALORDESPACESS} readOnly disabled/>
+                                <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="VALOR DESP. ACESSÓRIAS" name="NFE_VALORDESPACES" value={nfe.NFE_VALORDESPACES} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="% DESCONTO" name="NFE_DESCPORC" value={nfe.NFE_DESCPORC} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="VALOR DESCONTO" name="NFE_DESCVALOR" value={nfe.NFE_DESCVALOR} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="VALOR TOTAL" name="NFE_VALORTOTAL" value={nfe.NFE_VALORTOTAL} readOnly disabled/>
+                                <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="CUSTO TOTAL" name="NFE_CUSTOTOTAL" value={nfe.NFE_CUSTOTOTAL} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="% LUCRO" name="NFE_LUCROPORC" value={nfe.NFE_LUCROPORC} readOnly disabled/>
+                                <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="VALOR LUCRO" name="NFE_LUCROVALOR" value={nfe.NFE_LUCROVALOR} readOnly disabled/>
+                            </div>
+
+                            <strong>Totais IRRF</strong>
+                            <div className="row mb-3 g-1 pt-1">
+                                <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC." name="NFE_BASEIRRF" value={nfe.NFE_BASEIRRF} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL" name="NFE_TOTALIRRF" value={nfe.NFE_TOTALIRRF} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
                             </div>
 
                             <strong>Totais Comissão</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="% COMISSÃO" name="NFE_COMISSAO" value={nfe.NFE_COMISSAO} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-3 col-sm-6" label="TOTAL COMISSÃO" name="NFE_TOTALCOMISSAO" value={nfe.NFE_TOTALCOMISSAO} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="% COMISSÃO REP." name="NFE_COMISSAOREP" value={nfe.NFE_COMISSAOREP} readOnly disabled/>
@@ -863,7 +1087,7 @@ function Nfes() {
                             </div>
 
                             <strong>Totais ICMS</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC." name="NFE_BASEICMS" value={nfe.NFE_BASEICMS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL" name="NFE_TOTALICMS" value={nfe.NFE_TOTALICMS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC. ST" name="NFE_BASEICMSST" value={nfe.NFE_BASEICMSST} readOnly disabled/>
@@ -875,7 +1099,7 @@ function Nfes() {
                             </div>
 
                             <strong>Totais PIS</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC." name="NFE_BASEPIS" value={nfe.NFE_BASEPIS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL" name="NFE_TOTALPIS" value={nfe.NFE_TOTALPIS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC. ST" name="NFE_BASEPISST" value={nfe.NFE_BASEPISST} readOnly disabled/>
@@ -883,7 +1107,7 @@ function Nfes() {
                             </div>
 
                             <strong>Totais COFINS</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC." name="NFE_BASECOFINS" value={nfe.NFE_BASECOFINS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL" name="NFE_TOTALCOFINS" value={nfe.NFE_TOTALCOFINS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC. ST" name="NFE_BASECOFINSST" value={nfe.NFE_BASECOFINSST} readOnly disabled/>
@@ -891,7 +1115,7 @@ function Nfes() {
                             </div>
 
                             <strong>Totais ISS</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC." name="NFE_BASEISS" value={nfe.NFE_BASEISS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL" name="NFE_TOTALISS" value={nfe.NFE_TOTALISS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="DEDUÇÃO" name="NFE_TOTALISSDEDUCAO" value={nfe.NFE_TOTALISSDEDUCAO} readOnly disabled/>
@@ -903,13 +1127,13 @@ function Nfes() {
                             </div>
 
                             <strong>Totais IPI</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC." name="NFE_BASEIPI" value={nfe.NFE_BASEIPI} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL" name="NFE_TOTALIPI" value={nfe.NFE_TOTALIPI} readOnly disabled/>
                             </div>
 
                             <strong>Totais II</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE CALC." name="NFE_BASEII" value={nfe.NFE_BASEII} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL" name="NFE_TOTALII" value={nfe.NFE_TOTALII} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL ADUANA" name="NFE_TOTALADUANA" value={nfe.NFE_TOTALADUANA} readOnly disabled/>
@@ -917,13 +1141,13 @@ function Nfes() {
                             </div>
 
                             <strong>Totais Simples Nacional</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="% CRÉDITO" name="NFE_ALIQICMSCREDSN" value={nfe.NFE_ALIQICMSCREDSN} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL" name="NFE_TOTALICMSCREDSN" value={nfe.NFE_TOTALICMSCREDSN} readOnly disabled/>
                             </div>
 
                             <strong>Totais Tributos</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="FEDERAL" name="NFE_TOTALTRIBUTOSFED" value={nfe.NFE_TOTALTRIBUTOSFED} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="ESTADUAL" name="NFE_TOTALTRIBUTOSEST" value={nfe.NFE_TOTALTRIBUTOSEST} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="MUNICIPAL" name="NFE_TOTALTRIBUTOSMUN" value={nfe.NFE_TOTALTRIBUTOSMUN} readOnly disabled/>
@@ -933,20 +1157,20 @@ function Nfes() {
                         </PettTabPanel>
                         <PettTabPanel header="Reforma Tributária">
                             <strong>Ente Governamental</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldDrop size="col-lg-3 col-md-4 col-sm-6" label="TIPO ENTE GOVERNAMENTAL" name="NFE_GOVERNAMENTAL" value={nfe.NFE_GOVERNAMENTAL} set={setNfe} options={selectGovernamental} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldDrop size="col-lg-3 col-md-4 col-sm-6" label="TIPO OPERAÇÃO GOVERNAMENTAL" name="NFE_GOVERNAMENTALOP" value={nfe.NFE_GOVERNAMENTALOP} set={setNfe} options={selectGovernamentalOp} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldFloat size="col-lg-2 col-md-4 col-sm-6" label="% REDUTOR" name="NFE_GOVERNAMENTALALIQRED" value={nfe.NFE_GOVERNAMENTALALIQRED} set={setNfe} minDigits={2} maxDigits={4} readOnly={disableFields} disabled={disableFields}/>
                             </div>
 
                             <strong>Nota de Débito/Crédito</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldDrop size="col-lg-6 col-md-6 col-sm-12" label="TIPO NF DÉBITO" name="NFE_NOTADEBITO" value={nfe.NFE_NOTADEBITO} set={setNfe} options={selectNotaDebito} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldDrop size="col-lg-6 col-md-6 col-sm-12" label="TIPO NF CRÉDITO" name="NFE_NOTACREDITO" value={nfe.NFE_NOTACREDITO} set={setNfe} options={selectNotaCredito} readOnly={disableFields} disabled={disableFields}/>
                             </div>
 
                             <strong>Totais IBS/CBS/IS</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE IBS/CBS" name="NFE_BASEIBSCBS" value={nfe.NFE_BASEIBSCBS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="BASE IS" name="NFE_BASEIS" value={nfe.NFE_BASEIS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL IS" name="NFE_TOTALIS" value={nfe.NFE_TOTALIS} readOnly disabled/>
@@ -954,7 +1178,7 @@ function Nfes() {
                             </div>
 
                             <strong>CBS</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="CRÉD. PRESUMIDO" name="NFE_CBSCREDPRES" value={nfe.NFE_CBSCREDPRES} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="CRÉD. PRESUMIDO SUSP." name="NFE_CBSCREDPRESSUS" value={nfe.NFE_CBSCREDPRESSUS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="DEVOLUÇÃO" name="NFE_CBSDEVOLUCAO" value={nfe.NFE_CBSDEVOLUCAO} readOnly disabled/>
@@ -966,7 +1190,7 @@ function Nfes() {
                             </div>
 
                             <strong>IBS</strong>
-                            <div className="row mb-3 g-1">
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="CRÉD. PRESUMIDO" name="NFE_IBSCREDPRES" value={nfe.NFE_IBSCREDPRES} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="CRÉD. PRESUMIDO SUSP." name="NFE_IBSCREDPRESSUS" value={nfe.NFE_IBSCREDPRESSUS} readOnly disabled/>
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="MUN. DEVOLUÇÃO" name="NFE_IBSMUNDEVOLUCAO" value={nfe.NFE_IBSMUNDEVOLUCAO} readOnly disabled/>
@@ -981,19 +1205,43 @@ function Nfes() {
                                 <PettFieldMoney size="col-lg-2 col-md-6 col-sm-6" label="TOTAL IBS" name="NFE_IBSVALOR" value={nfe.NFE_IBSVALOR} readOnly disabled/>
                             </div>
                         </PettTabPanel>
-                        <PettTabPanel header="Outros">
+                        <PettTabPanel header="Exportação">
                             <div className="row mb-3 g-1">
+                                <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="UF DE SAÍDA" name="NFE_EXUFSAIDA" value={nfe.NFE_EXUFSAIDA} set={setNfe} length="2" readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-lg-6 col-md-9 col-sm-8" label="LOCAL DE EMBARQUE" name="NFE_EXLOCAL" value={nfe.NFE_EXLOCAL} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-lg-4 col-md-6 col-sm-12" label="ID ESTRANGEIRO (DO CLIENTE)" name="NFE_IDESTRANGEIRO" value={nfe.NFE_IDESTRANGEIRO} readOnly disabled/>
+                            </div>
+                        </PettTabPanel>
+                        <PettTabPanel header="Outros">
+                            <strong>Geral</strong>
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="CHAVE DE ACESSO" name="NFE_CHAVEACESSO" value={nfe.NFE_CHAVEACESSO} readOnly disabled/>
-                                <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="LOTE" name="NFE_LOTE" value={nfe.NFE_LOTE} readOnly disabled/>
+                                {/* <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="PEDIDO DE VENDA" name="NFE_VENDA" value={nfe.NFE_VENDA} readOnly disabled/> */}
+                                {/* <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="TABELA DE PREÇO" name="NFE_TABELAPRECO" value={nfe.NFE_TABELAPRECO} readOnly disabled/> */}
+                                {/* <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="CARTAS DE CORREÇÃO" name="NFE_TOTALCCE" value={nfe.NFE_TOTALCCE} readOnly disabled/> */}
+                                {/* <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="LOTE" name="NFE_LOTE" value={nfe.NFE_LOTE} readOnly disabled/> */}
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="MODELO" name="NFE_MODELO" value={nfe.NFE_MODELO} set={setNfe} readOnly={disableFields} disabled={disableFields} keyfilter="int"/>
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="SERIE" name="NFE_SERIE" value={nfe.NFE_SERIE} set={setNfe} readOnly={disableFields} disabled={disableFields} keyfilter="int"/>
-                                <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="RECIBO DE ENVIO" name="NFE_RECIBO" value={nfe.NFE_RECIBO} readOnly disabled/>
-                                <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="DATA HORA RECIBO" name="NFE_RECIBODH" value={nfe.NFE_RECIBODH} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="CONSULTADA" name="NFE_CONSULTADA" value={nfe.NFE_CONSULTADA} readOnly disabled/>
+                            </div>
+
+                            <strong>Autorização</strong>
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="PROTOCOLO AUTORIZAÇÃO" name="NFE_PROTOCOLO" value={nfe.NFE_PROTOCOLO} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="DATA HORA AUTORIZAÇÃO" name="NFE_PROTOCOLODH" value={nfe.NFE_PROTOCOLODH} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="RECIBO DE ENVIO" name="NFE_RECIBO" value={nfe.NFE_RECIBO} readOnly disabled/>
+                                <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="DATA HORA RECIBO" name="NFE_RECIBODH" value={nfe.NFE_RECIBODH} readOnly disabled/>
+                            </div>
+                            
+                            <strong>Cancelamento</strong>
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="MOTIVO CANCELAMENTO" name="NFE_MOTIVOCANCELAMENTO" value={nfe.NFE_MOTIVOCANCELAMENTO} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="PROTOCOLO CANCELAMENTO" name="NFE_PROTOCOLOCANC" value={nfe.NFE_PROTOCOLOCANC} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="DATA HORA CANCELAMENTO" name="NFE_PROTOCOLOCANCDH" value={nfe.NFE_PROTOCOLOCANCDH} readOnly disabled/>
+                            </div>
+    
+                            <strong>Inutilização</strong>
+                            <div className="row mb-3 g-1 pt-1">
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="MOTIVO INUTILIZAÇÃO" name="NFE_MOTIVOINUTILIZACAO" value={nfe.NFE_MOTIVOINUTILIZACAO} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="PROTOCOLO INUTILIZAÇÃO" name="NFE_PROTOCOLOINUT" value={nfe.NFE_PROTOCOLOINUT} readOnly disabled/>
                                 <PettFieldText size="col-lg-2 col-md-6 col-sm-6" label="DATA HORA INUTILIZAÇÃO" name="NFE_PROTOCOLOINUTDH" value={nfe.NFE_PROTOCOLOINUTDH} readOnly disabled/>
@@ -1029,7 +1277,7 @@ function Nfes() {
                     <PettColumn field="NFE_NOME" header="Nome Cliente" sortable></PettColumn>
                     <PettColumn field="NFE_STATUS" body={bodyStatus} header="Status" align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="NFE_DTEMISSAO" header="Emissão" body={(rowData) => formatarDataStr2(rowData,'NFE_DTEMISSAO')} sortable ></PettColumn>
-                    <PettColumn field="NFE_VALORTOTAL" header="Valor Total" body={(rowData) => formatarMoeda(rowData,'NFE_VALORTOTAL')} alignHeader="right" bodyStyle={{ textAlign: 'right' }}></PettColumn>
+                    <PettColumn field="NFE_VALORTOTAL" header="Valor Total" body={(rowData) => formatarMoeda(rowData,'NFE_VALORTOTAL')} align="right" alignHeader="right"></PettColumn>
                     <PettColumn field="NFE_VENDEDOR" header="Vendedor" align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="VEN_NOME" header="Nome Vendedor"></PettColumn>
                     <PettColumn field="NFE_PEDIDOCLIENTE" header="N. Ped. Cliente" align="center" alignHeader="center"></PettColumn>
@@ -1049,6 +1297,41 @@ function Nfes() {
         <VendedoresLoc showModal={showExpedidoresLoc} onCloseModal={(data) => { selecionar(data, setNfe, mapaExpedidores); setShowExpedidoresLoc(false); }}/>
         <VendedoresLoc showModal={showRepresentantesLoc} onCloseModal={(data) => { selecionar(data, setNfe, mapaRepresentantes); setShowRepresentantesLoc(false); }}/>
         <NfesItens showModal={showItem} onCloseModal={itemClose} nfe={nfe} item={nfeItem} operacao={operacaoItem} />
+        <PettIf condicional={showRelatorios}>
+            <NfesRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
+        </PettIf>
+        <PettIf condicional={movimentos!==''}>
+            <NfesMovimentos showModal={movimentos!==''} onCloseModal={() => setMovimentos('')} nfe={nfe} tipo={movimentos}/>
+        </PettIf>
+        <PettIf condicional={showArquivos}>
+            <NfesArquivos showModal={showArquivos} onCloseModal={() => setShowArquivos(false)} nfe={nfe}/>
+        </PettIf>
+        <PettIf condicional={showZipar}>
+            <NfesZipar showModal={showZipar} onCloseModal={() => setShowZipar(false)}/>
+        </PettIf>
+
+        <PettModal show={!!retornoSefaz} title={retornoSefaz?.titulo ?? ''} fechar={false} size="lg">
+            <div className="font-monospace small" style={{ whiteSpace: 'pre-wrap', maxHeight: '60vh', overflow: 'auto' }}>{retornoSefaz?.texto}</div>
+            <PettModal.Footer>
+                <div className="w-100 d-flex justify-content-end">
+                    <PettButton caption="Fechar" icone="cancel" click={() => setRetornoSefaz(null)}/>
+                </div>
+            </PettModal.Footer>
+        </PettModal>
+
+        <PettModal show={!!protocolo} title={'Protocolo de autorização da NF-e ' + nfe.NFE_CODIGO} fechar={false} size="md">
+            <div className="row g-1">
+                <PettFieldText size="col-6" label="PROTOCOLO" name="PROTOCOLO" value={protocolo?.PROTOCOLO ?? ''} set={setProtocolo} keyfilter="int" length="20"/>
+                <PettFieldMask size="col-6" label="DATA E HORA (COM FUSO)" name="DATAHORA" value={protocolo?.DATAHORA ?? ''} set={setProtocolo} mask="99/99/9999 99:99:99-99:99"/>
+            </div>
+            <div className="small mt-2">Use quando a NF-e foi autorizada e o retorno não chegou. Ex.: 03/12/2026 14:35:20-03:00.</div>
+            <PettModal.Footer>
+                <div className="w-100 d-flex justify-content-end gap-1">
+                    <PettButton caption="Gravar" icone="checkmark" click={gravarProtocolo}/>
+                    <PettButton caption="Cancelar" icone="cancel" click={() => setProtocolo(null)}/>
+                </div>
+            </PettModal.Footer>
+        </PettModal>
     </>
 }
 

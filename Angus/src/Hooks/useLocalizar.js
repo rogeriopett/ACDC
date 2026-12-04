@@ -1,5 +1,7 @@
 //Atualizacoes:
 //2026.11.29 - MOTIVOS e VIAS (tela de Televendas).
+//2026.11.30 - CLASSTRIB, CREDITOPRES e REGRASFISCAIS (cadastro de Regras Fiscais).
+//2026.12.02 - ASSUNTOS (envio de e-mails).
 import { useContext } from 'react';
 
 import Api from '../Api';
@@ -8,14 +10,17 @@ import { tratarCatch } from '../Funcoes';
 
 export const AGRUPADORES   = { endpoint: 'firenet/agrupadores',   chave: 'AGR_CODIGO' };
 export const ALMOXARIFADOS = { endpoint: 'firenet/almoxarifados', chave: 'ALM_CODIGO' };
+export const ASSUNTOS      = { endpoint: 'firenet/assuntos',      chave: 'ASS_CODIGO' };
 export const ATIVIDADES    = { endpoint: 'firenet/atividades',    chave: 'ATI_CODIGO' };
 export const BANCOS        = { endpoint: 'firenet/bancos',        chave: 'BAN_CODIGO' };
 export const CIDADES       = { endpoint: 'firenet/cidades',       chave: 'CID_CODIGO' };
 export const CLASSFISCAL   = { endpoint: 'firenet/classfiscal',   chave: 'CLF_CODIGO' };
+export const CLASSTRIB     = { endpoint: 'firenet/classtrib',     chave: 'CLT_CODIGO' };
 export const CLIENTES      = { endpoint: 'firenet/clientes',      chave: 'CLI_CODIGO' };
 export const CONDICOES     = { endpoint: 'firenet/condicoes',     chave: 'CPG_CODIGO' };
 export const CONTAS        = { endpoint: 'firenet/contas',        chave: 'CON_CODIGO' };
 export const CONVENIOS     = { endpoint: 'firenet/convenios',     chave: 'COV_CODIGO' };
+export const CREDITOPRES   = { endpoint: 'firenet/creditopres',   chave: 'CPR_CODIGO' };
 export const DESPESAS      = { endpoint: 'firenet/despesas',      chave: 'DES_CODIGO' };
 export const EMAILSCONTAS  = { endpoint: 'firenet/emailscontas',  chave: 'EMC_CODIGO' };
 export const EXAMESTIPOS   = { endpoint: 'firenet/examestipos',   chave: 'EXT_CODIGO' };
@@ -34,6 +39,7 @@ export const PAISES        = { endpoint: 'firenet/paises',        chave: 'PAI_CO
 export const PISCOFINS     = { endpoint: 'firenet/piscofins',     chave: 'PIS_CODIGO' };
 export const PRODUTOS      = { endpoint: 'firenet/produtos',      chave: 'PRO_CODIGO' };
 export const RECEITAS      = { endpoint: 'firenet/receitas',      chave: 'REC_CODIGO' };
+export const REGRASFISCAIS = { endpoint: 'firenet/regrasfiscais', chave: 'RGF_CODIGO' };
 export const TAXAS         = { endpoint: 'firenet/taxas',         chave: 'TAX_CODIGO' };
 export const UNIDADES      = { endpoint: 'firenet/unidades',      chave: 'UNI_CODIGO' };
 export const VENDEDORES    = { endpoint: 'firenet/vendedores',    chave: 'VEN_CODIGO' };
