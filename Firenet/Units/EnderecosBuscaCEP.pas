@@ -185,7 +185,7 @@ begin
   ComboBox1.Items.Clear;
   for I:=Low(TACBrCEPWebService) to High(TACBrCEPWebService) do
   ComboBox1.Items.Add(GetEnumName(TypeInfo(TACBrCEPWebService),Integer(I)));
-  ComboBox1.ItemIndex:=1; //wsBuscaCEP.
+  ComboBox1.ItemIndex:=10; //viaCEP.
 
   Edit1.Text:='Rua';
   Edit2.Text:='';

@@ -203,7 +203,7 @@ function EmpresasUsuarios() {
         return <>
             <div className="d-flex justify-content-center align-items-center gap-1">
                 <Link to="" onClick={() => editar(rowData)} title="Editar (login no Firenet e vendedor)"><PettIcon name="pencil"/></Link>
-                <Link to={'/admin/usuariosacessos/'+rowData.USE_USUARIO+'/'+rowData.USE_EMPRESA+'?origem=empresa'} title="Acessos do Usuário na Empresa"><PettIcon name="key_security"/></Link>
+                <Link to={'/admin/usuariosacessos/'+rowData.USE_USUARIO+'/'+rowData.USE_EMPRESA+'?origem=empresa'} title="Acessos do Usuário na Empresa"><PettIcon name="security_lock"/></Link>
                 <Link to="" onClick={() => excluir({USE_EMPRESA: rowData.USE_EMPRESA, USE_USUARIO: rowData.USE_USUARIO, EMP_NOME: rowData.EMP_NOME})} title="Excluir"><PettIcon name="trash"/></Link>
             </div>
         </>

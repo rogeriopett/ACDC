@@ -72,14 +72,16 @@
         <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
         <SanitizedProjectName>Phill</SanitizedProjectName>
         <VerInfo_Locale>1046</VerInfo_Locale>
-        <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=1.0.2.27;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=br.com.runtimesistemas.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
+        <VerInfo_Release>2</VerInfo_Release>
+        <VerInfo_Build>27</VerInfo_Build>
+        <VerInfo_AutoIncVersion>true</VerInfo_AutoIncVersion>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <DCC_UsePackage>vclwinx;DataSnapServer;fmx;emshosting;vclie;DbxCommonDriver;bindengine;IndyIPCommon;VCLRESTComponents;DBXMSSQLDriver;FireDACCommonODBC;emsclient;FireDACCommonDriver;appanalytics;IndyProtocols;vclx;Skia.Package.RTL;IndyIPClient;dbxcds;vcledge;bindcompvclwinx;emsedge;bindcompfmx;DBXFirebirdDriver;inetdb;FireDACSqliteDriver;DbxClientDriver;FireDACASADriver;soapmidas;vclactnband;fmxFireDAC;dbexpress;FireDACInfxDriver;DBXMySQLDriver;VclSmp;inet;DataSnapCommon;vcltouch;fmxase;DBXOdbcDriver;dbrtl;FireDACDBXDriver;Skia.Package.FMX;FireDACOracleDriver;fmxdae;FireDACMSAccDriver;CustomIPTransport;FireDACMSSQLDriver;DataSnapIndy10ServerTransport;DataSnapConnectors;vcldsnap;DBXInterBaseDriver;FireDACMongoDBDriver;IndySystem;FireDACTDataDriver;Skia.Package.VCL;vcldb;vclFireDAC;bindcomp;FireDACCommon;DataSnapServerMidas;FireDACODBCDriver;emsserverresource;IndyCore;RESTBackendComponents;bindcompdbx;rtl;FireDACMySQLDriver;FireDACADSDriver;RESTComponents;DBXSqliteDriver;vcl;IndyIPServer;dsnapxml;dsnapcon;DataSnapClient;DataSnapProviderClient;adortl;DBXSybaseASEDriver;DBXDb2Driver;vclimg;DataSnapFireDAC;emsclientfiredac;FireDACPgDriver;FireDAC;FireDACDSDriver;inetdbxpress;xmlrtl;tethering;bindcompvcl;dsnap;CloudService;DBXSybaseASADriver;DBXOracleDriver;FireDACDb2Driver;DBXInformixDriver;fmxobj;bindcompvclsmp;DataSnapNativeClient;DatasnapConnectorsFreePascal;soaprtl;soapserver;FireDACIBDriver;$(DCC_UsePackage)</DCC_UsePackage>
         <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
         <BT_BuildType>Debug</BT_BuildType>
-        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <VerInfo_Locale>1033</VerInfo_Locale>
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
     </PropertyGroup>
@@ -87,8 +89,6 @@
         <DCC_UsePackage>vclwinx;DataSnapServer;fmx;emshosting;vclie;DbxCommonDriver;bindengine;IndyIPCommon;VCLRESTComponents;DBXMSSQLDriver;FireDACCommonODBC;emsclient;FireDACCommonDriver;appanalytics;IndyProtocols;vclx;IndyIPClient;dbxcds;vcledge;bindcompvclwinx;emsedge;bindcompfmx;DBXFirebirdDriver;inetdb;FireDACSqliteDriver;DbxClientDriver;FireDACASADriver;soapmidas;vclactnband;fmxFireDAC;dbexpress;FireDACInfxDriver;DBXMySQLDriver;VclSmp;inet;DataSnapCommon;vcltouch;fmxase;DBXOdbcDriver;dbrtl;FireDACDBXDriver;FireDACOracleDriver;fmxdae;FireDACMSAccDriver;CustomIPTransport;FireDACMSSQLDriver;DataSnapIndy10ServerTransport;DataSnapConnectors;vcldsnap;DBXInterBaseDriver;FireDACMongoDBDriver;IndySystem;FireDACTDataDriver;Skia.Package.VCL;vcldb;vclFireDAC;bindcomp;FireDACCommon;DataSnapServerMidas;FireDACODBCDriver;emsserverresource;IndyCore;RESTBackendComponents;bindcompdbx;rtl;FireDACMySQLDriver;FireDACADSDriver;RESTComponents;DBXSqliteDriver;vcl;IndyIPServer;dsnapxml;dsnapcon;DataSnapClient;DataSnapProviderClient;adortl;DBXSybaseASEDriver;DBXDb2Driver;vclimg;DataSnapFireDAC;emsclientfiredac;FireDACPgDriver;FireDAC;FireDACDSDriver;inetdbxpress;xmlrtl;tethering;bindcompvcl;dsnap;CloudService;DBXSybaseASADriver;DBXOracleDriver;FireDACDb2Driver;DBXInformixDriver;fmxobj;bindcompvclsmp;DataSnapNativeClient;DatasnapConnectorsFreePascal;soaprtl;soapserver;FireDACIBDriver;$(DCC_UsePackage)</DCC_UsePackage>
         <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;$(DCC_Namespace)</DCC_Namespace>
         <BT_BuildType>Debug</BT_BuildType>
-        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <VerInfo_Locale>1033</VerInfo_Locale>
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
     </PropertyGroup>
@@ -105,8 +105,6 @@
     <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
         <DCC_RemoteDebug>false</DCC_RemoteDebug>
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
-        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <VerInfo_Locale>1033</VerInfo_Locale>
         <Icon_MainIcon>Runtime_Preto.ico</Icon_MainIcon>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win64)'!=''">
@@ -119,14 +117,12 @@
         <DCC_DebugInformation>0</DCC_DebugInformation>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win32)'!=''">
-        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <VerInfo_Locale>1033</VerInfo_Locale>
         <Icon_MainIcon>Runtime_Preto.ico</Icon_MainIcon>
+        <VerInfo_Build>30</VerInfo_Build>
+        <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=1.0.2.30;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=br.com.runtimesistemas.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
-        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <VerInfo_Locale>1033</VerInfo_Locale>
     </PropertyGroup>
     <ItemGroup>
         <DelphiCompile Include="$(MainSource)">
@@ -154,6 +150,7 @@
         <DCCReference Include="Units\Admin.Menus.pas"/>
         <DCCReference Include="Units\Admin.Parametros.pas"/>
         <DCCReference Include="Units\Admin.Perfis.pas"/>
+        <DCCReference Include="Units\Admin.Modulos.pas"/>
         <DCCReference Include="Units\Admin.Unidades.pas"/>
         <DCCReference Include="Units\Admin.Usuarios.pas"/>
         <DCCReference Include="Units\Admin.UsuariosEmpresas.pas"/>
@@ -197,6 +194,51 @@
         <DCCReference Include="Units\Firenet.TabelaPrecos.pas"/>
         <DCCReference Include="Units\Firenet.Taxas.pas"/>
         <DCCReference Include="Units\Firenet.Televendas.pas"/>
+        <DCCReference Include="Units\Firenet.RegrasFiscais.pas"/>
+        <DCCReference Include="Units\Firenet.ClassTrib.pas"/>
+        <DCCReference Include="Units\Firenet.CreditoPres.pas"/>
+        <DCCReference Include="Units\Firenet.Cst.pas"/>
+        <DCCReference Include="Units\Firenet.Certificado.pas"/>
+        <DCCReference Include="Units\Firenet.Etiquetas.pas"/>
+        <DCCReference Include="Units\Firenet.Iasmin.pas"/>
+        <DCCReference Include="Units\Firenet.Mensalidades.pas"/>
+        <DCCReference Include="Units\Firenet.Boletos.pas"/>
+        <DCCReference Include="Units\BoletosCalculos.pas"/>
+        <DCCReference Include="Units\BoletosComum.pas"/>
+        <DCCReference Include="Units\BoletosAPIInter.pas"/>
+        <DCCReference Include="Units\BoletosAPISicoob.pas"/>
+        <DCCReference Include="Units\BoletosAPISicredi.pas"/>
+        <DCCReference Include="Units\BoletosAPIBB.pas"/>
+        <DCCReference Include="Units\BoletosAPIAilos.pas"/>
+        <DCCReference Include="Units\BoletosAPIBase.pas"/>
+        <DCCReference Include="Units\BoletosAPISantander.pas"/>
+        <DCCReference Include="Units\BoletosAPIItau.pas"/>
+        <DCCReference Include="Units\BoletosAPIBradesco.pas"/>
+        <DCCReference Include="Units\BoletosAPIC6.pas"/>
+        <DCCReference Include="Units\WhatsAppBon.pas"/>
+        <DCCReference Include="Units\Firenet.WhatsApp.pas"/>
+        <DCCReference Include="Units\WhatsAppConversas.pas"/>
+        <DCCReference Include="Units\Bon.Webhook.pas"/>
+        <DCCReference Include="Units\Firenet.Atendimento.pas"/>
+        <DCCReference Include="Units\Firenet.ZapRespostas.pas"/>
+        <DCCReference Include="Units\EmailEnvio.pas"/>
+        <DCCReference Include="Units\Firenet.Assuntos.pas"/>
+        <DCCReference Include="Units\Firenet.Emails.pas"/>
+        <DCCReference Include="Units\AssuntosFast.pas">
+            <Form>FormAssuntosFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\VendasFast.pas">
+            <Form>FormVendasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\VendasImpressao.pas"/>
+        <DCCReference Include="Units\Firenet.BoletosAPI.pas"/>
+        <DCCReference Include="..\Firenet\Units\IasminConfigDados.pas"/>
+        <DCCReference Include="..\Firenet\Units\IasminProvedores.pas"/>
+        <DCCReference Include="..\Firenet\Units\IasminMotor.pas"/>
+        <DCCReference Include="..\Firenet\Units\IasminValidadorSQL.pas"/>
+        <DCCReference Include="Units\Certificados.pas"/>
         <DCCReference Include="Units\Firenet.Unidades.pas"/>
         <DCCReference Include="Units\Firenet.Vendedores.pas"/>
         <DCCReference Include="Units\Firenet.Vias.pas"/>
@@ -232,6 +274,14 @@
         </DCCReference>
         <DCCReference Include="Units\MetasFast.pas">
             <Form>FormMetasFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\MensalidadesFast.pas">
+            <Form>FormMensalidadesFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\BoletosFast.pas">
+            <Form>FormBoletosFast</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Units\RecibosFast.pas">
@@ -353,6 +403,71 @@
         <DCCReference Include="Units\Firenet.Vendas.pas"/>
         <DCCReference Include="Units\NFe_Util_2G_TLB.pas"/>
         <DCCReference Include="Units\Firenet.Nfes.pas"/>
+        <DCCReference Include="Units\NfeComum.pas"/>
+        <DCCReference Include="Units\NfeImpressao.pas"/>
+        <DCCReference Include="Units\NfeEmissao.pas"/>
+        <DCCReference Include="Units\NfeFinalizacao.pas"/>
+        <DCCReference Include="Units\NfeFast.pas">
+            <Form>FormNfeFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\Firenet.Nfses.pas"/>
+        <DCCReference Include="Units\NfseEmissao.pas"/>
+        <DCCReference Include="Units\NfseFinalizacao.pas"/>
+        <DCCReference Include="Units\NfseImpressao.pas"/>
+        <DCCReference Include="Units\NfseFast.pas">
+            <Form>FormNfseFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\NfceComum.pas"/>
+        <DCCReference Include="Units\Firenet.Nfces.pas"/>
+        <DCCReference Include="Units\NfceEmissor.pas"/>
+        <DCCReference Include="Units\NfceEmissorACBr.pas"/>
+        <DCCReference Include="Units\NfceEmissorFlexDocs.pas"/>
+        <DCCReference Include="Units\NfceFinalizacao.pas"/>
+        <DCCReference Include="Units\NfceImpressao.pas"/>
+        <DCCReference Include="Units\NfceFast.pas">
+            <Form>FormNfceFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\Firenet.CaixaNfce.pas"/>
+        <DCCReference Include="Units\NfeCancelamento.pas"/>
+        <DCCReference Include="Units\ZiparDFE.pas"/>
+        <DCCReference Include="Units\NfeEnvio.pas"/>
+        <DCCReference Include="Units\AtualizarItens.pas"/>
+        <DCCReference Include="Units\VendasImportarXML.pas"/>
+        <DCCReference Include="Units\Turnstile.pas"/>
+        <DCCReference Include="Units\Firenet.Dre.pas"/>
+        <DCCReference Include="Units\Firenet.Dashboard.pas"/>
+        <DCCReference Include="Units\DreFast.pas">
+            <Form>FormDreFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\ProdutosFast.pas">
+            <Form>FormProdutosFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\ProdutosRelatorio.pas"/>
+        <DCCReference Include="Units\ProdutosFotos.pas"/>
+        <DCCReference Include="Units\ProdutosCodigos.pas"/>
+        <DCCReference Include="Units\ProdutosAtualizar.pas"/>
+        <DCCReference Include="Units\ProdutosGTIN.pas"/>
+        <DCCReference Include="Units\ProdutosImportarXML.pas"/>
+        <DCCReference Include="Units\ProdutosExportar.pas"/>
+        <DCCReference Include="Units\ProdutosComposicao.pas"/>
+        <DCCReference Include="Units\NfeReferenciadas.pas"/>
+        <DCCReference Include="Units\NfeAdicoes.pas"/>
+        <DCCReference Include="Units\NfeGerarBoletos.pas"/>
+        <DCCReference Include="Units\NfeItensFuncoes.pas"/>
+        <DCCReference Include="Units\VendasItensFuncoes.pas"/>
+        <DCCReference Include="Units\BoletosEnvio.pas"/>
+        <DCCReference Include="Units\ImageUtils.pas"/>
+        <DCCReference Include="Units\NfeCCeFast.pas">
+            <Form>FormNfeCCeFast</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Units\Firenet.NfeCCe.pas"/>
+        <DCCReference Include="Units\Firenet.NfeInutilizadas.pas"/>
         <DCCReference Include="Units\Firenet.Metas.pas"/>
         <DCCReference Include="Units\Firenet.MetasConfig.pas"/>
         <DCCReference Include="Units\Root.Unidades.pas"/>

@@ -1,6 +1,8 @@
 //Atualizacoes:
 //2026.11.28 - op=relatorio: relatorio VendedoresFast (copiado do Firenet), todos os registros, em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
+//2026.12.02 - Saldo pelo vendedor do usuario na empresa (USUEMP.USE_VENDEDOR), no lugar do USE_FIRENET -> USUARIOS.USU_VENDEDOR; op usuario (livre): o vendedor do usuario logado.
 unit Firenet.Vendedores;
 
 interface
@@ -18,6 +20,7 @@ function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Combo(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Saldo(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function VendedorDoUsuarioLogado(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 
 const
@@ -25,12 +28,12 @@ const
   Campos='VEN_CNPJ, VEN_CODIGO, VEN_COMISSAO, VEN_COMISSAOTIPO, VEN_COR, VEN_CPF, VEN_EMAIL, VEN_FONE1, VEN_FONE2, VEN_FONE3, VEN_NOME, VEN_SALARIOBASE, VEN_STATUS';
 
 implementation
-uses Acessos, Funcoes, VendedoresFast;
+uses Acessos, Funcoes, FuncoesFirenet, VendedoresFast;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/vendedores', VerificarOperacao);
-  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
+  //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas (saldo e usuario).
   RegistrarFuncao('firenet/vendedores','visualizar','Vendedores','Visualizar');
   RegistrarFuncao('firenet/vendedores','atualizar', 'Vendedores','Editar');
   RegistrarFuncao('firenet/vendedores','inserir',   'Vendedores','Incluir');
@@ -67,6 +70,7 @@ begin
       if Operacao='localizar'  then Res.Send( Localizar(DM,Req)  ).Status(200) else
       if Operacao='combo'      then Res.Send( Combo(DM,Req)      ).Status(200) else
       if Operacao='saldo'      then Res.Send( Saldo(DM,Req)      ).Status(200) else
+      if Operacao='usuario'    then Res.Send( VendedorDoUsuarioLogado(DM,Req)      ).Status(200) else
       if Operacao='relatorio'  then Res.Send( Relatorio(DM,Req)  ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
@@ -176,6 +180,7 @@ var
   VEN_NOME: String;
   VEN_CODIGO, VEN_EMAILCONTA: Integer;
 begin
+  Usuario:=nil;
   try
     VEN_CODIGO     :=SoNumeros(Req.ContentFields.Field('VEN_CODIGO').AsString);
     VEN_EMAILCONTA :=SoNumeros(Req.ContentFields.Field('VEN_EMAILCONTA').AsString);
@@ -252,6 +257,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -260,6 +266,7 @@ var
   VEN_NOME: String;
   VEN_EMAILCONTA: Integer;
 begin
+  Usuario:=nil;
   try
     VEN_EMAILCONTA :=SoNumeros(Req.ContentFields.Field('VEN_EMAILCONTA').AsString);
     VEN_NOME       :=San(Req.ContentFields.Field('VEN_NOME').AsString);
@@ -334,6 +341,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -451,44 +459,57 @@ begin
 end;
 
 function Saldo(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//saldo do vendedor do usuario logado (USUEMP.USE_VENDEDOR), usado na transferencia de caixa.
 var
-  Retorno, Usuario, UsuEmp, UsuFirenet: TJSONObject;
+  Retorno: TJSONObject;
   VEN_CODIGO: Integer;
-  Empresa: String;
 begin
   try
-    Empresa:=San(Req.ContentFields.Field('empresa').AsString);
+    VEN_CODIGO:=VendedorUsuario(DM,Req);
+    if VEN_CODIGO=0 then
+    raise Exception.Create('O seu usuário não está ligado a um vendedor ativo nesta empresa. O administrador informa o vendedor em Empresas do Usuário.');
 
-    Usuario:=GetUserFromToken(Req);
+    FormMain.Logar(PrefixLog+'(saldo) '+VEN_CODIGO.ToString);
 
-    UsuEmp:=GetUsuEmp(Empresa,Usuario.GetValue<Integer>('USU_CODIGO'));
-
-
-//291   $USU1=GetUsuarioByHash($usuario); //retorna usuario no sistema angus. $usuario contem o hash do usuario.
-//292   $USE=GetUsuEmp($empresa,$USU1->USU_CODIGO); //retorna o registro em USUEMP que contem o login no Firenet da empresa selecionada. $empresa contem o hash da empresa.
-//293   $USU2=GetUsuarioFirenet($USE->USE_FIRENET); //retorna o usuario com o login no sistema firenet
-//294   $VEN=GetVendedor($USU2->USU_VENDEDOR); //finalmente, o registro do vendedor no firenet.
-//
     DM.Query1.Close;
     DM.Query1.SQL.Clear;
-    DM.Query1.SQL.Add('select USU_VENDEDOR from USUARIOS where USU_LOGIN=:codigo'); //codigo do vendedor na tabela de usuarios.
-    DM.Query1.ParamByName('codigo').AsString:=UsuEmp.GetValue<String>('USE_FIRENET');
+    DM.Query1.SQL.Add('select VEN_CODIGO, VEN_NOME, VEN_SALDOATUAL from VENDEDORES where VEN_CODIGO=:codigo');
+    DM.Query1.ParamByName('codigo').AsInteger:=VEN_CODIGO;
     DM.Query1.Open;
-
-    DM.Query2.Close;
-    DM.Query2.SQL.Clear;
-    DM.Query2.SQL.Add('select VEN_CODIGO, VEN_NOME, VEN_SALDOATUAL from VENDEDORES where VEN_CODIGO=:codigo');
-    DM.Query2.ParamByName('codigo').AsInteger:=DM.Query1.FieldByName('USU_VENDEDOR').AsInteger;
-    DM.Query2.Open;
-
-    FormMain.Logar(PrefixLog+'(saldo) '+DM.Query1.FieldByName('USU_VENDEDOR').AsString);
-
-    if DM.Query2.IsEmpty then
-    raise Exception.Create('Registro não localizado.');
 
     Retorno:=TJSONObject.Create;
     Retorno.AddPair('erro','N');
-    Retorno.AddPair('msg',DM.Query2.ToJSONObject);
+    Retorno.AddPair('msg',DM.Query1.ToJSONObject);
+    DM.Query1.Close;
+    Result:=Retorno;
+
+  except on ex:exception do
+    begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+function VendedorDoUsuarioLogado(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//op usuario: o vendedor do usuario logado na empresa (VEN_CODIGO e VEN_NOME; VEN_CODIGO=0 se ele nao for vendedor ativo).
+//As telas usam como padrao do campo vendedor, como o DM.UsuarioVendedor do Firenet.
+var
+  Retorno, Dados: TJSONObject;
+  VEN_CODIGO: Integer;
+  VEN_NOME: String;
+begin
+  try
+    VEN_CODIGO:=VendedorUsuario(DM,Req,VEN_NOME);
+    Dados:=TJSONObject.Create;
+    Dados.AddPair('VEN_CODIGO',TJSONNumber.Create(VEN_CODIGO));
+    Dados.AddPair('VEN_NOME',VEN_NOME);
+    Retorno:=TJSONObject.Create;
+    Retorno.AddPair('erro','N');
+    Retorno.AddPair('msg',Dados);
     Result:=Retorno;
 
   except on ex:exception do

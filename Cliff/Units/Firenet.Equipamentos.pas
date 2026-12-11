@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.18 - EQP_DTGERAL, EQP_DTFILTRO e EQP_DTLIMPEZA com SetData (aaaa-mm-dd; vazio grava nulo em vez de 30/12/1899).
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Equipamentos;
 
 interface
@@ -150,6 +151,7 @@ var
   EQP_DESCRICAO: String;
   EQP_CODIGO, EQP_CLIENTE: Integer;
 begin
+  Usuario:=nil;
   try
     EQP_CODIGO   :=SoNumeros(Req.ContentFields.Field('EQP_CODIGO').AsString);
     EQP_CLIENTE  :=SoNumeros(Req.ContentFields.Field('EQP_CLIENTE').AsString);
@@ -213,6 +215,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -221,6 +224,7 @@ var
   EQP_DESCRICAO: String;
   EQP_CLIENTE: Integer;
 begin
+  Usuario:=nil;
   try
     EQP_DESCRICAO:=San(Req.ContentFields.Field('EQP_DESCRICAO').AsString);
     EQP_CLIENTE:=SoNumeros(Req.ContentFields.Field('EQP_CLIENTE').AsString);
@@ -276,6 +280,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 //function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

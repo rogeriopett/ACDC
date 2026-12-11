@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.12.07 - Nova empresa: mostra o aviso do Phill (empresa criada, ou empresa ja cadastrada com o pedido de acesso enviado ao
+//             responsavel e pendente); imports na ordem padrao.
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -10,11 +13,10 @@ import { PettIcon } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
 
-import { AuthContext } from '../../../Contextos/Auth';
 import Api from '../../../Api';
+import { AuthContext } from '../../../Contextos/Auth';
 import ColunaCentral from '../../../Componentes/ColunaCentral';
 import { formatarDataStr2, getFoneMask, tratarCatch } from '../../../Funcoes';
-
 import Logo from "../../../Imagens/logo_runtime_color.svg";
 import './MinhasEmpresas.css';
 
@@ -79,7 +81,8 @@ function MinhasEmpresas() {
         try {
             const response = await Api.post('usuario/empresas',formData);
             if (response.data.erro==="S") throw response;
-            PettMensagem.sucesso('Yesss!','Dados salvos com sucesso.');
+            // inserir: o Phill diz se a empresa foi criada ou se o acesso a uma empresa ja cadastrada ficou pendente.
+            PettMensagem.sucesso('Yesss!', response.data.aviso || 'Dados salvos com sucesso.');
             setOperacao('listar');
             listar();
         } catch (error) {

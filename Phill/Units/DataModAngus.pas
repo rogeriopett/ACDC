@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.02 - TBUsuemp: campo USE_VENDEDOR (vendedor do usuario na empresa; o cadastro fica na base da empresa, sem FK).
 unit DataModAngus;
 
 interface
@@ -105,6 +107,7 @@ type
     TBUsuempUSE_USUARIO: TIntegerField;
     TBUsuempUSE_ACESSO: TStringField;
     TBUsuempUSE_FIRENET: TStringField;
+    TBUsuempUSE_VENDEDOR: TIntegerField;
     TBUnidades: TFDQuery;
     TRUnidades: TFDTransaction;
     UPUnidades: TFDUpdateSQL;
@@ -116,6 +119,39 @@ type
     Query2: TFDQuery;
     TRQuery2: TFDTransaction;
     TBUsuariosUSU_PASSWORD: TStringField;
+    TBEmpresasUSU_NOME: TStringField;
+    TBModulos: TFDQuery;
+    TRModulos: TFDTransaction;
+    UPModulos: TFDUpdateSQL;
+    TBModulosMOD_CODIGO: TIntegerField;
+    TBModulosMOD_DESCRICAO: TStringField;
+    TBModulosMOD_DTATUALIZACAO: TDateField;
+    TBModulosMOD_DTCADASTRO: TDateField;
+    TBModulosMOD_HRATUALIZACAO: TTimeField;
+    TBModulosMOD_HRCADASTRO: TTimeField;
+    TBModulosMOD_STATUS: TStringField;
+    TBModulosMOD_USUARIO: TIntegerField;
+    TBEmpresasModulos: TFDQuery;
+    TREmpresasModulos: TFDTransaction;
+    UPEmpresasModulos: TFDUpdateSQL;
+    TBEmpresasModulosEMM_EMPRESA: TIntegerField;
+    TBEmpresasModulosEMM_MODULO: TIntegerField;
+    TBEmpresasModulosEMM_ACESSO: TStringField;
+    TBEmpresasModulosEMM_DTATUALIZACAO: TDateField;
+    TBEmpresasModulosEMM_DTCADASTRO: TDateField;
+    TBEmpresasModulosEMM_HRATUALIZACAO: TTimeField;
+    TBEmpresasModulosEMM_HRCADASTRO: TTimeField;
+    TBEmpresasModulosEMM_USUARIO: TIntegerField;
+    TBEmpresasModulosEMP_NOME: TStringField;
+    TBMenusMEN_MODULO: TIntegerField;
+    TBUsuariosFavoritos: TFDQuery;
+    TRUsuariosFavoritos: TFDTransaction;
+    UPUsuariosFavoritos: TFDUpdateSQL;
+    TBUsuariosFavoritosUSF_USUARIO: TIntegerField;
+    TBUsuariosFavoritosUSF_MENU: TIntegerField;
+    TBUsuariosFavoritosUSF_ORDEM: TIntegerField;
+    TBUsuariosFavoritosUSF_DTCADASTRO: TDateField;
+    TBUsuariosFavoritosUSF_HRCADASTRO: TTimeField;
     procedure DataModuleCreate(Sender: TObject);
     procedure FDConnection1BeforeConnect(Sender: TObject);
   private

@@ -11611,7 +11611,6 @@ object FormMain: TFormMain
     ParentColor = False
     ParentShowHint = False
     ShowHint = True
-    ExplicitWidth = 1184
     object ToolBar1: TToolBar
       Left = 11
       Top = 0
@@ -12071,8 +12070,16 @@ object FormMain: TFormMain
         ImageIndex = 17
         OnClick = Classificados1Click
       end
-      object Cursos1Button: TToolButton
+      object CertificadoDigital1Button: TToolButton
         Left = 585
+        Top = 0
+        Hint = 'Certificado Digital'
+        Caption = 'CertificadoDigital1Button'
+        ImageIndex = 46
+        OnClick = CertificadoDigital1Click
+      end
+      object Cursos1Button: TToolButton
+        Left = 624
         Top = 0
         Hint = 'Cursos'
         Caption = 'Cursos'
@@ -12080,7 +12087,7 @@ object FormMain: TFormMain
         OnClick = Cursos1Click
       end
       object Matriculas1Button: TToolButton
-        Left = 624
+        Left = 663
         Top = 0
         Hint = 'Matr'#237'culas'
         Caption = 'Matr'#237'culas'
@@ -12088,7 +12095,7 @@ object FormMain: TFormMain
         OnClick = Matriculas1Click
       end
       object Turmas1Button: TToolButton
-        Left = 663
+        Left = 702
         Top = 0
         Hint = 'Turmas'
         Caption = 'Turmas'
@@ -12096,24 +12103,24 @@ object FormMain: TFormMain
         OnClick = Turmas1Click
       end
       object Chamadas1Button: TToolButton
-        Left = 702
+        Left = 741
         Top = 0
         Hint = 'Chamadas'
         Caption = 'Chamadas'
         ImageIndex = 20
-        Wrap = True
         OnClick = Chamadas1Click
       end
       object Conteudos1Button: TToolButton
-        Left = 0
-        Top = 39
+        Left = 780
+        Top = 0
         Hint = 'Conte'#250'dos'
         Caption = 'Conte'#250'dos'
         ImageIndex = 21
+        Wrap = True
         OnClick = Conteudos1Click
       end
       object Feriados1Button: TToolButton
-        Left = 39
+        Left = 0
         Top = 39
         Hint = 'Feriados'
         Caption = 'Feriados'
@@ -12121,7 +12128,7 @@ object FormMain: TFormMain
         OnClick = Feriados1Click
       end
       object Atendimentos1Button: TToolButton
-        Left = 78
+        Left = 39
         Top = 39
         Hint = 'Atendimentos'
         Caption = 'Atendimentos'
@@ -12129,7 +12136,7 @@ object FormMain: TFormMain
         OnClick = Atendimentos1Click
       end
       object TiposDeImoveis1Button: TToolButton
-        Left = 117
+        Left = 78
         Top = 39
         Hint = 'Tipos de Im'#243'veis'
         Caption = 'Tipos de Im'#243'veis'
@@ -12137,7 +12144,7 @@ object FormMain: TFormMain
         OnClick = TiposDeImoveis1Click
       end
       object Imoveis1Button: TToolButton
-        Left = 156
+        Left = 117
         Top = 39
         Hint = 'Im'#243'veis'
         Caption = 'Im'#243'veis'
@@ -12145,7 +12152,7 @@ object FormMain: TFormMain
         OnClick = Imoveis1Click
       end
       object Contratos1Button: TToolButton
-        Left = 195
+        Left = 156
         Top = 39
         Hint = 'Contratos'
         Caption = 'Contratos'
@@ -12153,7 +12160,7 @@ object FormMain: TFormMain
         OnClick = Contratos1Click
       end
       object Comandas1Button: TToolButton
-        Left = 234
+        Left = 195
         Top = 39
         Hint = 'Comandas'
         Caption = 'Comandas'
@@ -12161,7 +12168,7 @@ object FormMain: TFormMain
         OnClick = Comandas2Click
       end
       object Medicamentos1Button: TToolButton
-        Left = 273
+        Left = 234
         Top = 39
         Hint = 'Medicamentos'
         Caption = 'Medicamentos'
@@ -12169,7 +12176,7 @@ object FormMain: TFormMain
         OnClick = Medicamentos1Click
       end
       object Receituarios1Button: TToolButton
-        Left = 312
+        Left = 273
         Top = 39
         Hint = 'Receitu'#225'rios'
         Caption = 'Receitu'#225'rios'
@@ -12177,7 +12184,7 @@ object FormMain: TFormMain
         OnClick = Receituarios1Click
       end
       object Medicoes1Button: TToolButton
-        Left = 351
+        Left = 312
         Top = 39
         Hint = 'Medi'#231#245'es'
         Caption = 'Medi'#231#245'es'
@@ -12185,7 +12192,7 @@ object FormMain: TFormMain
         OnClick = Medicoes1Click
       end
       object Evolucoes1Button: TToolButton
-        Left = 390
+        Left = 351
         Top = 39
         Hint = 'Evolu'#231#245'es'
         Caption = 'Evolu'#231#245'es'
@@ -12193,7 +12200,7 @@ object FormMain: TFormMain
         OnClick = Evolucoes1Click
       end
       object Prontuarios1Button: TToolButton
-        Left = 429
+        Left = 390
         Top = 39
         Hint = 'Prontu'#225'rios'
         Caption = 'Prontu'#225'rios'
@@ -12201,7 +12208,7 @@ object FormMain: TFormMain
         OnClick = Prontuarios1Click
       end
       object TiposDeExames1Button: TToolButton
-        Left = 468
+        Left = 429
         Top = 39
         Hint = 'Tipos de Exames'
         Caption = 'Tipos de Exames'
@@ -12209,7 +12216,7 @@ object FormMain: TFormMain
         OnClick = TiposDeExames1Click
       end
       object AgendamentoDeConsultas1Button: TToolButton
-        Left = 507
+        Left = 468
         Top = 39
         Hint = 'Agendamento de Consultas'
         Caption = 'Agendamento de Consultas'
@@ -12217,7 +12224,7 @@ object FormMain: TFormMain
         OnClick = AgendamentoDeConsultas1Click
       end
       object Odontogramas1Button: TToolButton
-        Left = 546
+        Left = 507
         Top = 39
         Hint = 'Odontogramas'
         Caption = 'Odontogramas'
@@ -12225,7 +12232,7 @@ object FormMain: TFormMain
         OnClick = Odontogramas1Click
       end
       object Parametros1Button: TToolButton
-        Left = 585
+        Left = 546
         Top = 39
         Hint = 'Par'#226'metros'
         Caption = 'Par'#226'metros'
@@ -12233,7 +12240,7 @@ object FormMain: TFormMain
         OnClick = Parametros1Click
       end
       object AlterarTema1Button: TToolButton
-        Left = 624
+        Left = 585
         Top = 39
         Hint = 'Alterar Tema'
         Caption = 'Alterar Tema'
@@ -12241,7 +12248,7 @@ object FormMain: TFormMain
         OnClick = AlterarTema1Click
       end
       object TrocarUsuario1Button: TToolButton
-        Left = 663
+        Left = 624
         Top = 39
         Hint = 'Trocar Usu'#225'rio'
         Caption = 'Trocar Usu'#225'rio'
@@ -12249,7 +12256,7 @@ object FormMain: TFormMain
         OnClick = TrocarUsuario1Click
       end
       object AlterarSenhadeAcesso1Button: TToolButton
-        Left = 702
+        Left = 663
         Top = 39
         Hint = 'Alterar Senha de Acesso'
         Caption = 'Alterar Senha de Acesso'
@@ -12257,7 +12264,7 @@ object FormMain: TFormMain
         OnClick = AlterarSenhadeAcesso1Click
       end
       object IAsmin1Button: TToolButton
-        Left = 741
+        Left = 702
         Top = 39
         Hint = 'IAsmin - Assistente Artificial'
         Caption = 'IAsmin1Button'
@@ -12265,7 +12272,7 @@ object FormMain: TFormMain
         OnClick = IAsmin1Click
       end
       object Finalizar1Button: TToolButton
-        Left = 780
+        Left = 741
         Top = 39
         Hint = 'Finalizar...'
         Caption = 'Finalizar...'
@@ -12282,7 +12289,6 @@ object FormMain: TFormMain
     Align = alBottom
     TabOrder = 1
     Visible = False
-    ExplicitWidth = 1184
     DesignSize = (
       1243
       239)
@@ -12361,7 +12367,6 @@ object FormMain: TFormMain
         58D2ADC1B69F8B348B0C04E0A828CD69E29275F0F221394C490F86309F781327
         918928E6F549AC51D229235A9473DF55E49FFFC25F085E01B075B81134FC22DB
         0000000049454E44AE426082}
-      ExplicitLeft = 1100
     end
     object Memo1: TMemo
       Left = 269
@@ -12379,7 +12384,6 @@ object FormMain: TFormMain
       TabOrder = 0
       WantReturns = False
       OnKeyPress = Memo1KeyPress
-      ExplicitWidth = 825
     end
     object Memo2: TMemo
       Left = 269
@@ -12397,7 +12401,6 @@ object FormMain: TFormMain
       ReadOnly = True
       ScrollBars = ssVertical
       TabOrder = 3
-      ExplicitWidth = 906
     end
     object Panel3: TPanel
       Left = 1
@@ -12409,7 +12412,6 @@ object FormMain: TFormMain
       Color = 16444382
       ParentBackground = False
       TabOrder = 4
-      ExplicitWidth = 1182
       object Label2: TLabel
         Left = 84
         Top = 7
@@ -13138,7 +13140,6 @@ object FormMain: TFormMain
       item
         Width = 50
       end>
-    ExplicitWidth = 1184
   end
   object Panel2: TPanel
     Left = 0
@@ -13152,7 +13153,6 @@ object FormMain: TFormMain
     ParentBackground = False
     TabOrder = 3
     OnDblClick = Image1DblClick
-    ExplicitWidth = 1184
     DesignSize = (
       1243
       325)
@@ -13519,6 +13519,13 @@ object FormMain: TFormMain
         Hint = 'Logomarca'
         OnClick = Logomarca1Click
       end
+      object CertificadoDigital1: TMenuItem
+        Tag = 1
+        Caption = 'Certificado Digital'
+        Hint = 'Certificado Digital'
+        ImageIndex = 128
+        OnClick = CertificadoDigital1Click
+      end
       object Parametros1: TMenuItem
         Tag = 1
         Caption = 'Par'#226'metros'
@@ -13761,7 +13768,6 @@ object FormMain: TFormMain
         Tag = 1
         Caption = 'WhatsApp - Inst'#226'ncias'
         Hint = 'WhatsApp - Inst'#226'ncias'
-        OnClick = InstanciasWhatsApp1Click
       end
       object WhatsAppMensagens1: TMenuItem
         Tag = 1
@@ -24436,6 +24442,42 @@ object FormMain: TFormMain
           55BED6545DBD68714F66003FCBC8BB701D1D86167ADDAAE85A2E35DF02C164A2
           2146B42F52A49FC0C404391ECCC6F1B600FE54D903F0035060B7303932065900
           00000049454E44AE426082}
+      end
+      item
+        Background = clWindow
+        Name = 'protect-32'
+        PngImage.Data = {
+          89504E470D0A1A0A0000000D4948445200000020000000200806000000737A7A
+          F400000006624B474400FF00FF00FFA0BDA793000003824944415478DAD5976B
+          48145114C7CF9D5DDD6D4B535B8228A388204834B487A696A9B91B6244B94A62
+          AE9B16147DC83ED8030A85A228D05E567E905D332B8A287AE9EA4EED87221F5F
+          02A302CBED614569B568D63AFBB89DDD0C5FFB9859B7A2F365EEDC7BE6FC7FF7
+          CCB973EF10F8C746FE6B80C49AB52141217DD49863FCF6D70132CE67CCB55372
+          9D52F2CD111CB4CE9877ABF7AF01A4D52AF381D2B3D89C32D4F51E08C966D58D
+          8FFE2840527D66B8C46A3B8ACDE2F1A3F40700B327F955FCE9B2B232474001B2
+          AAB36403C1DC5642602FDE4EF7E1DE8E41CB0D6AFD5D8C4EFD02505D51897A06
+          FA23458C230A289385B35B8FDD7281D97D86CFDD2094697230E2CE15A6C51FDC
+          65C62D409A5671194772050AFA9AE92543A13E8F2780520784AA030CA04580CD
+          BC0052758A3338B02D900068556CA17E07BF0CD42AF661F91C0AAC3ED9C71636
+          1EE609E05AE77582C2E312D91895095D5FBBA1A5FBB11B0F9ACF1636D5F303D0
+          2A97600DB40911DF14BD161267C702E7B0C17EF638982DFD63F4C95256D3D8CE
+          0B20AE3A2E284C2237635336B29F210C8819117076EB28F1829875B03C721158
+          51FC5CFB6578F2A9736CC8C1085968E8D59CAB1C2F00A7A5EA940FF03B92F8FB
+          5E84C25BE2541031692A9C68A98301EEBBABAF387603C4CE580883760E4EB55E
+          80CECFAFC7678842AB41A38F779B3D4F00E95AC5114A60F7EFFBA99210284D2A
+          06B92C0C4CE66E14AB87DC856B60D9AC6857DACFB65D84A73D2FC183C8715C82
+          25820056D528627082A3AAC9295E92A0715D2DB641908A25AED75185E2CF7BBB
+          3C85C20C3009064D438B20805FAF41D1810E5123FBC2A5A1B02B5103D365112E
+          8893AD75F0F2CB5B6F614CAC5A3FCFD3BEE015204DA7388097F2B1FD4E88ED4B
+          F3E052C71D5C765EC59DD33FC6AA9B4A3D0E7B7B36E562965CC4712618DEF787
+          1FC4EAA7D4E766C711C63EDF506078E31780D3703554A054892F3F0FA6C3CFAF
+          C66B827C45709EFBA4220B6EAD64A6407133586D0BD82DECC70901B8B2A055AA
+          08A15704C913D889C577C2B71B4F4BD7292AF18DEFE4E97E0D539FCD8F93A7E1
+          2929F8CBF7BEDBD85CEDDD9376D829B7C2A8319A030AE0343C8A4FB63B480336
+          933D047B41EC8E95CD45CDEFF9C6147C2C4FB99F2216BF921C1CF9991E0A74F3
+          875D92FFB0E866BF90787EFF98604D6CC09AA8C0E6344249B96D8EA5D2B8CA68
+          131A6742BF66AEE3BA9486DF53DF7EE76F8CFFFBE73410F6133FAE3630E74956
+          3A0000000049454E44AE426082}
       end>
     PngOptions = [pngBlendOnDisabled, pngGrayscaleOnDisabled]
     Left = 400
@@ -35919,6 +35961,27 @@ object FormMain: TFormMain
           F90FB641928791E1DADBBF0CC8F23A62CC07A6BA713A820DB05DFCE5F193CFFF
           65884D3C2020C3CBF8E4702C8F2CF5F2C2801900001B40A011EEF5F25D000000
           0049454E44AE426082}
+      end
+      item
+        Background = clWindow
+        Name = 'protect-16'
+        PngImage.Data = {
+          89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+          6100000006624B474400FF00FF00FFA0BDA793000001984944415478DA6364A0
+          1030E293745EE8EE0854F2636FFC8EE32419E030DF81838989AD9CF13F630D90
+          FB07884B84B8F866AC0E5BFD17AF01CEB39DC5FFB3B0043232325402B972A84A
+          FF5FFECFC0D4CEFAE7FFCE9D293BDF6118E0B4D02390F1FFFF754479FCFFFFC0
+          BD89BB36A018E0BAC0C3F91FC3FF3D44E9FFF7DF795FD2AE7D2806382C765761
+          FECB701B9B86204D5786279F5E309C7A7A1962000393CABE84ED7751C3E03F03
+          2330D4DF00594252BCE20CEC2CAC0CF7DF3F6108D5F660D0145166E83FBE80E1
+          F3AFAF2095EFF6C6EF1401EAFC8F19880BDCD703A9006D31158644C320861BAF
+          EF3188F388304C38B188E1EBAF6FB060DBBC3761871FD6587059E01E06347625
+          88AD2A2CCFE0AA6CCD30E7EC1A865F7F7F21A2ED3F43F49EC49DCBB01A10BA2A
+          94F9DDB74F17814C6D1CE177FBC3CF37DA67D3CFFEC66A00383AE7BBF9323232
+          6EC2AA9DF17FC4DEF85D2B5184B0A90306661330886AD1226FD2DE845DF91866
+          6233A0A1A181E990E2F11940FFA64295AD11E2E28D0626E55F44198070895B08
+          D010A13DF1BB66C3A28D240388010046EE8C118D5465DE0000000049454E44AE
+          426082}
       end>
     PngOptions = [pngBlendOnDisabled, pngGrayscaleOnDisabled]
     Left = 480

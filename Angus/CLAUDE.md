@@ -18,8 +18,9 @@ Responda e escreva comentários em português, no mesmo estilo do código existe
 - **UI: `pett-componentes`** (`github:rogeriopett/pett-componentes`), biblioteca própria do autor. Use sempre os componentes dela: `PettButton`, `PettGrid`/`PettColumn`, `PettField*` (`Text`, `Pass`, `Mask`, `Drop`, `Date`, `Money`, `Loc`…), `PettModal`, `PettSideBar`, `PettAppointments` (agenda de consultas), `PettIf`, `PettIcon`, `PettMensagem` etc.
   - As props e a documentação estão em `node_modules/pett-componentes/dist/index.d.ts`. Consulte esse arquivo antes de usar um componente que você não conhece.
   - As props são em português (`click`, `condicional`, `set`, `icone`, `caption`, `lado`, `largura`…).
-- Outras libs: axios, jwt-decode e `extenso` (Recibos). Para texto rico (HTML), use o `PettEditor`. Para captcha, use o `PettCaptcha` com `provedor="recaptcha"` e `chave={import.meta.env.VITE_CAPTCHA}` (Cadastro/ResetSenha).
+- Outras libs: axios, jwt-decode e `extenso` (Recibos). Para texto rico (HTML), use o `PettEditor`. Para captcha, use o `PettCaptcha` com `provedor="turnstile"`, `chave={import.meta.env.VITE_TURNSTILE}` e uma `acao` (Cadastro: `cadastro`; ResetSenha: `reset`), desde 2026-12-07. O token vai no campo `captcha` do FormData e o Phill confere (unit `Turnstile`); se a requisição falhar, limpe o token e chame `resetar()` pelo `ref` do componente, porque o token só vale uma vez.
 - O CSS do Bootstrap 5 vem por CDN no `index.html` (só classes utilitárias e grid).
+- Avisos na tela: `PettAlert` do pacote (desde 2026-12-09), não a `div` com `alert alert-*` do Bootstrap. Cores: `orange` (atenção), `blue` (informação), `green` (sucesso), `red` (erro), `neutral`. Ele não tem margem própria: use `mb-3`/`mt-2` no `className`.
 - **Não usar** (foram removidos ou estão sendo eliminados): sweetalert2 (usar `PettMensagem`), primereact/primeicons, react-bootstrap, react-big-calendar/moment (usar `PettAppointments`; o `PettCalendar` agora é o calendário de mês do `PettFieldDate`), framer-motion, lucide-react, dnd-kit, TinyMCE (usar `PettEditor`), react-google-recaptcha (usar `PettCaptcha`), `vite-plugin-svgr`, e componentes que dependem do JS do Bootstrap (`data-bs-toggle`, offcanvas, collapse).
 - SVGs são importados como URL (`import Logo from '...svg'` + `<img src={Logo}>`), **sem** `?react`.
 
@@ -90,15 +91,13 @@ Os `Componentes/Localizadores/XxxLoc.jsx` são `PettModal`s com filtro + `PettGr
 - Componentes alterados recebem um histórico no topo: `//Atualizacoes:` + `//AAAA.MM.DD - descrição`.
 - Mensagens de commit: `AAAA.MM.DD - descrição` (ex.: `2026.10.19 - Atualizacoes diversas`).
 - Arquivos em UTF-8. O PowerShell 5.1 do ambiente exibe acentos quebrados (`Ã§`) ao ler com `Get-Content` sem `-Encoding UTF8`; isso é só exibição. Não "corrija" o arquivo.
-- Variáveis de ambiente (`.env`): `VITE_URL_API`, `VITE_URL_SITE`, `VITE_CAPTCHA`, `VITE_VERSAO`, `VITE_BUILD`, `VITE_COMPILE` e `VITE_API_CEP`. Não exponha os valores.
+- Variáveis de ambiente (`.env`): `VITE_URL_API`, `VITE_URL_SITE`, `VITE_CAPTCHA` (reCAPTCHA, sem uso desde 2026-12-07), `VITE_TURNSTILE`, `VITE_VERSAO`, `VITE_BUILD`, `VITE_COMPILE` e `VITE_API_CEP`. Não exponha os valores.
 
 ## Pendências conhecidas
 
 - **`App.jsx`:** importa `Home`, mas nenhuma rota usa.
 - **Arquivo morto:** `BlobView.jsx` (importa `./IfComponent`, que não existe).
-- **Captcha só no front:** o token do `PettCaptcha` não é enviado à API, então o servidor não valida o captcha.
 - **`Contextos/Unidades.jsx`:** `if (!event) event.preventDefault()` está com a lógica invertida.
-- **`Paginas/Firenet/Produtos.jsx`:** os campos PRODUTO REAL e MARKUP chamam `produtosLocOpen(true)`, que não existe, e dão erro ao clicar. No PRODUTO REAL o certo deve ser `setShowProdutosLoc(true)`. O MARKUP provavelmente deveria abrir um `MarkupsLoc`.
 - **`public/plugins/tinymce`:** pasta que sobrou da remoção do TinyMCE e vai inteira para o `dist`. Pode ser apagada (aguardando confirmação do usuário).
 - **README:** cita `npm start`/`npm test`, que não existem, e ainda lista pacotes removidos (TinyMCE, recaptcha etc.).
 

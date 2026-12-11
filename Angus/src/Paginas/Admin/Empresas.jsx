@@ -1,6 +1,8 @@
 //Atualizacoes:
 //2026.11.29 - Link para os perfis de acesso da empresa (/admin/empresasperfis).
 //2026.12.02 - RESPONSÁVEL: PettFieldLoc com o localizador dos usuarios do Angus (UsuariosLoc) e o nome ao lado.
+//2026.12.07 - Ao visualizar a empresa, lista os usuarios dela (op listar de admin/empresasusuarios), com link para a manutencao.
+//2026.12.10 - Link para os modulos da empresa (/admin/empresasmodulos).
 import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -15,6 +17,7 @@ import { PettGrid } from 'pett-componentes';
 import { PettIcon } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 
+import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
 import { useLocalizar, USUARIOS } from '../../Hooks/useLocalizar';
@@ -28,7 +31,7 @@ import Loading from '../../Componentes/Loading';
 import Sentinela from '../../Componentes/Sentinela';
 import UsuariosLoc from './UsuariosLoc';
 import { selectStatusEmpresas } from '../../Combox';
-import { formatarDataStr, formatarDataStr2, formatarHora, getFoneMask } from '../../Funcoes';
+import { formatarDataStr, formatarDataStr2, formatarHora, getFoneMask, tratarCatch } from '../../Funcoes';
 
 // o USU_NOME da empresa e o nome do responsavel (o visualizar e o listar do Phill trazem pelo join com USUARIOS).
 const mapaResponsavel = { EMP_RESPONSAVEL: 'USU_CODIGO', USU_NOME: 'USU_NOME' };
@@ -84,6 +87,26 @@ function Empresas() {
         listar(pesquisa,true);
     },[]);
 
+    // usuarios da empresa visualizada (USUEMP), so para consulta: a manutencao fica em /admin/empresasusuarios.
+    const [ usuarios, setUsuarios ] = useState([]);
+    useEffect(() => {
+        if (operacao!=='visualizar' || !empresa.EMP_CODIGO) { setUsuarios([]); return; }
+        (async () => {
+            const formData = new FormData();
+            formData.set('op','listar');
+            formData.set('USE_EMPRESA',empresa.EMP_CODIGO);
+            try {
+                const response = await Api.post('admin/empresasusuarios',formData);
+                if (response.data.erro==='S') throw response;
+                setUsuarios(response.data.msg ?? []);
+            } catch (error) {
+                setUsuarios([]);
+                tratarCatch('Empresas usuarios',error,logout);
+            }
+        })();
+        //eslint-disable-next-line
+    },[operacao, empresa.EMP_CODIGO]);
+
     function reset() {
         const pesquisaVazia = { EMP_CODIGO: '', EMP_CNPJ: '', EMP_NOME: '' };
         setPesquisa(pesquisaVazia);
@@ -99,6 +122,7 @@ function Empresas() {
             <React.Fragment>
                 <Link to={'/admin/empresasusuarios/'+rowData.EMP_CODIGO} title="Usuários da Empresa"><PettIcon name="users"/></Link>
                 <Link to={'/admin/empresasperfis/'+rowData.EMP_CODIGO} title="Perfis de Acesso da Empresa" className="ms-2"><PettIcon name="key_security"/></Link>
+                <Link to={'/admin/empresasmodulos/'+rowData.EMP_CODIGO} title="Módulos da Empresa" className="ms-2"><PettIcon name="brick"/></Link>
             </React.Fragment>
         );
     }
@@ -163,6 +187,28 @@ function Empresas() {
                         <PettFieldText size="col-lg-6 col-md-6 col-sm-6" label="API" name="EMP_API" value={empresa.EMP_API} set={setEmpresa} readOnly={disableFields} disabled={disableFields} upper={false}/>
                         <PettFieldText size="col-lg-6 col-md-6 col-sm-6" label="HASH" name="EMP_HASH" value={empresa.EMP_HASH} set={setEmpresa} readOnly disabled />
                     </div>
+
+                    <PettIf condicional={operacao==="visualizar"}>
+                        <div className="d-flex align-items-center gap-2 mt-3 mb-1">
+                            <span className="fw-bold">Usuários da empresa</span>
+                            <Link to={'/admin/empresasusuarios/'+empresa.EMP_CODIGO} title="Usuários da Empresa"><PettIcon name="users"/></Link>
+                        </div>
+                        <PettIf condicional={usuarios.length===0}>
+                            <div className="small">Nenhum usuário nesta empresa.</div>
+                        </PettIf>
+                        <PettIf condicional={usuarios.length>0}>
+                            <PettGrid listagem={usuarios}>
+                                <PettColumn field="USE_USUARIO" header="Usuário" sortable></PettColumn>
+                                <PettColumn field="USU_NOME" header="Nome Usuário" sortable></PettColumn>
+                                <PettColumn field="USU_EMAIL" header="Email" sortable></PettColumn>
+                                <PettColumn field="USU_FONE1" header="Fone"></PettColumn>
+                                <PettColumn field="USE_ACESSO" header="Acesso" body={(row) => row.USE_ACESSO==='S' ? <span className="badge bg-success">SIM</span> : row.USE_ACESSO==='P' ? <span className="badge bg-warning text-dark">PENDENTE</span> : <span className="badge bg-danger">NÃO</span>} align="center" alignHeader="center"></PettColumn>
+                                <PettColumn field="USE_FIRENET" header="Usuário no Firenet"></PettColumn>
+                                <PettColumn field="USE_VENDEDOR" header="Vendedor"></PettColumn>
+                                <PettColumn field="VEN_NOME" header="Nome Vendedor"></PettColumn>
+                            </PettGrid>
+                        </PettIf>
+                    </PettIf>
                 </PettIf>
             </ColunaCentral>
         </PettIf>

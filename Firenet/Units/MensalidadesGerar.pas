@@ -181,6 +181,7 @@ begin
   DM.TBReceberREE_DTVENCIMENTO.Value:=TBMensalidadesMNS_VENCIMENTO.Value;
   DM.TBReceberREE_DTJUROSAPOS.Value:=TBMensalidadesMNS_VENCIMENTO.Value+1; //dia seguinte.
   DM.TBReceberREE_PORCJUROS.Value:=DM.TBContasCON_MORAJUROS.Value;
+  DM.TBReceberREE_REPRESENTANTE.Value:=DM.UsuarioVendedor;
   DM.TBReceberREE_TIPODOCTO.Value:=TBMensalidadesMNS_TIPODOCTO.Value;
   //DM.TBReceberREE_VALORMULTA.Value:=Edit4.Text;
   DM.TBReceberREE_VALOR.Value:=TBMensalidadesMNS_VALOR.Value;

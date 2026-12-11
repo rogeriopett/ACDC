@@ -1,0 +1,202 @@
+/* Atualizacoes:
+   2026.12.10 - Criado: pagina inicial (cartoes do dia, favoritos, recentes e todas as telas). So variaveis do tema. */
+
+.inicio-cabecalho h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--pett-color-text);
+}
+
+.inicio-subtitulo {
+    color: var(--pett-color-text-muted);
+    font-size: .9rem;
+}
+
+.inicio-subtitulo::first-letter {
+    text-transform: uppercase;
+}
+
+.inicio-secao {
+    margin: 0 0 8px;
+    color: var(--pett-color-accent);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.inicio-vazio {
+    color: var(--pett-color-text-muted);
+    font-size: .9rem;
+}
+
+.inicio-aviso-link {
+    margin-left: 6px;
+    font-weight: 600;
+    color: inherit;
+}
+
+/* cartoes do dia */
+.inicio-cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+.inicio-cartao {
+    display: flex;
+    flex-direction: column;
+    min-height: 96px;
+    padding: 10px 14px;
+    border: 1px solid var(--pett-color-border);
+    border-left: 3px solid var(--pett-color-accent);
+    border-radius: var(--pett-radius, 6px);
+    color: var(--pett-color-text);
+    text-decoration: none;
+}
+
+.inicio-cartao:hover {
+    background: rgba(var(--pett-accent-rgb), .08);
+    color: var(--pett-color-text);
+}
+
+.inicio-cartao.carregando {
+    border-left-color: var(--pett-color-border);
+    background: rgba(var(--pett-accent-rgb), .05);
+}
+
+.inicio-cartao-titulo {
+    color: var(--pett-color-text-muted);
+    font-size: .8rem;
+}
+
+.inicio-cartao-valor {
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.inicio-cartao-detalhe {
+    color: var(--pett-color-text-muted);
+    font-size: .75rem;
+}
+
+/* favoritos: o atalho-box do Global.css com a estrela no canto */
+.inicio-favorito {
+    position: relative;
+}
+
+.inicio-favorito .inicio-estrela {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    opacity: 0;
+}
+
+.inicio-favorito:hover .inicio-estrela,
+.inicio-favorito .inicio-estrela:focus-visible {
+    opacity: 1;
+}
+
+.inicio-estrela {
+    display: inline-flex;
+    padding: 2px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--pett-color-text-muted);
+    cursor: pointer;
+}
+
+.inicio-estrela:hover {
+    color: var(--pett-color-accent);
+}
+
+/* recentes */
+.inicio-recentes {
+    display: flex;
+    flex-direction: column;
+}
+
+.inicio-recente {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 6px;
+    border-radius: var(--pett-radius, 6px);
+    color: var(--pett-color-text);
+    text-decoration: none;
+}
+
+.inicio-recente:hover {
+    background: rgba(var(--pett-accent-rgb), .08);
+    color: var(--pett-color-text);
+}
+
+/* todas as telas */
+.inicio-filtro {
+    width: 260px;
+    max-width: 100%;
+}
+
+.inicio-grupos {
+    columns: 260px;
+    column-gap: 16px;
+}
+
+.inicio-grupo {
+    break-inside: avoid;
+    margin-bottom: 14px;
+    padding: 8px 10px;
+    border: 1px solid var(--pett-color-border);
+    border-radius: var(--pett-radius, 6px);
+}
+
+.inicio-grupo-titulo {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--pett-color-border);
+    font-weight: 600;
+    color: var(--pett-color-text);
+}
+
+.inicio-tela {
+    display: flex;
+    align-items: center;
+}
+
+.inicio-tela-link {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 4px;
+    border-radius: 4px;
+    color: var(--pett-color-text);
+    text-decoration: none;
+}
+
+.inicio-tela-link:hover {
+    background: rgba(var(--pett-accent-rgb), .08);
+    color: var(--pett-color-text);
+}
+
+.inicio-tela .inicio-estrela {
+    opacity: .35;
+}
+
+.inicio-tela:hover .inicio-estrela,
+.inicio-tela .inicio-estrela.marcada {
+    opacity: 1;
+}
+
+/* no celular nao ha hover: a estrela dos favoritos fica sempre visivel */
+@media (hover: none) {
+    .inicio-favorito .inicio-estrela,
+    .inicio-tela .inicio-estrela {
+        opacity: 1;
+    }
+}

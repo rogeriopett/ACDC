@@ -1,4 +1,5 @@
 //Atualizacoes:
+//2026.12.03 - GetEmpresaLogo: sem o PASTA_ROOT (o PASTA_EMPRESAS ja e o caminho completo; o caminho saia invalido).
 //2026.11.23 - GetComissaoVendedor e GetRepresentanteCliente: comissao do vendedor e representante (vendedor do cliente) das vendas e NF-e.
 //2026.11.19 - CarregarLogoSVGFast: logo da empresa (EMP_LOGOSVG) no Picture dos relatorios do FastReport.
 unit Funcoes;
@@ -26,6 +27,7 @@ function EnviarEmailAngus(DM: TDMAngus; Para, Copia, Assunto, Mensagem: String):
 function ExportarRelatorioBase64(Relatorio: TfrxReport; ExportPDF: TfrxPDFExport): String;
 function StreamToBase64(AStream: TStream): String;
 function FileToBase64(const FileName: String): String;
+function FileVersion(const FileName: String): String;
 function FormatarCEP(const Cep: String): String;
 function FormatarCPFCNPJ(const Doc: String): String;
 function FormatarFone(const Fone: String): String;
@@ -439,6 +441,42 @@ begin
   end;
 end;
 
+function FileVersion(const FileName: String): String;
+var
+  Dummy : Cardinal; //23.04.2015 - alterado de THandle; para Cardinal; (XE8)
+  BufferSize, Len : Integer;
+  Buffer : PChar;
+  LoCharSet, HiCharSet : Word;
+  Translate, Return : Pointer;
+  StrFileInfo : String;
+begin
+  Result:='';
+  { Obtemos o tamanho em bytes do "version information" }
+  BufferSize := GetFileVersionInfoSize(PChar(FileName), Dummy);
+  if BufferSize <> 0 then
+  begin
+    GetMem(Buffer, Succ(BufferSize));
+    try
+      if GetFileVersionInfo(PChar(FileName), 0, BufferSize,Buffer) then
+    { Executamos a funcao "VerQueryValue" e conseguimos informações sobre o idioma/character-set }
+      if VerQueryValue(Buffer,'\VarFileInfo\Translation',Translate,UINT(Len)) then
+      begin
+        LoCharSet := LoWord(Longint(Translate^));
+        HiCharSet := HiWord(Longint(Translate^));
+        { Montamos a string de pesquisa }
+        StrFileInfo := Format('\StringFileInfo\0%x0%x\%s',[LoCharSet, HiCharSet, 'FileVersion']);
+        if VerQueryValue(Buffer,PChar(StrFileInfo), Return,UINT(Len)) then
+        begin
+          Result:=PChar(Return);
+          Delete(Result,1,Pos('.',Result)+2);
+        end;
+      end;
+    finally
+      FreeMem(Buffer, Succ(BufferSize));
+    end; //try
+  end;
+end;
+
 function FormatarCEP(const CEP: String): String;
 var cepSanitizado: String;
 begin
@@ -529,8 +567,8 @@ begin
     DMAngus.TBEmpresas.ParamByName('codigo').AsString:=Empresa; //hash
     DMAngus.TBEmpresas.Open;
     if DMAngus.TBEmpresasEMP_LOGO.Value='sem_logo.jpg' then
-    Result:=PASTA_ROOT + PASTA_EMPRESAS + DMAngus.TBEmpresasEMP_LOGO.Value else
-    Result:=PASTA_ROOT + PASTA_EMPRESAS + DMAngus.TBEmpresasEMP_CODIGO.Value.ToString + PathDelim + DMAngus.TBEmpresasEMP_LOGO.Value;
+    Result:=IncludeTrailingPathDelimiter(PASTA_EMPRESAS) + DMAngus.TBEmpresasEMP_LOGO.Value else
+    Result:=IncludeTrailingPathDelimiter(PASTA_EMPRESAS) + DMAngus.TBEmpresasEMP_CODIGO.Value.ToString + PathDelim + DMAngus.TBEmpresasEMP_LOGO.Value;
   finally
     FreeAndNil(DMAngus);
   end;
@@ -614,6 +652,7 @@ begin
           if Assigned(Usuario) then
           begin
             try
+              if FormMain.CheckBox4.Checked then              
               FormMain.Logar('GetUserFromToken Payload: ' + Usuario.ToJSON);
 
               DM := TDMAngus.Create(nil);

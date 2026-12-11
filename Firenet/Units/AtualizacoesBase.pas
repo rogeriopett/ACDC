@@ -271,6 +271,19 @@ procedure AtualizarVersao404;
 procedure AtualizarVersao405;
 procedure AtualizarVersao406;
 procedure AtualizarVersao407;
+procedure AtualizarVersao408;
+procedure AtualizarVersao409;
+procedure AtualizarVersao410;
+procedure AtualizarVersao411;
+procedure AtualizarVersao412;
+procedure AtualizarVersao413;
+procedure AtualizarVersao414;
+procedure AtualizarVersao415;
+procedure AtualizarVersao416;
+procedure AtualizarVersao417;
+procedure AtualizarVersao418;
+procedure AtualizarVersao419;
+procedure AtualizarVersao420;
 
 var
   TabelasParaReordenar: TStringList;
@@ -599,6 +612,19 @@ begin
           404: AtualizarVersao405;
           405: AtualizarVersao406;
           406: AtualizarVersao407;
+          407: AtualizarVersao408;
+          408: AtualizarVersao409;
+          409: AtualizarVersao410;
+          410: AtualizarVersao411;
+          411: AtualizarVersao412;
+          412: AtualizarVersao413;
+          413: AtualizarVersao414;
+          414: AtualizarVersao415;
+          415: AtualizarVersao416;
+          416: AtualizarVersao417;
+          417: AtualizarVersao418;
+          418: AtualizarVersao419;
+          419: AtualizarVersao420;
           else raise Exception.CreateFmt('Não existe rotina de atualização da versão %d.',[VersaoAtual+1]);
         end;
       until DM.TBVersaoVER_VERSAOBASE.AsInteger=VersaoBase;
@@ -700,6 +726,249 @@ end;
 //   'insert into TELAS (TEL_NOMEFORM, TEL_DESCRICAO, TEL_STATUS, TEL_MODULO) values (''TFormFornecedoresAnexos'',''Cadastro de Fornecedores - Anexos'',''A'',100);'
 //   'delete from SQLS where SQL_FORM=''FormClientesLoc'';'
 ////////////////////////////////////////////////////////////////////////////////
+procedure AtualizarVersao420;
+begin
+  ExecutarScript(420,
+    'ALTER TABLE ZAPMENSAGENS ADD CONSTRAINT FK_ZAM_CONVERSA FOREIGN KEY (ZAM_CONVERSA) REFERENCES ZAPCONVERSAS(ZAC_CODIGO) ON DELETE CASCADE ON UPDATE CASCADE;'+#13#10
+  );
+  //TabelasParaReordenar.Add('');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao419;
+begin
+  ExecutarScript(419,
+    'ALTER TABLE ZAPCONVERSAS'+#13#10+
+    '  ADD ZAC_DTFOTO DN_DATAHORASTAMP,'+#13#10+
+    '  ADD ZAC_FOTO DN_TEXTOLONGO;'+#13#10
+  );
+  TabelasParaReordenar.Add('ZAPCONVERSAS');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao418;
+begin
+  ExecutarScript(418,
+    'CREATE TABLE ZAPRESPOSTAS ('+#13#10+
+    '  ZAR_ATALHO DN_SIGLA15,'+#13#10+
+    '  ZAR_CODIGO DN_CODIGO,'+#13#10+
+    '  ZAR_DTATUALIZACAO DN_DATA,'+#13#10+
+    '  ZAR_DTCADASTRO DN_DATA,'+#13#10+
+    '  ZAR_HRATUALIZACAO DN_HORA,'+#13#10+
+    '  ZAR_HRCADASTRO DN_HORA,'+#13#10+
+    '  ZAR_STATUS DN_FLAG,'+#13#10+
+    '  ZAR_TEXTO DN_BLOBARQUIVO,'+#13#10+
+    '  ZAR_TITULO DN_DESCRICAO,'+#13#10+
+    '  ZAR_USUARIO DN_LOGIN);'+#13#10+
+
+    'ALTER TABLE ZAPRESPOSTAS ADD CONSTRAINT PK_ZAR_CODIGO PRIMARY KEY (ZAR_CODIGO);'+#13#10+
+
+    'CREATE SEQUENCE GEN_ZAPRESPOSTAS;'
+  );
+  //TabelasParaReordenar.Add('');
+
+  DM.AtualizarComponentes:=True;
+  DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao417;
+begin
+  ExecutarScript(417,
+    'DELETE FROM TELAS WHERE TEL_NOMEFORM=''TFormZapInstancias'';'+#13#10+
+    'DELETE FROM LOCS WHERE LOS_NOMEFORM=''TFormZapInstancias'';'
+  );
+  //TabelasParaReordenar.Add('');
+
+  DM.AtualizarComponentes:=True;
+  DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao416;
+begin
+  ExecutarScript(416,
+    'ALTER TABLE VENDEDORES DROP VEN_ZAPINSTANCIA;'+#13#10
+  );
+  //TabelasParaReordenar.Add('');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao415;
+begin
+  ExecutarScript(415,
+    'DROP DOMAIN DN_BLOBIMAGEM;'+#13#10+
+
+    'CREATE TABLE ZAPMENSAGENS ('+#13#10+
+    '  ZAM_ARQUIVO DN_PATH,'+#13#10+
+    '  ZAM_CODIGO DN_CODIGO,'+#13#10+
+    '  ZAM_CONVERSA DN_CODIGO,'+#13#10+
+    '  ZAM_DATAHORA DN_DATAHORASTAMP,'+#13#10+
+    '  ZAM_DIRECAO DN_FLAG,'+#13#10+
+    '  ZAM_IDWHATS DN_NOMEPLUS NOT NULL,'+#13#10+
+    '  ZAM_MIMETYPE DN_NOMEPLUS,'+#13#10+
+    '  ZAM_STATUS DN_FLAG,'+#13#10+
+    '  ZAM_TELEVENDAS DN_NUMERO,'+#13#10+
+    '  ZAM_TEXTO DN_BLOBARQUIVO,'+#13#10+
+    '  ZAM_TIPO DN_TIPODOCTO,'+#13#10+
+    '  ZAM_USUARIO DN_LOGIN,'+#13#10+
+    '  ZAM_VENDEDOR DN_NUMERO);'+#13#10+
+
+    'ALTER TABLE ZAPMENSAGENS ADD CONSTRAINT PK_ZAM_CODIGO PRIMARY KEY (ZAM_CODIGO);'+#13#10+
+    'CREATE UNIQUE INDEX IX_ZAM_IDWHATS ON ZAPMENSAGENS (ZAM_IDWHATS);'+#13#10+
+    'CREATE INDEX IX_ZAM_CONVERSADATAHORA ON ZAPMENSAGENS (ZAM_CONVERSA,ZAM_DATAHORA);'
+  );
+  TabelasParaReordenar.Add('CERTIFICADOS');
+  TabelasParaReordenar.Add('CONTAS');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao414;
+begin
+  ExecutarScript(414,
+    'ALTER TABLE CERTIFICADOS DROP CER_ARQUIVOOLD;'+#13#10+
+
+    'ALTER TABLE CONTAS'+#13#10+
+    '  DROP CON_CERTIFICADOCRTOLD,'+#13#10+
+    '  DROP CON_CERTIFICADOKEYOLD;'+#13#10
+  );
+  //TabelasParaReordenar.Add('');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao413;
+begin
+  ExecutarScript(413,
+    'UPDATE CERTIFICADOS SET CER_ARQUIVO=CER_ARQUIVOOLD;'+#13#10+
+
+    'UPDATE CONTAS SET CON_CERTIFICADOCRT=CON_CERTIFICADOCRTOLD, CON_CERTIFICADOKEY=CON_CERTIFICADOKEYOLD;'+#13#10
+  );
+  //TabelasParaReordenar.Add('');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao412;
+begin
+  ExecutarScript(412,
+    'ALTER TABLE CERTIFICADOS ADD CER_ARQUIVO DN_BLOBARQUIVO;'+#13#10+
+
+    'ALTER TABLE CONTAS '+#13#10+
+    '  ADD CON_CERTIFICADOCRT DN_BLOBARQUIVO,'+#13#10+
+    '  ADD CON_CERTIFICADOKEY DN_BLOBARQUIVO;'+#13#10
+  );
+  //TabelasParaReordenar.Add('');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao411;
+begin
+  ExecutarScript(411,
+    'ALTER TABLE CERTIFICADOS ALTER CER_ARQUIVO TO CER_ARQUIVOOLD;'+#13#10+
+
+    'ALTER TABLE CONTAS'+#13#10+
+    '  ALTER CON_CERTIFICADOCRT TO CON_CERTIFICADOCRTOLD,'+#13#10+
+    '  ALTER CON_CERTIFICADOKEY TO CON_CERTIFICADOKEYOLD;'+#13#10+
+
+    'ALTER TABLE ZAPMENSAGENS DROP CONSTRAINT FK_ZAM_ZAPINSTANCIA;'+#13#10+
+    'ALTER TABLE ZAPMENSAGENS DROP CONSTRAINT FK_ZAM_VENDEDOR;'+#13#10+
+
+    'DROP TABLE ZAPMENSAGENS;'+#13#10+
+
+    'ALTER TABLE ZAPINSTANCIAS DROP CONSTRAINT PK_ZIN_CODIGO;'+#13#10+
+    'DROP TABLE ZAPINSTANCIAS;'+#13#10+
+
+    'DROP SEQUENCE GEN_ZAPINSTANCIAS;'+#13#10+
+
+    'ALTER SEQUENCE GEN_ZAPMENSAGENS RESTART WITH 0;'
+  );
+  //TabelasParaReordenar.Add('');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao410;
+begin
+  ExecutarScript(410,
+    'CREATE SEQUENCE GEN_ZAPCONVERSAS;'+#13#10+
+
+    'CREATE TABLE ZAPCONVERSAS ('+#13#10+
+    '  ZAC_CLIENTE DN_NUMERO,'+#13#10+
+    '  ZAC_CODIGO DN_CODIGO,'+#13#10+
+    '  ZAC_DTATUALIZACAO DN_DATA,'+#13#10+
+    '  ZAC_DTCADASTRO DN_DATA,'+#13#10+
+    '  ZAC_DTULTIMA DN_DATAHORASTAMP,'+#13#10+
+    '  ZAC_JID DN_NOMEPLUS,'+#13#10+
+    '  ZAC_NAOLIDAS DN_NUMERO,'+#13#10+
+    '  ZAC_NOME DN_NOMEPLUS,'+#13#10+
+    '  ZAC_NUMERO DN_FONE,'+#13#10+
+    '  ZAC_STATUS DN_FLAG,'+#13#10+
+    '  ZAC_ULTIMA DN_DESCRICAOLONGA,'+#13#10+
+    '  ZAC_USUARIO DN_LOGIN,'+#13#10+
+    '  ZAC_VENDEDOR DN_NUMERO);'+#13#10+
+
+    'ALTER TABLE ZAPCONVERSAS ADD CONSTRAINT PK_ZAC_CODIGO PRIMARY KEY (ZAC_CODIGO);'+#13#10+
+    'CREATE UNIQUE INDEX IX_ZAC_JID ON ZAPCONVERSAS (ZAC_JID);'+#13#10+
+
+    'CREATE DOMAIN DN_BLOBARQUIVO AS BLOB SUB_TYPE 0 SEGMENT SIZE 80;'
+  );
+  //TabelasParaReordenar.Add('');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao409;
+begin
+  ExecutarScript(409,
+    'ALTER TABLE CONTAS '+#13#10+
+    '  ADD CON_CERTIFICADOCRT DN_BLOBIMAGEM,'+#13#10+
+    '  ADD CON_CERTIFICADOKEY DN_BLOBIMAGEM;'+#13#10
+  );
+  TabelasParaReordenar.Add('CONTAS');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
+procedure AtualizarVersao408;
+begin
+  //2026.11.30 - Certificado digital da empresa enviado pelo Angus (Phill, rota /firenet/certificado).
+  //Um registro so (CER_CODIGO=1): o .pfx (CER_ARQUIVO) e a senha dele (CER_SENHA), mais os dados para a tela.
+  ExecutarScript(408,
+    'CREATE TABLE CERTIFICADOS ('+#13#10+
+    '  CER_ARQUIVO DN_BLOBIMAGEM,'+#13#10+
+    '  CER_ARQUIVONOME DN_NOME,'+#13#10+
+    '  CER_CERTIFICADORA DN_DESCRICAOLONGA,'+#13#10+
+    '  CER_CNPJ DN_DOCUMENTO,'+#13#10+
+    '  CER_CODIGO DN_CODIGO,'+#13#10+
+    '  CER_DTCADASTRO DN_DATA,'+#13#10+
+    '  CER_DTVALIDADE DN_DATA,'+#13#10+
+    '  CER_HRCADASTRO DN_HORA,'+#13#10+
+    '  CER_NUMEROSERIE DN_SERIALCERTIFICADO,'+#13#10+
+    '  CER_SENHA DN_PASSWORD,'+#13#10+
+    '  CER_TITULAR DN_DESCRICAOLONGA,'+#13#10+
+    '  CER_USUARIO DN_LOGIN);'+#13#10+
+    'ALTER TABLE CERTIFICADOS ADD CONSTRAINT PK_CER_CODIGO PRIMARY KEY (CER_CODIGO);'+#13#10
+  );
+  //TabelasParaReordenar.Add('');
+
+  //DM.AtualizarComponentes:=True;
+  //DM.AtualizarUsuariosAcessos:=True;
+end;
+
 procedure AtualizarVersao407;
 begin
   ExecutarScript(407,

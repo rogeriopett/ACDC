@@ -1,8 +1,12 @@
 //Atualizacoes:
 //2026.12.01 - Criada: WhatsApp da empresa pelo Bon (Evolution API, rota firenet/whatsapp do Phill): situacao, conectar o numero
 //             pelo QR Code, desconectar e mensagem de teste. Cada empresa conecta o proprio numero.
+//2026.12.07 - Conectar manda RECRIAR=S no primeiro pedido: o Phill apaga e cria de novo a instancia, para o numero novo nao herdar os
+//             chats, contatos e o perfil do numero anterior.
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
 import { useContext, useEffect, useRef, useState } from 'react';
 
+import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
@@ -84,7 +88,9 @@ function WhatsApp() {
         pararEspera();
         setConectando(true);
         try {
-            const dados = await chamar('conectar');
+            // RECRIAR: a instancia antiga e apagada e criada de novo (o numero novo nao herda os dados do anterior). As renovacoes
+            // do QR Code, abaixo, vao sem o campo para nao derrubar um pareamento em andamento.
+            const dados = await chamar('conectar', { RECRIAR: 'S' });
             if (dados.ESTADO==='open') {
                 setConectando(false);
                 setQrcode('');
@@ -173,9 +179,9 @@ function WhatsApp() {
             <Loading status={carregando}/>
             <PettIf condicional={!carregando && situacao!==null}>
                 <PettIf condicional={!configurado}>
-                    <div className="alert alert-warning">
+                    <PettAlert variant="orange" className="mb-3">
                         O servidor de WhatsApp (Bon) ainda não está configurado no Phill. Peça ao suporte da Runtime para configurar.
-                    </div>
+                    </PettAlert>
                 </PettIf>
 
                 <PettIf condicional={configurado}>
@@ -186,10 +192,10 @@ function WhatsApp() {
                     </PettFieldGroup>
 
                     <PettIf condicional={!conectado && !conectando}>
-                        <div className="alert alert-info">
+                        <PettAlert variant="blue" className="mb-3">
                             Clique em <b>Conectar</b> e leia o QR Code com o celular do número da empresa: WhatsApp → <b>Aparelhos conectados</b> → <b>Conectar aparelho</b>.
                             Use, de preferência, um número do WhatsApp Business.
-                        </div>
+                        </PettAlert>
                     </PettIf>
 
                     <PettIf condicional={conectando}>
@@ -198,7 +204,7 @@ function WhatsApp() {
                                 <img src={qrcode} alt="QR Code do WhatsApp" style={{ width: 280, height: 280, background: '#fff', padding: 8 }}/>
                             </PettIf>
                             <PettIf condicional={qrcode===''}>
-                                <div className="alert alert-secondary">Gerando o QR Code...</div>
+                                <PettAlert variant="neutral" icone={false} style={{ width: 'auto' }}>Gerando o QR Code...</PettAlert>
                             </PettIf>
                             <div className="mt-2 text-center">Leia o QR Code no celular: WhatsApp → Aparelhos conectados → Conectar aparelho.<br/>Esta tela atualiza sozinha quando conectar.</div>
                         </div>

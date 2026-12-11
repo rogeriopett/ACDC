@@ -1,6 +1,8 @@
 //Atualizacoes:
 //2026.11.28 - op=relatorio: relatorio ExamesTiposFast (copiado do Firenet), todos os registros, em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
+//2026.12.10 - Rota do modulo Clinica (RegistrarModulo): bloqueada nas empresas sem o modulo habilitado.
 unit Firenet.ExamesTipos;
 
 interface
@@ -34,6 +36,7 @@ begin
   RegistrarFuncao('firenet/examestipos','inserir',   'Tipos de Exames','Incluir');
   RegistrarFuncao('firenet/examestipos','excluir',   'Tipos de Exames','Excluir');
   RegistrarFuncao('firenet/examestipos','relatorio', 'Tipos de Exames','Imprimir');
+  RegistrarModulo('firenet/examestipos',MODULO_CLINICA); //modulo Clinica: a empresa precisa ter o modulo habilitado.
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -173,6 +176,7 @@ var
   EXT_DESCRICAO, EXT_STATUS: String;
   EXT_VALOR: Extended;
 begin
+  Usuario:=nil;
   try
     EXT_CODIGO:=SoNumeros(Req.ContentFields.Field('EXT_CODIGO').AsString);
     EXT_DESCRICAO:=San(Req.ContentFields.Field('EXT_DESCRICAO').AsString);
@@ -221,6 +225,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -229,6 +234,7 @@ var
   EXT_DESCRICAO, EXT_STATUS: String;
   EXT_VALOR: Extended;
 begin
+  Usuario:=nil;
   try
     EXT_DESCRICAO:=San(Req.ContentFields.Field('EXT_DESCRICAO').AsString);
     EXT_STATUS   :=San(Req.ContentFields.Field('EXT_STATUS').AsString);
@@ -274,6 +280,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

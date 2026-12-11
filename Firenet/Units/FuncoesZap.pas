@@ -138,22 +138,22 @@ begin
   NomeArquivo:=ExtractFileName(Arquivo) else
   NomeArquivo:='';
 
-  try
-    DM2.TBZapMensagens.Insert;
-    if (Arquivo<>'') and FileExists(Arquivo) then
-    begin
-      DM2.TBZapMensagensZAM_ARQUIVO.LoadFromFile(Arquivo);
-      DM2.TBZapMensagensZAM_ARQUIVONOME.Value:=Arquivo;
-    end;
-    DM2.TBZapMensagensZAM_CONTEUDO.Value:=Mensagem;
-    DM2.TBZapMensagensZAM_DESTINO.Value:=NumeroZap;
-//    DM2.TBZapMensagensZAM_STATUS.Value:='P'; //Pendente, Finalizada, Cancelada.
-//    DM2.TBZapMensagensZAM_VENDEDOR.Value:=DM.UsuarioVendedor;
-//    DM2.TBZapMensagensZAM_ZAPINSTANCIA.Value:=DM2.TBZapInstanciasZIN_CODIGO.Value;
-    DM2.TBZapMensagens.Post;
-  except on E: Exception do
-    MessageDlg('Erro ao inserir registro: '+E.Message,mtError,[mbOk],0);
-  end;
+//  try
+//    DM2.TBZapMensagens.Insert;
+//    if (Arquivo<>'') and FileExists(Arquivo) then
+//    begin
+//      DM2.TBZapMensagensZAM_ARQUIVO.LoadFromFile(Arquivo);
+//      DM2.TBZapMensagensZAM_ARQUIVONOME.Value:=Arquivo;
+//    end;
+//    DM2.TBZapMensagensZAM_CONTEUDO.Value:=Mensagem;
+//    DM2.TBZapMensagensZAM_DESTINO.Value:=NumeroZap;
+////    DM2.TBZapMensagensZAM_STATUS.Value:='P'; //Pendente, Finalizada, Cancelada.
+////    DM2.TBZapMensagensZAM_VENDEDOR.Value:=DM.UsuarioVendedor;
+////    DM2.TBZapMensagensZAM_ZAPINSTANCIA.Value:=DM2.TBZapInstanciasZIN_CODIGO.Value;
+//    DM2.TBZapMensagens.Post;
+//  except on E: Exception do
+//    MessageDlg('Erro ao inserir registro: '+E.Message,mtError,[mbOk],0);
+//  end;
 end;
 
 end.

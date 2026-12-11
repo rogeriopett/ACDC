@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.03 - LogoEmpresa: sem o PASTA_ROOT (o PASTA_EMPRESAS ja e o caminho completo; o caminho saia invalido).
 unit Root.Arquivos;
 
 interface
@@ -81,11 +83,8 @@ begin
       DMA.Query1.Open;
 
       if DMA.Query1.FieldByName('EMP_LOGO').AsString='sem_logo.jpg' then
-      Arquivo:=PASTA_ROOT + PASTA_EMPRESAS + 'sem_logo.jpg' else
-      Arquivo:=PASTA_ROOT + PASTA_EMPRESAS + DMA.Query1.FieldByName('EMP_CODIGO').AsString + PathDelim + DMA.Query1.FieldByName('EMP_LOGO').AsString;
-
-  //    Arquivo:=PASTA_ROOT + PASTA_EMPRESAS + 'sem_logo.jpg' else
-//      Arquivo:=PASTA_ROOT + PASTA_EMPRESAS + DMA.Query1.FieldByName('EMP_CODIGO').AsString + PathDelim + DMA.Query1.FieldByName('EMP_LOGO').AsString;
+      Arquivo:=IncludeTrailingPathDelimiter(PASTA_EMPRESAS) + 'sem_logo.jpg' else
+      Arquivo:=IncludeTrailingPathDelimiter(PASTA_EMPRESAS) + DMA.Query1.FieldByName('EMP_CODIGO').AsString + PathDelim + DMA.Query1.FieldByName('EMP_LOGO').AsString;
 
       DMA.Query1.Close;
 

@@ -4,8 +4,12 @@
 //             confirmacao de leitura, mensagem em HTML ou texto, assinatura da conta e ate 3 anexos.
 //2026.12.02 - Props inicial (cliente e vendedor ja preenchidos) e anexosFixos (ex.: PDF do pedido), para o envio a partir de outras telas.
 //2026.12.02 - E-mail novo comeca com o vendedor do usuario logado (useVendedorUsuario), como o AfterInsert do Firenet.
+//2026.12.07 - inicial com EMA_DESTINATARIOS (ex.: carta de correcao da NF-e, que vem com conta, assunto e destinatarios prontos):
+//             mantem os destinatarios (nao busca os do cliente) e sair dos campos de conta e assunto sem mudar o codigo nao refaz a busca.
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
 import { useContext, useEffect, useRef, useState } from 'react';
 
+import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettEditor } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
@@ -72,7 +76,7 @@ function EmailsEnviar(props) {
     const [ showVendedoresLoc, setShowVendedoresLoc ] = useState(false);
     const [ showAssuntosLoc, setShowAssuntosLoc ] = useState(false);
     // codigos ja aplicados: sair do campo sem mudar o codigo nao refaz a busca (nao perde o texto editado).
-    const aplicados = useRef({ conta: String(email?.EMA_EMAILCONTA ?? ''), cliente: String(email?.EMA_CLIENTE ?? ''), assunto: String(email?.EMA_ASSUNTO ?? '') });
+    const aplicados = useRef({ conta: String((email ?? inicial)?.EMA_EMAILCONTA ?? ''), cliente: String(email?.EMA_CLIENTE ?? ''), assunto: String((email ?? inicial)?.EMA_ASSUNTO ?? '') });
 
     const reenvio = !!email?.EMA_CODIGO;
     const anexosAnteriores = [email?.EMA_ANEXO, email?.EMA_ANEXO2, email?.EMA_ANEXO3].filter(Boolean);
@@ -114,9 +118,12 @@ function EmailsEnviar(props) {
         }
     }
 
-    // e-mail novo com o cliente ja preenchido: busca os destinatarios.
+    // e-mail novo com o cliente ja preenchido: busca os destinatarios (se nao vieram prontos).
     useEffect(() => {
-        if (!email && inicial?.EMA_CLIENTE) aplicarCliente(inicial.EMA_CLIENTE, true);
+        if (!email && inicial?.EMA_CLIENTE) {
+            if (inicial.EMA_DESTINATARIOS) aplicados.current.cliente = String(inicial.EMA_CLIENTE);
+            else aplicarCliente(inicial.EMA_CLIENTE, true);
+        }
         //eslint-disable-next-line
     },[]);
 
@@ -194,9 +201,9 @@ function EmailsEnviar(props) {
 
                 <PettTabPanel header="Anexos">
                     <PettIf condicional={anexosAnteriores.length > 0}>
-                        <div className="alert alert-info">
+                        <PettAlert variant="blue" className="mb-3">
                             Anexos do envio anterior: {anexosAnteriores.join(', ')}. Os arquivos não ficam guardados: para mandá-los de novo, selecione-os abaixo.
-                        </div>
+                        </PettAlert>
                     </PettIf>
                     {anexosFixos.map((arquivo, i) => (
                         <div className="row g-1 mb-1" key={'FIXO' + i}>

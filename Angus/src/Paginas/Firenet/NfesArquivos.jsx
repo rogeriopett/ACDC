@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.12.03 - Criado: arquivos XML da NF-e (ArquivosXMLDaNFe1Click/FormNfeArquivosXML do Firenet): lista os XMLs da nota na pasta do
 //             Phill, mostra o conteudo e baixa o arquivo ou o ZIP dos XMLs (SalvarZIPXMLsComo1Click).
+//2026.12.11 - Serve tambem a NFS-e (props endpoint, chave, documento e podeZip; ops arquivos, xml e zip de firenet/nfses).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -36,9 +37,17 @@ const formatarDataHora = (valor) => {
     return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR');
 };
 
-// props: showModal, onCloseModal(), nfe (NFE_CODIGO, NFE_STATUS).
+// props: showModal, onCloseModal() e o documento:
+//  NF-e: nfe (NFE_CODIGO, NFE_STATUS);
+//  outros: endpoint (ex.: 'firenet/nfses'), chave (ex.: { NFS_CODIGO: 1 }), documento (texto do titulo, ex.: 'da NFS-e 1') e
+//  podeZip (mostra o Baixar ZIP).
 function NfesArquivos(props) {
     const { showModal, onCloseModal, nfe } = props;
+    const endpoint = props.endpoint ?? 'firenet/nfes';
+    const chave = props.chave ?? { NFE_CODIGO: nfe?.NFE_CODIGO };
+    const documento = props.documento ?? ('da NF-e ' + (nfe?.NFE_CODIGO ?? ''));
+    const podeZip = props.podeZip ?? (nfe?.NFE_STATUS !== 'A');
+    const codigo = Object.values(chave).join('-');
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const [ arquivos, setArquivos ] = useState([]);
     const [ carregando, setCarregando ] = useState(false);
@@ -48,15 +57,15 @@ function NfesArquivos(props) {
         const formData = new FormData();
         formData.set('op', op);
         formData.set('empresa', empresaSelecionada.value);
-        formData.set('NFE_CODIGO', nfe.NFE_CODIGO);
+        for (const campo in chave) formData.set(campo, chave[campo] ?? '');
         for (const campo in extras) formData.set(campo, extras[campo] ?? '');
-        const response = await Api.post('firenet/nfes', formData);
+        const response = await Api.post(endpoint, formData);
         if (response.data.erro === 'S') throw response;
         return response.data.msg;
     }
 
     useEffect(() => {
-        if (!showModal || !nfe?.NFE_CODIGO) return;
+        if (!showModal || !codigo) return;
         setAtual(null);
         setCarregando(true);
         (async () => {
@@ -68,7 +77,7 @@ function NfesArquivos(props) {
             setCarregando(false);
         })();
         //eslint-disable-next-line
-    }, [showModal, nfe?.NFE_CODIGO]);
+    }, [showModal, codigo]);
 
     async function abrir(item) {
         try {
@@ -93,9 +102,9 @@ function NfesArquivos(props) {
     }
 
     return (
-        <PettModal show={showModal} title={'Arquivos XML da NF-e ' + (nfe?.NFE_CODIGO ?? '')} fechar={false} size="lg">
+        <PettModal show={showModal} title={'Arquivos XML ' + documento} fechar={false} size="lg">
             <PettIf condicional={!carregando && arquivos.length === 0}>
-                <div className="p-3 text-center">Nenhum arquivo XML desta NF-e no servidor.</div>
+                <div className="p-3 text-center">Nenhum arquivo XML {documento} no servidor.</div>
             </PettIf>
             <PettIf condicional={arquivos.length > 0}>
                 <PettGrid listagem={arquivos} rowSelect={abrir}>
@@ -115,7 +124,7 @@ function NfesArquivos(props) {
             <PettModal.Footer>
                 <div className="w-100 d-flex justify-content-end gap-1">
                     <PettButton caption="Baixar XML" icone="download1" click={() => baixarBase64(atual.ARQUIVO, atual.NOME, 'application/xml')} condicional={!!atual}/>
-                    <PettButton caption="Baixar ZIP" icone="download1" click={baixarZip} condicional={nfe?.NFE_STATUS !== 'A' && arquivos.length > 0}/>
+                    <PettButton caption="Baixar ZIP" icone="download1" click={baixarZip} condicional={podeZip && arquivos.length > 0}/>
                     <PettButton caption="Fechar" icone="cancel" click={() => onCloseModal()}/>
                 </div>
             </PettModal.Footer>

@@ -25,17 +25,15 @@ object FormIasminConsulta: TFormIasminConsulta
     Height = 19
     Panels = <>
     SimplePanel = True
-    ExplicitTop = 530
   end
   object PageControl1: TPageControl
     Left = 0
     Top = 0
     Width = 993
     Height = 614
-    ActivePage = TabSheet2
+    ActivePage = TabSheet1
     Align = alClient
     TabOrder = 1
-    ExplicitHeight = 608
     object TabSheet1: TTabSheet
       Caption = 'Geral'
       DesignSize = (
@@ -80,6 +78,7 @@ object FormIasminConsulta: TFormIasminConsulta
         Top = 25
         Width = 170
         Height = 40
+        Anchors = [akTop, akRight]
         Caption = 'Perguntar'
         Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
@@ -198,6 +197,7 @@ object FormIasminConsulta: TFormIasminConsulta
         Top = 73
         Width = 170
         Height = 30
+        Anchors = [akTop, akRight]
         Caption = 'Configurar IA...'
         TabOrder = 2
         OnClick = BtnConfigClick
@@ -315,6 +315,7 @@ object FormIasminConsulta: TFormIasminConsulta
         Width = 985
         Height = 428
         Align = alBottom
+        Anchors = [akLeft, akTop, akRight, akBottom]
         DataSource = DSQuery
         Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit, dgTitleClick, dgTitleHotTrack]
         ReadOnly = True
@@ -330,6 +331,7 @@ object FormIasminConsulta: TFormIasminConsulta
         Top = 123
         Width = 170
         Height = 29
+        Anchors = [akTop, akRight]
         Caption = 'Exportar CSV...'
         TabOrder = 4
         OnClick = BtnExportarClick
@@ -436,6 +438,9 @@ object FormIasminConsulta: TFormIasminConsulta
     object TabSheet2: TTabSheet
       Caption = 'Detalhes'
       ImageIndex = 1
+      DesignSize = (
+        985
+        586)
       object Label1: TLabel
         Left = 4
         Top = 10
@@ -463,6 +468,7 @@ object FormIasminConsulta: TFormIasminConsulta
         Top = 25
         Width = 170
         Height = 30
+        Anchors = [akLeft, akTop, akRight]
         Caption = 'Executar SQL editado'
         TabOrder = 1
         OnClick = BtnExecutarClick
@@ -703,7 +709,6 @@ object FormIasminConsulta: TFormIasminConsulta
         ReadOnly = True
         ScrollBars = ssBoth
         TabOrder = 1
-        ExplicitTop = 175
       end
       object DBMemo2: TDBMemo
         Left = 0
@@ -716,7 +721,6 @@ object FormIasminConsulta: TFormIasminConsulta
         ReadOnly = True
         ScrollBars = ssBoth
         TabOrder = 2
-        ExplicitTop = 295
       end
       object DBMemo3: TDBMemo
         Left = 0
@@ -729,7 +733,6 @@ object FormIasminConsulta: TFormIasminConsulta
         ReadOnly = True
         ScrollBars = ssBoth
         TabOrder = 3
-        ExplicitTop = 367
       end
       object DBMemo4: TDBMemo
         Left = 0
@@ -742,7 +745,6 @@ object FormIasminConsulta: TFormIasminConsulta
         ReadOnly = True
         ScrollBars = ssBoth
         TabOrder = 4
-        ExplicitTop = 483
       end
     end
   end

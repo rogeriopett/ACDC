@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.19 - CarregarLogoSVGFast: logo da empresa (EMP_LOGOSVG) no Picture dos relatorios do FastReport.
+//2026.12.08 - GetUserFromToken libera o payload do token (o TJSONObject do ParseJSONValue vazava a cada chamada).
 unit Funcoes;
 
 interface
@@ -554,6 +555,7 @@ begin
             Result:=DM.Query1.ToJSONObject;
           finally
             FreeAndNil(DM);
+            FreeAndNil(Usuario); //payload do token: so serve para achar o login.
           end;
         end;
       end;

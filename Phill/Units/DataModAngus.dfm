@@ -1,10 +1,10 @@
 object DMAngus: TDMAngus
   OnCreate = DataModuleCreate
   Height = 508
-  Width = 595
+  Width = 714
   object FDConnection1: TFDConnection
     Params.Strings = (
-      'Database=C:\Runtime\Angus\Dados\ANGUS.FDB'
+      'Database=C:\Runtime\Acdc\Phill\Dados\ANGUS.FDB'
       'User_Name=SYSDBA'
       'Password=borland'
       'Server=localhost'
@@ -132,7 +132,26 @@ object DMAngus: TDMAngus
     Transaction = TREmpresas
     UpdateObject = UPEmpresas
     SQL.Strings = (
-      'select * from EMPRESAS '
+      'select'
+      'EMP_API,'
+      'EMP_BASEDADOS,'
+      'EMP_CNPJ,'
+      'EMP_CODIGO,'
+      'EMP_DBPASS,'
+      'EMP_DBUSER,'
+      'EMP_DTATUALIZACAO,'
+      'EMP_DTCADASTRO,'
+      'EMP_FONE1,'
+      'EMP_HASH,'
+      'EMP_HRATUALIZACAO,'
+      'EMP_HRCADASTRO,'
+      'EMP_LOGO,'
+      'EMP_NOME,'
+      'EMP_RESPONSAVEL,'
+      'EMP_STATUS,'
+      'USU_NOME'
+      'from EMPRESAS'
+      'left join USUARIOS on EMP_RESPONSAVEL=USU_CODIGO '
       
         'where cast(EMP_CODIGO as varchar(40))=:codigo or EMP_HASH=:codig' +
         'o'
@@ -220,6 +239,14 @@ object DMAngus: TDMAngus
       Origin = 'EMP_STATUS'
       Size = 1
     end
+    object TBEmpresasUSU_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'USU_NOME'
+      Origin = 'USU_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
   end
   object TREmpresas: TFDTransaction
     Options.Isolation = xiReadCommitted
@@ -302,7 +329,7 @@ object DMAngus: TDMAngus
       'where MEN_CODIGO=:codigo'
       'order by MEN_CODIGO'
       '')
-    Left = 176
+    Left = 240
     Top = 112
     ParamData = <
       item
@@ -310,6 +337,10 @@ object DMAngus: TDMAngus
         DataType = ftInteger
         ParamType = ptInput
       end>
+    object TBMenusMEN_BLOCO: TIntegerField
+      FieldName = 'MEN_BLOCO'
+      Origin = 'MEN_BLOCO'
+    end
     object TBMenusMEN_CODIGO: TIntegerField
       FieldName = 'MEN_CODIGO'
       Origin = 'MEN_CODIGO'
@@ -320,42 +351,9 @@ object DMAngus: TDMAngus
       Origin = 'MEN_DESCRICAO'
       Size = 50
     end
-    object TBMenusMEN_LINK: TStringField
-      FieldName = 'MEN_LINK'
-      Origin = 'MEN_LINK'
-      Size = 400
-    end
-    object TBMenusMEN_ORDEM: TIntegerField
-      FieldName = 'MEN_ORDEM'
-      Origin = 'MEN_ORDEM'
-    end
-    object TBMenusMEN_MENUTITLE: TStringField
-      FieldName = 'MEN_MENUTITLE'
-      Origin = 'MEN_MENUTITLE'
-      Size = 1
-    end
-    object TBMenusMEN_BLOCO: TIntegerField
-      FieldName = 'MEN_BLOCO'
-      Origin = 'MEN_BLOCO'
-    end
-    object TBMenusMEN_TARGET: TStringField
-      FieldName = 'MEN_TARGET'
-      Origin = 'MEN_TARGET'
-      Size = 10
-    end
-    object TBMenusMEN_PAI: TIntegerField
-      FieldName = 'MEN_PAI'
-      Origin = 'MEN_PAI'
-      Required = True
-    end
     object TBMenusMEN_DROP: TStringField
       FieldName = 'MEN_DROP'
       Origin = 'MEN_DROP'
-      Size = 1
-    end
-    object TBMenusMEN_TIPO: TStringField
-      FieldName = 'MEN_TIPO'
-      Origin = 'MEN_TIPO'
       Size = 1
     end
     object TBMenusMEN_ICONE: TStringField
@@ -363,83 +361,114 @@ object DMAngus: TDMAngus
       Origin = 'MEN_ICONE'
       Size = 50
     end
-    object TBMenusMEN_VISIBLE: TStringField
-      FieldName = 'MEN_VISIBLE'
-      Origin = 'MEN_VISIBLE'
+    object TBMenusMEN_LINK: TStringField
+      FieldName = 'MEN_LINK'
+      Origin = 'MEN_LINK'
+      Size = 400
+    end
+    object TBMenusMEN_MENUTITLE: TStringField
+      FieldName = 'MEN_MENUTITLE'
+      Origin = 'MEN_MENUTITLE'
       Size = 1
+    end
+    object TBMenusMEN_MODULO: TIntegerField
+      FieldName = 'MEN_MODULO'
+      Origin = 'MEN_MODULO'
+    end
+    object TBMenusMEN_ORDEM: TIntegerField
+      FieldName = 'MEN_ORDEM'
+      Origin = 'MEN_ORDEM'
+    end
+    object TBMenusMEN_PAI: TIntegerField
+      FieldName = 'MEN_PAI'
+      Origin = 'MEN_PAI'
+      Required = True
     end
     object TBMenusMEN_ROOT: TIntegerField
       FieldName = 'MEN_ROOT'
       Origin = 'MEN_ROOT'
       Required = True
     end
+    object TBMenusMEN_TARGET: TStringField
+      FieldName = 'MEN_TARGET'
+      Origin = 'MEN_TARGET'
+      Size = 10
+    end
+    object TBMenusMEN_TIPO: TStringField
+      FieldName = 'MEN_TIPO'
+      Origin = 'MEN_TIPO'
+      Size = 1
+    end
     object TBMenusMEN_UNIDADE: TIntegerField
       FieldName = 'MEN_UNIDADE'
       Origin = 'MEN_UNIDADE'
       Required = True
     end
+    object TBMenusMEN_VISIBLE: TStringField
+      FieldName = 'MEN_VISIBLE'
+      Origin = 'MEN_VISIBLE'
+      Size = 1
+    end
   end
   object TRMenus: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 176
+    Left = 240
     Top = 160
   end
   object UPMenus: TFDUpdateSQL
     Connection = FDConnection1
     InsertSQL.Strings = (
       'INSERT INTO MENU'
-      '(MEN_CODIGO, MEN_DESCRICAO, MEN_LINK, MEN_ORDEM, '
-      '  MEN_MENUTITLE, MEN_BLOCO, MEN_TARGET, MEN_PAI, '
-      '  MEN_DROP, MEN_TIPO, MEN_ICONE, MEN_VISIBLE, '
-      '  MEN_ROOT, MEN_UNIDADE)'
+      '(MEN_BLOCO, MEN_CODIGO, MEN_DESCRICAO, MEN_DROP, '
+      '  MEN_ICONE, MEN_LINK, MEN_MENUTITLE, MEN_MODULO, '
+      '  MEN_ORDEM, MEN_PAI, MEN_ROOT, MEN_TARGET, '
+      '  MEN_TIPO, MEN_UNIDADE, MEN_VISIBLE)'
       
-        'VALUES (gen_id(GEN_MENU,1), :NEW_MEN_DESCRICAO, :NEW_MEN_LINK, :' +
-        'NEW_MEN_ORDEM, '
+        'VALUES (:NEW_MEN_BLOCO, gen_id(GEN_MENU,1), :NEW_MEN_DESCRICAO, ' +
+        ':NEW_MEN_DROP, '
       
-        '  :NEW_MEN_MENUTITLE, :NEW_MEN_BLOCO, :NEW_MEN_TARGET, :NEW_MEN_' +
-        'PAI, '
+        '  :NEW_MEN_ICONE, :NEW_MEN_LINK, :NEW_MEN_MENUTITLE, :NEW_MEN_MO' +
+        'DULO, '
+      '  :NEW_MEN_ORDEM, :NEW_MEN_PAI, :NEW_MEN_ROOT, :NEW_MEN_TARGET, '
+      '  :NEW_MEN_TIPO, :NEW_MEN_UNIDADE, :NEW_MEN_VISIBLE)'
       
-        '  :NEW_MEN_DROP, :NEW_MEN_TIPO, :NEW_MEN_ICONE, :NEW_MEN_VISIBLE' +
-        ', '
-      '  :NEW_MEN_ROOT, :NEW_MEN_UNIDADE)'
-      
-        'RETURNING MEN_CODIGO, MEN_DESCRICAO, MEN_LINK, MEN_ORDEM, MEN_ME' +
-        'NUTITLE, MEN_BLOCO, MEN_TARGET, MEN_PAI, MEN_DROP, MEN_TIPO, MEN' +
-        '_ICONE, MEN_VISIBLE, MEN_ROOT, MEN_UNIDADE')
+        'RETURNING MEN_BLOCO, MEN_CODIGO, MEN_DESCRICAO, MEN_DROP, MEN_IC' +
+        'ONE, MEN_LINK, MEN_MENUTITLE, MEN_MODULO, MEN_ORDEM, MEN_PAI, ME' +
+        'N_ROOT, MEN_TARGET, MEN_TIPO, MEN_UNIDADE, MEN_VISIBLE')
     ModifySQL.Strings = (
       'UPDATE MENU'
       
-        'SET MEN_CODIGO = :NEW_MEN_CODIGO, MEN_DESCRICAO = :NEW_MEN_DESCR' +
-        'ICAO, '
+        'SET MEN_BLOCO = :NEW_MEN_BLOCO, MEN_CODIGO = :NEW_MEN_CODIGO, ME' +
+        'N_DESCRICAO = :NEW_MEN_DESCRICAO, '
       
-        '  MEN_LINK = :NEW_MEN_LINK, MEN_ORDEM = :NEW_MEN_ORDEM, MEN_MENU' +
-        'TITLE = :NEW_MEN_MENUTITLE, '
-      '  MEN_BLOCO = :NEW_MEN_BLOCO, MEN_TARGET = :NEW_MEN_TARGET, '
+        '  MEN_DROP = :NEW_MEN_DROP, MEN_ICONE = :NEW_MEN_ICONE, MEN_LINK' +
+        ' = :NEW_MEN_LINK, '
       
-        '  MEN_PAI = :NEW_MEN_PAI, MEN_DROP = :NEW_MEN_DROP, MEN_TIPO = :' +
-        'NEW_MEN_TIPO, '
-      '  MEN_ICONE = :NEW_MEN_ICONE, MEN_VISIBLE = :NEW_MEN_VISIBLE, '
-      '  MEN_ROOT = :NEW_MEN_ROOT, MEN_UNIDADE = :NEW_MEN_UNIDADE'
+        '  MEN_MENUTITLE = :NEW_MEN_MENUTITLE, MEN_MODULO = :NEW_MEN_MODU' +
+        'LO, '
+      
+        '  MEN_ORDEM = :NEW_MEN_ORDEM, MEN_PAI = :NEW_MEN_PAI, MEN_ROOT =' +
+        ' :NEW_MEN_ROOT, '
+      '  MEN_TARGET = :NEW_MEN_TARGET, MEN_TIPO = :NEW_MEN_TIPO, '
+      '  MEN_UNIDADE = :NEW_MEN_UNIDADE, MEN_VISIBLE = :NEW_MEN_VISIBLE'
       'WHERE MEN_CODIGO = :OLD_MEN_CODIGO'
       
-        'RETURNING MEN_CODIGO, MEN_DESCRICAO, MEN_LINK, MEN_ORDEM, MEN_ME' +
-        'NUTITLE, MEN_BLOCO, MEN_TARGET, MEN_PAI, MEN_DROP, MEN_TIPO, MEN' +
-        '_ICONE, MEN_VISIBLE, MEN_ROOT, MEN_UNIDADE')
+        'RETURNING MEN_BLOCO, MEN_CODIGO, MEN_DESCRICAO, MEN_DROP, MEN_IC' +
+        'ONE, MEN_LINK, MEN_MENUTITLE, MEN_MODULO, MEN_ORDEM, MEN_PAI, ME' +
+        'N_ROOT, MEN_TARGET, MEN_TIPO, MEN_UNIDADE, MEN_VISIBLE')
     DeleteSQL.Strings = (
       'DELETE FROM MENU'
       'WHERE MEN_CODIGO = :OLD_MEN_CODIGO')
     FetchRowSQL.Strings = (
       
-        'SELECT MEN_CODIGO, MEN_DESCRICAO, MEN_LINK, MEN_ORDEM, MEN_MENUT' +
-        'ITLE, '
-      
-        '  MEN_BLOCO, MEN_TARGET, MEN_PAI, MEN_DROP, MEN_TIPO, MEN_ICONE,' +
-        ' '
-      '  MEN_VISIBLE, MEN_ROOT, MEN_UNIDADE'
+        'SELECT MEN_BLOCO, MEN_CODIGO, MEN_DESCRICAO, MEN_DROP, MEN_ICONE' +
+        ', MEN_LINK, '
+      '  MEN_MENUTITLE, MEN_MODULO, MEN_ORDEM, MEN_PAI, MEN_ROOT, '
+      '  MEN_TARGET, MEN_TIPO, MEN_UNIDADE, MEN_VISIBLE'
       'FROM MENU'
       'WHERE MEN_CODIGO = :OLD_MEN_CODIGO')
-    Left = 176
+    Left = 240
     Top = 208
   end
   object TBParametros: TFDQuery
@@ -449,7 +478,7 @@ object DMAngus: TDMAngus
     SQL.Strings = (
       'select * from PARAMETROS where PAR_CODIGO=:codigo'
       '')
-    Left = 240
+    Left = 368
     Top = 112
     ParamData = <
       item
@@ -540,7 +569,7 @@ object DMAngus: TDMAngus
   object TRParametros: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 240
+    Left = 368
     Top = 160
   end
   object UPParametros: TFDUpdateSQL
@@ -614,7 +643,7 @@ object DMAngus: TDMAngus
       '  PAR_NOVOUSUARIO, PAR_REENVIAR, PAR_RESETARSENHA, PAR_SITENAME'
       'FROM PARAMETROS'
       'WHERE PAR_CODIGO = :OLD_PAR_CODIGO')
-    Left = 240
+    Left = 368
     Top = 208
   end
   object TBUsuarios: TFDQuery
@@ -646,7 +675,7 @@ object DMAngus: TDMAngus
         'o'
       'order by USU_CODIGO'
       '')
-    Left = 304
+    Left = 432
     Top = 112
     ParamData = <
       item
@@ -737,7 +766,7 @@ object DMAngus: TDMAngus
   object TRUsuarios: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 304
+    Left = 432
     Top = 160
   end
   object UPUsuarios: TFDUpdateSQL
@@ -800,7 +829,7 @@ object DMAngus: TDMAngus
       '  USU_NOME, USU_PASSWORD, USU_STATUS'
       'FROM USUARIOS'
       'WHERE USU_CODIGO = :OLD_USU_CODIGO')
-    Left = 304
+    Left = 432
     Top = 208
   end
   object TBUsuemp: TFDQuery
@@ -812,7 +841,7 @@ object DMAngus: TDMAngus
       'where USE_EMPRESA=:empresa and '
       'USE_USUARIO=:usuario'
       '')
-    Left = 368
+    Left = 568
     Top = 112
     ParamData = <
       item
@@ -846,55 +875,69 @@ object DMAngus: TDMAngus
       FieldName = 'USE_FIRENET'
       Origin = 'USE_FIRENET'
     end
+    object TBUsuempUSE_VENDEDOR: TIntegerField
+      FieldName = 'USE_VENDEDOR'
+      Origin = 'USE_VENDEDOR'
+    end
   end
   object TRUsuemp: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 368
+    Left = 568
     Top = 160
   end
   object UPUsuemp: TFDUpdateSQL
     Connection = FDConnection1
     InsertSQL.Strings = (
       'INSERT INTO USUEMP'
-      '(USE_EMPRESA, USE_USUARIO, USE_ACESSO, USE_FIRENET)'
+      
+        '(USE_EMPRESA, USE_USUARIO, USE_ACESSO, USE_FIRENET, USE_VENDEDOR' +
+        ')'
       
         'VALUES (:NEW_USE_EMPRESA, :NEW_USE_USUARIO, :NEW_USE_ACESSO, :NE' +
-        'W_USE_FIRENET)'
-      'RETURNING USE_EMPRESA, USE_USUARIO, USE_ACESSO, USE_FIRENET')
+        'W_USE_FIRENET, :NEW_USE_VENDEDOR)'
+      
+        'RETURNING USE_EMPRESA, USE_USUARIO, USE_ACESSO, USE_FIRENET, USE' +
+        '_VENDEDOR')
     ModifySQL.Strings = (
       'UPDATE USUEMP'
       
         'SET USE_EMPRESA = :NEW_USE_EMPRESA, USE_USUARIO = :NEW_USE_USUAR' +
         'IO, '
-      '  USE_ACESSO = :NEW_USE_ACESSO, USE_FIRENET = :NEW_USE_FIRENET'
+      '  USE_ACESSO = :NEW_USE_ACESSO, USE_FIRENET = :NEW_USE_FIRENET, '
+      '  USE_VENDEDOR = :NEW_USE_VENDEDOR'
       
         'WHERE USE_EMPRESA = :OLD_USE_EMPRESA AND USE_USUARIO = :OLD_USE_' +
         'USUARIO'
-      'RETURNING USE_EMPRESA, USE_USUARIO, USE_ACESSO, USE_FIRENET')
+      
+        'RETURNING USE_EMPRESA, USE_USUARIO, USE_ACESSO, USE_FIRENET, USE' +
+        '_VENDEDOR')
     DeleteSQL.Strings = (
       'DELETE FROM USUEMP'
       
         'WHERE USE_EMPRESA = :OLD_USE_EMPRESA AND USE_USUARIO = :OLD_USE_' +
         'USUARIO')
     FetchRowSQL.Strings = (
-      'SELECT USE_EMPRESA, USE_USUARIO, USE_ACESSO, USE_FIRENET'
+      
+        'SELECT USE_EMPRESA, USE_USUARIO, USE_ACESSO, USE_FIRENET, USE_VE' +
+        'NDEDOR'
       'FROM USUEMP'
       
         'WHERE USE_EMPRESA = :OLD_USE_EMPRESA AND USE_USUARIO = :OLD_USE_' +
         'USUARIO')
-    Left = 368
+    Left = 568
     Top = 208
   end
   object TBUnidades: TFDQuery
     Connection = FDConnection1
     Transaction = TRUnidades
+    UpdateObject = UPUnidades
     SQL.Strings = (
       'select * from UNIDADES '
       'where UNI_CODIGO=:codigo'
       'order by UNI_CODIGO'
       '')
-    Left = 432
+    Left = 632
     Top = 112
     ParamData = <
       item
@@ -921,7 +964,7 @@ object DMAngus: TDMAngus
   object TRUnidades: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 432
+    Left = 632
     Top = 160
   end
   object UPUnidades: TFDUpdateSQL
@@ -948,7 +991,7 @@ object DMAngus: TDMAngus
       'SELECT UNI_CODIGO, UNI_DESCRICAO, UNI_LOGO'
       'FROM UNIDADES'
       'WHERE UNI_CODIGO = :OLD_UNI_CODIGO')
-    Left = 432
+    Left = 632
     Top = 208
   end
   object Query1: TFDQuery
@@ -978,5 +1021,345 @@ object DMAngus: TDMAngus
     Connection = FDConnection1
     Left = 288
     Top = 32
+  end
+  object TBModulos: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRModulos
+    UpdateObject = UPModulos
+    SQL.Strings = (
+      'select * from MODULOS '
+      'where MOD_CODIGO=:codigo'
+      'order by MOD_CODIGO'
+      '')
+    Left = 304
+    Top = 112
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBModulosMOD_CODIGO: TIntegerField
+      FieldName = 'MOD_CODIGO'
+      Origin = 'MOD_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBModulosMOD_DESCRICAO: TStringField
+      FieldName = 'MOD_DESCRICAO'
+      Origin = 'MOD_DESCRICAO'
+      Size = 100
+    end
+    object TBModulosMOD_DTATUALIZACAO: TDateField
+      FieldName = 'MOD_DTATUALIZACAO'
+      Origin = 'MOD_DTATUALIZACAO'
+    end
+    object TBModulosMOD_DTCADASTRO: TDateField
+      FieldName = 'MOD_DTCADASTRO'
+      Origin = 'MOD_DTCADASTRO'
+    end
+    object TBModulosMOD_HRATUALIZACAO: TTimeField
+      FieldName = 'MOD_HRATUALIZACAO'
+      Origin = 'MOD_HRATUALIZACAO'
+    end
+    object TBModulosMOD_HRCADASTRO: TTimeField
+      FieldName = 'MOD_HRCADASTRO'
+      Origin = 'MOD_HRCADASTRO'
+    end
+    object TBModulosMOD_STATUS: TStringField
+      FieldName = 'MOD_STATUS'
+      Origin = 'MOD_STATUS'
+      Size = 1
+    end
+    object TBModulosMOD_USUARIO: TIntegerField
+      FieldName = 'MOD_USUARIO'
+      Origin = 'MOD_USUARIO'
+      Required = True
+    end
+  end
+  object TRModulos: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 304
+    Top = 160
+  end
+  object UPModulos: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO MODULOS'
+      '(MOD_CODIGO, MOD_DESCRICAO, MOD_DTATUALIZACAO, '
+      '  MOD_DTCADASTRO, MOD_HRATUALIZACAO, MOD_HRCADASTRO, '
+      '  MOD_STATUS, MOD_USUARIO)'
+      
+        'VALUES (:NEW_MOD_CODIGO, :NEW_MOD_DESCRICAO, :NEW_MOD_DTATUALIZA' +
+        'CAO, '
+      
+        '  :NEW_MOD_DTCADASTRO, :NEW_MOD_HRATUALIZACAO, :NEW_MOD_HRCADAST' +
+        'RO, '
+      '  :NEW_MOD_STATUS, :NEW_MOD_USUARIO)'
+      
+        'RETURNING MOD_CODIGO, MOD_DESCRICAO, MOD_DTATUALIZACAO, MOD_DTCA' +
+        'DASTRO, MOD_HRATUALIZACAO, MOD_HRCADASTRO, MOD_STATUS, MOD_USUAR' +
+        'IO')
+    ModifySQL.Strings = (
+      'UPDATE MODULOS'
+      
+        'SET MOD_CODIGO = :NEW_MOD_CODIGO, MOD_DESCRICAO = :NEW_MOD_DESCR' +
+        'ICAO, '
+      
+        '  MOD_DTATUALIZACAO = :NEW_MOD_DTATUALIZACAO, MOD_DTCADASTRO = :' +
+        'NEW_MOD_DTCADASTRO, '
+      
+        '  MOD_HRATUALIZACAO = :NEW_MOD_HRATUALIZACAO, MOD_HRCADASTRO = :' +
+        'NEW_MOD_HRCADASTRO, '
+      '  MOD_STATUS = :NEW_MOD_STATUS, MOD_USUARIO = :NEW_MOD_USUARIO'
+      'WHERE MOD_CODIGO = :OLD_MOD_CODIGO'
+      
+        'RETURNING MOD_CODIGO, MOD_DESCRICAO, MOD_DTATUALIZACAO, MOD_DTCA' +
+        'DASTRO, MOD_HRATUALIZACAO, MOD_HRCADASTRO, MOD_STATUS, MOD_USUAR' +
+        'IO')
+    DeleteSQL.Strings = (
+      'DELETE FROM MODULOS'
+      'WHERE MOD_CODIGO = :OLD_MOD_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT MOD_CODIGO, MOD_DESCRICAO, MOD_DTATUALIZACAO, MOD_DTCADAS' +
+        'TRO, '
+      '  MOD_HRATUALIZACAO, MOD_HRCADASTRO, MOD_STATUS, MOD_USUARIO'
+      'FROM MODULOS'
+      'WHERE MOD_CODIGO = :OLD_MOD_CODIGO')
+    Left = 304
+    Top = 208
+  end
+  object TBEmpresasModulos: TFDQuery
+    Connection = FDConnection1
+    Transaction = TREmpresasModulos
+    UpdateObject = UPEmpresasModulos
+    SQL.Strings = (
+      'select'
+      'EMM_EMPRESA,'
+      'EMM_MODULO,'
+      'EMM_ACESSO,'
+      'EMM_DTATUALIZACAO,'
+      'EMM_DTCADASTRO,'
+      'EMM_HRATUALIZACAO,'
+      'EMM_HRCADASTRO,'
+      'EMM_USUARIO,'
+      'EMP_NOME'
+      'from EMPRESASMODULOS'
+      'left join EMPRESAS on EMM_EMPRESA=EMP_CODIGO '
+      'where EMM_EMPRESA=:codigo'
+      'order by EMM_MODULO'
+      '')
+    Left = 176
+    Top = 112
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBEmpresasModulosEMM_EMPRESA: TIntegerField
+      FieldName = 'EMM_EMPRESA'
+      Origin = 'EMM_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object TBEmpresasModulosEMM_MODULO: TIntegerField
+      FieldName = 'EMM_MODULO'
+      Origin = 'EMM_MODULO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object TBEmpresasModulosEMM_ACESSO: TStringField
+      FieldName = 'EMM_ACESSO'
+      Origin = 'EMM_ACESSO'
+      Size = 1
+    end
+    object TBEmpresasModulosEMM_DTATUALIZACAO: TDateField
+      FieldName = 'EMM_DTATUALIZACAO'
+      Origin = 'EMM_DTATUALIZACAO'
+    end
+    object TBEmpresasModulosEMM_DTCADASTRO: TDateField
+      FieldName = 'EMM_DTCADASTRO'
+      Origin = 'EMM_DTCADASTRO'
+    end
+    object TBEmpresasModulosEMM_HRATUALIZACAO: TTimeField
+      FieldName = 'EMM_HRATUALIZACAO'
+      Origin = 'EMM_HRATUALIZACAO'
+    end
+    object TBEmpresasModulosEMM_HRCADASTRO: TTimeField
+      FieldName = 'EMM_HRCADASTRO'
+      Origin = 'EMM_HRCADASTRO'
+    end
+    object TBEmpresasModulosEMM_USUARIO: TIntegerField
+      FieldName = 'EMM_USUARIO'
+      Origin = 'EMM_USUARIO'
+      Required = True
+    end
+    object TBEmpresasModulosEMP_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'EMP_NOME'
+      Origin = 'EMP_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+  end
+  object TREmpresasModulos: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 176
+    Top = 160
+  end
+  object UPEmpresasModulos: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO EMPRESASMODULOS'
+      '(EMM_EMPRESA, EMM_MODULO, EMM_ACESSO, EMM_DTATUALIZACAO, '
+      '  EMM_DTCADASTRO, EMM_HRATUALIZACAO, EMM_HRCADASTRO, '
+      '  EMM_USUARIO)'
+      
+        'VALUES (:NEW_EMM_EMPRESA, :NEW_EMM_MODULO, :NEW_EMM_ACESSO, :NEW' +
+        '_EMM_DTATUALIZACAO, '
+      
+        '  :NEW_EMM_DTCADASTRO, :NEW_EMM_HRATUALIZACAO, :NEW_EMM_HRCADAST' +
+        'RO, '
+      '  :NEW_EMM_USUARIO)'
+      
+        'RETURNING EMM_EMPRESA, EMM_MODULO, EMM_ACESSO, EMM_DTATUALIZACAO' +
+        ', EMM_DTCADASTRO, EMM_HRATUALIZACAO, EMM_HRCADASTRO, EMM_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE EMPRESASMODULOS'
+      
+        'SET EMM_EMPRESA = :NEW_EMM_EMPRESA, EMM_MODULO = :NEW_EMM_MODULO' +
+        ', '
+      
+        '  EMM_ACESSO = :NEW_EMM_ACESSO, EMM_DTATUALIZACAO = :NEW_EMM_DTA' +
+        'TUALIZACAO, '
+      
+        '  EMM_DTCADASTRO = :NEW_EMM_DTCADASTRO, EMM_HRATUALIZACAO = :NEW' +
+        '_EMM_HRATUALIZACAO, '
+      
+        '  EMM_HRCADASTRO = :NEW_EMM_HRCADASTRO, EMM_USUARIO = :NEW_EMM_U' +
+        'SUARIO'
+      
+        'WHERE EMM_EMPRESA = :OLD_EMM_EMPRESA AND EMM_MODULO = :OLD_EMM_M' +
+        'ODULO'
+      
+        'RETURNING EMM_EMPRESA, EMM_MODULO, EMM_ACESSO, EMM_DTATUALIZACAO' +
+        ', EMM_DTCADASTRO, EMM_HRATUALIZACAO, EMM_HRCADASTRO, EMM_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM EMPRESASMODULOS'
+      
+        'WHERE EMM_EMPRESA = :OLD_EMM_EMPRESA AND EMM_MODULO = :OLD_EMM_M' +
+        'ODULO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT EMM_EMPRESA, EMM_MODULO, EMM_ACESSO, EMM_DTATUALIZACAO, E' +
+        'MM_DTCADASTRO, '
+      '  EMM_HRATUALIZACAO, EMM_HRCADASTRO, EMM_USUARIO'
+      'FROM EMPRESASMODULOS'
+      
+        'WHERE EMM_EMPRESA = :OLD_EMM_EMPRESA AND EMM_MODULO = :OLD_EMM_M' +
+        'ODULO')
+    Left = 176
+    Top = 208
+  end
+  object TBUsuariosFavoritos: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRUsuariosFavoritos
+    UpdateObject = UPUsuariosFavoritos
+    SQL.Strings = (
+      'select '
+      'USF_USUARIO, '
+      'USF_MENU, '
+      'USF_ORDEM, '
+      'USF_DTCADASTRO, '
+      'USF_HRCADASTRO '
+      'from USUARIOSFAVORITOS '
+      'where USF_USUARIO=:usuario '
+      'order by USF_ORDEM')
+    Left = 496
+    Top = 112
+    ParamData = <
+      item
+        Name = 'USUARIO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object TBUsuariosFavoritosUSF_USUARIO: TIntegerField
+      FieldName = 'USF_USUARIO'
+      Origin = 'USF_USUARIO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object TBUsuariosFavoritosUSF_MENU: TIntegerField
+      FieldName = 'USF_MENU'
+      Origin = 'USF_MENU'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object TBUsuariosFavoritosUSF_ORDEM: TIntegerField
+      FieldName = 'USF_ORDEM'
+      Origin = 'USF_ORDEM'
+    end
+    object TBUsuariosFavoritosUSF_DTCADASTRO: TDateField
+      FieldName = 'USF_DTCADASTRO'
+      Origin = 'USF_DTCADASTRO'
+    end
+    object TBUsuariosFavoritosUSF_HRCADASTRO: TTimeField
+      FieldName = 'USF_HRCADASTRO'
+      Origin = 'USF_HRCADASTRO'
+    end
+  end
+  object TRUsuariosFavoritos: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 496
+    Top = 160
+  end
+  object UPUsuariosFavoritos: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO USUARIOSFAVORITOS'
+      '(USF_USUARIO, USF_MENU, USF_ORDEM, USF_DTCADASTRO, '
+      '  USF_HRCADASTRO)'
+      
+        'VALUES (:NEW_USF_USUARIO, :NEW_USF_MENU, :NEW_USF_ORDEM, :NEW_US' +
+        'F_DTCADASTRO, '
+      '  :NEW_USF_HRCADASTRO)'
+      
+        'RETURNING USF_USUARIO, USF_MENU, USF_ORDEM, USF_DTCADASTRO, USF_' +
+        'HRCADASTRO')
+    ModifySQL.Strings = (
+      'UPDATE USUARIOSFAVORITOS'
+      
+        'SET USF_USUARIO = :NEW_USF_USUARIO, USF_MENU = :NEW_USF_MENU, US' +
+        'F_ORDEM = :NEW_USF_ORDEM, '
+      
+        '  USF_DTCADASTRO = :NEW_USF_DTCADASTRO, USF_HRCADASTRO = :NEW_US' +
+        'F_HRCADASTRO'
+      
+        'WHERE USF_USUARIO = :OLD_USF_USUARIO AND USF_MENU = :OLD_USF_MEN' +
+        'U'
+      
+        'RETURNING USF_USUARIO, USF_MENU, USF_ORDEM, USF_DTCADASTRO, USF_' +
+        'HRCADASTRO')
+    DeleteSQL.Strings = (
+      'DELETE FROM USUARIOSFAVORITOS'
+      
+        'WHERE USF_USUARIO = :OLD_USF_USUARIO AND USF_MENU = :OLD_USF_MEN' +
+        'U')
+    FetchRowSQL.Strings = (
+      
+        'SELECT USF_USUARIO, USF_MENU, USF_ORDEM, USF_DTCADASTRO, USF_HRC' +
+        'ADASTRO'
+      'FROM USUARIOSFAVORITOS'
+      
+        'WHERE USF_USUARIO = :OLD_USF_USUARIO AND USF_MENU = :OLD_USF_MEN' +
+        'U')
+    Left = 496
+    Top = 208
   end
 end

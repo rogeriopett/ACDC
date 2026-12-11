@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.07 - Inserir confere o captcha (Cloudflare Turnstile, campo captcha) antes de cadastrar (unit Turnstile).
 unit Usuario.Cadastro;
 
 interface
@@ -13,7 +15,7 @@ const
   PrefixLog='USUARIO.CADASTRO: ';
 
 implementation
-uses Funcoes, BCrypt, Vcl.StdCtrls, Vcl.Forms;
+uses Funcoes, BCrypt, Vcl.StdCtrls, Vcl.Forms, Turnstile;
 
 procedure RegistrarRotas;
 begin
@@ -58,6 +60,7 @@ var
   Retorno: TJSONObject;
 begin
   try
+    ConferirCaptcha(Req,'cadastro');
     USU_ADMIN         :='N';
     USU_AVATAR        :='sem_foto.jpg';
     USU_CONFIRMACAO   :=GerarSenha(6,False,False,True,False);

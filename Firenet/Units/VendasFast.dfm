@@ -5394,6 +5394,14 @@ object FormVendasFast: TFormVendasFast
       item
         Name = 'ESD_NOME'
         Value = ''
+      end
+      item
+        Name = 'VED_ENTRADASAIDA'
+        Value = ''
+      end
+      item
+        Name = 'NAT_DEVOLUCAO'
+        Value = ''
       end>
     Style = <>
     object Data: TfrxDataPage
@@ -5511,7 +5519,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Right = 0
         Frame.Typ = []
         Height = 13.228346460000000000
-        Top = 347.716760000000000000
+        Top = 362.834880000000000000
         Width = 755.906000000000000000
         DataSet = frxDBDataset5
         DataSetName = 'frxDBDataset5'
@@ -5719,7 +5727,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
         Frame.Width = 0.500000000000000000
         Height = 37.674540690000000000
-        Top = 287.244280000000000000
+        Top = 302.362400000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDataset5."VEI_DESCRICAO"'
         ReprintOnNewPage = True
@@ -5914,7 +5922,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Right = 0
         Frame.Typ = []
         Height = 26.456692910000000000
-        Top = 385.512060000000000000
+        Top = 400.630180000000000000
         Width = 755.906000000000000000
         object SysMemo1: TfrxSysMemoView
           AllowVectorExport = True
@@ -6015,7 +6023,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftTop]
         Frame.Width = 2.000000000000000000
         Height = 22.677180000000000000
-        Top = 566.929500000000000000
+        Top = 582.047620000000000000
         Width = 755.906000000000000000
         object SysMemo2: TfrxSysMemoView
           AllowVectorExport = True
@@ -6058,7 +6066,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
         Frame.Width = 0.500000000000000000
         Height = 26.456692910000000000
-        Top = 517.795610000000000000
+        Top = 532.913730000000000000
         Width = 755.906000000000000000
         object SysMemo4: TfrxSysMemoView
           AllowVectorExport = True
@@ -6153,7 +6161,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Height = 79.370110470000000000
+        Height = 94.488230470000000000
         Top = 105.826840000000000000
         Width = 755.906000000000000000
         object frxMemoView1: TfrxMemoView
@@ -6224,7 +6232,7 @@ object FormVendasFast: TFormVendasFast
         object Memo24: TfrxMemoView
           AllowVectorExport = True
           Left = 42.000000000000000000
-          Top = 30.656143570000000000
+          Top = 45.553793570000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6241,7 +6249,7 @@ object FormVendasFast: TFormVendasFast
         object Memo25: TfrxMemoView
           AllowVectorExport = True
           Left = 110.000000000000000000
-          Top = 30.656143570000000000
+          Top = 45.553793570000000000
           Width = 38.713976660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6257,7 +6265,7 @@ object FormVendasFast: TFormVendasFast
         object Memo26: TfrxMemoView
           AllowVectorExport = True
           Left = 467.881880000000000000
-          Top = 30.656143570000000000
+          Top = 45.553793570000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6274,7 +6282,7 @@ object FormVendasFast: TFormVendasFast
         object Memo27: TfrxMemoView
           AllowVectorExport = True
           Left = 536.693260000000000000
-          Top = 30.656143570000000000
+          Top = 45.553793570000000000
           Width = 30.992125980000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6306,7 +6314,7 @@ object FormVendasFast: TFormVendasFast
         object Memo28: TfrxMemoView
           AllowVectorExport = True
           Left = 150.372603330000000000
-          Top = 30.656143570000000000
+          Top = 45.553793570000000000
           Width = 313.669449990000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6322,7 +6330,7 @@ object FormVendasFast: TFormVendasFast
         object Memo29: TfrxMemoView
           AllowVectorExport = True
           Left = 570.666666670000000000
-          Top = 30.656143570000000000
+          Top = 45.553793570000000000
           Width = 182.325459310000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6437,7 +6445,7 @@ object FormVendasFast: TFormVendasFast
         object Memo55: TfrxMemoView
           AllowVectorExport = True
           Left = 42.000000000000000000
-          Top = 45.354360000000000000
+          Top = 60.252010000000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6454,7 +6462,7 @@ object FormVendasFast: TFormVendasFast
         object Memo56: TfrxMemoView
           AllowVectorExport = True
           Left = 110.000000000000000000
-          Top = 45.354360000000000000
+          Top = 60.252010000000000000
           Width = 38.713976660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6470,7 +6478,7 @@ object FormVendasFast: TFormVendasFast
         object Memo59: TfrxMemoView
           AllowVectorExport = True
           Left = 150.372603330000000000
-          Top = 45.354360000000000000
+          Top = 60.252010000000000000
           Width = 313.669449990000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6486,7 +6494,7 @@ object FormVendasFast: TFormVendasFast
         object Memo62: TfrxMemoView
           AllowVectorExport = True
           Left = 467.881880000000000000
-          Top = 45.354360000000000000
+          Top = 60.252010000000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6503,7 +6511,7 @@ object FormVendasFast: TFormVendasFast
         object Memo63: TfrxMemoView
           AllowVectorExport = True
           Left = 536.693260000000000000
-          Top = 45.354360000000000000
+          Top = 60.252010000000000000
           Width = 31.154916660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6519,7 +6527,7 @@ object FormVendasFast: TFormVendasFast
         object Memo64: TfrxMemoView
           AllowVectorExport = True
           Left = 570.666666670000000000
-          Top = 45.354360000000000000
+          Top = 60.252010000000000000
           Width = 182.325459310000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6535,7 +6543,7 @@ object FormVendasFast: TFormVendasFast
         object Memo53: TfrxMemoView
           AllowVectorExport = True
           Left = 42.000000000000000000
-          Top = 60.472480000000000000
+          Top = 75.370130000000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6552,7 +6560,7 @@ object FormVendasFast: TFormVendasFast
         object Memo54: TfrxMemoView
           AllowVectorExport = True
           Left = 110.000000000000000000
-          Top = 60.472480000000000000
+          Top = 75.370130000000000000
           Width = 38.713976660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6568,7 +6576,7 @@ object FormVendasFast: TFormVendasFast
         object Memo65: TfrxMemoView
           AllowVectorExport = True
           Left = 150.372603330000000000
-          Top = 60.472480000000000000
+          Top = 75.370130000000000000
           Width = 313.669449990000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6581,6 +6589,72 @@ object FormVendasFast: TFormVendasFast
             '[ESD_NOME]')
           ParentFont = False
         end
+        object Memo66: TfrxMemoView
+          AllowVectorExport = True
+          Left = 467.881880000000000000
+          Top = 31.236240000000000000
+          Width = 65.601113330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Devolu'#231#227'o:')
+          ParentFont = False
+        end
+        object Memo67: TfrxMemoView
+          AllowVectorExport = True
+          Left = 536.693260000000000000
+          Top = 31.236240000000000000
+          Width = 110.525046660000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[NAT_DEVOLUCAO]')
+          ParentFont = False
+        end
+        object Memo68: TfrxMemoView
+          AllowVectorExport = True
+          Left = 23.102350000000000000
+          Top = 31.236240000000000000
+          Width = 84.498763330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Entrada/Sa'#237'da:')
+          ParentFont = False
+        end
+        object Memo69: TfrxMemoView
+          AllowVectorExport = True
+          Left = 109.574830000000000000
+          Top = 31.236240000000000000
+          Width = 148.750773330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[VED_ENTRADASAIDA]')
+          ParentFont = False
+        end
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
@@ -6591,7 +6665,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
-        Top = 245.669450000000000000
+        Top = 260.787570000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDataset5."GRU_DESCRICAO"'
         object Memo60: TfrxMemoView
@@ -6640,7 +6714,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftTop, ftBottom]
         Frame.Width = 0.500000000000000000
         Height = 22.677180000000000000
-        Top = 434.645950000000000000
+        Top = 449.764070000000000000
         Width = 755.906000000000000000
         object SysMemo12: TfrxSysMemoView
           AllowVectorExport = True
@@ -6848,6 +6922,14 @@ object FormVendasFast: TFormVendasFast
       item
         Name = 'PRO_NOME'
         Value = ''
+      end
+      item
+        Name = 'VED_ENTRADASAIDA'
+        Value = ''
+      end
+      item
+        Name = 'NAT_DEVOLUCAO'
+        Value = ''
       end>
     Style = <>
     object Data: TfrxDataPage
@@ -6965,7 +7047,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Right = 0
         Frame.Typ = []
         Height = 13.228346460000000000
-        Top = 336.378170000000000000
+        Top = 351.496290000000000000
         Width = 755.906000000000000000
         DataSet = frxDBDataset6
         DataSetName = 'frxDBDataset6'
@@ -7173,7 +7255,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
         Frame.Width = 0.500000000000000000
         Height = 37.674540690000000000
-        Top = 275.905690000000000000
+        Top = 291.023810000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDataset6."VEI_DESCRICAO"'
         ReprintOnNewPage = True
@@ -7368,7 +7450,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Right = 0
         Frame.Typ = []
         Height = 26.456692910000000000
-        Top = 374.173470000000000000
+        Top = 389.291590000000000000
         Width = 755.906000000000000000
         object SysMemo1: TfrxSysMemoView
           AllowVectorExport = True
@@ -7469,7 +7551,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftTop]
         Frame.Width = 2.000000000000000000
         Height = 22.677180000000000000
-        Top = 555.590910000000000000
+        Top = 570.709030000000000000
         Width = 755.906000000000000000
         object SysMemo2: TfrxSysMemoView
           AllowVectorExport = True
@@ -7512,7 +7594,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
         Frame.Width = 0.500000000000000000
         Height = 26.456692910000000000
-        Top = 506.457020000000000000
+        Top = 521.575140000000000000
         Width = 755.906000000000000000
         object SysMemo4: TfrxSysMemoView
           AllowVectorExport = True
@@ -7607,7 +7689,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Height = 68.031520470000000000
+        Height = 83.149640470000000000
         Top = 105.826840000000000000
         Width = 755.906000000000000000
         object frxMemoView1: TfrxMemoView
@@ -7678,7 +7760,7 @@ object FormVendasFast: TFormVendasFast
         object Memo24: TfrxMemoView
           AllowVectorExport = True
           Left = 42.000000000000000000
-          Top = 30.656143570000000000
+          Top = 46.774263570000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7695,7 +7777,7 @@ object FormVendasFast: TFormVendasFast
         object Memo25: TfrxMemoView
           AllowVectorExport = True
           Left = 110.000000000000000000
-          Top = 30.656143570000000000
+          Top = 46.774263570000000000
           Width = 38.713976660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7711,7 +7793,7 @@ object FormVendasFast: TFormVendasFast
         object Memo26: TfrxMemoView
           AllowVectorExport = True
           Left = 467.881880000000000000
-          Top = 30.656143570000000000
+          Top = 46.774263570000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7728,7 +7810,7 @@ object FormVendasFast: TFormVendasFast
         object Memo27: TfrxMemoView
           AllowVectorExport = True
           Left = 536.693260000000000000
-          Top = 30.656143570000000000
+          Top = 46.774263570000000000
           Width = 30.992125980000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7760,7 +7842,7 @@ object FormVendasFast: TFormVendasFast
         object Memo28: TfrxMemoView
           AllowVectorExport = True
           Left = 150.372603330000000000
-          Top = 30.656143570000000000
+          Top = 46.774263570000000000
           Width = 313.669449990000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7776,7 +7858,7 @@ object FormVendasFast: TFormVendasFast
         object Memo29: TfrxMemoView
           AllowVectorExport = True
           Left = 570.666666670000000000
-          Top = 30.656143570000000000
+          Top = 46.774263570000000000
           Width = 182.325459310000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7891,7 +7973,7 @@ object FormVendasFast: TFormVendasFast
         object Memo55: TfrxMemoView
           AllowVectorExport = True
           Left = 42.000000000000000000
-          Top = 45.354360000000000000
+          Top = 61.472480000000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7908,7 +7990,7 @@ object FormVendasFast: TFormVendasFast
         object Memo56: TfrxMemoView
           AllowVectorExport = True
           Left = 110.000000000000000000
-          Top = 45.354360000000000000
+          Top = 61.472480000000000000
           Width = 38.713976660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7924,7 +8006,7 @@ object FormVendasFast: TFormVendasFast
         object Memo59: TfrxMemoView
           AllowVectorExport = True
           Left = 150.372603330000000000
-          Top = 45.354360000000000000
+          Top = 61.472480000000000000
           Width = 313.669449990000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7940,7 +8022,7 @@ object FormVendasFast: TFormVendasFast
         object Memo62: TfrxMemoView
           AllowVectorExport = True
           Left = 467.881880000000000000
-          Top = 45.354360000000000000
+          Top = 61.472480000000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7957,7 +8039,7 @@ object FormVendasFast: TFormVendasFast
         object Memo63: TfrxMemoView
           AllowVectorExport = True
           Left = 536.693260000000000000
-          Top = 45.354360000000000000
+          Top = 61.472480000000000000
           Width = 31.154916660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7973,7 +8055,7 @@ object FormVendasFast: TFormVendasFast
         object Memo64: TfrxMemoView
           AllowVectorExport = True
           Left = 570.666666670000000000
-          Top = 45.354360000000000000
+          Top = 61.472480000000000000
           Width = 182.325459310000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7986,6 +8068,72 @@ object FormVendasFast: TFormVendasFast
             '[FAM_DESCRICAO]')
           ParentFont = False
         end
+        object Memo53: TfrxMemoView
+          AllowVectorExport = True
+          Left = 19.322820000000000000
+          Top = 31.236240000000000000
+          Width = 88.278293330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Entrada/Sa'#237'da:')
+          ParentFont = False
+        end
+        object Memo54: TfrxMemoView
+          AllowVectorExport = True
+          Left = 110.000000000000000000
+          Top = 31.236240000000000000
+          Width = 107.175943330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[VED_ENTRADASAIDA]')
+          ParentFont = False
+        end
+        object Memo65: TfrxMemoView
+          AllowVectorExport = True
+          Left = 467.881880000000000000
+          Top = 31.236240000000000000
+          Width = 65.601113330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Devolu'#231#227'o:')
+          ParentFont = False
+        end
+        object Memo66: TfrxMemoView
+          AllowVectorExport = True
+          Left = 536.693260000000000000
+          Top = 31.236240000000000000
+          Width = 107.175943330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[NAT_DEVOLUCAO]')
+          ParentFont = False
+        end
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
@@ -7996,7 +8144,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
-        Top = 234.330860000000000000
+        Top = 249.448980000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDataset6."FAM_DESCRICAO"'
         object Memo60: TfrxMemoView
@@ -8045,7 +8193,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftTop, ftBottom]
         Frame.Width = 0.500000000000000000
         Height = 22.677180000000000000
-        Top = 423.307360000000000000
+        Top = 438.425480000000000000
         Width = 755.906000000000000000
         object SysMemo12: TfrxSysMemoView
           AllowVectorExport = True
@@ -8253,6 +8401,14 @@ object FormVendasFast: TFormVendasFast
       item
         Name = 'PRO_NOME'
         Value = ''
+      end
+      item
+        Name = 'VED_ENTRADASAIDA'
+        Value = ''
+      end
+      item
+        Name = 'NAT_DEVOLUCAO'
+        Value = ''
       end>
     Style = <>
     object Data: TfrxDataPage
@@ -8370,7 +8526,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Right = 0
         Frame.Typ = []
         Height = 13.228346460000000000
-        Top = 336.378170000000000000
+        Top = 351.496290000000000000
         Width = 755.906000000000000000
         DataSet = frxDBDataset7
         DataSetName = 'frxDBDataset7'
@@ -8578,7 +8734,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
         Frame.Width = 0.500000000000000000
         Height = 37.674540690000000000
-        Top = 275.905690000000000000
+        Top = 291.023810000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDataset7."VEI_DESCRICAO"'
         ReprintOnNewPage = True
@@ -8773,7 +8929,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Right = 0
         Frame.Typ = []
         Height = 26.456692910000000000
-        Top = 374.173470000000000000
+        Top = 389.291590000000000000
         Width = 755.906000000000000000
         object SysMemo1: TfrxSysMemoView
           AllowVectorExport = True
@@ -8874,7 +9030,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftTop]
         Frame.Width = 2.000000000000000000
         Height = 22.677180000000000000
-        Top = 555.590910000000000000
+        Top = 570.709030000000000000
         Width = 755.906000000000000000
         object SysMemo2: TfrxSysMemoView
           AllowVectorExport = True
@@ -8917,7 +9073,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
         Frame.Width = 0.500000000000000000
         Height = 26.456692910000000000
-        Top = 506.457020000000000000
+        Top = 521.575140000000000000
         Width = 755.906000000000000000
         object SysMemo4: TfrxSysMemoView
           AllowVectorExport = True
@@ -9012,7 +9168,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Height = 68.031520470000000000
+        Height = 83.149640470000000000
         Top = 105.826840000000000000
         Width = 755.906000000000000000
         object frxMemoView1: TfrxMemoView
@@ -9083,7 +9239,7 @@ object FormVendasFast: TFormVendasFast
         object Memo24: TfrxMemoView
           AllowVectorExport = True
           Left = 42.000000000000000000
-          Top = 30.656143570000000000
+          Top = 45.994733570000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9100,7 +9256,7 @@ object FormVendasFast: TFormVendasFast
         object Memo25: TfrxMemoView
           AllowVectorExport = True
           Left = 110.000000000000000000
-          Top = 30.656143570000000000
+          Top = 45.994733570000000000
           Width = 38.713976660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9116,7 +9272,7 @@ object FormVendasFast: TFormVendasFast
         object Memo26: TfrxMemoView
           AllowVectorExport = True
           Left = 467.881880000000000000
-          Top = 30.656143570000000000
+          Top = 45.994733570000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9133,7 +9289,7 @@ object FormVendasFast: TFormVendasFast
         object Memo27: TfrxMemoView
           AllowVectorExport = True
           Left = 536.693260000000000000
-          Top = 30.656143570000000000
+          Top = 45.994733570000000000
           Width = 30.992125980000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9165,7 +9321,7 @@ object FormVendasFast: TFormVendasFast
         object Memo28: TfrxMemoView
           AllowVectorExport = True
           Left = 150.372603330000000000
-          Top = 30.656143570000000000
+          Top = 45.994733570000000000
           Width = 313.669449990000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9181,7 +9337,7 @@ object FormVendasFast: TFormVendasFast
         object Memo29: TfrxMemoView
           AllowVectorExport = True
           Left = 570.666666670000000000
-          Top = 30.656143570000000000
+          Top = 45.994733570000000000
           Width = 182.325459310000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9296,7 +9452,7 @@ object FormVendasFast: TFormVendasFast
         object Memo55: TfrxMemoView
           AllowVectorExport = True
           Left = 42.000000000000000000
-          Top = 45.354360000000000000
+          Top = 60.692950000000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9313,7 +9469,7 @@ object FormVendasFast: TFormVendasFast
         object Memo56: TfrxMemoView
           AllowVectorExport = True
           Left = 110.000000000000000000
-          Top = 45.354360000000000000
+          Top = 60.692950000000000000
           Width = 38.713976660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9329,7 +9485,7 @@ object FormVendasFast: TFormVendasFast
         object Memo59: TfrxMemoView
           AllowVectorExport = True
           Left = 150.372603330000000000
-          Top = 45.354360000000000000
+          Top = 60.692950000000000000
           Width = 313.669449990000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9345,7 +9501,7 @@ object FormVendasFast: TFormVendasFast
         object Memo62: TfrxMemoView
           AllowVectorExport = True
           Left = 467.881880000000000000
-          Top = 45.354360000000000000
+          Top = 60.692950000000000000
           Width = 65.601113330000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9362,7 +9518,7 @@ object FormVendasFast: TFormVendasFast
         object Memo63: TfrxMemoView
           AllowVectorExport = True
           Left = 536.693260000000000000
-          Top = 45.354360000000000000
+          Top = 60.692950000000000000
           Width = 31.154916660000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9378,7 +9534,7 @@ object FormVendasFast: TFormVendasFast
         object Memo64: TfrxMemoView
           AllowVectorExport = True
           Left = 570.666666670000000000
-          Top = 45.354360000000000000
+          Top = 60.692950000000000000
           Width = 182.325459310000000000
           Height = 13.228346460000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9391,6 +9547,72 @@ object FormVendasFast: TFormVendasFast
             '[MAR_DESCRICAO]')
           ParentFont = False
         end
+        object Memo53: TfrxMemoView
+          AllowVectorExport = True
+          Left = 19.322820000000000000
+          Top = 31.236240000000000000
+          Width = 88.278293330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Entrada/Sa'#237'da:')
+          ParentFont = False
+        end
+        object Memo54: TfrxMemoView
+          AllowVectorExport = True
+          Left = 110.000000000000000000
+          Top = 31.236240000000000000
+          Width = 107.175943330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[VED_ENTRADASAIDA]')
+          ParentFont = False
+        end
+        object Memo65: TfrxMemoView
+          AllowVectorExport = True
+          Left = 467.881880000000000000
+          Top = 31.236240000000000000
+          Width = 65.601113330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Devolu'#231#227'o:')
+          ParentFont = False
+        end
+        object Memo66: TfrxMemoView
+          AllowVectorExport = True
+          Left = 536.693260000000000000
+          Top = 31.236240000000000000
+          Width = 107.175943330000000000
+          Height = 13.228346460000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[NAT_DEVOLUCAO]')
+          ParentFont = False
+        end
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
@@ -9401,7 +9623,7 @@ object FormVendasFast: TFormVendasFast
         FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
-        Top = 234.330860000000000000
+        Top = 249.448980000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDataset7."MAR_DESCRICAO"'
         object Memo60: TfrxMemoView
@@ -9450,7 +9672,7 @@ object FormVendasFast: TFormVendasFast
         Frame.Typ = [ftTop, ftBottom]
         Frame.Width = 0.500000000000000000
         Height = 22.677180000000000000
-        Top = 423.307360000000000000
+        Top = 438.425480000000000000
         Width = 755.906000000000000000
         object SysMemo12: TfrxSysMemoView
           AllowVectorExport = True
@@ -46450,10 +46672,12 @@ object FormVendasFast: TFormVendasFast
     ParamData = <
       item
         Name = 'DATAINICIAL'
+        DataType = ftDate
         ParamType = ptInput
       end
       item
         Name = 'DATAFINAL'
+        DataType = ftDate
         ParamType = ptInput
       end>
   end
@@ -46493,10 +46717,12 @@ object FormVendasFast: TFormVendasFast
     ParamData = <
       item
         Name = 'DATAINICIAL'
+        DataType = ftDate
         ParamType = ptInput
       end
       item
         Name = 'DATAFINAL'
+        DataType = ftDate
         ParamType = ptInput
       end>
   end

@@ -1,6 +1,7 @@
 /* Atualizacoes:
    2026.12.02 - Criado: estilos do chat (ChatLista e ChatMensagens), com as variaveis --pett-* do tema.
-   2026.12.03 - Lista das respostas prontas, acima do campo de envio. */
+   2026.12.03 - Lista das respostas prontas, acima do campo de envio.
+   2026.12.07 - Botoes centralizados com o campo de envio; a altura do campo passou a ser calculada no ChatMensagens. */
 
 .chat-lista {
     display: flex;
@@ -132,7 +133,7 @@
 .chat-envio {
     position: relative;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     gap: 6px;
     padding: 8px 10px;
     border-top: 1px solid var(--pett-color-border);
@@ -143,7 +144,8 @@
     resize: none;
     min-height: 38px;
     max-height: 140px;
-    field-sizing: content;
+    box-sizing: border-box;
+    overflow-y: hidden;
     padding: 7px 10px;
     border-radius: var(--pett-radius);
     border: 1px solid var(--pett-color-border);

@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.18 - Datas em aaaa-mm-dd (PettFieldDate do Brian): filtro do listar com .AsDate; TEV_DATAPROX com SetData (vazio grava nulo).
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Televendas;
 
 interface
@@ -174,6 +175,7 @@ var
   TEV_CLIENTE, TEV_CODIGO, TEV_MOTIVO, TEV_VIA: Integer;
   //: String;
 begin
+  Usuario:=nil;
   try
     TEV_CLIENTE:=Req.ContentFields.Field('TEV_CLIENTE').AsInteger;
     TEV_CODIGO :=Req.ContentFields.Field('TEV_CODIGO').AsInteger;
@@ -241,6 +243,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -248,6 +251,7 @@ var
   Retorno, Usuario: TJSONObject;
   TEV_CLIENTE, TEV_MOTIVO, TEV_VIA: Integer;
 begin
+  Usuario:=nil;
   try
     TEV_CLIENTE:=SoNumeros(Req.ContentFields.Field('TEV_CLIENTE').AsString);
     TEV_MOTIVO :=SoNumeros(Req.ContentFields.Field('TEV_MOTIVO').AsString);
@@ -305,6 +309,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Baixar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -313,6 +318,7 @@ var
   Listagem: TJSONArray;
   TEV_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     TEV_CODIGO :=Req.ContentFields.Field('TEV_CODIGO').AsInteger;
 
@@ -353,6 +359,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Reabrir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -361,6 +368,7 @@ var
   Listagem: TJSONArray;
   TEV_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     TEV_CODIGO :=Req.ContentFields.Field('TEV_CODIGO').AsInteger;
 
@@ -401,6 +409,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 //function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.19 - CarregarLogoSVGFast: logo da empresa (EMP_LOGOSVG) nos relatorios do FastReport, registrada como funcao de script (so SVG, sem o logo_empresa_120x60.jpg).
+//2026.12.01 - NomeCertificadoFlexDocs: certificado da tabela CERTIFICADOS no formato CERTIFICADO|base64|senha da NFe_Util (sem instalar no Windows).
 unit FuncoesFirenet;
 
 interface
@@ -26,6 +27,7 @@ function MDFeUtilRegistrada: Boolean;
 //function MontarChaveAcessoNFe_v110(UF: Integer; DTEmissao: TDateTime; CNPJ: String; Modelo, Serie, NumeroNF: Integer; Numerico: String): String;
 function NFeUtilRegistrada: Boolean;
 function NFeUtilAtualizada: Boolean;
+function NomeCertificadoFlexDocs: String;
 function StrToBrushStyle(S: String): TBrushStyle;
 function StrToBrushStyle2(S: String): String;
 function VerificarSaldoEstoque(Tipo: String; Documento: Integer; var Mensagem: WideString): Boolean;
@@ -269,18 +271,13 @@ procedure LocViasBotao(Codigo, Descricao: TDBEdit; Tabela: TFDQuery); overload;
 procedure LocViasExit(Codigo, Descricao: TEdit); overload;
 procedure LocViasExit(Codigo, Descricao: TDBEdit; Tabela: TFDQuery); overload;
 
-procedure LocZapInstanciasBotao(Codigo, Nome: TEdit); overload;
-procedure LocZapInstanciasBotao(Codigo, Nome: TDBEdit; Tabela: TFDQuery); overload;
-procedure LocZapInstanciasExit(Codigo, Nome: TEdit); overload;
-procedure LocZapInstanciasExit(Codigo, Nome: TDBEdit; Tabela: TFDQuery); overload;
-
 implementation
 uses Servicos, Notas, Nfe, Main, AtualizacoesBase, ProdutosEtiquetas, Producao,
   MD5, DataModSearch, AgrupadoresLoc, VendedoresLoc, FornecedoresLoc, DespesasLoc, ContasLoc, ClientesLoc, ReceitasLoc, BancosLoc, AtividadesLoc, CondicoesLoc,
   LocaisLoc, MailingsLoc, TaxasLoc, FamiliasLoc, EnderecosCidadesLoc, EnderecosEstadosLoc, GruposLoc, MarcasLoc, ProdutosLoc, AlmoxarifadosLoc, UnidadesLoc,
   IssLoc, IcmsLoc, ClassFiscalLoc, IpiLoc, PiscofinsLoc, EquipamentosLoc, MotivosLoc, ViasLoc, VendedoresHistTiposLoc,
-  FireDAC.Comp.DataSet, ClassTribLoc, RegrasFiscaisLoc, CreditoPresumidoLoc, BoletosFast, NbsLoc, ZapInstanciasLoc,
-  LotesLoc, fs_iinterpreter;
+  FireDAC.Comp.DataSet, ClassTribLoc, RegrasFiscaisLoc, CreditoPresumidoLoc, BoletosFast, NbsLoc,
+  LotesLoc, fs_iinterpreter, System.NetEncoding;
 
 function GetRegistro(const Tabela, CampoChave: String; Codigo: Integer): TFDMemTable;
 var
@@ -1182,6 +1179,42 @@ begin
     FormSenhaPeriodica.ShowModal;
     FormSenhaPeriodica.Free;
     FormSenhaPeriodica:=nil;
+  end;
+end;
+
+//Certificado da empresa guardado na tabela CERTIFICADOS (CER_CODIGO=1, gravado pelo FormCertificados ou pelo Angus),
+//no formato da opcao 3 do NomeCertificado da NFe_Util da FlexDocs: CERTIFICADO|<arquivo pfx em base64>|<senha>.
+//Assim o certificado nao precisa estar instalado no Windows. O base64 vai sem quebra de linha (TBase64Encoding.Create(0)).
+function NomeCertificadoFlexDocs: String;
+var
+  Qry: TFDQuery;
+  Dados: TBytes;
+  Senha: String;
+  Codificador: TBase64Encoding;
+begin
+  Qry:=TFDQuery.Create(nil);
+  try
+    Qry.Connection:=DM.FDConnection1;
+    Qry.SQL.Add('select CER_ARQUIVO, CER_SENHA from CERTIFICADOS where CER_CODIGO=1');
+    Qry.Open;
+    if Qry.IsEmpty or Qry.FieldByName('CER_ARQUIVO').IsNull then
+    raise Exception.Create('A empresa não tem certificado digital na base de dados. Selecione o arquivo em Certificado Digital.');
+    Dados:=Qry.FieldByName('CER_ARQUIVO').AsBytes;
+    Senha:=Qry.FieldByName('CER_SENHA').AsString;
+    Qry.Close;
+  finally
+    Qry.Free;
+  end;
+
+  //o "|" separa as partes do parametro.
+  if Pos('|',Senha)>0 then
+  raise Exception.Create('A senha do certificado digital tem o caractere "|", que a NFe_Util não aceita. Gere o certificado com outra senha.');
+
+  Codificador:=TBase64Encoding.Create(0);
+  try
+    Result:='CERTIFICADO|'+Codificador.EncodeBytesToString(Dados)+'|'+Senha;
+  finally
+    Codificador.Free;
   end;
 end;
 
@@ -6975,96 +7008,6 @@ begin
       Codigo.SetFocus;
     end;
     DMS.QYVias.Close;
-  end;
-end;
-{$ENDREGION}
-
-//#################################################################################################
-{$REGION 'Loc ZapInstancias'}
-procedure LocZapInstanciasBotao(Codigo, Nome: TEdit);
-begin
-  Application.CreateForm(TFormZapInstanciasLoc, FormZapInstanciasLoc);
-  FormZapInstanciasLoc.ShowModal;
-  if ZapInstanciasLoc.Procurar then
-  begin
-    Codigo.Text:=FormZapInstanciasLoc.QYZapInstanciasZIN_CODIGO.Value.ToString;
-    Nome.Text:=FormZapInstanciasLoc.QYZapInstanciasZIN_NOME.Value;
-  end;
-  FormZapInstanciasLoc.Free;
-  FormZapInstanciasLoc:=nil;
-end;
-
-procedure LocZapInstanciasBotao(Codigo, Nome: TDBEdit; Tabela: TFDQuery);
-begin
-  Application.CreateForm(TFormZapInstanciasLoc, FormZapInstanciasLoc);
-  FormZapInstanciasLoc.ShowModal;
-  if ZapInstanciasLoc.Procurar=True then
-  begin
-    Tabela.Edit;
-    Tabela.FieldByName(Codigo.DataField).Value:=FormZapInstanciasLoc.QYZapInstanciasZIN_CODIGO.Value;
-    Tabela.FieldByName(Nome.DataField).Value:=FormZapInstanciasLoc.QYZapInstanciasZIN_NOME.Value;
-  end;
-  FormZapInstanciasLoc.Free;
-  FormZapInstanciasLoc:=nil;
-end;
-
-procedure LocZapInstanciasExit(Codigo, Nome: TEdit);
-begin
-  if Codigo.Text='' then
-  begin
-    Codigo.Clear;
-    Nome.Clear;
-    Exit;
-  end;
-  if DM.CodigosOld=Codigo.Text then
-  Exit;
-  if Codigo.Text<>'' then
-  begin
-    DMS.QYZapInstancias.Close;
-    DMS.QYZapInstancias.ParamByName('codigo').AsString:=Codigo.Text;
-    DMS.QYZapInstancias.Open;
-    if not DMS.QYZapInstancias.IsEmpty then
-    begin
-      Codigo.Text:=DMS.QYZapInstanciasZIN_CODIGO.Value.ToString;
-      Nome.Text:=DMS.QYZapInstanciasZIN_NOME.Value;
-    end else
-    begin
-      Codigo.Clear;
-      Nome.Clear;
-      MessageDlg('Instância não encontrada.',mtInformation,[mbOk],0);
-      Codigo.SetFocus;
-    end;
-    DMS.QYZapInstancias.Close;
-  end;
-end;
-
-procedure LocZapInstanciasExit(Codigo, Nome: TDBEdit; Tabela: TFDQuery);
-begin
-  if (Tabela.State in [dsInsert, dsEdit]) and (Codigo.Text='') then
-  begin
-    Tabela.FieldByName(Codigo.DataField).Clear;
-    Tabela.FieldByName(Nome.DataField).Clear;
-    Exit;
-  end;
-  if DM.CodigosOld=Codigo.Text then
-  Exit;
-  if (Tabela.State in [dsInsert, dsEdit]) and (Codigo.Text<>'') then
-  begin
-    DMS.QYZapInstancias.Close;
-    DMS.QYZapInstancias.ParamByName('codigo').AsString:=Codigo.Text;
-    DMS.QYZapInstancias.Open;
-    if not DMS.QYZapInstancias.IsEmpty then
-    begin
-      Tabela.FieldByName(Codigo.DataField).Value:=DMS.QYZapInstanciasZIN_CODIGO.Value;
-      Tabela.FieldByName(Nome.DataField).Value:=DMS.QYZapInstanciasZIN_NOME.Value;
-    end else
-    begin
-      Tabela.FieldByName(Codigo.DataField).Clear;
-      Tabela.FieldByName(Nome.DataField).Clear;
-      MessageDlg('Instância não encontrada.',mtInformation,[mbOk],0);
-      Codigo.SetFocus;
-    end;
-    DMS.QYZapInstancias.Close;
   end;
 end;
 {$ENDREGION}

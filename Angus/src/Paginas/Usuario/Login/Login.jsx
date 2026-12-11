@@ -1,11 +1,13 @@
+//Atualizacoes:
+//2026.12.09 - Mensagem de erro no PettAlert do pacote (antes div .alert/.login-alert); imports na ordem padrao.
 import { useContext, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom'; 
 
+import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettFieldPass } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
 
-// funcoes proprias.
 import { AuthContext } from '../../../Contextos/Auth';
 import Logomarca from '../../../Componentes/Logomarca';
 import './Login.css';
@@ -53,9 +55,9 @@ function Login() {
                 </div>
                 
                 {mensagem !== '' && (
-                    <div className="alert login-alert mb-3 text-center" role="alert">
+                    <PettAlert variant="red" className="mb-3">
                         {mensagem}
-                    </div>
+                    </PettAlert>
                 )}
 
                 <div className="row mt-2">

@@ -147,7 +147,7 @@ const
   USUARIO = 'IASMIN';
   SENHA   = 'RUNTIMEIASMIN';
   // manter igual ao IasminValidadorSQL.pas e ao gerar_contexto.ps1
-  BLOQUEADAS: array[0..10] of string = ('PARAMETROS', 'EMPRESA', 'EMAILSCONTAS', 'ZAPINSTANCIAS', 'USUARIOS', 'ACESSOS', 'SQLS', 'IASMIN', 'IASMINLOGS', 'TELAS', 'COMPONENTES');
+  BLOQUEADAS: array[0..10] of string = ('PARAMETROS', 'EMPRESA', 'EMAILSCONTAS', 'ZAPCONVERSAS', 'USUARIOS', 'ACESSOS', 'SQLS', 'IASMIN', 'IASMINLOGS', 'TELAS', 'COMPONENTES');
 var
   Tabelas: TStringList;
   Tabela, Lista, Msg: string;

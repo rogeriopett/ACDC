@@ -11,9 +11,12 @@
 //2026.12.04 - Rodape padrao do sistema (Rodape), que faltava.
 //2026.12.04 - Renomeado de Atendimento.jsx para Atendimentos.jsx (componente Atendimentos); rota /atendimentos (era /atendimento) e
 //             Atendimento.css renomeado para Atendimentos.css.
+//2026.12.07 - Rodape logo depois da ColunaCentral, antes dos modais e localizadores, como nas outras telas.
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
+import { PettAlert } from 'pett-componentes';
 import { PettAvatar } from 'pett-componentes';
 import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
@@ -21,7 +24,6 @@ import { PettChips } from 'pett-componentes';
 import { PettFieldLoc } from 'pett-componentes';
 import { PettFieldSearch } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
-import { PettIcon } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
 import { PettImageViewer } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
@@ -607,17 +609,18 @@ function Atendimentos() {
 
         <ColunaCentral left="false" right="false" className="container-fluid pt-2 pb-2">
             <PettIf condicional={whatsappDesconectado}>
-                <div className="atendimento-aviso alert alert-warning d-flex align-items-center gap-2 py-2 mb-2">
-                    <PettIcon name="error" size="22"/>
-                    <span className="flex-grow-1">
-                        {whatsapp?.CONFIGURADO === 'N'
-                            ? 'O WhatsApp não está configurado no servidor: as mensagens não serão enviadas nem recebidas.'
-                            : 'O WhatsApp da empresa não está conectado: as mensagens não serão enviadas nem recebidas até conectar o número.'}
-                    </span>
-                    <PettIf condicional={whatsapp?.CONFIGURADO !== 'N'}>
-                        <PettButton caption="Conectar" icone="enter_branco" click={() => navigate('/whatsapp')} variant="green"/>
-                    </PettIf>
-                </div>
+                <PettAlert variant="orange" className="mb-2">
+                    <div className="d-flex flex-wrap align-items-center gap-2">
+                        <span className="flex-grow-1">
+                            {whatsapp?.CONFIGURADO === 'N'
+                                ? 'O WhatsApp não está configurado no servidor: as mensagens não serão enviadas nem recebidas.'
+                                : 'O WhatsApp da empresa não está conectado: as mensagens não serão enviadas nem recebidas até conectar o número.'}
+                        </span>
+                        <PettIf condicional={whatsapp?.CONFIGURADO !== 'N'}>
+                            <PettButton caption="Conectar" icone="enter_branco" click={() => navigate('/whatsapp')} variant="green"/>
+                        </PettIf>
+                    </div>
+                </PettAlert>
             </PettIf>
             <div className={'atendimento' + (atual ? ' com-conversa' : '') + (whatsappDesconectado ? ' com-aviso' : '')}>
                 <div className="atendimento-lateral">
@@ -647,6 +650,7 @@ function Atendimentos() {
                 </div>
             </div>
         </ColunaCentral>
+        <Rodape />
 
         <PettImageViewer imagens={imagem ? [ { src: imagem } ] : []} indice={imagem ? 0 : null} onClose={() => setImagem(null)}/>
 
@@ -690,8 +694,6 @@ function Atendimentos() {
 
         <VendedoresLoc showModal={showVendedoresLoc} onCloseModal={(data) => { selecionar(data, setTransferencia, mapaVendedores); setShowVendedoresLoc(false); }}/>
         <ClientesLoc showModal={showClientesLoc} onCloseModal={escolheuCliente}/>
-
-        <Rodape />
     </>
 }
 

@@ -8,7 +8,7 @@ Tela do ERP em que o usuário faz uma pergunta em português e a IA gera o SQL. 
 |---|---|
 | `01_instrucoes.md` … `06_exemplos.md` | Contexto enviado à IA. Vão para `<pasta do Firenet.exe>\IAsmin\` em cada cliente (pasta fixa). |
 | `..\Units\Iasmin*` | Units Delphi 12 (VCL + FireDAC), junto com as do ERP em `Firenet\Units`. As telas `IasminConsulta` e `IasminConfig` têm `.dfm` e podem ser editadas no designer. |
-| `sql\criar_usuario_leitura.sql` | Cria o usuário Firebird `IA_LEITURA` (só SELECT). Rodar uma vez por cliente. |
+| `sql\criar_usuario_leitura.sql` | Cria o usuário Firebird `IASMIN` (só SELECT). Rodar uma vez por cliente. |
 | `ferramentas\gerar_contexto.ps1` | Gera `02` e `03` a partir do `DDL_Banco.sql`. Rodar quando o banco mudar. |
 | `ferramentas\levantar_dominios.sql` | `EXECUTE BLOCK` que lista numa grade só os valores de todas as flags `VARCHAR(1)`, para completar o `04`. Rodar no SQL Editor do IBExpert. Para o isql, use `levantar_dominios_isql.sql`. |
 | `DDL_Banco.sql`, `*_original.csv` | Fontes. **Não** distribuir aos clientes. |
@@ -65,12 +65,12 @@ Na Anthropic, com os modelos Opus 5.5 / Opus 5 / Sonnet 5.5 / Fable 5.1, a requi
 
 Camadas, da mais forte para a mais fraca:
 
-1. **Usuário `IA_LEITURA`:** só tem `GRANT SELECT` e não acessa `PARAMETROS`, `EMPRESA`, `EMAILSCONTAS`, `ZAPINSTANCIAS`, `USUARIOS`, `ACESSOS`, `SQLS`, `IASMIN` e `IASMINLOGS`.
+1. **Usuário `IASMIN`:** só tem `GRANT SELECT` e não acessa `PARAMETROS`, `EMPRESA`, `EMAILSCONTAS`, `ZAPINSTANCIAS`, `USUARIOS`, `ACESSOS`, `SQLS`, `IASMIN`, `IASMINLOGS`, `TELAS` e `COMPONENTES`. Para criar (senha `RUNTIMEIASMIN`) e atualizar as permissões, use o `sql\criar_usuario_leitura.sql`, o "Criar usuário da IAsmin" do editor de SQL do Firenet ou o botão "Criar usuário de leitura" da configuração da IA no Angus. Tabelas novas precisam que ele seja rodado de novo.
 2. **Transação somente leitura** (FireDAC `ReadOnly`) e `SET STATEMENT TIMEOUT` (Firebird 4).
-3. **Validador** (`IasminValidadorSQL`): só um `SELECT`/`WITH`; bloqueia DML/DDL, `GEN_ID`, `NEXT VALUE FOR`, `WITH LOCK`, tabelas de sistema, as 9 tabelas acima e 21 colunas de senha/token.
+3. **Validador** (`IasminValidadorSQL`): só um `SELECT`/`WITH`; bloqueia DML/DDL, `GEN_ID`, `NEXT VALUE FOR`, `WITH LOCK`, tabelas de sistema, as 11 tabelas acima e 21 colunas de senha/token.
 4. **Contexto:** essas tabelas e colunas não aparecem no dicionário enviado à IA.
 
-Sem o `IA_LEITURA` configurado, a tela usa o usuário do ERP (com as camadas 2 a 4) e mostra um aviso na barra de status.
+Sem o `IASMIN` configurado, a tela usa o usuário do ERP (com as camadas 2 a 4) e mostra um aviso na barra de status.
 
 **Privacidade:** a IA recebe só a estrutura do banco e a pergunta, nunca os dados do resultado. O log (tabela `IASMINLOGS`, uma linha por chamada à IA) guarda pergunta, etapa, modelo, SQL, tokens e erro da IA, também sem dados.
 

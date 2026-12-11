@@ -209,8 +209,11 @@ export const setCampo = (e,objeto,setObjeto,upper) => {
     // }
 } 
 
+// valor vazio/nulo (ex.: valor pago de conta em aberto) fica em branco, e nao "R$ NaN".
 export const formatarMoeda = (rowData,campo) => {
-    return parseFloat(rowData[campo]).toLocaleString('pt-BR', {
+    const valor = rowData?.[campo];
+    if (valor === null || valor === undefined || valor === '' || isNaN(parseFloat(valor))) return '';
+    return parseFloat(valor).toLocaleString('pt-BR', {
         style: 'currency',
         currency: 'BRL'
     });

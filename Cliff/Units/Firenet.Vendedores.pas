@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Vendedores;
 
 interface
@@ -162,6 +164,7 @@ var
   VEN_NOME: String;
   VEN_CODIGO, VEN_EMAILCONTA: Integer;
 begin
+  Usuario:=nil;
   try
     VEN_CODIGO     :=SoNumeros(Req.ContentFields.Field('VEN_CODIGO').AsString);
     VEN_EMAILCONTA :=SoNumeros(Req.ContentFields.Field('VEN_EMAILCONTA').AsString);
@@ -235,6 +238,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -243,6 +247,7 @@ var
   VEN_NOME: String;
   VEN_EMAILCONTA: Integer;
 begin
+  Usuario:=nil;
   try
     VEN_EMAILCONTA :=SoNumeros(Req.ContentFields.Field('VEN_EMAILCONTA').AsString);
     VEN_NOME       :=San(Req.ContentFields.Field('VEN_NOME').AsString);
@@ -314,6 +319,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -434,6 +440,7 @@ var
   VEN_CODIGO: Integer;
   Empresa: String;
 begin
+  Usuario:=nil;
   try
     Empresa:=San(Req.ContentFields.Field('empresa').AsString);
 
@@ -475,6 +482,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 end.

@@ -11,10 +11,3 @@
     backdrop-filter: blur(10px);
     margin: 1.0rem;
 }
-
-.login-alert {
-    background-color: rgba(229, 38, 38, 0.15) !important;
-    border: 1px solid #e52626 !important;
-    color: #ff8e8e !important;
-    font-size: 0.9rem;
-}

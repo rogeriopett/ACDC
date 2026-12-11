@@ -2,6 +2,8 @@
 //2026.12.02 - Criado: conversa no estilo do WhatsApp Web (baloes, separador por dia, status das enviadas, anexos e campo de envio).
 //             Generico: candidato ao pett-componentes (PettChat).
 //2026.12.03 - Respostas prontas: /atalho no inicio do campo (ou o botao) abre a lista; setas + Enter/Tab inserem o texto no campo.
+//2026.12.07 - Campo de envio cresce com as linhas digitadas (ate 140px, depois rola); botoes com a variant accent e centralizados com o campo.
+//2026.12.07 - Botoes de anexo e de envio redondos (prop redondo do PettButton).
 import { useLayoutEffect, useRef, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -95,6 +97,17 @@ function ChatMensagens(props) {
         }
         anterior.current = { ...a, primeiro, ultimo, altura: el.scrollHeight };
     }, [mensagens]);
+
+    // campo de envio: altura acompanha o texto (Shift+Enter, quebra automatica, resposta pronta) ate o max-height do CSS.
+    useLayoutEffect(() => {
+        const el = campo.current;
+        if (!el) return;
+        el.style.height = 'auto';
+        const maximo = parseFloat(getComputedStyle(el).maxHeight) || 140;
+        const altura = el.scrollHeight + el.offsetHeight - el.clientHeight;
+        el.style.height = Math.min(altura, maximo) + 'px';
+        el.style.overflowY = altura > maximo ? 'auto' : 'hidden';
+    }, [texto, desabilitado]);
 
     function rolou() {
         const el = corpo.current;
@@ -234,16 +247,16 @@ function ChatMensagens(props) {
                         </div>
                     ) : null}
                     {respostas.length > 0 ? (
-                        <PettButton icone="flash_yellow" click={abrirLista} disabled={enviando}/>
+                        <PettButton variant="accent" icone="flash_yellow" click={abrirLista} disabled={enviando}/>
                     ) : null}
                     {onAnexar ? <>
                         <input type="file" ref={arquivo} style={{ display: 'none' }} onChange={escolheu}/>
-                        <PettButton icone="attach" click={() => arquivo.current && arquivo.current.click()} disabled={enviando}/>
+                        <PettButton variant="accent" redondo icone="attach" click={() => arquivo.current && arquivo.current.click()} disabled={enviando} icoSize={20} size="lg"/>
                     </> : null}
                     <textarea ref={campo} className="chat-campo" rows={1} value={texto}
                         placeholder={respostas.length > 0 ? 'Digite uma mensagem ou / para as respostas prontas' : 'Digite uma mensagem'}
                         onChange={digitou} onKeyDown={teclou} disabled={enviando}/>
-                    <PettButton icone={enviando ? 'loading_white' : 'paper_plane'} animado={enviando} click={enviar} disabled={enviando || !texto.trim()}/>
+                    <PettButton variant="accent" redondo icone={enviando ? 'loading_white' : 'paper_plane'} animado={enviando} click={enviar} disabled={enviando || !texto.trim()} icoSize={20} size="lg"/>
                 </div>
             )}
         </div>

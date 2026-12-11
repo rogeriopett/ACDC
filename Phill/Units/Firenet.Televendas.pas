@@ -1,6 +1,9 @@
 //Atualizacoes:
 //2026.11.29 - Criada a partir do FormTeleVendas do Firenet (atendimentos do televendas): listar, visualizar, inserir, atualizar, excluir, baixar, reabrir, transferir, fixar, reagendar, cliente, parametros e ligacoes.
 //2026.11.29 - Relatorios do TeleVendasRel do Firenet (rel01..rel06, TeleVendasFast), em PDF base64.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
+//2026.12.02 - Vendedor do usuario (USUEMP.USE_VENDEDOR, VendedorUsuario): padrao do atendimento novo (op parametros), do reagendar e
+//             das ligacoes; trava do AfterEdit do Firenet: o usuario vendedor so altera, baixa, reabre, transfere e fixa os atendimentos dele.
 unit Firenet.Televendas;
 
 interface
@@ -33,6 +36,7 @@ procedure GravarCampos(DM: TDMFirenet; Req: THorseRequest);
 procedure CalcularTemperaturaData(DM: TDMFirenet);
 function ProximoContato(DM: TDMFirenet): TDate;
 function Erro(const Msg: String): TJSONObject;
+procedure ConferirTelevenda(DM: TDMFirenet; Req: THorseRequest);
 
 const
   PrefixLog='FIRENET.TELEVENDAS: ';
@@ -40,7 +44,7 @@ const
          'TEV_VENDEDOR, TEV_DTATUALIZACAO, TEV_USUARIO, CLI_NOME, MOT_DESCRICAO, VEN_NOME, VIA_DESCRICAO';
 
 implementation
-uses Acessos, Funcoes, TeleVendasFast, FireDAC.Comp.Client, frxClass, System.StrUtils;
+uses Acessos, Funcoes, FuncoesFirenet, TeleVendasFast, FireDAC.Comp.Client, frxClass, System.StrUtils;
 
 procedure RegistrarRotas;
 begin
@@ -204,6 +208,7 @@ var
   Retorno, Usuario: TJSONObject;
   TEV_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     TEV_CODIGO:=SoNumeros(Req.ContentFields.Field('TEV_CODIGO').AsString);
     Obrigatorio(TEV_CODIGO.ToString,'Código','0');
@@ -216,6 +221,7 @@ begin
     FormMain.Logar(PrefixLog+'(atualizar) '+TEV_CODIGO.ToString);
 
     AbrirAtendimento(DM,TEV_CODIGO);
+    ConferirTelevenda(DM,Req);
     //igual ao AfterEdit do Firenet.
     if DM.TBTelevendasTEV_STATUS.Value='B' then
     raise Exception.Create('Não é possível alterar um atendimento baixado.');
@@ -239,6 +245,7 @@ begin
   except on ex:Exception do
     Result:=Erro(ex.Message);
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -246,6 +253,7 @@ var
   Retorno, Usuario: TJSONObject;
   TEV_CLIENTE, TEV_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     TEV_CLIENTE:=SoNumeros(Req.ContentFields.Field('TEV_CLIENTE').AsString);
     Obrigatorio(TEV_CLIENTE.ToString,'Cliente','0');
@@ -286,6 +294,7 @@ begin
   except on ex:exception do
     Result:=Erro(ex.Message);
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -316,6 +325,7 @@ var
   Retorno, Usuario: TJSONObject;
   TEV_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     TEV_CODIGO:=SoNumeros(Req.ContentFields.Field('TEV_CODIGO').AsString);
     Obrigatorio(TEV_CODIGO.ToString,'Código','0');
@@ -325,6 +335,7 @@ begin
     FormMain.Logar(PrefixLog+'(baixar) '+TEV_CODIGO.ToString);
 
     AbrirAtendimento(DM,TEV_CODIGO);
+    ConferirTelevenda(DM,Req);
     if DM.TBTelevendasTEV_STATUS.Value='B' then
     raise Exception.Create('Este atendimento já está baixado.');
 
@@ -347,6 +358,7 @@ begin
   except on ex:Exception do
     Result:=Erro(ex.Message);
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Reabrir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -354,6 +366,7 @@ var
   Retorno, Usuario: TJSONObject;
   TEV_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     TEV_CODIGO:=SoNumeros(Req.ContentFields.Field('TEV_CODIGO').AsString);
     Obrigatorio(TEV_CODIGO.ToString,'Código','0');
@@ -363,6 +376,7 @@ begin
     FormMain.Logar(PrefixLog+'(reabrir) '+TEV_CODIGO.ToString);
 
     AbrirAtendimento(DM,TEV_CODIGO);
+    ConferirTelevenda(DM,Req);
     if DM.TBTelevendasTEV_STATUS.Value='A' then
     raise Exception.Create('Este atendimento já está aberto.');
 
@@ -383,6 +397,7 @@ begin
   except on ex:Exception do
     Result:=Erro(ex.Message);
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Transferir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -390,6 +405,7 @@ var
   Retorno, Usuario: TJSONObject;
   TEV_CODIGO, TEV_VENDEDOR: Integer;
 begin
+  Usuario:=nil;
   try
     TEV_CODIGO  :=SoNumeros(Req.ContentFields.Field('TEV_CODIGO').AsString);
     TEV_VENDEDOR:=SoNumeros(Req.ContentFields.Field('TEV_VENDEDOR').AsString);
@@ -401,6 +417,7 @@ begin
     FormMain.Logar(PrefixLog+'(transferir) '+TEV_CODIGO.ToString+' para o vendedor '+TEV_VENDEDOR.ToString);
 
     AbrirAtendimento(DM,TEV_CODIGO);
+    ConferirTelevenda(DM,Req);
     if DM.TBTelevendasTEV_STATUS.Value='B' then
     raise Exception.Create('Não é possível alterar um atendimento baixado.');
 
@@ -420,6 +437,7 @@ begin
   except on ex:Exception do
     Result:=Erro(ex.Message);
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Fixar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -439,6 +457,7 @@ begin
     FormMain.Logar(PrefixLog+'(fixar) '+TEV_CODIGO.ToString+': '+Fixa);
 
     AbrirAtendimento(DM,TEV_CODIGO);
+    ConferirTelevenda(DM,Req);
 
     if Fixa='S' then
     begin
@@ -467,13 +486,14 @@ end;
 
 function Reagendar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 //igual ao FormCreate do Firenet: os contatos abertos e atrasados do vendedor passam para hoje (TEV_REAGENDADO=S).
-//No Firenet e o vendedor do usuario logado; no Angus o usuario nao tem vendedor, entao ele vem do filtro da tela.
+//Vendedor: o do filtro da tela ou, sem ele, o do usuario logado (no Firenet era sempre o do usuario).
 var
   Retorno: TJSONObject;
   TEV_VENDEDOR, Qtde: Integer;
 begin
   try
     TEV_VENDEDOR:=SoNumeros(Req.ContentFields.Field('TEV_VENDEDOR').AsString);
+    if TEV_VENDEDOR=0 then TEV_VENDEDOR:=VendedorUsuario(DM,Req);
     Obrigatorio(TEV_VENDEDOR.ToString,'Vendedor','0');
 
     FormMain.Logar(PrefixLog+'(reagendar) vendedor '+TEV_VENDEDOR.ToString);
@@ -556,9 +576,11 @@ begin
 end;
 
 function Padroes(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
-//valores padrao de um atendimento novo (AfterInsert do Firenet).
+//valores padrao de um atendimento novo (AfterInsert do Firenet). TEV_VENDEDOR/VEN_NOME: o vendedor do usuario (0 se ele nao for vendedor).
 var
   Retorno, Dados: TJSONObject;
+  Vendedor: Integer;
+  Nome: String;
 begin
   try
     DM.AbrirEmpresaParametros;
@@ -566,6 +588,9 @@ begin
     Dados:=TJSONObject.Create;
     Dados.AddPair('TEV_DATA',FormatDateTime('yyyy-mm-dd',Date));
     Dados.AddPair('TEV_DATAPROX',FormatDateTime('yyyy-mm-dd',ProximoContato(DM)));
+    Vendedor:=VendedorUsuario(DM,Req,Nome);
+    Dados.AddPair('TEV_VENDEDOR',TJSONNumber.Create(Vendedor));
+    Dados.AddPair('VEN_NOME',Nome);
 
     Retorno:=TJSONObject.Create;
     Retorno.AddPair('erro','N');
@@ -584,6 +609,7 @@ var
 begin
   try
     TEV_VENDEDOR:=SoNumeros(Req.ContentFields.Field('TEV_VENDEDOR').AsString);
+    if TEV_VENDEDOR=0 then TEV_VENDEDOR:=VendedorUsuario(DM,Req); //sem filtro: o do usuario logado.
 
     DM.Query1.Close;
     DM.Query1.SQL.Clear;
@@ -889,6 +915,16 @@ begin
   Result:=Date+DM.TBParametrosPAR_TELEVENDAPROXCONTATO.Value;
   if DayOfWeek(Result)=1 then Result:=Result+1 else //domingo.
   if DayOfWeek(Result)=7 then Result:=Result+2;     //sabado.
+end;
+
+procedure ConferirTelevenda(DM: TDMFirenet; Req: THorseRequest);
+//AfterEdit da TBTelevendas do Firenet: o usuario ligado a um vendedor so altera os atendimentos dele;
+//quem nao e vendedor (supervisor) altera todos. Precisa do atendimento aberto (AbrirAtendimento).
+var Vendedor: Integer;
+begin
+  Vendedor:=VendedorUsuario(DM,Req);
+  if (Vendedor<>0) and (DM.TBTelevendasTEV_VENDEDOR.Value<>Vendedor) then
+  raise Exception.Create('Impossível alterar o atendimento de outro televenda.');
 end;
 
 function Erro(const Msg: String): TJSONObject;

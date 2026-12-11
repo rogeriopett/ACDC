@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - op=relatorio: relatorio MarkupsFast (copiado do Firenet), todos os registros, em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Markups;
 
 interface
@@ -192,6 +193,7 @@ var
   MKP_CODIGO: Integer;
   MKP_DESCRICAO: String;
 begin
+  Usuario:=nil;
   try
     MKP_CODIGO:=Req.ContentFields.Field('MKP_CODIGO').AsInteger;
     MKP_DESCRICAO:=San(Req.ContentFields.Field('MKP_DESCRICAO').AsString);
@@ -233,6 +235,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -240,6 +243,7 @@ var
   Retorno, Usuario: TJSONObject;
   MKP_DESCRICAO, MKP_STATUS: String;
 begin
+  Usuario:=nil;
   try
     MKP_DESCRICAO:=San(Req.ContentFields.Field('MKP_DESCRICAO').AsString);
 
@@ -277,6 +281,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -402,6 +407,7 @@ var
   MKI_PORCENTAGEM: Extended;
   MKI_DESCRICAO: String;
 begin
+  Usuario:=nil;
   try
     MKI_CODIGO:=SoNumeros(Req.ContentFields.Field('MKI_CODIGO').AsString);
     MKI_MARKUP:=SoNumeros(Req.ContentFields.Field('MKI_MARKUP').AsString);
@@ -448,6 +454,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function InserirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -457,6 +464,7 @@ var
   MKI_PORCENTAGEM: Extended;
   MKI_DESCRICAO: String;
 begin
+  Usuario:=nil;
   try
     MKP_CODIGO:=SoNumeros(Req.ContentFields.Field('MKP_CODIGO').AsString);
     MKI_DESCRICAO:=San(Req.ContentFields.Field('MKI_DESCRICAO').AsString);
@@ -493,6 +501,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function ExcluirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

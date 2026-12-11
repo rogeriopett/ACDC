@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Motivos;
 
 interface
@@ -152,6 +154,7 @@ var
   MOT_CODIGO: Integer;
   MOT_DESCRICAO, MOT_STATUS: String;
 begin
+  Usuario:=nil;
   try
     MOT_CODIGO:=Req.ContentFields.Field('MOT_CODIGO').AsInteger;
     MOT_DESCRICAO:=San(Req.ContentFields.Field('MOT_DESCRICAO').AsString);
@@ -195,6 +198,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -202,6 +206,7 @@ var
   Retorno, Usuario: TJSONObject;
   MOT_DESCRICAO, MOT_STATUS: String;
 begin
+  Usuario:=nil;
   try
     MOT_DESCRICAO:=San(Req.ContentFields.Field('MOT_DESCRICAO').AsString);
     MOT_STATUS:=San(Req.ContentFields.Field('MOT_STATUS').AsString);
@@ -242,6 +247,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

@@ -5,9 +5,24 @@
 //             incentivo fiscal, AFRMM), o onBlur do CFOP (chamava funcao inexistente), o LOTE (abria o localizador de cidades) e o
 //             % de reducao do ICMS (estava repetido como ALIQ. ICMS ST). Novo: PROCESSO do ISS.
 //2026.12.04 - Itens so editaveis com a NF-e em aberto e sem protocolo de autorizacao (nfeAberta); antes a nota autorizada deixava editar.
+//2026.12.07 - Valor unitario do produto pela tabela de preco da capa (NFE_TABELAPRECO, que vem do cliente: V = preco de venda, 1 a 6 = tabelas).
+//2026.12.09 - Aba Importacao com as adicoes da DI (FormNfeItensAdicoes do Firenet, que ficava no botao direito da grade): grade +
+//             formulario (ops adicoes, adicaoinserir, adicaoatualizar e adicaoexcluir), contador na aba e avisos de DI sem adicao.
+//             Prop aba (aba inicial; ABA_IMPORTACAO abre direto nas adicoes) e onAdicoesAlteradas(NFI_CODIGO, quantidade).
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
+//2026.12.09 - Topo do modal em secoes (Produto, Quantidade e valores, Fiscal e pedido do cliente) com as linhas completas; codigo e
+//             nota saem dos campos e vao para o titulo ("Item n da NF-e x" / "Incluir item na NF-e x"); valor total em negrito.
+//2026.12.09 - Topo em duas colunas: a esquerda os blocos Produto e Fiscal e pedido do cliente, a direita o bloco Quantidade e valores
+//             (dois campos por linha) com o valor total do item no fim; no celular os blocos ficam um embaixo do outro.
+//2026.12.09 - Escolher o produto nao apaga mais o almoxarifado: o mapa copiava o PRO_ALMOXARIFADO, que nao existe (como no Firenet, o
+//             item fica com o almoxarifado que ja tinha). Item novo com o almoxarifado padrao (PAR_ALMOXARIFADOPADRAO e descricao, op
+//             parametros), no lugar do '1' fixo.
+//2026.12.09 - Item novo com quantidade 1,000 (o padrao era o texto '1', que o PettFieldFloat mostrava como 0,001).
 import { useContext, useEffect, useRef, useState } from 'react';
 
+import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
+import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
 import { PettFieldFloat } from 'pett-componentes';
@@ -16,7 +31,9 @@ import { PettFieldMask } from 'pett-componentes';
 import { PettFieldMoney } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
 import { PettFieldTextArea } from 'pett-componentes';
+import { PettGrid } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
+import { PettMensagem } from 'pett-componentes';
 import { PettModal } from 'pett-componentes';
 import { PettTab } from 'pett-componentes';
 import { PettTabPanel } from 'pett-componentes';
@@ -38,7 +55,12 @@ import PisCofinsLoc from '../../Componentes/Localizadores/PisCofinsLoc';
 import ProdutosLoc from '../../Componentes/Localizadores/ProdutosLoc';
 import RegrasFiscaisLoc from '../../Componentes/Localizadores/RegrasFiscaisLoc';
 import { selectOrigem, selectDesoneracao, selectIndicadorIss, selectIntermedio, selectModalidade, selectModalidadeST, selectSimNao, selectViaTransporte } from '../../Combox';
-import { tratarCatch } from '../../Funcoes';
+import { formatarMoeda, tratarCatch } from '../../Funcoes';
+import './ItensModal.css';
+
+// indice da aba Importacao no PettTab do item (ICMS, IPI, PIS, COFINS, ISS, IBS/CBS, IS, Importacao...).
+export const ABA_IMPORTACAO = 7;
+const adicaoVazia = { NFA_CODIGO: '', NFA_NUMERO: '', NFA_SEQUENCIA: '', NFA_FABRICANTE: '', NFA_DESCONTODI: '0', NFA_DRAWBACK: '' };
 
 const mapaAlmoxarifados = { NFI_ALMOXARIFADO: 'ALM_CODIGO', ALM_DESCRICAO: 'ALM_DESCRICAO' };
 const mapaBeneficios    = { NFI_BENEFICIO: 'BEN_CODIGO' };
@@ -66,7 +88,6 @@ const mapaProdutos      = {
     NFI_ALIQISS: 'PRO_ALIQISS',
     NFI_ALIQPIS: 'PRO_ALIQPIS',
     NFI_ALIQPISST: 'PRO_ALIQPISST',
-    NFI_ALMOXARIFADO: 'PRO_ALMOXARIFADO',
     NFI_CEST: 'PRO_CEST',
     NFI_CLASSFISCAL: 'PRO_CLASSFISCAL',
     NFI_CODIGOBARRAS: 'PRO_CODIGOBARRAS',
@@ -125,7 +146,7 @@ const vazio = {
     NFI_ALIQISS: '0',
     NFI_ALIQPIS: '0',
     NFI_ALIQPISST: '0',
-    NFI_ALMOXARIFADO: '1',
+    NFI_ALMOXARIFADO: '',
     NFI_BASECOFINS: '0',
     NFI_BASECOFINSST: '0',
     NFI_BASEICMS: '0',
@@ -198,7 +219,7 @@ const vazio = {
     NFI_PROCESSOISS: '',
     NFI_PRODUTO: '',
     NFI_PRODUTOREAL: '',
-    NFI_QUANTIDADE: '1',
+    NFI_QUANTIDADE: 1,   // numero: texto o PettFieldFloat le como digitos (com 3 casas, '1' vira 0,001)
     NFI_QUANTIDADETROCA: '0',
     NFI_SEQUENCIA: '',
     NFI_SERVICOISS: '',
@@ -453,7 +474,7 @@ const transformarDados = (dados) => ({
 });
 
 function NfesItens(props) {
-    const { nfe, item, showModal, onCloseModal } = props;
+    const { nfe, item, showModal, onCloseModal, aba, onAdicoesAlteradas } = props;
     // Depois de autorizada (protocolo), finalizada, cancelada ou inutilizada, a NF-e não pode mais ser alterada.
     const nfeAberta = nfe.NFE_STATUS==="A" && !nfe.NFE_PROTOCOLO;
     const { localizar, selecionar } = useLocalizar();
@@ -476,6 +497,71 @@ function NfesItens(props) {
     const produtoRegra = useRef('');
 
     const [ showRegrasFiscaisLoc, setShowRegrasFiscaisLoc ] = useState(false);
+    const [ abaAtiva, setAbaAtiva ] = useState(0);
+    const [ adicoes, setAdicoes ] = useState([]);
+    const [ adicao, setAdicao ] = useState(adicaoVazia);
+
+    // item novo: almoxarifado padrao dos parametros (PAR_ALMOXARIFADOPADRAO), como o AfterInsert da TBNfeItens do Firenet.
+    async function almoxarifadoPadrao() {
+        const formData = new FormData();
+        formData.set('op', 'parametros');
+        formData.set('empresa', empresaSelecionada.value);
+        try {
+            const response = await Api.post('firenet/nfes', formData);
+            if (response.data.erro === 'S') throw response;
+            const p = response.data.msg ?? {};
+            setNfeItemModal(prev => (String(prev.NFI_CODIGO ?? '') === '' && !prev.NFI_ALMOXARIFADO)
+                ? { ...prev, NFI_ALMOXARIFADO: String(p.PAR_ALMOXARIFADOPADRAO ?? ''), ALM_DESCRICAO: p.ALM_DESCRICAO ?? '' }
+                : prev);
+        } catch (error) {
+            tratarCatch('NfesItens parametros', error, logout);
+        }
+    }
+
+    // Adicoes da DI (gravadas na hora, fora do Salvar do item): as ops devolvem a lista do item.
+    async function executarAdicao(op, campos = {}) {
+        const formData = new FormData();
+        formData.set('op', op);
+        formData.set('empresa', empresaSelecionada.value);
+        formData.set('NFE_CODIGO', nfe.NFE_CODIGO);
+        formData.set('NFI_CODIGO', item.NFI_CODIGO);
+        Object.entries(campos).forEach(([ campo, valor ]) => formData.set(campo, valor ?? ''));
+        try {
+            const response = await Api.post('firenet/nfes', formData);
+            if (response.data.erro === 'S') throw response;
+            const lista = response.data.msg ?? [];
+            setAdicoes(lista);
+            if (op !== 'adicoes') onAdicoesAlteradas?.(item.NFI_CODIGO, lista.length);
+            return true;
+        } catch (error) {
+            tratarCatch('NfesItens ' + op, error, logout);
+            return false;
+        }
+    }
+
+    async function salvarAdicao() {
+        const ok = adicao.NFA_CODIGO
+            ? await executarAdicao('adicaoatualizar', adicao)
+            : await executarAdicao('adicaoinserir', adicao);
+        // na inclusao, ja sugere a proxima sequencia da mesma adicao.
+        if (ok) setAdicao(adicao.NFA_CODIGO ? adicaoVazia : { ...adicaoVazia, NFA_NUMERO: adicao.NFA_NUMERO, NFA_FABRICANTE: adicao.NFA_FABRICANTE,
+            NFA_SEQUENCIA: String(Number(adicao.NFA_SEQUENCIA || 0) + 1) });
+    }
+
+    async function excluirAdicao() {
+        if (await PettMensagem.confirmar('Excluir a adição?', 'Adição ' + adicao.NFA_NUMERO + ', sequência ' + adicao.NFA_SEQUENCIA))
+            if (await executarAdicao('adicaoexcluir', { NFA_CODIGO: adicao.NFA_CODIGO })) setAdicao(adicaoVazia);
+    }
+
+    const editarAdicao = (linha) => {
+        if (!nfeAberta) return;
+        const texto = (v) => (v === null || v === undefined) ? '' : String(v);
+        setAdicao({ NFA_CODIGO: linha.NFA_CODIGO, NFA_NUMERO: texto(linha.NFA_NUMERO), NFA_SEQUENCIA: texto(linha.NFA_SEQUENCIA),
+            NFA_FABRICANTE: texto(linha.NFA_FABRICANTE), NFA_DESCONTODI: texto(linha.NFA_DESCONTODI || '0'), NFA_DRAWBACK: texto(linha.NFA_DRAWBACK) });
+    };
+
+    const itemSalvo = String(nfeItemModal?.NFI_CODIGO ?? '') !== '';
+    const temDI = String(nfeItemModal?.NFI_DINUMERO ?? '').trim() !== '';
 
     // Campos da reforma tributaria pela regra fiscal (op regrafiscal do Phill): a do produto ou, com regra, a escolhida no botao.
     async function buscarRegraFiscal(campos) {
@@ -507,14 +593,19 @@ function NfesItens(props) {
         if (data.LOC===true) buscarRegraFiscal({ RGF_CODIGO: data.RGF_CODIGO });
     }
 
+    // tabela de preco da capa (NFE_TABELAPRECO, copiada do cliente pelo Phill): V = preco de venda, 1 a 6 = tabelas 1 a 6 do produto.
+    const tabelaPreco = String(nfe?.NFE_TABELAPRECO ?? '').trim();
+    const campoPreco = ['1','2','3','4','5','6'].includes(tabelaPreco) ? 'PRO_PRECO' + tabelaPreco : 'PRO_PRECOVENDA';
+    const mapaProdutosCliente = { ...mapaProdutos, NFI_VALORUNIT: campoPreco };
+
     async function produtoBlur(e) {
         const codigo = e.target.value;
-        await localizar(PRODUTOS, codigo, setNfeItemModal, mapaProdutos);
+        await localizar(PRODUTOS, codigo, setNfeItemModal, mapaProdutosCliente);
         aplicarRegraFiscal(codigo);
     }
 
     function produtosLocClose(data) {
-        selecionar(data, setNfeItemModal, mapaProdutos);
+        selecionar(data, setNfeItemModal, mapaProdutosCliente);
         setShowProdutosLoc(false);
         if (data.LOC===true) aplicarRegraFiscal(data.PRO_CODIGO);
     }
@@ -539,57 +630,107 @@ function NfesItens(props) {
     // Ao abrir o modal: item existente é carregado (editável só se a NF-e estiver em aberto), item novo recebe os padrões da NF-e.
     useEffect(() => {
         produtoRegra.current = String(item.NFI_PRODUTO ?? '');
+        setAbaAtiva(aba ?? 0);
+        setAdicoes([]);
+        setAdicao(adicaoVazia);
         if (item.NFI_CODIGO!=="") {
             const chave = { NFE_CODIGO: nfe.NFE_CODIGO, NFI_CODIGO: item.NFI_CODIGO };
             nfeAberta ? editar(chave) : visualizar(chave);
+            executarAdicao('adicoes');
         } else {
             inserir({ NFI_CFOP: nfe.NFE_CFOP, NFI_NOTA: nfe.NFE_CODIGO });
+            almoxarifadoPadrao();
         }
         //eslint-disable-next-line
     },[item]);
 
+    const tituloItem = itemSalvo
+        ? 'Item ' + (nfeItemModal.NFI_SEQUENCIA ?? '') + ' da NF-e ' + nfe.NFE_CODIGO
+        : 'Incluir item na NF-e ' + nfe.NFE_CODIGO;
+
     return <>
         <PettIf condicional={nfeItemModal} >
-            <PettModal show={showModal} title="Item da NF-e..." size="xl" fechar={false}>
-                <div className="row g-1 mb-3">
-                    <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="CÓDIGO" name="NFI_CODIGO" value={nfeItemModal.NFI_CODIGO} readOnly disabled/>
-                    <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="NOTA" name="NFI_NOTA" value={nfeItemModal.NFI_NOTA} readOnly disabled/>
-                    <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="PEDIDO CLIENTE" name="NFI_PEDIDOCLIENTE" value={nfeItemModal.NFI_PEDIDOCLIENTE} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="ITEM PEDIDO CLIENTE" name="NFI_PEDIDOCLIENTEITEM" value={nfeItemModal.NFI_PEDIDOCLIENTEITEM} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="PRODUTO" name="NFI_PRODUTO" value={nfeItemModal.NFI_PRODUTO} set={setNfeItemModal} onClick={() => setShowProdutosLoc(true)} onBlur={produtoBlur} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="NOME PRODUTO" name="NFI_DESCRICAO" value={nfeItemModal.NFI_DESCRICAO} readOnly disabled/>
-                    <PettFieldText size="col-lg-6 col-md-6 col-sm-12" label="COMPLEMENTO" name="NFI_COMPLEMENTO" value={nfeItemModal.NFI_COMPLEMENTO} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="CÓDIGO FAB." name="NFI_CODIGOFAB" value={nfeItemModal.NFI_CODIGOFAB} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="CÓDIGO BARRAS" name="NFI_CODIGOBARRAS" value={nfeItemModal.NFI_CODIGOBARRAS} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="COMPOSTO" name="PRO_COMPOSTO" value={nfeItemModal.PRO_COMPOSTO} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="UNIDADE" name="NFI_UNIDADE" value={nfeItemModal.NFI_UNIDADE} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="ESTOQUE ATUAL" name="PRO_ESTOQUEATUAL" value={nfeItemModal.PRO_ESTOQUEATUAL} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="LOTE" name="NFI_LOTE" value={nfeItemModal.NFI_LOTE} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="CFOP" name="NFI_CFOP" value={nfeItemModal.NFI_CFOP} set={setNfeItemModal} onClick={() => setShowNaturezasLoc(true)} onBlur={(e) => localizar(NATUREZAS, e.target.value, setNfeItemModal, mapaNaturezas)} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="DESCRIÇÃO CFOP" name="NAT_DESCRICAO" value={nfeItemModal.NAT_DESCRICAO} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="TIPO PRODUTO" name="NFI_TIPO" value={nfeItemModal.NFI_TIPO} readOnly disabled/>
-                    <PettFieldFloat size="col-lg-2 col-md-2 col-sm-4" label="PESO" name="NFI_PESO" value={nfeItemModal.NFI_PESO} set={setNfeItemModal} minDigits={3} maxDigits={3} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="CÓD. CEST" name="NFI_CEST" value={nfeItemModal.NFI_CEST} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldLoc size="col-lg-2 col-md-3 col-sm-4" label="BENEFÍCIO" name="NFI_BENEFICIO" value={nfeItemModal.NFI_BENEFICIO} set={setNfeItemModal} onClick={() => setShowBeneficiosLoc(true)} readOnly disabled={disableFields}/>
-                    <PettFieldFloat size="col-lg-2 col-md-2 col-sm-4" label="QUANTIDADE" name="NFI_QUANTIDADE" value={nfeItemModal.NFI_QUANTIDADE} set={setNfeItemModal} minDigits={3} maxDigits={3} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR UNITÁRIO" name="NFI_VALORUNIT" value={nfeItemModal.NFI_VALORUNIT} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR FRETE" name="NFI_VALORFRETE" value={nfeItemModal.NFI_VALORFRETE} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR SEGURO" name="NFI_VALORSEGURO" value={nfeItemModal.NFI_VALORSEGURO} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR ACESSÓRIAS" name="NFI_VALORACESSORIAS" value={nfeItemModal.NFI_VALORACESSORIAS} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="TOTAL BRUTO" name="NFI_VALORTOTALBRUTO" value={nfeItemModal.NFI_VALORTOTALBRUTO} readOnly disabled/>
-                    <PettFieldFloat size="col-lg-2 col-md-2 col-sm-4" label="% DESCONTO" name="NFI_DESCPORC" value={nfeItemModal.NFI_DESCPORC} set={setNfeItemModal} minDigits={2} maxDigits={2} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR DESCONTO" name="NFI_DESCVALOR" value={nfeItemModal.NFI_DESCVALOR} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR COMISSÃO" name="NFI_VALORCOMISSAO" value={nfeItemModal.NFI_VALORCOMISSAO} readOnly disabled/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR TRIBUTOS" name="NFI_VALORTRIBUTOS" value={nfeItemModal.NFI_VALORTRIBUTOS} readOnly disabled/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR TOTAL" name="NFI_VALORTOTAL" value={nfeItemModal.NFI_VALORTOTAL} readOnly disabled/>
-                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="CLASS. FISCAL" name="NFI_CLASSFISCAL" value={nfeItemModal.NFI_CLASSFISCAL} set={setNfeItemModal} onClick={() => setShowClassFiscalLoc(true)} onBlur={(e) => localizar(CLASSFISCAL, e.target.value, setNfeItemModal, mapaClassFiscal)} readOnly={disableFields} disabled={disableFields} mask="99999999"/>
-                    <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="DESCRIÇÃO CLASS. FISCAL" name="CLF_DESCRICAO" value={nfeItemModal.CLF_DESCRICAO} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="EXCEÇÃO" name="NFI_EXCECAO" value={nfeItemModal.NFI_EXCECAO} readOnly disabled/>
-                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-4" label="ALMOXARIFADO" name="NFI_ALMOXARIFADO" value={nfeItemModal.NFI_ALMOXARIFADO} set={setNfeItemModal} onClick={() => setShowAlmoxarifadosLoc(true)} onBlur={(e) => localizar(ALMOXARIFADOS, e.target.value, setNfeItemModal, mapaAlmoxarifados)} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-4 col-md-4 col-sm-4" label="ALMOXARIFADO" name="ALM_DESCRICAO" value={nfeItemModal.ALM_DESCRICAO} set={setNfeItemModal} readOnly disabled/>
+            <PettModal show={showModal} title={tituloItem} size="xl" fechar={false}>
+                <div className="row g-2 mb-3">
+                    <div className="col-lg-8 col-12 d-flex flex-column gap-2">
+                        <div className="item-bloco">
+                            <div className="item-secao">Produto</div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldLoc size="col-md-3 col-4" label="PRODUTO" name="NFI_PRODUTO" value={nfeItemModal.NFI_PRODUTO} set={setNfeItemModal} onClick={() => setShowProdutosLoc(true)} onBlur={produtoBlur} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-9 col-8" label="NOME PRODUTO" name="NFI_DESCRICAO" value={nfeItemModal.NFI_DESCRICAO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldText size="col-12" label="COMPLEMENTO" name="NFI_COMPLEMENTO" value={nfeItemModal.NFI_COMPLEMENTO} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldText size="col-md-3 col-6" label="CÓDIGO FAB." name="NFI_CODIGOFAB" value={nfeItemModal.NFI_CODIGOFAB} readOnly disabled/>
+                                <PettFieldText size="col-md-3 col-6" label="CÓDIGO BARRAS" name="NFI_CODIGOBARRAS" value={nfeItemModal.NFI_CODIGOBARRAS} readOnly disabled/>
+                                <PettFieldText size="col-md-2 col-4" label="UNIDADE" name="NFI_UNIDADE" value={nfeItemModal.NFI_UNIDADE} readOnly disabled/>
+                                <PettFieldText size="col-md-2 col-4" label="TIPO" name="NFI_TIPO" value={nfeItemModal.NFI_TIPO} readOnly disabled/>
+                                <PettFieldText size="col-md-2 col-4" label="COMPOSTO" name="PRO_COMPOSTO" value={nfeItemModal.PRO_COMPOSTO==='S' ? 'SIM' : nfeItemModal.PRO_COMPOSTO==='N' ? 'NÃO' : nfeItemModal.PRO_COMPOSTO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldLoc size="col-md-3 col-4" label="ALMOXARIFADO" name="NFI_ALMOXARIFADO" value={nfeItemModal.NFI_ALMOXARIFADO} set={setNfeItemModal} onClick={() => setShowAlmoxarifadosLoc(true)} onBlur={(e) => localizar(ALMOXARIFADOS, e.target.value, setNfeItemModal, mapaAlmoxarifados)} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-6 col-8" label="DESCRIÇÃO ALMOXARIFADO" name="ALM_DESCRICAO" value={nfeItemModal.ALM_DESCRICAO} readOnly disabled/>
+                                <PettFieldText size="col-md-3 col-12" label="ESTOQUE ATUAL" name="PRO_ESTOQUEATUAL" value={nfeItemModal.PRO_ESTOQUEATUAL} readOnly disabled/>
+                            </div>
+                            <div className="row g-1">
+                                <PettFieldText size="col-md-4 col-4" label="LOTE" name="NFI_LOTE" value={nfeItemModal.NFI_LOTE} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldFloat size="col-md-4 col-4" label="PESO" name="NFI_PESO" value={nfeItemModal.NFI_PESO} set={setNfeItemModal} minDigits={3} maxDigits={3} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-4 col-4" label="CÓD. CEST" name="NFI_CEST" value={nfeItemModal.NFI_CEST} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                        </div>
+
+                        <div className="item-bloco">
+                            <div className="item-secao">Fiscal e pedido do cliente</div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldLoc size="col-md-3 col-4" label="CFOP" name="NFI_CFOP" value={nfeItemModal.NFI_CFOP} set={setNfeItemModal} onClick={() => setShowNaturezasLoc(true)} onBlur={(e) => localizar(NATUREZAS, e.target.value, setNfeItemModal, mapaNaturezas)} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-9 col-8" label="DESCRIÇÃO CFOP" name="NAT_DESCRICAO" value={nfeItemModal.NAT_DESCRICAO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldLoc size="col-md-3 col-4" label="CLASS. FISCAL" name="NFI_CLASSFISCAL" value={nfeItemModal.NFI_CLASSFISCAL} set={setNfeItemModal} onClick={() => setShowClassFiscalLoc(true)} onBlur={(e) => localizar(CLASSFISCAL, e.target.value, setNfeItemModal, mapaClassFiscal)} readOnly={disableFields} disabled={disableFields} mask="99999999"/>
+                                <PettFieldText size="col-md-7 col-8" label="DESCRIÇÃO CLASS. FISCAL" name="CLF_DESCRICAO" value={nfeItemModal.CLF_DESCRICAO} readOnly disabled/>
+                                <PettFieldText size="col-md-2 col-12" label="EXCEÇÃO" name="NFI_EXCECAO" value={nfeItemModal.NFI_EXCECAO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1">
+                                <PettFieldLoc size="col-md-4 col-12" label="BENEFÍCIO" name="NFI_BENEFICIO" value={nfeItemModal.NFI_BENEFICIO} set={setNfeItemModal} onClick={() => setShowBeneficiosLoc(true)} readOnly disabled={disableFields}/>
+                                <PettFieldText size="col-md-4 col-6" label="PEDIDO CLIENTE" name="NFI_PEDIDOCLIENTE" value={nfeItemModal.NFI_PEDIDOCLIENTE} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-4 col-6" label="ITEM PEDIDO CLIENTE" name="NFI_PEDIDOCLIENTEITEM" value={nfeItemModal.NFI_PEDIDOCLIENTEITEM} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-4 col-12">
+                        <div className="item-bloco h-100">
+                            <div className="item-secao">Quantidade e valores</div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldFloat size="col-6" label="QUANTIDADE" name="NFI_QUANTIDADE" value={nfeItemModal.NFI_QUANTIDADE} set={setNfeItemModal} minDigits={3} maxDigits={3} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMoney size="col-6" label="VALOR UNITÁRIO" name="NFI_VALORUNIT" value={nfeItemModal.NFI_VALORUNIT} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldFloat size="col-6" label="% DESCONTO" name="NFI_DESCPORC" value={nfeItemModal.NFI_DESCPORC} set={setNfeItemModal} minDigits={2} maxDigits={2} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMoney size="col-6" label="VALOR DESCONTO" name="NFI_DESCVALOR" value={nfeItemModal.NFI_DESCVALOR} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldMoney size="col-6" label="VALOR FRETE" name="NFI_VALORFRETE" value={nfeItemModal.NFI_VALORFRETE} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMoney size="col-6" label="VALOR SEGURO" name="NFI_VALORSEGURO" value={nfeItemModal.NFI_VALORSEGURO} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldMoney size="col-6" label="VALOR ACESSÓRIAS" name="NFI_VALORACESSORIAS" value={nfeItemModal.NFI_VALORACESSORIAS} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMoney size="col-6" label="VALOR COMISSÃO" name="NFI_VALORCOMISSAO" value={nfeItemModal.NFI_VALORCOMISSAO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldMoney size="col-6" label="TOTAL BRUTO" name="NFI_VALORTOTALBRUTO" value={nfeItemModal.NFI_VALORTOTALBRUTO} readOnly disabled/>
+                                <PettFieldMoney size="col-6" label="VALOR TRIBUTOS" name="NFI_VALORTRIBUTOS" value={nfeItemModal.NFI_VALORTRIBUTOS} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 item-total">
+                                <PettFieldMoney size="col-12" label="VALOR TOTAL DO ITEM" name="NFI_VALORTOTAL" value={nfeItemModal.NFI_VALORTOTAL} inputClass="fw-bold" readOnly disabled/>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <PettTab>
+                <PettTab activeIndex={abaAtiva} onTabChange={setAbaAtiva}>
                     <PettTabPanel header="ICMS">
                         <div className="row g-1">
                             <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="CST ICMS" name="NFI_CSTICMS" value={nfeItemModal.NFI_CSTICMS} set={setNfeItemModal} onClick={() => setShowIcmsLoc(true)} onBlur={(e) => localizar(ICMS, e.target.value, setNfeItemModal, mapaIcms)} readOnly={disableFields} disabled={disableFields}/>
@@ -732,7 +873,7 @@ function NfesItens(props) {
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR IS" name="NFI_VALORIS" value={nfeItemModal.NFI_VALORIS} readOnly disabled/>
                         </div>
                     </PettTabPanel>
-                    <PettTabPanel header="Importação">
+                    <PettTabPanel header={adicoes.length > 0 ? `Importação (${adicoes.length})` : 'Importação'}>
                         <div className="row g-1">
                             <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="BASE CALC." name="NFI_BASEII" value={nfeItemModal.NFI_BASEII} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldFloat size="col-lg-2 col-md-3 col-sm-4" label="ALIQ. II" name="NFI_ALIQII" value={nfeItemModal.NFI_ALIQII} set={setNfeItemModal} minDigits={2} maxDigits={2} readOnly={disableFields} disabled={disableFields}/>
@@ -751,6 +892,43 @@ function NfesItens(props) {
                             <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="UF ADQUIRENTE" name="NFI_DITERCEIROUF" value={nfeItemModal.NFI_DITERCEIROUF} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
                             <PettFieldText size="col-lg-2 col-md-3 col-sm-4" label="CÓD EXPORTADOR" name="NFI_DIEXPORTADORCOD" value={nfeItemModal.NFI_DIEXPORTADORCOD} set={setNfeItemModal} readOnly={disableFields} disabled={disableFields}/>
                         </div>
+
+                        <div className="d-flex align-items-baseline gap-2 mt-3 mb-2">
+                            <strong>Adições da DI</strong>
+                            <span className="small text-muted">cada adição da declaração em que este produto aparece</span>
+                        </div>
+                        <PettIf condicional={!itemSalvo}>
+                            <PettAlert variant="blue">Salve o item e abra-o de novo para informar as adições da declaração de importação.</PettAlert>
+                        </PettIf>
+                        <PettIf condicional={itemSalvo}>
+                            <PettIf condicional={temDI && adicoes.length === 0}>
+                                <PettAlert variant="orange" className="mb-2">Este item tem declaração de importação e nenhuma adição: a SEFAZ exige ao menos uma, e a NF-e não é transmitida assim.</PettAlert>
+                            </PettIf>
+                            <PettIf condicional={!temDI && adicoes.length > 0}>
+                                <PettAlert variant="blue" className="mb-2">As adições só vão para o XML com o número da DI preenchido.</PettAlert>
+                            </PettIf>
+                            <PettIf condicional={nfeAberta}>
+                                <div className="row g-1 mb-1">
+                                    <PettFieldText size="col-lg-2 col-md-3 col-4" label="Nº ADIÇÃO" name="NFA_NUMERO" value={adicao.NFA_NUMERO} set={setAdicao} keyfilter="int" length={3}/>
+                                    <PettFieldText size="col-lg-2 col-md-3 col-4" label="SEQUÊNCIA" name="NFA_SEQUENCIA" value={adicao.NFA_SEQUENCIA} set={setAdicao} keyfilter="int" length={3}/>
+                                    <PettFieldText size="col-lg-4 col-md-6 col-12" label="CÓD. FABRICANTE ESTRANGEIRO" name="NFA_FABRICANTE" value={adicao.NFA_FABRICANTE} set={setAdicao} length={60}/>
+                                    <PettFieldMoney size="col-lg-2 col-md-3 col-6" label="DESCONTO" name="NFA_DESCONTODI" value={adicao.NFA_DESCONTODI} set={setAdicao}/>
+                                    <PettFieldText size="col-lg-2 col-md-3 col-6" label="DRAWBACK" name="NFA_DRAWBACK" value={adicao.NFA_DRAWBACK} set={setAdicao} keyfilter="int" length={11}/>
+                                </div>
+                                <div className="d-flex justify-content-end gap-1 mb-2">
+                                    <PettButton caption={adicao.NFA_CODIGO ? 'Salvar Adição' : 'Incluir Adição'} icone="checkmark" click={salvarAdicao}/>
+                                    <PettButton caption="Excluir" icone="trash_can" click={excluirAdicao} condicional={!!adicao.NFA_CODIGO}/>
+                                    <PettButton caption="Nova" icone="plus" click={() => setAdicao(adicaoVazia)} condicional={!!adicao.NFA_CODIGO}/>
+                                </div>
+                            </PettIf>
+                            <PettGrid listagem={adicoes} rowSelect={editarAdicao} emptyMessage="Nenhuma adição informada.">
+                                <PettColumn field="NFA_NUMERO" header="Adição" align="right" alignHeader="right"></PettColumn>
+                                <PettColumn field="NFA_SEQUENCIA" header="Sequência" align="right" alignHeader="right"></PettColumn>
+                                <PettColumn field="NFA_FABRICANTE" header="Cód. Fabricante"></PettColumn>
+                                <PettColumn field="NFA_DESCONTODI" header="Desconto" body={(linha) => formatarMoeda(linha, 'NFA_DESCONTODI')} align="right" alignHeader="right"></PettColumn>
+                                <PettColumn field="NFA_DRAWBACK" header="Drawback"></PettColumn>
+                            </PettGrid>
+                        </PettIf>
                     </PettTabPanel>
                     <PettTabPanel header="Exportação">
                         <div className="row g-1">

@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Condicoes;
 
 interface
@@ -171,6 +173,7 @@ var
   CPG_CODIGO: Integer;
   CPG_DESCRICAO, CPG_STATUS: String;
 begin
+  Usuario:=nil;
   try
     CPG_CODIGO:=Req.ContentFields.Field('CPG_CODIGO').AsInteger;
     CPG_DESCRICAO:=San(Req.ContentFields.Field('CPG_DESCRICAO').AsString);
@@ -228,6 +231,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -235,6 +239,7 @@ var
   Retorno, Usuario: TJSONObject;
   CPG_DESCRICAO, CPG_STATUS: String;
 begin
+  Usuario:=nil;
   try
     CPG_DESCRICAO:=San(Req.ContentFields.Field('CPG_DESCRICAO').AsString);
     CPG_STATUS:=San(Req.ContentFields.Field('CPG_STATUS').AsString);
@@ -289,6 +294,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -413,6 +419,7 @@ var
   CPI_CODIGO, CPI_CONDICAO, CPI_DIAS: Integer;
   CPI_PORCENTAGEM: Extended;
 begin
+  Usuario:=nil;
   try
     CPI_CODIGO:=SoNumeros(Req.ContentFields.Field('CPI_CODIGO').AsString);
     CPI_CONDICAO:=SoNumeros(Req.ContentFields.Field('CPI_CONDICAO').AsString);
@@ -459,6 +466,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function InserirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -467,6 +475,7 @@ var
   CPG_CODIGO, CPI_DIAS: Integer;
   CPI_PORCENTAGEM: Extended;
 begin
+  Usuario:=nil;
   try
     CPG_CODIGO:=SoNumeros(Req.ContentFields.Field('CPG_CODIGO').AsString);
     CPI_DIAS:=SoNumeros(Req.ContentFields.Field('CPI_DIAS').AsString);
@@ -503,6 +512,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function ExcluirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

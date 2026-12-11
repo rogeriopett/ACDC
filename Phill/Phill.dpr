@@ -1,6 +1,8 @@
 program Phill;
 
 uses
+  Winapi.Windows,
+  System.SysUtils,
   Vcl.Forms,
   Main in 'Units\Main.pas' {FormMain},
   DataModAngus in 'Units\DataModAngus.pas' {DMAngus: TDataModule},
@@ -13,6 +15,7 @@ uses
   Admin.Menus in 'Units\Admin.Menus.pas',
   Admin.Parametros in 'Units\Admin.Parametros.pas',
   Admin.Perfis in 'Units\Admin.Perfis.pas',
+  Admin.Modulos in 'Units\Admin.Modulos.pas',
   Admin.Unidades in 'Units\Admin.Unidades.pas',
   Admin.Usuarios in 'Units\Admin.Usuarios.pas',
   Admin.UsuariosEmpresas in 'Units\Admin.UsuariosEmpresas.pas',
@@ -56,6 +59,45 @@ uses
   Firenet.TabelaPrecos in 'Units\Firenet.TabelaPrecos.pas',
   Firenet.Taxas in 'Units\Firenet.Taxas.pas',
   Firenet.Televendas in 'Units\Firenet.Televendas.pas',
+  Firenet.RegrasFiscais in 'Units\Firenet.RegrasFiscais.pas',
+  Firenet.ClassTrib in 'Units\Firenet.ClassTrib.pas',
+  Firenet.CreditoPres in 'Units\Firenet.CreditoPres.pas',
+  Firenet.Cst in 'Units\Firenet.Cst.pas',
+  Firenet.Certificado in 'Units\Firenet.Certificado.pas',
+  Firenet.Etiquetas in 'Units\Firenet.Etiquetas.pas',
+  Firenet.Iasmin in 'Units\Firenet.Iasmin.pas',
+  Firenet.Mensalidades in 'Units\Firenet.Mensalidades.pas',
+  Firenet.Boletos in 'Units\Firenet.Boletos.pas',
+  BoletosCalculos in 'Units\BoletosCalculos.pas',
+  BoletosComum in 'Units\BoletosComum.pas',
+  BoletosAPIInter in 'Units\BoletosAPIInter.pas',
+  BoletosAPISicoob in 'Units\BoletosAPISicoob.pas',
+  BoletosAPISicredi in 'Units\BoletosAPISicredi.pas',
+  BoletosAPIBB in 'Units\BoletosAPIBB.pas',
+  BoletosAPIAilos in 'Units\BoletosAPIAilos.pas',
+  BoletosAPIBase in 'Units\BoletosAPIBase.pas',
+  BoletosAPISantander in 'Units\BoletosAPISantander.pas',
+  BoletosAPIItau in 'Units\BoletosAPIItau.pas',
+  BoletosAPIBradesco in 'Units\BoletosAPIBradesco.pas',
+  BoletosAPIC6 in 'Units\BoletosAPIC6.pas',
+  WhatsAppBon in 'Units\WhatsAppBon.pas',
+  Firenet.WhatsApp in 'Units\Firenet.WhatsApp.pas',
+  WhatsAppConversas in 'Units\WhatsAppConversas.pas',
+  Bon.Webhook in 'Units\Bon.Webhook.pas',
+  Firenet.Atendimento in 'Units\Firenet.Atendimento.pas',
+  Firenet.ZapRespostas in 'Units\Firenet.ZapRespostas.pas',
+  EmailEnvio in 'Units\EmailEnvio.pas',
+  Firenet.Assuntos in 'Units\Firenet.Assuntos.pas',
+  Firenet.Emails in 'Units\Firenet.Emails.pas',
+  AssuntosFast in 'Units\AssuntosFast.pas' {FormAssuntosFast},
+  VendasFast in 'Units\VendasFast.pas' {FormVendasFast},
+  VendasImpressao in 'Units\VendasImpressao.pas',
+  Firenet.BoletosAPI in 'Units\Firenet.BoletosAPI.pas',
+  IasminConfigDados in '..\Firenet\Units\IasminConfigDados.pas',
+  IasminProvedores in '..\Firenet\Units\IasminProvedores.pas',
+  IasminMotor in '..\Firenet\Units\IasminMotor.pas',
+  IasminValidadorSQL in '..\Firenet\Units\IasminValidadorSQL.pas',
+  Certificados in 'Units\Certificados.pas',
   Firenet.Unidades in 'Units\Firenet.Unidades.pas',
   Firenet.Vendedores in 'Units\Firenet.Vendedores.pas',
   Firenet.Vias in 'Units\Firenet.Vias.pas',
@@ -75,6 +117,8 @@ uses
   FornecedoresFast in 'Units\FornecedoresFast.pas' {FormFornecedoresFast},
   CondicoesFast in 'Units\CondicoesFast.pas' {FormCondicoesFast},
   MetasFast in 'Units\MetasFast.pas' {FormMetasFast},
+  MensalidadesFast in 'Units\MensalidadesFast.pas' {FormMensalidadesFast},
+  BoletosFast in 'Units\BoletosFast.pas' {FormBoletosFast},
   RecibosFast in 'Units\RecibosFast.pas' {FormRecibosFast},
   AgrupadoresFast in 'Units\AgrupadoresFast.pas' {FormAgrupadoresFast},
   EstoqueFast in 'Units\EstoqueFast.pas' {FormEstoqueFast},
@@ -107,6 +151,53 @@ uses
   Firenet.Vendas in 'Units\Firenet.Vendas.pas',
   NFe_Util_2G_TLB in 'Units\NFe_Util_2G_TLB.pas',
   Firenet.Nfes in 'Units\Firenet.Nfes.pas',
+  NfeComum in 'Units\NfeComum.pas',
+  NfeImpressao in 'Units\NfeImpressao.pas',
+  NfeEmissao in 'Units\NfeEmissao.pas',
+  NfeFinalizacao in 'Units\NfeFinalizacao.pas',
+  NfeFast in 'Units\NfeFast.pas' {FormNfeFast},
+  Firenet.Nfses in 'Units\Firenet.Nfses.pas',
+  NfseEmissao in 'Units\NfseEmissao.pas',
+  NfseFinalizacao in 'Units\NfseFinalizacao.pas',
+  NfseImpressao in 'Units\NfseImpressao.pas',
+  NfseFast in 'Units\NfseFast.pas' {FormNfseFast},
+  NfceComum in 'Units\NfceComum.pas',
+  Firenet.Nfces in 'Units\Firenet.Nfces.pas',
+  NfceEmissor in 'Units\NfceEmissor.pas',
+  NfceEmissorACBr in 'Units\NfceEmissorACBr.pas',
+  NfceEmissorFlexDocs in 'Units\NfceEmissorFlexDocs.pas',
+  NfceFinalizacao in 'Units\NfceFinalizacao.pas',
+  NfceImpressao in 'Units\NfceImpressao.pas',
+  NfceFast in 'Units\NfceFast.pas' {FormNfceFast},
+  Firenet.CaixaNfce in 'Units\Firenet.CaixaNfce.pas',
+  NfeCancelamento in 'Units\NfeCancelamento.pas',
+  ZiparDFE in 'Units\ZiparDFE.pas',
+  NfeEnvio in 'Units\NfeEnvio.pas',
+  AtualizarItens in 'Units\AtualizarItens.pas',
+  VendasImportarXML in 'Units\VendasImportarXML.pas',
+  Turnstile in 'Units\Turnstile.pas',
+  Firenet.Dre in 'Units\Firenet.Dre.pas',
+  Firenet.Dashboard in 'Units\Firenet.Dashboard.pas',
+  DreFast in 'Units\DreFast.pas' {FormDreFast},
+  ProdutosFast in 'Units\ProdutosFast.pas' {FormProdutosFast},
+  ProdutosRelatorio in 'Units\ProdutosRelatorio.pas',
+  ProdutosFotos in 'Units\ProdutosFotos.pas',
+  ProdutosCodigos in 'Units\ProdutosCodigos.pas',
+  ProdutosAtualizar in 'Units\ProdutosAtualizar.pas',
+  ProdutosGTIN in 'Units\ProdutosGTIN.pas',
+  ProdutosImportarXML in 'Units\ProdutosImportarXML.pas',
+  ProdutosExportar in 'Units\ProdutosExportar.pas',
+  ProdutosComposicao in 'Units\ProdutosComposicao.pas',
+  NfeReferenciadas in 'Units\NfeReferenciadas.pas',
+  NfeAdicoes in 'Units\NfeAdicoes.pas',
+  NfeGerarBoletos in 'Units\NfeGerarBoletos.pas',
+  NfeItensFuncoes in 'Units\NfeItensFuncoes.pas',
+  VendasItensFuncoes in 'Units\VendasItensFuncoes.pas',
+  BoletosEnvio in 'Units\BoletosEnvio.pas',
+  ImageUtils in 'Units\ImageUtils.pas',
+  NfeCCeFast in 'Units\NfeCCeFast.pas' {FormNfeCCeFast},
+  Firenet.NfeCCe in 'Units\Firenet.NfeCCe.pas',
+  Firenet.NfeInutilizadas in 'Units\Firenet.NfeInutilizadas.pas',
   Firenet.Metas in 'Units\Firenet.Metas.pas',
   Firenet.MetasConfig in 'Units\Firenet.MetasConfig.pas',
   Root.Unidades in 'Units\Root.Unidades.pas',
@@ -116,7 +207,20 @@ uses
 
 {$R *.res}
 
+var
+  Mutex: THandle;
+
 begin
+  //2026.12.08 - Uma copia so do executavel: o mutex leva o caminho do Phill.exe (outra pasta, outra instalacao, pode rodar junto).
+  //             O Windows libera o mutex quando o processo termina, por isso o handle nao e fechado.
+  Mutex:=CreateMutex(nil,True,PChar('Global\Phill_'+StringReplace(StringReplace(UpperCase(ParamStr(0)),'\','_',[rfReplaceAll]),':','_',[rfReplaceAll])));
+  if (Mutex<>0) and (GetLastError=ERROR_ALREADY_EXISTS) then
+  begin
+    MessageBox(0,PChar('O Phill já está em execução neste computador:'+#13#10+ParamStr(0)+#13#10#13#10+'Esta cópia será fechada.'),'Phill',MB_OK or MB_ICONWARNING or MB_TOPMOST);
+    CloseHandle(Mutex);
+    Exit;
+  end;
+
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
   Application.CreateForm(TFormMain, FormMain);

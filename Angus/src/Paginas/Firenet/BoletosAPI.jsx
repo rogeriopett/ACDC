@@ -9,8 +9,13 @@
 //             Banco some quando a conta nao tem baixa pela API (CONTA.CANCELAR = 'N').
 //2026.12.01 - Santander, Itau, Bradesco e C6 no aviso dos bancos disponiveis.
 //2026.12.02 - VENDEDOR (CAIXA) comeca com o vendedor do usuario logado (useVendedorUsuario).
-import { useContext, useEffect, useState } from 'react';
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
+//2026.12.09 - Parametros ?conta=&nome=&codigos= (Gerar Boletos da NF-e): abre na conta, com os boletos cadastrados hoje e os gerados ja
+//             marcados, como o Firenet abria o FormBoletosAPIRegistro depois de gerar.
+import { useContext, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
+import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -79,12 +84,16 @@ const registrado = (valor) => {
 function BoletosAPI() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
+    const [ params ] = useSearchParams();
+    const contaParam = params.get('conta') ?? '';
+    // boletos que ja abrem marcados (vindos do Gerar Boletos da NF-e); usados so na primeira pesquisa.
+    const codigosIniciais = useRef((params.get('codigos') ?? '').split(',').map(Number).filter(Boolean));
     const [ filtros, setFiltros ] = useState({
-        CON_CODIGO: '',
-        CON_NOME: '',
-        TIPODATA: 'VENCIMENTO',
-        DATAINICIAL: formatarDataFb(primeiroDiaMes()),
-        DATAFINAL: formatarDataFb(ultimoDiaMes()),
+        CON_CODIGO: contaParam,
+        CON_NOME: contaParam ? (params.get('nome') ?? '') : '',
+        TIPODATA: contaParam ? 'CADASTRO' : 'VENCIMENTO',
+        DATAINICIAL: contaParam ? formatarDataFb(new Date()) : formatarDataFb(primeiroDiaMes()),
+        DATAFINAL: contaParam ? formatarDataFb(new Date()) : formatarDataFb(ultimoDiaMes()),
         STATUS: 'ABERTOS',
         NAOREGISTRADOS: 'N',
         BOL_CLIENTE: '',
@@ -114,8 +123,9 @@ function BoletosAPI() {
         return formData;
     }
 
-    // conta padrao (PAR_CONTAPADRAO), como no FormCreate do Firenet.
+    // conta padrao (PAR_CONTAPADRAO), como no FormCreate do Firenet. Com a conta na URL, ja pesquisa nela.
     useEffect(() => {
+        if (contaParam) { pesquisar(); return; }
         async function carregarParametros() {
             try {
                 const response = await Api.post(ENDPOINT, novoFormData('parametros'));
@@ -146,9 +156,11 @@ function BoletosAPI() {
         try {
             const response = await Api.post(ENDPOINT, formData);
             if (response.data.erro === 'S') throw response;
-            setBoletos(response.data.msg || []);
+            const lista = response.data.msg || [];
+            setBoletos(lista);
             setConta(response.data.CONTA || null);
-            setMarcados([]);
+            setMarcados(lista.map(b => b.BOL_CODIGO).filter(c => codigosIniciais.current.includes(Number(c))));
+            codigosIniciais.current = [];
         } catch (error) {
             tratarCatch('BoletosAPI listar', error, logout);
         } finally {
@@ -283,20 +295,20 @@ function BoletosAPI() {
             </div>
 
             <PettIf condicional={semAPI}>
-                <div className="alert alert-warning mt-2 mb-2">
+                <PettAlert variant="orange" className="mt-2 mb-2">
                     A API deste banco ainda não está disponível no Angus. Por enquanto: Banco do Brasil (001), Santander (033), Banco Inter (077), Ailos (085), Bradesco (237), C6 Bank (336), Itaú (341), Sicredi (748) e Sicoob (756).
-                </div>
+                </PettAlert>
             </PettIf>
             <PettIf condicional={conta?.AUTORIZACAO === 'S' && !!conta?.AUTORIZADOATE}>
-                <div className="alert alert-success mt-2 mb-2">
+                <PettAlert variant="green" className="mt-2 mb-2">
                     Conta autorizada na Ailos até {conta?.AUTORIZADOATE}. O Phill renova a autorização sozinho enquanto estiver no ar.
-                </div>
+                </PettAlert>
             </PettIf>
             <PettIf condicional={conta?.AUTORIZACAO === 'S' && !conta?.AUTORIZADOATE}>
-                <div className="alert alert-warning mt-2 mb-2">
+                <PettAlert variant="orange" className="mt-2 mb-2">
                     Esta conta ainda não está autorizada na Ailos (ou a autorização venceu). Use o botão Autorizar Ailos antes de registrar ou consultar.
                     A Ailos não permite baixar, cancelar nem gerar o PDF do boleto pela API.
-                </div>
+                </PettAlert>
             </PettIf>
             <div className="small mb-2">
                 {liquidarMarcados
@@ -323,7 +335,7 @@ function BoletosAPI() {
                 <PettColumn field="BOL_NOSSONUMERO" header="Nosso Número" sortable></PettColumn>
             </PettGrid>
 
-            <PettTab className="mt-3" activeIndex={aba} onTabChange={setAba}>
+            <PettTab className="mt-3 mb-5" activeIndex={aba} onTabChange={setAba}>
                 <PettTabPanel header={'Resultados ('+resultados.length+')'}>
                     <PettGrid listagem={resultados} scrollHeight="40vh" emptyMessage="Nenhum processo executado.">
                         <PettColumn field="BOL_CODIGO" header="Boleto" sortable></PettColumn>

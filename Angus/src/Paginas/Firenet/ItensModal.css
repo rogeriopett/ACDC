@@ -1,0 +1,29 @@
+/* Atualizacoes:
+   2026.12.09 - Criado: titulo das secoes do modal do item da NF-e (so variaveis do tema do pett-componentes).
+   2026.12.09 - Titulo e linha na cor de destaque do tema (antes cinza).
+   2026.12.09 - Blocos com borda (duas colunas: produto e fiscal a esquerda, valores a direita) e o total do item destacado.
+   2026.12.09 - Renomeado de NfesItens.css: serve ao modal do item da NF-e (NfesItens) e da venda (VendasItens). */
+
+.item-bloco {
+    padding: 10px 12px 12px;
+    border: 1px solid var(--pett-color-border);
+    border-radius: var(--pett-radius, 8px);
+}
+
+.item-secao {
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(var(--pett-accent-rgb), .35);
+    color: var(--pett-color-accent);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+/* total do item no fim do bloco de valores */
+.item-total {
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--pett-color-border);
+}

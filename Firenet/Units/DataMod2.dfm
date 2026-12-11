@@ -24104,175 +24104,140 @@ object DM2: TDM2
       FieldName = 'USU_LIDAS'
     end
   end
-  object DSZapInstancias: TDataSource
-    DataSet = TBZapInstancias
-    OnStateChange = DSZapInstanciasStateChange
+  object DSZapConversas: TDataSource
+    DataSet = TBZapConversas
     Left = 928
     Top = 424
   end
-  object TRZapInstancias: TFDTransaction
+  object TRZapConversas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = DM.FDConnection1
     Left = 928
     Top = 392
   end
-  object UPZapInstancias: TFDUpdateSQL
+  object UPZapConversas: TFDUpdateSQL
     Connection = DM.FDConnection1
     InsertSQL.Strings = (
-      'INSERT INTO ZAPINSTANCIAS'
-      '(ZIN_CLIENTTOKEN, ZIN_CODIGO, ZIN_DTATUALIZACAO, '
-      '  ZIN_DTCADASTRO, ZIN_HRATUALIZACAO, ZIN_HRCADASTRO, '
-      '  ZIN_INSTANCIAID, ZIN_INSTANCIATOKEN, ZIN_NOME, '
-      '  ZIN_NUMERO, ZIN_STATUS, ZIN_USUARIO, ZIN_WEBHOOKTOKEN)'
+      'INSERT INTO ZAPCONVERSAS'
+      '(ZAC_CLIENTE, ZAC_CODIGO, ZAC_DTATUALIZACAO, ZAC_DTCADASTRO, '
+      '  ZAC_DTULTIMA, ZAC_JID, ZAC_NAOLIDAS, ZAC_NOME, '
+      '  ZAC_NUMERO, ZAC_STATUS, ZAC_ULTIMA, ZAC_USUARIO, '
+      '  ZAC_VENDEDOR)'
       
-        'VALUES (:NEW_ZIN_CLIENTTOKEN, gen_id(GEN_ZAPINSTANCIAS,1), :NEW_' +
-        'ZIN_DTATUALIZACAO, '
+        'VALUES (:NEW_ZAC_CLIENTE, gen_id(GEN_ZAPCONVERSAS,1), :NEW_ZAC_D' +
+        'TATUALIZACAO, :NEW_ZAC_DTCADASTRO, '
       
-        '  :NEW_ZIN_DTCADASTRO, :NEW_ZIN_HRATUALIZACAO, :NEW_ZIN_HRCADAST' +
-        'RO, '
-      '  :NEW_ZIN_INSTANCIAID, :NEW_ZIN_INSTANCIATOKEN, :NEW_ZIN_NOME, '
+        '  :NEW_ZAC_DTULTIMA, :NEW_ZAC_JID, :NEW_ZAC_NAOLIDAS, :NEW_ZAC_N' +
+        'OME, '
       
-        '  :NEW_ZIN_NUMERO, :NEW_ZIN_STATUS, :NEW_ZIN_USUARIO, :NEW_ZIN_W' +
-        'EBHOOKTOKEN)'
+        '  :NEW_ZAC_NUMERO, :NEW_ZAC_STATUS, :NEW_ZAC_ULTIMA, :NEW_ZAC_US' +
+        'UARIO, '
+      '  :NEW_ZAC_VENDEDOR)'
       
-        'RETURNING ZIN_CLIENTTOKEN, ZIN_CODIGO, ZIN_DTATUALIZACAO, ZIN_DT' +
-        'CADASTRO, ZIN_HRATUALIZACAO, ZIN_HRCADASTRO, ZIN_INSTANCIAID, ZI' +
-        'N_INSTANCIATOKEN, ZIN_NOME, ZIN_NUMERO, ZIN_STATUS, ZIN_USUARIO,' +
-        ' ZIN_WEBHOOKTOKEN')
+        'RETURNING ZAC_CLIENTE, ZAC_CODIGO, ZAC_DTATUALIZACAO, ZAC_DTCADA' +
+        'STRO, ZAC_DTULTIMA, ZAC_JID, ZAC_NAOLIDAS, ZAC_NOME, ZAC_NUMERO,' +
+        ' ZAC_STATUS, ZAC_ULTIMA, ZAC_USUARIO, ZAC_VENDEDOR')
     ModifySQL.Strings = (
-      'UPDATE ZAPINSTANCIAS'
+      'UPDATE ZAPCONVERSAS'
       
-        'SET ZIN_CLIENTTOKEN = :NEW_ZIN_CLIENTTOKEN, ZIN_CODIGO = :NEW_ZI' +
-        'N_CODIGO, '
+        'SET ZAC_CLIENTE = :NEW_ZAC_CLIENTE, ZAC_CODIGO = :NEW_ZAC_CODIGO' +
+        ', '
       
-        '  ZIN_DTATUALIZACAO = :NEW_ZIN_DTATUALIZACAO, ZIN_DTCADASTRO = :' +
-        'NEW_ZIN_DTCADASTRO, '
+        '  ZAC_DTATUALIZACAO = :NEW_ZAC_DTATUALIZACAO, ZAC_DTCADASTRO = :' +
+        'NEW_ZAC_DTCADASTRO, '
+      '  ZAC_DTULTIMA = :NEW_ZAC_DTULTIMA, ZAC_JID = :NEW_ZAC_JID, '
+      '  ZAC_NAOLIDAS = :NEW_ZAC_NAOLIDAS, ZAC_NOME = :NEW_ZAC_NOME, '
+      '  ZAC_NUMERO = :NEW_ZAC_NUMERO, ZAC_STATUS = :NEW_ZAC_STATUS, '
+      '  ZAC_ULTIMA = :NEW_ZAC_ULTIMA, ZAC_USUARIO = :NEW_ZAC_USUARIO, '
+      '  ZAC_VENDEDOR = :NEW_ZAC_VENDEDOR'
+      'WHERE ZAC_CODIGO = :OLD_ZAC_CODIGO'
       
-        '  ZIN_HRATUALIZACAO = :NEW_ZIN_HRATUALIZACAO, ZIN_HRCADASTRO = :' +
-        'NEW_ZIN_HRCADASTRO, '
-      
-        '  ZIN_INSTANCIAID = :NEW_ZIN_INSTANCIAID, ZIN_INSTANCIATOKEN = :' +
-        'NEW_ZIN_INSTANCIATOKEN, '
-      '  ZIN_NOME = :NEW_ZIN_NOME, ZIN_NUMERO = :NEW_ZIN_NUMERO, '
-      '  ZIN_STATUS = :NEW_ZIN_STATUS, ZIN_USUARIO = :NEW_ZIN_USUARIO, '
-      '  ZIN_WEBHOOKTOKEN = :NEW_ZIN_WEBHOOKTOKEN'
-      'WHERE ZIN_CODIGO = :OLD_ZIN_CODIGO'
-      
-        'RETURNING ZIN_CLIENTTOKEN, ZIN_CODIGO, ZIN_DTATUALIZACAO, ZIN_DT' +
-        'CADASTRO, ZIN_HRATUALIZACAO, ZIN_HRCADASTRO, ZIN_INSTANCIAID, ZI' +
-        'N_INSTANCIATOKEN, ZIN_NOME, ZIN_NUMERO, ZIN_STATUS, ZIN_USUARIO,' +
-        ' ZIN_WEBHOOKTOKEN')
+        'RETURNING ZAC_CLIENTE, ZAC_CODIGO, ZAC_DTATUALIZACAO, ZAC_DTCADA' +
+        'STRO, ZAC_DTULTIMA, ZAC_JID, ZAC_NAOLIDAS, ZAC_NOME, ZAC_NUMERO,' +
+        ' ZAC_STATUS, ZAC_ULTIMA, ZAC_USUARIO, ZAC_VENDEDOR')
     DeleteSQL.Strings = (
-      'DELETE FROM ZAPINSTANCIAS'
-      'WHERE ZIN_CODIGO = :OLD_ZIN_CODIGO')
+      'DELETE FROM ZAPCONVERSAS'
+      'WHERE ZAC_CODIGO = :OLD_ZAC_CODIGO')
     FetchRowSQL.Strings = (
       
-        'SELECT ZIN_CLIENTTOKEN, ZIN_CODIGO, ZIN_DTATUALIZACAO, ZIN_DTCAD' +
-        'ASTRO, '
-      
-        '  ZIN_HRATUALIZACAO, ZIN_HRCADASTRO, ZIN_INSTANCIAID, ZIN_INSTAN' +
-        'CIATOKEN, '
-      
-        '  ZIN_NOME, ZIN_NUMERO, ZIN_STATUS, ZIN_USUARIO, ZIN_WEBHOOKTOKE' +
-        'N'
-      'FROM ZAPINSTANCIAS'
-      'WHERE ZIN_CODIGO = :OLD_ZIN_CODIGO')
+        'SELECT ZAC_CLIENTE, ZAC_CODIGO, ZAC_DTATUALIZACAO, ZAC_DTCADASTR' +
+        'O, '
+      '  ZAC_DTULTIMA, ZAC_JID, ZAC_NAOLIDAS, ZAC_NOME, ZAC_NUMERO, '
+      '  ZAC_STATUS, ZAC_ULTIMA, ZAC_USUARIO, ZAC_VENDEDOR'
+      'FROM ZAPCONVERSAS'
+      'WHERE ZAC_CODIGO = :OLD_ZAC_CODIGO')
     Left = 928
     Top = 360
   end
-  object TBZapInstancias: TFDQuery
-    BeforeInsert = TBZapInstanciasBeforeInsert
-    AfterInsert = TBZapInstanciasAfterInsert
-    BeforeEdit = TBZapInstanciasBeforeEdit
-    BeforePost = TBZapInstanciasBeforePost
+  object TBZapConversas: TFDQuery
     Connection = DM.FDConnection1
-    Transaction = TRZapInstancias
-    UpdateObject = UPZapInstancias
+    Transaction = TRZapConversas
+    UpdateObject = UPZapConversas
     SQL.Strings = (
       'select '
-      'ZIN_CLIENTTOKEN,'
-      'ZIN_CODIGO,'
-      'ZIN_DTATUALIZACAO,'
-      'ZIN_DTCADASTRO,'
-      'ZIN_HRATUALIZACAO,'
-      'ZIN_HRCADASTRO,'
-      'ZIN_INSTANCIAID,'
-      'ZIN_INSTANCIATOKEN,'
-      'ZIN_NOME,'
-      'ZIN_NUMERO,'
-      'ZIN_STATUS,'
-      'ZIN_USUARIO,'
-      'ZIN_WEBHOOKTOKEN'
-      'from ZAPINSTANCIAS'
-      'where ZIN_CODIGO=:codigo'
-      'order by ZIN_CODIGO'
+      '*'
+      'from ZAPCONVERSAS'
+      'order by ZAC_CODIGO'
       '')
     Left = 928
     Top = 328
-    ParamData = <
-      item
-        Name = 'CODIGO'
-        DataType = ftInteger
-        ParamType = ptInput
-      end>
-    object TBZapInstanciasZIN_CLIENTTOKEN: TStringField
-      FieldName = 'ZIN_CLIENTTOKEN'
-      Origin = 'ZIN_CLIENTTOKEN'
-      Size = 35
+    object TBZapConversasZAC_CLIENTE: TIntegerField
+      FieldName = 'ZAC_CLIENTE'
+      Origin = 'ZAC_CLIENTE'
     end
-    object TBZapInstanciasZIN_CODIGO: TIntegerField
-      FieldName = 'ZIN_CODIGO'
-      Origin = 'ZIN_CODIGO'
+    object TBZapConversasZAC_CODIGO: TIntegerField
+      FieldName = 'ZAC_CODIGO'
+      Origin = 'ZAC_CODIGO'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
     end
-    object TBZapInstanciasZIN_DTATUALIZACAO: TDateField
-      FieldName = 'ZIN_DTATUALIZACAO'
-      Origin = 'ZIN_DTATUALIZACAO'
+    object TBZapConversasZAC_DTATUALIZACAO: TDateField
+      FieldName = 'ZAC_DTATUALIZACAO'
+      Origin = 'ZAC_DTATUALIZACAO'
     end
-    object TBZapInstanciasZIN_DTCADASTRO: TDateField
-      FieldName = 'ZIN_DTCADASTRO'
-      Origin = 'ZIN_DTCADASTRO'
+    object TBZapConversasZAC_DTCADASTRO: TDateField
+      FieldName = 'ZAC_DTCADASTRO'
+      Origin = 'ZAC_DTCADASTRO'
     end
-    object TBZapInstanciasZIN_HRATUALIZACAO: TTimeField
-      FieldName = 'ZIN_HRATUALIZACAO'
-      Origin = 'ZIN_HRATUALIZACAO'
+    object TBZapConversasZAC_DTULTIMA: TSQLTimeStampField
+      FieldName = 'ZAC_DTULTIMA'
+      Origin = 'ZAC_DTULTIMA'
     end
-    object TBZapInstanciasZIN_HRCADASTRO: TTimeField
-      FieldName = 'ZIN_HRCADASTRO'
-      Origin = 'ZIN_HRCADASTRO'
+    object TBZapConversasZAC_JID: TStringField
+      FieldName = 'ZAC_JID'
+      Origin = 'ZAC_JID'
+      Size = 100
     end
-    object TBZapInstanciasZIN_INSTANCIAID: TStringField
-      FieldName = 'ZIN_INSTANCIAID'
-      Origin = 'ZIN_INSTANCIAID'
-      Size = 35
+    object TBZapConversasZAC_NAOLIDAS: TIntegerField
+      FieldName = 'ZAC_NAOLIDAS'
+      Origin = 'ZAC_NAOLIDAS'
     end
-    object TBZapInstanciasZIN_INSTANCIATOKEN: TStringField
-      FieldName = 'ZIN_INSTANCIATOKEN'
-      Origin = 'ZIN_INSTANCIATOKEN'
-      Size = 35
+    object TBZapConversasZAC_NOME: TStringField
+      FieldName = 'ZAC_NOME'
+      Origin = 'ZAC_NOME'
+      Size = 100
     end
-    object TBZapInstanciasZIN_NOME: TStringField
-      FieldName = 'ZIN_NOME'
-      Origin = 'ZIN_NOME'
-      Size = 80
+    object TBZapConversasZAC_NUMERO: TStringField
+      FieldName = 'ZAC_NUMERO'
+      Origin = 'ZAC_NUMERO'
     end
-    object TBZapInstanciasZIN_NUMERO: TStringField
-      FieldName = 'ZIN_NUMERO'
-      Origin = 'ZIN_NUMERO'
-    end
-    object TBZapInstanciasZIN_STATUS: TStringField
-      FieldName = 'ZIN_STATUS'
-      Origin = 'ZIN_STATUS'
+    object TBZapConversasZAC_STATUS: TStringField
+      FieldName = 'ZAC_STATUS'
+      Origin = 'ZAC_STATUS'
       Size = 1
     end
-    object TBZapInstanciasZIN_USUARIO: TStringField
-      FieldName = 'ZIN_USUARIO'
-      Origin = 'ZIN_USUARIO'
+    object TBZapConversasZAC_ULTIMA: TStringField
+      FieldName = 'ZAC_ULTIMA'
+      Origin = 'ZAC_ULTIMA'
+      Size = 300
     end
-    object TBZapInstanciasZIN_WEBHOOKTOKEN: TStringField
-      FieldName = 'ZIN_WEBHOOKTOKEN'
-      Origin = 'ZIN_WEBHOOKTOKEN'
-      Size = 35
+    object TBZapConversasZAC_USUARIO: TStringField
+      FieldName = 'ZAC_USUARIO'
+      Origin = 'ZAC_USUARIO'
+    end
+    object TBZapConversasZAC_VENDEDOR: TIntegerField
+      FieldName = 'ZAC_VENDEDOR'
+      Origin = 'ZAC_VENDEDOR'
     end
   end
   object DSZapMensagens: TDataSource
@@ -24291,88 +24256,59 @@ object DM2: TDM2
     Connection = DM.FDConnection1
     InsertSQL.Strings = (
       'INSERT INTO ZAPMENSAGENS'
-      '(ZAM_ARQUIVO, ZAM_ARQUIVONOME, ZAM_CODIGO, ZAM_CONTEUDO, '
-      '  ZAM_DESTINO, ZAM_DTATUALIZACAO, ZAM_DTCADASTRO, '
-      '  ZAM_DTENVIO, ZAM_DTSTATUSWPP, ZAM_HRATUALIZACAO, '
-      '  ZAM_HRCADASTRO, ZAM_HRENVIO, ZAM_HRSTATUSWPP, '
-      '  ZAM_MESSAGEID, ZAM_STATUS, ZAM_STATUSWPP, '
-      '  ZAM_USUARIO, ZAM_VENDEDOR, ZAM_ZAAPID, ZAM_ZAPINSTANCIA)'
+      '(ZAM_ARQUIVO, ZAM_CODIGO, ZAM_CONVERSA, ZAM_DATAHORA, '
+      '  ZAM_DIRECAO, ZAM_IDWHATS, ZAM_MIMETYPE, ZAM_STATUS, '
+      '  ZAM_TELEVENDAS, ZAM_TEXTO, ZAM_TIPO, ZAM_USUARIO, '
+      '  ZAM_VENDEDOR)'
       
-        'VALUES (:NEW_ZAM_ARQUIVO, :NEW_ZAM_ARQUIVONOME, gen_id(GEN_ZAPME' +
-        'NSAGENS,1), :NEW_ZAM_CONTEUDO, '
+        'VALUES (:NEW_ZAM_ARQUIVO, gen_id(GEN_ZAPMENSAGENS,1), :NEW_ZAM_C' +
+        'ONVERSA, :NEW_ZAM_DATAHORA, '
       
-        '  :NEW_ZAM_DESTINO, :NEW_ZAM_DTATUALIZACAO, :NEW_ZAM_DTCADASTRO,' +
-        ' '
+        '  :NEW_ZAM_DIRECAO, :NEW_ZAM_IDWHATS, :NEW_ZAM_MIMETYPE, :NEW_ZA' +
+        'M_STATUS, '
       
-        '  :NEW_ZAM_DTENVIO, :NEW_ZAM_DTSTATUSWPP, :NEW_ZAM_HRATUALIZACAO' +
-        ', '
-      '  :NEW_ZAM_HRCADASTRO, :NEW_ZAM_HRENVIO, :NEW_ZAM_HRSTATUSWPP, '
-      '  :NEW_ZAM_MESSAGEID, :NEW_ZAM_STATUS, :NEW_ZAM_STATUSWPP, '
+        '  :NEW_ZAM_TELEVENDAS, :NEW_ZAM_TEXTO, :NEW_ZAM_TIPO, :NEW_ZAM_U' +
+        'SUARIO, '
+      '  :NEW_ZAM_VENDEDOR)'
       
-        '  :NEW_ZAM_USUARIO, :NEW_ZAM_VENDEDOR, :NEW_ZAM_ZAAPID, :NEW_ZAM' +
-        '_ZAPINSTANCIA)'
-      
-        'RETURNING ZAM_ARQUIVO, ZAM_ARQUIVONOME, ZAM_CODIGO, ZAM_CONTEUDO' +
-        ', ZAM_DESTINO, ZAM_DTATUALIZACAO, ZAM_DTCADASTRO, ZAM_DTENVIO, Z' +
-        'AM_DTSTATUSWPP, ZAM_HRATUALIZACAO, ZAM_HRCADASTRO, ZAM_HRENVIO, ' +
-        'ZAM_HRSTATUSWPP, ZAM_MESSAGEID, ZAM_STATUS, ZAM_STATUSWPP, ZAM_U' +
-        'SUARIO, ZAM_VENDEDOR, ZAM_ZAAPID, ZAM_ZAPINSTANCIA')
+        'RETURNING ZAM_ARQUIVO, ZAM_CODIGO, ZAM_CONVERSA, ZAM_DATAHORA, Z' +
+        'AM_DIRECAO, ZAM_IDWHATS, ZAM_MIMETYPE, ZAM_STATUS, ZAM_TELEVENDA' +
+        'S, ZAM_TEXTO, ZAM_TIPO, ZAM_USUARIO, ZAM_VENDEDOR')
     ModifySQL.Strings = (
       'UPDATE ZAPMENSAGENS'
       
-        'SET ZAM_ARQUIVO = :NEW_ZAM_ARQUIVO, ZAM_ARQUIVONOME = :NEW_ZAM_A' +
-        'RQUIVONOME, '
-      
-        '  ZAM_CODIGO = :NEW_ZAM_CODIGO, ZAM_CONTEUDO = :NEW_ZAM_CONTEUDO' +
+        'SET ZAM_ARQUIVO = :NEW_ZAM_ARQUIVO, ZAM_CODIGO = :NEW_ZAM_CODIGO' +
         ', '
       
-        '  ZAM_DESTINO = :NEW_ZAM_DESTINO, ZAM_DTATUALIZACAO = :NEW_ZAM_D' +
-        'TATUALIZACAO, '
+        '  ZAM_CONVERSA = :NEW_ZAM_CONVERSA, ZAM_DATAHORA = :NEW_ZAM_DATA' +
+        'HORA, '
       
-        '  ZAM_DTCADASTRO = :NEW_ZAM_DTCADASTRO, ZAM_DTENVIO = :NEW_ZAM_D' +
-        'TENVIO, '
+        '  ZAM_DIRECAO = :NEW_ZAM_DIRECAO, ZAM_IDWHATS = :NEW_ZAM_IDWHATS' +
+        ', '
       
-        '  ZAM_DTSTATUSWPP = :NEW_ZAM_DTSTATUSWPP, ZAM_HRATUALIZACAO = :N' +
-        'EW_ZAM_HRATUALIZACAO, '
+        '  ZAM_MIMETYPE = :NEW_ZAM_MIMETYPE, ZAM_STATUS = :NEW_ZAM_STATUS' +
+        ', '
       
-        '  ZAM_HRCADASTRO = :NEW_ZAM_HRCADASTRO, ZAM_HRENVIO = :NEW_ZAM_H' +
-        'RENVIO, '
-      
-        '  ZAM_HRSTATUSWPP = :NEW_ZAM_HRSTATUSWPP, ZAM_MESSAGEID = :NEW_Z' +
-        'AM_MESSAGEID, '
-      
-        '  ZAM_STATUS = :NEW_ZAM_STATUS, ZAM_STATUSWPP = :NEW_ZAM_STATUSW' +
-        'PP, '
-      
-        '  ZAM_USUARIO = :NEW_ZAM_USUARIO, ZAM_VENDEDOR = :NEW_ZAM_VENDED' +
-        'OR, '
-      
-        '  ZAM_ZAAPID = :NEW_ZAM_ZAAPID, ZAM_ZAPINSTANCIA = :NEW_ZAM_ZAPI' +
-        'NSTANCIA'
+        '  ZAM_TELEVENDAS = :NEW_ZAM_TELEVENDAS, ZAM_TEXTO = :NEW_ZAM_TEX' +
+        'TO, '
+      '  ZAM_TIPO = :NEW_ZAM_TIPO, ZAM_USUARIO = :NEW_ZAM_USUARIO, '
+      '  ZAM_VENDEDOR = :NEW_ZAM_VENDEDOR'
       'WHERE ZAM_CODIGO = :OLD_ZAM_CODIGO'
       
-        'RETURNING ZAM_ARQUIVO, ZAM_ARQUIVONOME, ZAM_CODIGO, ZAM_CONTEUDO' +
-        ', ZAM_DESTINO, ZAM_DTATUALIZACAO, ZAM_DTCADASTRO, ZAM_DTENVIO, Z' +
-        'AM_DTSTATUSWPP, ZAM_HRATUALIZACAO, ZAM_HRCADASTRO, ZAM_HRENVIO, ' +
-        'ZAM_HRSTATUSWPP, ZAM_MESSAGEID, ZAM_STATUS, ZAM_STATUSWPP, ZAM_U' +
-        'SUARIO, ZAM_VENDEDOR, ZAM_ZAAPID, ZAM_ZAPINSTANCIA')
+        'RETURNING ZAM_ARQUIVO, ZAM_CODIGO, ZAM_CONVERSA, ZAM_DATAHORA, Z' +
+        'AM_DIRECAO, ZAM_IDWHATS, ZAM_MIMETYPE, ZAM_STATUS, ZAM_TELEVENDA' +
+        'S, ZAM_TEXTO, ZAM_TIPO, ZAM_USUARIO, ZAM_VENDEDOR')
     DeleteSQL.Strings = (
       'DELETE FROM ZAPMENSAGENS'
       'WHERE ZAM_CODIGO = :OLD_ZAM_CODIGO')
     FetchRowSQL.Strings = (
       
-        'SELECT ZAM_ARQUIVO, ZAM_ARQUIVONOME, ZAM_CODIGO, ZAM_CONTEUDO, Z' +
-        'AM_DESTINO, '
+        'SELECT ZAM_ARQUIVO, ZAM_CODIGO, ZAM_CONVERSA, ZAM_DATAHORA, ZAM_' +
+        'DIRECAO, '
       
-        '  ZAM_DTATUALIZACAO, ZAM_DTCADASTRO, ZAM_DTENVIO, ZAM_DTSTATUSWP' +
-        'P, '
-      
-        '  ZAM_HRATUALIZACAO, ZAM_HRCADASTRO, ZAM_HRENVIO, ZAM_HRSTATUSWP' +
-        'P, '
-      
-        '  ZAM_MESSAGEID, ZAM_STATUS, ZAM_STATUSWPP, ZAM_USUARIO, ZAM_VEN' +
-        'DEDOR, '
-      '  ZAM_ZAAPID, ZAM_ZAPINSTANCIA'
+        '  ZAM_IDWHATS, ZAM_MIMETYPE, ZAM_STATUS, ZAM_TELEVENDAS, ZAM_TEX' +
+        'TO, '
+      '  ZAM_TIPO, ZAM_USUARIO, ZAM_VENDEDOR'
       'FROM ZAPMENSAGENS'
       'WHERE ZAM_CODIGO = :OLD_ZAM_CODIGO')
     Left = 960
@@ -24388,111 +24324,64 @@ object DM2: TDM2
     UpdateObject = UPZapMensagens
     SQL.Strings = (
       'select '
-      'ZAM_ARQUIVO,'
-      'ZAM_ARQUIVONOME,'
-      'ZAM_CODIGO,'
-      'ZAM_CONTEUDO,'
-      'ZAM_DESTINO,'
-      'ZAM_DTATUALIZACAO,'
-      'ZAM_DTCADASTRO,'
-      'ZAM_DTENVIO,'
-      'ZAM_DTSTATUSWPP,'
-      'ZAM_HRATUALIZACAO,'
-      'ZAM_HRCADASTRO,'
-      'ZAM_HRENVIO,'
-      'ZAM_HRSTATUSWPP,'
-      'ZAM_MESSAGEID,'
-      'ZAM_STATUS,'
-      'ZAM_STATUSWPP,'
-      'ZAM_USUARIO,'
-      'ZAM_VENDEDOR,'
-      'ZAM_ZAAPID,'
-      'ZAM_ZAPINSTANCIA,'
-      'ZIN_NOME,'
-      'VEN_NOME'
+      '*'
       'from ZAPMENSAGENS'
-      'left join ZAPINSTANCIAS on ZAM_ZAPINSTANCIA=ZIN_CODIGO'
-      'left join VENDEDORES on ZAM_VENDEDOR=VEN_CODIGO'
-      'where ZAM_CODIGO=:codigo'
       'order by ZAM_CODIGO'
       '')
     Left = 960
     Top = 328
-    ParamData = <
-      item
-        Name = 'CODIGO'
-        DataType = ftInteger
-        ParamType = ptInput
-      end>
-    object TBZapMensagensZAM_ARQUIVO: TBlobField
+    object TBZapMensagensZAM_ARQUIVO: TStringField
       FieldName = 'ZAM_ARQUIVO'
       Origin = 'ZAM_ARQUIVO'
-    end
-    object TBZapMensagensZAM_ARQUIVONOME: TStringField
-      FieldName = 'ZAM_ARQUIVONOME'
-      Origin = 'ZAM_ARQUIVONOME'
-      Size = 80
+      Size = 200
     end
     object TBZapMensagensZAM_CODIGO: TIntegerField
       FieldName = 'ZAM_CODIGO'
       Origin = 'ZAM_CODIGO'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
     end
-    object TBZapMensagensZAM_CONTEUDO: TStringField
-      FieldName = 'ZAM_CONTEUDO'
-      Origin = 'ZAM_CONTEUDO'
-      Size = 1000
+    object TBZapMensagensZAM_CONVERSA: TIntegerField
+      FieldName = 'ZAM_CONVERSA'
+      Origin = 'ZAM_CONVERSA'
+      Required = True
     end
-    object TBZapMensagensZAM_DESTINO: TStringField
-      FieldName = 'ZAM_DESTINO'
-      Origin = 'ZAM_DESTINO'
+    object TBZapMensagensZAM_DATAHORA: TSQLTimeStampField
+      FieldName = 'ZAM_DATAHORA'
+      Origin = 'ZAM_DATAHORA'
     end
-    object TBZapMensagensZAM_DTATUALIZACAO: TDateField
-      FieldName = 'ZAM_DTATUALIZACAO'
-      Origin = 'ZAM_DTATUALIZACAO'
+    object TBZapMensagensZAM_DIRECAO: TStringField
+      FieldName = 'ZAM_DIRECAO'
+      Origin = 'ZAM_DIRECAO'
+      Size = 1
     end
-    object TBZapMensagensZAM_DTCADASTRO: TDateField
-      FieldName = 'ZAM_DTCADASTRO'
-      Origin = 'ZAM_DTCADASTRO'
+    object TBZapMensagensZAM_IDWHATS: TStringField
+      FieldName = 'ZAM_IDWHATS'
+      Origin = 'ZAM_IDWHATS'
+      Required = True
+      Size = 100
     end
-    object TBZapMensagensZAM_DTENVIO: TDateField
-      FieldName = 'ZAM_DTENVIO'
-      Origin = 'ZAM_DTENVIO'
-    end
-    object TBZapMensagensZAM_DTSTATUSWPP: TDateField
-      FieldName = 'ZAM_DTSTATUSWPP'
-      Origin = 'ZAM_DTSTATUSWPP'
-    end
-    object TBZapMensagensZAM_HRATUALIZACAO: TTimeField
-      FieldName = 'ZAM_HRATUALIZACAO'
-      Origin = 'ZAM_HRATUALIZACAO'
-    end
-    object TBZapMensagensZAM_HRCADASTRO: TTimeField
-      FieldName = 'ZAM_HRCADASTRO'
-      Origin = 'ZAM_HRCADASTRO'
-    end
-    object TBZapMensagensZAM_HRENVIO: TTimeField
-      FieldName = 'ZAM_HRENVIO'
-      Origin = 'ZAM_HRENVIO'
-    end
-    object TBZapMensagensZAM_HRSTATUSWPP: TTimeField
-      FieldName = 'ZAM_HRSTATUSWPP'
-      Origin = 'ZAM_HRSTATUSWPP'
-    end
-    object TBZapMensagensZAM_MESSAGEID: TStringField
-      FieldName = 'ZAM_MESSAGEID'
-      Origin = 'ZAM_MESSAGEID'
-      Size = 35
+    object TBZapMensagensZAM_MIMETYPE: TStringField
+      FieldName = 'ZAM_MIMETYPE'
+      Origin = 'ZAM_MIMETYPE'
+      Size = 100
     end
     object TBZapMensagensZAM_STATUS: TStringField
       FieldName = 'ZAM_STATUS'
       Origin = 'ZAM_STATUS'
       Size = 1
     end
-    object TBZapMensagensZAM_STATUSWPP: TStringField
-      FieldName = 'ZAM_STATUSWPP'
-      Origin = 'ZAM_STATUSWPP'
-      Size = 40
+    object TBZapMensagensZAM_TELEVENDAS: TIntegerField
+      FieldName = 'ZAM_TELEVENDAS'
+      Origin = 'ZAM_TELEVENDAS'
+    end
+    object TBZapMensagensZAM_TEXTO: TBlobField
+      FieldName = 'ZAM_TEXTO'
+      Origin = 'ZAM_TEXTO'
+    end
+    object TBZapMensagensZAM_TIPO: TStringField
+      FieldName = 'ZAM_TIPO'
+      Origin = 'ZAM_TIPO'
     end
     object TBZapMensagensZAM_USUARIO: TStringField
       FieldName = 'ZAM_USUARIO'
@@ -24501,32 +24390,6 @@ object DM2: TDM2
     object TBZapMensagensZAM_VENDEDOR: TIntegerField
       FieldName = 'ZAM_VENDEDOR'
       Origin = 'ZAM_VENDEDOR'
-      Required = True
-    end
-    object TBZapMensagensZAM_ZAAPID: TStringField
-      FieldName = 'ZAM_ZAAPID'
-      Origin = 'ZAM_ZAAPID'
-      Size = 35
-    end
-    object TBZapMensagensZAM_ZAPINSTANCIA: TIntegerField
-      FieldName = 'ZAM_ZAPINSTANCIA'
-      Origin = 'ZAM_ZAPINSTANCIA'
-      Required = True
-    end
-    object TBZapMensagensZIN_NOME: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'ZIN_NOME'
-      Origin = 'ZIN_NOME'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 80
-    end
-    object TBZapMensagensVEN_NOME: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'VEN_NOME'
-      Origin = 'VEN_NOME'
-      ProviderFlags = []
-      Size = 80
     end
   end
   object DSIasmin: TDataSource

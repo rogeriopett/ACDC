@@ -1,0 +1,199 @@
+/* Atualizacoes:
+   2026.12.08 - Criado: estilos da Arvore, so com as variaveis do tema do pett-componentes.
+   2026.12.08 - Sem a bolinha no item sem filhos: o tracinho da linha-guia vai ate o texto.
+   2026.12.08 - Linhas-guia desenhadas por item, centradas na linha (o tracinho saia em dois pedacos e desalinhado com descricao).
+   2026.12.08 - .arvore-extra-coluna: largura minima alinhada a direita, para o extra formar colunas.
+   2026.12.08 - Tracinhos horizontais mais curtos: guia de 12px e, nos filhos, a folha ocupa 6px (texto alinhado com a seta dos irmaos).
+   2026.12.08 - O tracinho para na borda da linha (nao entra no item selecionado); a folha dos filhos nao reserva o espaco da seta.
+   2026.12.08 - Pai com icone (.com-icone): a linha vertical dos filhos fica abaixo do icone.
+   2026.12.08 - Icone a 2px da seta (era 8px). */
+
+.arvore {
+    --arvore-recuo: 22px;          /* recuo de cada nivel */
+    --arvore-altura-linha: 38px;
+    overflow: auto;
+    border: 1px solid var(--pett-color-border);
+    border-radius: var(--pett-radius, 8px);
+    background: var(--pett-color-bg);
+    padding: 6px;
+}
+
+.arvore ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.arvore-raiz:focus { outline: none; }
+
+/* ---- linha ---- */
+.arvore-linha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--arvore-altura-linha);
+    padding: 4px 10px 4px 4px;
+    border-radius: calc(var(--pett-radius, 8px) - 2px);
+    color: var(--pett-color-text);
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: background-color .15s ease, box-shadow .15s ease;
+}
+
+.arvore-linha:hover { background: rgba(var(--pett-accent-rgb), .08); }
+
+.arvore-linha.selecionado {
+    background: rgba(var(--pett-accent-rgb), .16);
+    box-shadow: inset 3px 0 0 var(--pett-color-accent);
+}
+
+.arvore-raiz:focus-visible .arvore-linha.foco { box-shadow: 0 0 0 2px rgba(var(--pett-accent-rgb), .55); }
+.arvore-raiz:focus-visible .arvore-linha.foco.selecionado { box-shadow: inset 3px 0 0 var(--pett-color-accent), 0 0 0 2px rgba(var(--pett-accent-rgb), .55); }
+
+.arvore-linha.desabilitado { color: var(--pett-color-text-disabled); cursor: default; }
+
+/* ---- seta ---- */
+.arvore-seta {
+    flex: 0 0 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    color: var(--pett-color-text-muted);
+    transition: transform .2s ease, background-color .15s ease, color .15s ease;
+}
+
+.arvore-seta:not(.folha):hover { background: rgba(var(--pett-accent-rgb), .15); color: var(--pett-color-accent); }
+.arvore-seta.aberta { transform: rotate(90deg); }
+
+/* item sem filhos: no lugar da seta, o tracinho da linha-guia continua ate perto do texto (na raiz, fica so o espaco). */
+.arvore-seta.folha { position: relative; }
+
+.arvore-filhos .arvore-seta.folha { display: none; }   /* nos filhos, o texto da folha comeca onde comeca a seta dos irmaos */
+.arvore-icone { display: inline-flex; flex: 0 0 auto; }
+.arvore-seta:not(.folha) + .arvore-icone { margin-left: -6px; }   /* icone mais perto da seta (gap 8 - 6 = 2px) */
+
+/* ---- textos ---- */
+.arvore-textos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.arvore-rotulo {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.arvore-descricao {
+    font-size: .78em;
+    color: var(--pett-color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.arvore-marca {
+    background: rgba(var(--pett-accent-rgb), .35);
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 3px;
+}
+
+.arvore-contador {
+    flex: 0 0 auto;
+    min-width: 20px;
+    padding: 0 6px;
+    font-size: .72em;
+    line-height: 18px;
+    text-align: center;
+    border-radius: 9px;
+    color: var(--pett-color-text-muted);
+    background: rgba(var(--pett-accent-rgb), .12);
+}
+
+.arvore-extra {
+    margin-left: auto;
+    padding-left: 12px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .85em;
+    color: var(--pett-color-text-muted);
+    white-space: nowrap;
+}
+
+/* ---- filhos: abrir/fechar animado e linhas-guia ---- */
+.arvore-filhos {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .22s ease;
+}
+
+.arvore-filhos.aberto { grid-template-rows: 1fr; }
+
+/* Linhas-guia: cada item desenha o proprio trecho, centrado na linha dele (mesmo com descricao, que deixa a linha mais alta).
+   --arvore-guia = distancia da linha vertical ate o inicio da linha do item. A vertical sai do centro da seta do pai
+   (padding 4px + metade da seta de 22px = 15px). */
+.arvore-filhos > ul {
+    --arvore-guia: 12px;
+    overflow: hidden;
+    min-height: 0;
+    margin-left: 15px;
+    padding-left: var(--arvore-guia);
+}
+
+/* pai com icone: a vertical sai do centro do icone (padding 4 + seta 22 + 2px + metade do icone de 18 = 37px) */
+.arvore-item.com-icone > .arvore-filhos > ul { margin-left: 37px; }
+
+.arvore-filhos > ul > .arvore-item { position: relative; }
+
+/* vertical: o item inteiro (com os filhos dele), menos o ultimo, que so vai ate o centro da propria linha */
+.arvore-filhos > ul > .arvore-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--arvore-guia) * -1);
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid var(--pett-color-border);
+}
+
+.arvore-filhos > ul > .arvore-item:last-child > .arvore-linha::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--arvore-guia) * -1);
+    top: 0;
+    height: 50%;
+    border-left: 1px solid var(--pett-color-border);
+}
+
+/* horizontal: da vertical ate a borda da linha (nao entra no fundo do item selecionado) */
+.arvore-filhos > ul > .arvore-item > .arvore-linha::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--arvore-guia) * -1);
+    top: 50%;
+    width: var(--arvore-guia);
+    border-top: 1px solid var(--pett-color-border);
+}
+/* para quem monta o extra: um pedaco com largura minima, alinhado a direita, forma coluna entre as linhas */
+.arvore-extra-coluna {
+    display: inline-block;
+    min-width: var(--arvore-extra-largura, 72px);
+    text-align: right;
+}
+
+.arvore-vazio {
+    padding: 16px;
+    text-align: center;
+    color: var(--pett-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arvore-seta, .arvore-filhos, .arvore-linha { transition: none; }
+}

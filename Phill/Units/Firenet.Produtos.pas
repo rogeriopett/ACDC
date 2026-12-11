@@ -1,5 +1,29 @@
 //Atualizacoes:
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
+//2026.12.08 - Relatorios do ProdutosRel do Firenet: ops rel01..rel24 (unit ProdutosRelatorio), cada uma registrada no controle de acessos.
+//2026.12.08 - Fotos do produto (FormProdutosFotos do Firenet, unit ProdutosFotos): fotos e foto livres; inserirfoto, excluirfoto,
+//             fotoprincipal e descricaofoto registradas.
+//2026.12.08 - Codigos do produto nos fornecedores (FormProdutosCodigos do Firenet, unit ProdutosCodigos): codigos livre; inserircodigo,
+//             atualizarcodigo e excluircodigo registradas.
+//2026.12.08 - Listar: filtro PRO_STATUS (A ativos, I inativos, vazio todos).
+//2026.12.08 - Markup do produto (PRO_MARKUPCODIGO): o indice vem do cadastro (MKP_MARKUP), nao da tela. No atualizar, markup trocado com
+//             o PAR_USARMARKUP='S' refaz os precos como o CalcularPrecos do FormProdutosPrecos do Firenet (AplicarMarkup).
+//2026.12.08 - Listar: filtros GRU_DESCRICAO e FAM_DESCRICAO (comeca com), por parametro; left join FAMILIAS para o filtro da familia.
+//2026.12.08 - Listar: filtro do codigo por parametro (entrava no SQL sem tratamento: SQL injection); texto que nao e numero inteiro so
+//             procura nos codigos de barras e de fabrica.
+//2026.12.08 - Reforma tributaria: o PRO_REGRAFISCAL vem da tela no inserir (vazio = PAR_REGRAFISCALPADRAO, como no AfterInsert do
+//             Firenet; antes gravava 1 fixo) e no atualizar (antes nao gravava); op regrafiscal (livre) com os campos da regra para a aba
+//             Reforma Tributaria (LocRegrasFiscaisExit do Firenet); parametros devolve o PAR_REGRAFISCALPADRAO.
+//2026.12.08 - Duplicar: copia a regra fiscal do produto de origem (gravava 1 fixo).
+//2026.12.08 - Menu Atualizar do FormProdutos do Firenet (unit ProdutosAtualizar): ops atz*, todas registradas. Parametros devolve tambem
+//             o PAR_ALMOXARIFADOPADRAO (com o ALM_DESCRICAO) e o PAR_USARMARKUP.
+//2026.12.08 - op gtin (unit ProdutosGTIN): consulta do codigo de barras na SEFAZ (FormProdutosGTIN do Firenet), registrada.
+//2026.12.08 - Importar produtos de XML (FormProdutosImportar, unit ProdutosImportarXML): ops importar*, registradas.
+//2026.12.08 - Exportar a tabela de produtos em CSV/XLS (FormProdutosExportar, unit ProdutosExportar): op exportar, registrada.
+//2026.12.08 - Menu Composicao (FormProdutosComp/FormProdutosCompTree, unit ProdutosComposicao): ops composicao*, compostotransformar e simplestransformar.
+//2026.12.09 - Modalidade e modalidade ST do ICMS gravadas com Trim, sem o San: ele tirava os parenteses ("0 - MARGEM VALOR AGREGADO (%)"
+//             virava "... %") e o valor nao batia com as opcoes do Angus, que mostrava o campo vazio.
 unit Firenet.Produtos;
 
 interface
@@ -18,6 +42,7 @@ function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Estoque(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Parametros(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Duplicar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function RegraFiscal(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function CriarAlmoxarifados(DM: TDMFirenet; Produto: Integer): Boolean;
 
 const
@@ -30,7 +55,10 @@ const
     'ISS_DESCRICAO, PIS.PIS_DESCRICAO as PIS_DESCRICAO, COFINS.PIS_DESCRICAO as PIS_DESCRICAO1';
 
 implementation
-uses Acessos, Funcoes;
+uses Acessos, Funcoes, ProdutosRelatorio, ProdutosFotos, ProdutosCodigos, ProdutosAtualizar, ProdutosGTIN, ProdutosImportarXML, ProdutosExportar, ProdutosComposicao;
+
+procedure AplicarMarkup(DM: TDMFirenet; Codigo: Integer; Recalcular: Boolean); forward;
+function LerRegraFiscal(DM: TDMFirenet; Req: THorseRequest; Padrao: Integer): Integer; forward;
 
 procedure RegistrarRotas;
 begin
@@ -41,6 +69,63 @@ begin
   RegistrarFuncao('firenet/produtos','inserir',   'Produtos','Incluir');
   RegistrarFuncao('firenet/produtos','excluir',   'Produtos','Excluir');
   RegistrarFuncao('firenet/produtos','duplicar',  'Produtos','Duplicar');
+  RegistrarFuncao('firenet/produtos','inserirfoto',  'Produtos','Fotos: incluir');
+  RegistrarFuncao('firenet/produtos','excluirfoto',  'Produtos','Fotos: excluir');
+  RegistrarFuncao('firenet/produtos','fotoprincipal','Produtos','Fotos: definir a principal');
+  RegistrarFuncao('firenet/produtos','descricaofoto','Produtos','Fotos: alterar a descrição');
+  RegistrarFuncao('firenet/produtos','inserircodigo',  'Produtos','Códigos nos fornecedores: incluir');
+  RegistrarFuncao('firenet/produtos','atualizarcodigo','Produtos','Códigos nos fornecedores: editar');
+  RegistrarFuncao('firenet/produtos','excluircodigo',  'Produtos','Códigos nos fornecedores: excluir');
+  RegistrarFuncao('firenet/produtos','gtin','Produtos','Consultar código de barras (GTIN)');
+  RegistrarFuncao('firenet/produtos','importarabrir',    'Produtos','Importar XML: abrir (cadastra cliente, fornecedor e unidades)');
+  RegistrarFuncao('firenet/produtos','importarassociar', 'Produtos','Importar XML: informar o produto local');
+  RegistrarFuncao('firenet/produtos','importarcadastrar','Produtos','Importar XML: cadastrar produtos');
+  RegistrarFuncao('firenet/produtos','importaralterar',  'Produtos','Importar XML: alterar produto cadastrado');
+  RegistrarFuncao('firenet/produtos','exportar','Produtos','Exportar tabela de produtos (CSV/XLS)');
+  RegistrarFuncao('firenet/produtos','compostotransformar',   'Produtos','Composição: transformar em produto composto');
+  RegistrarFuncao('firenet/produtos','simplestransformar',    'Produtos','Composição: transformar em produto simples');
+  RegistrarFuncao('firenet/produtos','composicaoinserir',     'Produtos','Composição: incluir item');
+  RegistrarFuncao('firenet/produtos','composicaoatualizar',   'Produtos','Composição: alterar item');
+  RegistrarFuncao('firenet/produtos','composicaoexcluir',     'Produtos','Composição: excluir item');
+  RegistrarFuncao('firenet/produtos','composicaoordenar',     'Produtos','Composição: sugerir ordenação');
+  RegistrarFuncao('firenet/produtos','composicaocusto',       'Produtos','Composição: atualizar custo da composição');
+  RegistrarFuncao('firenet/produtos','composicaoaplicarcusto','Produtos','Composição: preço de custo pelo custo da composição');
+  RegistrarFuncao('firenet/produtos','composicaobaixar',      'Produtos','Composição: alterar campo Baixar');
+  RegistrarFuncao('firenet/produtos','atzcustocompostos','Produtos','Atualizar: custo composição dos produtos compostos');
+  RegistrarFuncao('firenet/produtos','atzdescmax','Produtos','Atualizar: desconto máximo');
+  RegistrarFuncao('firenet/produtos','atzcustocomposicao','Produtos','Atualizar: preço de custo com o custo composição');
+  RegistrarFuncao('firenet/produtos','atzminmax','Produtos','Atualizar: estoque mínimo e máximo');
+  RegistrarFuncao('firenet/produtos','atzestoquesoma','Produtos','Atualizar: estoque atual com a soma dos almoxarifados');
+  RegistrarFuncao('firenet/produtos','atzprecovenda','Produtos','Atualizar: preço de venda');
+  RegistrarFuncao('firenet/produtos','atzreajuste','Produtos','Atualizar: preço de venda - reajuste');
+  RegistrarFuncao('firenet/produtos','atztabelaproduto','Produtos','Atualizar: tabela de preços do produto');
+  RegistrarFuncao('firenet/produtos','atzoutroscampos','Produtos','Atualizar: outros campos');
+  RegistrarFuncao('firenet/produtos','atzrecalcmargem','Produtos','Atualizar: recalcular campo margem');
+  RegistrarFuncao('firenet/produtos','atztabelaprecos','Produtos','Atualizar: tabela de preços de todos os produtos');
+  RegistrarFuncao('firenet/produtos','rel01','Produtos','Relatório: Ficha técnica');
+  RegistrarFuncao('firenet/produtos','rel02','Produtos','Relatório: Tabela de preços');
+  RegistrarFuncao('firenet/produtos','rel03','Produtos','Relatório: Tabela de preços sem agrupamento');
+  RegistrarFuncao('firenet/produtos','rel04','Produtos','Relatório: Produtos');
+  RegistrarFuncao('firenet/produtos','rel05','Produtos','Relatório: Produtos com quantidade abaixo do estoque mínimo');
+  RegistrarFuncao('firenet/produtos','rel06','Produtos','Relatório: Produtos com quantidade acima do estoque máximo');
+  RegistrarFuncao('firenet/produtos','rel07','Produtos','Relatório: Produtos com quantidade abaixo do estoque máximo');
+  RegistrarFuncao('firenet/produtos','rel08','Produtos','Relatório: Produtos com quantidade negativa');
+  RegistrarFuncao('firenet/produtos','rel09','Produtos','Relatório: Produtos com quantidade negativa ou zerada');
+  RegistrarFuncao('firenet/produtos','rel10','Produtos','Relatório: Produtos com quantidade diferente de zero');
+  RegistrarFuncao('firenet/produtos','rel11','Produtos','Relatório: Produtos com quantidade diferente do total dos almoxarifados');
+  RegistrarFuncao('firenet/produtos','rel12','Produtos','Relatório: Produtos com preço de custo zerado ou negativo');
+  RegistrarFuncao('firenet/produtos','rel13','Produtos','Relatório: Produtos com código de fornecedores');
+  RegistrarFuncao('firenet/produtos','rel14','Produtos','Relatório: Produtos compostos sintético');
+  RegistrarFuncao('firenet/produtos','rel15','Produtos','Relatório: Produtos compostos analítico');
+  RegistrarFuncao('firenet/produtos','rel16','Produtos','Relatório: Produtos compostos com preço de custo menor que o da composição');
+  RegistrarFuncao('firenet/produtos','rel17','Produtos','Relatório: Produtos compostos de um produto');
+  RegistrarFuncao('firenet/produtos','rel18','Produtos','Relatório: Produtos por grupo sem foto');
+  RegistrarFuncao('firenet/produtos','rel19','Produtos','Relatório: Produtos por unidade de medida');
+  RegistrarFuncao('firenet/produtos','rel20','Produtos','Relatório: Produtos vs produtos reais');
+  RegistrarFuncao('firenet/produtos','rel21','Produtos','Relatório: Posição atual do estoque');
+  RegistrarFuncao('firenet/produtos','rel22','Produtos','Relatório: Posição atual do estoque - sem valores');
+  RegistrarFuncao('firenet/produtos','rel23','Produtos','Relatório: Posição atual do estoque por almoxarifado');
+  RegistrarFuncao('firenet/produtos','rel24','Produtos','Relatório: Posição atual do estoque por almoxarifado - sem valores');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -64,6 +149,7 @@ begin
 
       DM.SetarBancoEmpresa(Empresa);
 
+      if ProdutosRelatorio.NumeroRelatorio(Operacao)>0 then Res.Send( ProdutosRelatorio.Relatorio(DM,Req,ProdutosRelatorio.NumeroRelatorio(Operacao)) ).Status(200) else
       if Operacao='listar'     then Res.Send( Listar(DM,Req)     ).Status(200) else
       if Operacao='visualizar' then Res.Send( Visualizar(DM,Req) ).Status(200) else
       if Operacao='atualizar'  then Res.Send( Atualizar(DM,Req)  ).Status(200) else
@@ -73,6 +159,34 @@ begin
       if Operacao='estoque'    then Res.Send( Estoque(DM,Req)    ).Status(200) else
       if Operacao='parametros' then Res.Send( Parametros(DM,Req) ).Status(200) else
       if Operacao='duplicar'   then Res.Send( Duplicar(DM,Req)   ).Status(200) else
+      if Operacao='regrafiscal' then Res.Send( RegraFiscal(DM,Req) ).Status(200) else
+      if Operacao='fotos'         then Res.Send( ProdutosFotos.Fotos(DM,Req)         ).Status(200) else
+      if Operacao='foto'          then Res.Send( ProdutosFotos.Foto(DM,Req)          ).Status(200) else
+      if Operacao='inserirfoto'   then Res.Send( ProdutosFotos.InserirFoto(DM,Req)   ).Status(200) else
+      if Operacao='excluirfoto'   then Res.Send( ProdutosFotos.ExcluirFoto(DM,Req)   ).Status(200) else
+      if Operacao='fotoprincipal' then Res.Send( ProdutosFotos.FotoPrincipal(DM,Req) ).Status(200) else
+      if Operacao='descricaofoto' then Res.Send( ProdutosFotos.DescricaoFoto(DM,Req) ).Status(200) else
+      if Operacao='codigos'         then Res.Send( ProdutosCodigos.Codigos(DM,Req)         ).Status(200) else
+      if Operacao='inserircodigo'   then Res.Send( ProdutosCodigos.InserirCodigo(DM,Req)   ).Status(200) else
+      if Operacao='atualizarcodigo' then Res.Send( ProdutosCodigos.AtualizarCodigo(DM,Req) ).Status(200) else
+      if Operacao='excluircodigo'   then Res.Send( ProdutosCodigos.ExcluirCodigo(DM,Req)   ).Status(200) else
+      if Operacao='gtin'            then Res.Send( ProdutosGTIN.ConsultarGTIN(DM,Req)      ).Status(200) else
+      if (Operacao='importarabrir') or (Operacao='importarassociar') or (Operacao='importarcadastrar') or (Operacao='importaralterar') then
+      Res.Send( ProdutosImportarXML.ImportarProdutos(DM,Req,Operacao) ).Status(200) else
+      if Operacao='exportar'        then Res.Send( ProdutosExportar.Exportar(DM,Req)        ).Status(200) else
+      if (Operacao='compostotransformar') or (Operacao='simplestransformar') or Operacao.StartsWith('composicao') then
+      Res.Send( ProdutosComposicao.Composicao(DM,Req,Operacao) ).Status(200) else
+      if Operacao='atzcustocompostos' then Res.Send( ProdutosAtualizar.AtzCustoCompostos(DM,Req) ).Status(200) else
+      if Operacao='atzdescmax' then Res.Send( ProdutosAtualizar.AtzDescMax(DM,Req) ).Status(200) else
+      if Operacao='atzcustocomposicao' then Res.Send( ProdutosAtualizar.AtzCustoComposicao(DM,Req) ).Status(200) else
+      if Operacao='atzminmax' then Res.Send( ProdutosAtualizar.AtzMinMax(DM,Req) ).Status(200) else
+      if Operacao='atzestoquesoma' then Res.Send( ProdutosAtualizar.AtzEstoqueSoma(DM,Req) ).Status(200) else
+      if Operacao='atzprecovenda' then Res.Send( ProdutosAtualizar.AtzPrecoVenda(DM,Req) ).Status(200) else
+      if Operacao='atzreajuste' then Res.Send( ProdutosAtualizar.AtzReajuste(DM,Req) ).Status(200) else
+      if Operacao='atztabelaproduto' then Res.Send( ProdutosAtualizar.AtzTabelaProduto(DM,Req) ).Status(200) else
+      if Operacao='atzoutroscampos' then Res.Send( ProdutosAtualizar.AtzOutrosCampos(DM,Req) ).Status(200) else
+      if Operacao='atzrecalcmargem' then Res.Send( ProdutosAtualizar.AtzRecalcMargem(DM,Req) ).Status(200) else
+      if Operacao='atztabelaprecos' then Res.Send( ProdutosAtualizar.AtzTabelaPrecos(DM,Req) ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -96,21 +210,27 @@ end;
 function Listar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 var
   Pagina, Registros, Skip: Integer;
-  Where, PRO_CODIGO, PRO_LOCALIZACAO, PRO_NOME: String;
+  Where, PRO_CODIGO, PRO_LOCALIZACAO, PRO_NOME, PRO_STATUS, GRU_DESCRICAO, FAM_DESCRICAO: String;
   Listagem: TJSONArray;
   Retorno: TJSONObject;
 begin
   try
     Pagina         :=SoNumeros(Req.ContentFields.Field('pagina').AsString);
-    PRO_CODIGO     :=Req.ContentFields.Field('PRO_CODIGO').AsString;
+    PRO_CODIGO     :=Trim(Req.ContentFields.Field('PRO_CODIGO').AsString);
     PRO_LOCALIZACAO:=San(Req.ContentFields.Field('PRO_LOCALIZACAO').AsString);
     PRO_NOME       :=San(Req.ContentFields.Field('PRO_NOME').AsString);
+    PRO_STATUS     :=UpperCase(Trim(Req.ContentFields.Field('PRO_STATUS').AsString));
+    GRU_DESCRICAO  :=Trim(Req.ContentFields.Field('GRU_DESCRICAO').AsString);
+    FAM_DESCRICAO  :=Trim(Req.ContentFields.Field('FAM_DESCRICAO').AsString);
     Where:='';
-    if PRO_CODIGO<>''      then Where:=Where+' and (PRO_CODIGO='+PRO_CODIGO+' or PRO_CODIGOBARRAS like '+QuotedStr(PRO_CODIGO+'%')+' or PRO_CODIGOFAB like '+QuotedStr(PRO_CODIGO+'%')+')';
+    if PRO_CODIGO<>''      then Where:=Where+' and (PRO_CODIGO=:codigo or PRO_CODIGOBARRAS like :codigotexto or PRO_CODIGOFAB like :codigotexto)'; //por parametro (abaixo).
     if PRO_NOME<>''        then Where:=Where+' and PRO_NOME like '+QuotedStr(PRO_NOME+'%');
     if PRO_LOCALIZACAO<>'' then Where:=Where+' and PRO_LOCALIZACAO like '+QuotedStr(PRO_LOCALIZACAO+'%');
+    if (PRO_STATUS='A') or (PRO_STATUS='I') then Where:=Where+' and PRO_STATUS='+QuotedStr(PRO_STATUS); //vazio = todos.
+    if GRU_DESCRICAO<>'' then Where:=Where+' and GRU_DESCRICAO like :grupo'; //por parametro (abaixo).
+    if FAM_DESCRICAO<>'' then Where:=Where+' and FAM_DESCRICAO like :familia';
 
-    FormMain.Logar(PrefixLog+'(listar) Pagina: '+Pagina.ToString+', CODIGO: '+PRO_CODIGO+', NOME: '+PRO_NOME);
+    FormMain.Logar(PrefixLog+'(listar) Pagina: '+Pagina.ToString+', CODIGO: '+PRO_CODIGO+', NOME: '+PRO_NOME+', STATUS: '+PRO_STATUS);
 
     Registros:=StrToInt(FormMain.Edit2.Text);
     Skip:=Registros * (Pagina - 1);
@@ -119,6 +239,7 @@ begin
     DM.Query1.SQL.Clear;
     DM.Query1.SQL.Add('select first('+Registros.ToString+') skip('+Skip.ToString+') '+Campos+' from PRODUTOS '+
       'left join GRUPOS on PRO_GRUPO=GRU_CODIGO '+
+      'left join FAMILIAS on PRO_FAMILIA=FAM_CODIGO '+
       'left join CLASSFISCAL on PRO_CLASSFISCAL=CLF_CODIGO and PRO_EXCECAO=CLF_EXCECAO '+
       'left join ICMS on PRO_CSTICMS=ICM_CODIGO '+
       'left join IPI on PRO_CSTIPI=IPI_CODIGO '+
@@ -126,6 +247,13 @@ begin
       'left join PISCOFINS as PIS on PRO_CSTPIS=PIS.PIS_CODIGO '+
       'left join PISCOFINS as COFINS on PRO_CSTCOFINS=COFINS.PIS_CODIGO '+
       'where 1=1 '+Where+' order by PRO_NOME');
+    if PRO_CODIGO<>'' then
+    begin
+      DM.Query1.ParamByName('codigo').AsInteger:=StrToIntDef(PRO_CODIGO,-1); //nao e inteiro (ou e um codigo de barras longo): nao acha pelo codigo.
+      DM.Query1.ParamByName('codigotexto').AsString:=PRO_CODIGO+'%';
+    end;
+    if GRU_DESCRICAO<>'' then DM.Query1.ParamByName('grupo').AsString:=GRU_DESCRICAO+'%';
+    if FAM_DESCRICAO<>'' then DM.Query1.ParamByName('familia').AsString:=FAM_DESCRICAO+'%';
     DM.Query1.Open;
     DM.Query1.FetchAll;
 
@@ -192,6 +320,7 @@ var
   PRO_NOME, PRO_UNIDADE: String;
   PRO_CODIGO, PRO_FAMILIA, PRO_GRUPO, PRO_MARCA, PRO_FORNECEDOR: Integer;
 begin
+  Usuario:=nil;
   try
     PRO_CODIGO    :=Req.ContentFields.Field('PRO_CODIGO').AsInteger;
     PRO_NOME      :=San(Req.ContentFields.Field('PRO_NOME').AsString);
@@ -284,10 +413,12 @@ begin
     //DM.TBProdutosPRO_MARGEM4.Value:=DM.TBTabPrecoTAB_MARGEM4.Value;
     //DM.TBProdutosPRO_MARGEM5.Value:=DM.TBTabPrecoTAB_MARGEM5.Value;
     //DM.TBProdutosPRO_MARGEM6.Value:=DM.TBTabPrecoTAB_MARGEM6.Value;
-    //DM.TBProdutosPRO_MARKUP.Value:=Req.ContentFields.Field('PRO_MARKUP').AsExtended;
-    //DM.TBProdutosPRO_MARKUPCODIGO.Value:=Req.ContentFields.Field('PRO_MARKUPCODIGO').AsInteger;
-    DM.TBProdutosPRO_MODICMS.Value:=San(Req.ContentFields.Field('PRO_MODICMS').AsString);
-    DM.TBProdutosPRO_MODICMSST.Value:=San(Req.ContentFields.Field('PRO_MODICMSST').AsString);
+    //markup trocado: indice do cadastro e, com o PAR_USARMARKUP='S', os precos refeitos (AplicarMarkup).
+    if SoNumeros(Req.ContentFields.Field('PRO_MARKUPCODIGO').AsString)<>DM.TBProdutosPRO_MARKUPCODIGO.Value then
+    AplicarMarkup(DM,SoNumeros(Req.ContentFields.Field('PRO_MARKUPCODIGO').AsString),True);
+    DM.TBProdutosPRO_REGRAFISCAL.Value:=LerRegraFiscal(DM,Req,0);
+    DM.TBProdutosPRO_MODICMS.Value:=Trim(Req.ContentFields.Field('PRO_MODICMS').AsString);
+    DM.TBProdutosPRO_MODICMSST.Value:=Trim(Req.ContentFields.Field('PRO_MODICMSST').AsString);
     DM.TBProdutosPRO_NOME.Value:=PRO_NOME;
     DM.TBProdutosPRO_OBSERVACOES.Value:=San(Req.ContentFields.Field('PRO_OBSERVACOES').AsString,0);
     DM.TBProdutosPRO_OFERTA.Value:=San(Req.ContentFields.Field('PRO_OFERTA').AsString);
@@ -348,6 +479,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -356,6 +488,7 @@ var
   PRO_NOME, PRO_UNIDADE: String;
   PRO_FAMILIA, PRO_GRUPO, PRO_MARCA, PRO_FORNECEDOR: Integer;
 begin
+  Usuario:=nil;
   try
     PRO_NOME      :=San(Req.ContentFields.Field('PRO_NOME').AsString);
     PRO_FAMILIA   :=Req.ContentFields.Field('PRO_FAMILIA').AsInteger;
@@ -445,10 +578,9 @@ begin
     DM.TBProdutosPRO_MARGEM4.Value:=DM.TBTabPrecoTAB_MARGEM4.Value;
     DM.TBProdutosPRO_MARGEM5.Value:=DM.TBTabPrecoTAB_MARGEM5.Value;
     DM.TBProdutosPRO_MARGEM6.Value:=DM.TBTabPrecoTAB_MARGEM6.Value;
-    DM.TBProdutosPRO_MARKUP.Value:=Req.ContentFields.Field('PRO_MARKUP').AsExtended;
-    DM.TBProdutosPRO_MARKUPCODIGO.Value:=Req.ContentFields.Field('PRO_MARKUPCODIGO').AsInteger;
-    DM.TBProdutosPRO_MODICMS.Value:=San(Req.ContentFields.Field('PRO_MODICMS').AsString);
-    DM.TBProdutosPRO_MODICMSST.Value:=San(Req.ContentFields.Field('PRO_MODICMSST').AsString);
+    AplicarMarkup(DM,SoNumeros(Req.ContentFields.Field('PRO_MARKUPCODIGO').AsString),False); //indice do cadastro do markup.
+    DM.TBProdutosPRO_MODICMS.Value:=Trim(Req.ContentFields.Field('PRO_MODICMS').AsString);
+    DM.TBProdutosPRO_MODICMSST.Value:=Trim(Req.ContentFields.Field('PRO_MODICMSST').AsString);
     DM.TBProdutosPRO_NOME.Value:=PRO_NOME;
     DM.TBProdutosPRO_OBSERVACOES.Value:=San(Req.ContentFields.Field('PRO_OBSERVACOES').AsString,0);
     DM.TBProdutosPRO_OFERTA.Value:=San(Req.ContentFields.Field('PRO_OFERTA').AsString);
@@ -473,7 +605,7 @@ begin
     DM.TBProdutosPRO_PRODUTOREAL.Value:=Req.ContentFields.Field('PRO_PRODUTOREAL').AsInteger;
     DM.TBProdutosPRO_PROFUNDIDADE.Value:=Req.ContentFields.Field('PRO_PROFUNDIDADE').AsInteger;
     DM.TBProdutosPRO_REGISTROMS.Value:=San(Req.ContentFields.Field('PRO_REGISTROMS').AsString);
-    DM.TBProdutosPRO_REGRAFISCAL.Value:=1; //ver o que fazer... San(Req.ContentFields.Field('PRO_REGISTROMS').AsString);
+    DM.TBProdutosPRO_REGRAFISCAL.Value:=LerRegraFiscal(DM,Req,DM.TBParametrosPAR_REGRAFISCALPADRAO.Value); //vazio = regra padrao.
     DM.TBProdutosPRO_STATUS.Value:=San(Req.ContentFields.Field('PRO_STATUS').AsString);
     DM.TBProdutosPRO_SUBSTITUICAOTRIB.Value:=San(Req.ContentFields.Field('PRO_SUBSTITUICAOTRIB').AsString);
     DM.TBProdutosPRO_TABPRECO1.Value:=DM.TBTabPrecoTAB_DESCRICAO1.Value;
@@ -513,6 +645,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -661,7 +794,7 @@ begin
     DM.Query1.SQL.Clear;
     DM.Query1.SQL.Add(
       'select PAR_CFOPPADRAO, PAR_CFOPFORAPADRAO, PAR_CLASSFISCALPADRAO, PAR_CSTCOFINSPADRAO, PAR_CSTICMSPADRAO, PAR_CSTIPIPADRAO, PAR_CSTPISPADRAO, PAR_DESCMAXPADRAO, '+
-      'PAR_ENQUADRAMENTOIPI, PAR_PROFAMILIA, PAR_PROFORNECEDOR, PAR_PROGRUPO, PAR_PROMARCA, PAR_MARGEMPADRAO, PAR_PROUNIDADE, '+
+      'PAR_ENQUADRAMENTOIPI, PAR_PROFAMILIA, PAR_PROFORNECEDOR, PAR_PROGRUPO, PAR_PROMARCA, PAR_MARGEMPADRAO, PAR_PROUNIDADE, PAR_REGRAFISCALPADRAO, PAR_ALMOXARIFADOPADRAO, PAR_USARMARKUP, ALM_DESCRICAO, '+
       'TAB_DESCRICAO1, TAB_DESCRICAO2, TAB_DESCRICAO3, TAB_DESCRICAO4, TAB_DESCRICAO5, TAB_DESCRICAO6, '+
       'TAB_MARGEM1, TAB_MARGEM2, TAB_MARGEM3, TAB_MARGEM4, TAB_MARGEM5, TAB_MARGEM6, FAM_DESCRICAO, GRU_DESCRICAO, MAR_DESCRICAO, '+
       'UNI_DESCRICAO, FOR_NOME, ICM_DESCRICAO, IPI_DESCRICAO, p.PIS_DESCRICAO, c.PIS_DESCRICAO as PIS_DESCRICAO1 from PARAMETROS '+
@@ -673,7 +806,8 @@ begin
       'left join ICMS on PAR_CSTICMSPADRAO=ICM_CODIGO '+
       'left join IPI on PAR_CSTIPIPADRAO=IPI_CODIGO '+
       'left join PISCOFINS p on PAR_CSTPISPADRAO=p.PIS_CODIGO '+
-      'left join PISCOFINS c on PAR_CSTCOFINSPADRAO=c.PIS_CODIGO, '+
+      'left join PISCOFINS c on PAR_CSTCOFINSPADRAO=c.PIS_CODIGO '+
+      'left join ALMOXARIFADOS on PAR_ALMOXARIFADOPADRAO=ALM_CODIGO, '+
       'TABPRECO where PAR_CODIGO=1'
     );
     DM.Query1.Open;
@@ -703,6 +837,7 @@ var
   Retorno, Registro, Usuario: TJSONObject;
   PRO_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     PRO_CODIGO:=Req.ContentFields.Field('PRO_CODIGO').AsInteger;
     if PRO_CODIGO.ToString='0' then
@@ -815,7 +950,7 @@ begin
     DM.TBProdutosPRO_PRODUTOREAL.Value        :=DM.Query1.FieldByName('PRO_PRODUTOREAL').AsInteger;
     DM.TBProdutosPRO_PROFUNDIDADE.Value       :=DM.Query1.FieldByName('PRO_PROFUNDIDADE').AsInteger;
     DM.TBProdutosPRO_REGISTROMS.Value         :=DM.Query1.FieldByName('PRO_REGISTROMS').AsString;
-    DM.TBProdutosPRO_REGRAFISCAL.Value        :=1; //DM.Query1.FieldByName('PRO_REGISTROMS').AsString;
+    DM.TBProdutosPRO_REGRAFISCAL.Value        :=DM.Query1.FieldByName('PRO_REGRAFISCAL').AsInteger;
     DM.TBProdutosPRO_STATUS.Value             :=DM.Query1.FieldByName('PRO_STATUS').AsString;
     DM.TBProdutosPRO_SUBSTITUICAOTRIB.Value   :=DM.Query1.FieldByName('PRO_SUBSTITUICAOTRIB').AsString;
     DM.TBProdutosPRO_TABPRECO1.Value          :=DM.Query1.FieldByName('PRO_TABPRECO1').AsString;
@@ -874,6 +1009,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function CriarAlmoxarifados(DM: TDMFirenet; Produto: Integer): Boolean;
@@ -908,6 +1044,109 @@ begin
   DM.Query1.Close;
   DM.Query2.Close;
   Result:=True;
+end;
+
+function RegraFiscal(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//op regrafiscal (livre): RGF_CODIGO. Campos da regra fiscal que a aba Reforma Tributaria mostra, com os nomes da TBProdutos (os joins
+//dela com REGRASFISCAIS, CLASSTRIB IBSCBS/IS_ e CREDITOPRES), como o LocRegrasFiscaisExit do Firenet preenche.
+var RGF_CODIGO: Integer;
+begin
+  try
+    RGF_CODIGO:=SoNumeros(Req.ContentFields.Field('RGF_CODIGO').AsString);
+    DM.Query1.Close;
+    DM.Query1.SQL.Text:=
+      'select RGF_CODIGO, RGF_DESCRICAO, RGF_ALIQCBS, RGF_ALIQIBSMUN, RGF_ALIQIBSUF, RGF_ALIQIS, RGF_CLASSTRIBIBSCBS, RGF_CLASSTRIBIS, '+
+      'RGF_CREDITOPRES, RGF_CSTIBSCBS, RGF_CSTIS, CPR_APROPRIADFE, CPR_APROPRIAEVENTO, CPR_CBS, CPR_DEDUZTOTAL, CPR_DESCRICAO, CPR_IBS, '+
+      'IBSCBS.CLT_DESCRICAO as CLT_DESCRICAO_IC, IBSCBS.CLT_ALIQCBSRED as CLT_ALIQCBSRED_IC, IBSCBS.CLT_ALIQIBSRED as CLT_ALIQIBSRED_IC, '+
+      'IBSCBS.CLT_CREDITOPRESUMIDO as CLT_CREDITOPRESUMIDO_IC, IBSCBS.CLT_MONODIFERIMENTO as CLT_MONODIFERIMENTO_IC, '+
+      'IBSCBS.CLT_MONOFASICO as CLT_MONOFASICO_IC, IBSCBS.CLT_MONORETENCAO as CLT_MONORETENCAO_IC, IBSCBS.CLT_MONORETIDO as CLT_MONORETIDO_IC, '+
+      'IBSCBS.CLT_REDBASE as CLT_REDBASE_IC, IBSCBS.CLT_TRIBUTACAOREGULAR as CLT_TRIBUTACAOREGULAR_IC, '+
+      'IS_.CLT_DESCRICAO as CLT_DESCRICAO_IS, IS_.CLT_ALIQCBSRED as CLT_ALIQCBSRED_IS, IS_.CLT_ALIQIBSRED as CLT_ALIQIBSRED_IS, '+
+      'IS_.CLT_CREDITOPRESUMIDO as CLT_CREDITOPRESUMIDO_IS, IS_.CLT_MONODIFERIMENTO as CLT_MONODIFERIMENTO_IS, '+
+      'IS_.CLT_MONOFASICO as CLT_MONOFASICO_IS, IS_.CLT_MONORETENCAO as CLT_MONORETENCAO_IS, IS_.CLT_MONORETIDO as CLT_MONORETIDO_IS, '+
+      'IS_.CLT_REDBASE as CLT_REDBASE_IS, IS_.CLT_TRIBUTACAOREGULAR as CLT_TRIBUTACAOREGULAR_IS '+
+      'from REGRASFISCAIS '+
+      'left join CLASSTRIB IBSCBS on RGF_CLASSTRIBIBSCBS=IBSCBS.CLT_CODIGO '+
+      'left join CLASSTRIB IS_ on RGF_CLASSTRIBIS=IS_.CLT_CODIGO '+
+      'left join CREDITOPRES on RGF_CREDITOPRES=CPR_CODIGO '+
+      'where RGF_CODIGO=:codigo';
+    DM.Query1.ParamByName('codigo').AsInteger:=RGF_CODIGO;
+    DM.Query1.Open;
+    if DM.Query1.IsEmpty then
+    raise Exception.Create('Regra fiscal '+RGF_CODIGO.ToString+' não encontrada.');
+    Result:=TJSONObject.Create;
+    Result.AddPair('erro','N');
+    Result.AddPair('msg',DM.Query1.ToJSONObject);
+    DM.Query1.Close;
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(regrafiscal) exception: '+ex.Message);
+      Result:=TJSONObject.Create;
+      Result.AddPair('erro','S');
+      Result.AddPair('token','valido');
+      Result.AddPair('msg',ex.Message);
+    end;
+  end;
+end;
+procedure AplicarMarkup(DM: TDMFirenet; Codigo: Integer; Recalcular: Boolean);
+//grava o markup no produto em edicao (TBProdutos): PRO_MARKUPCODIGO e o indice do cadastro (MKP_MARKUP); 0 = sem markup, indice 1, como
+//no AfterInsert do Firenet. Com Recalcular e o PAR_USARMARKUP='S', refaz os precos como o CalcularPrecos do FormProdutosPrecos do
+//Firenet (que e onde o Firenet escolhe o markup): venda = custo / markup, a margem e os precos das 6 tabelas pelas margens delas.
+var
+  Indice: Extended;
+  N: Integer;
+begin
+  Indice:=1;
+  if Codigo<>0 then
+  begin
+    DM.Query1.Close;
+    DM.Query1.SQL.Text:='select MKP_MARKUP from MARKUPS where MKP_CODIGO=:codigo';
+    DM.Query1.ParamByName('codigo').AsInteger:=Codigo;
+    DM.Query1.Open;
+    if DM.Query1.IsEmpty then
+    raise Exception.Create('Markup '+Codigo.ToString+' não encontrado.');
+    Indice:=DM.Query1.FieldByName('MKP_MARKUP').AsExtended;
+    DM.Query1.Close;
+  end;
+  DM.TBProdutosPRO_MARKUPCODIGO.Value:=Codigo;
+  DM.TBProdutosPRO_MARKUP.AsExtended:=Indice;
+  if not Recalcular then Exit;
+
+  DM.TBParametros.Close;
+  DM.TBParametros.ParamByName('codigo').AsInteger:=1;
+  DM.TBParametros.Open;
+  if DM.TBParametrosPAR_USARMARKUP.Value<>'S' then Exit; //custo + margem: o markup nao muda o preco.
+
+  if (DM.TBProdutosPRO_PRECOCUSTO.AsExtended<>0) and (Indice<>0) then
+  begin
+    DM.TBProdutosPRO_PRECOVENDA.AsExtended:=Decimais(DM.TBProdutosPRO_PRECOCUSTO.AsExtended/Indice,8);
+    DM.TBProdutosPRO_MARGEM.AsExtended:=Decimais(((DM.TBProdutosPRO_PRECOVENDA.AsExtended*100.00)/DM.TBProdutosPRO_PRECOCUSTO.AsExtended)-100,8);
+  end else
+  begin
+    DM.TBProdutosPRO_PRECOVENDA.AsExtended:=0;
+    DM.TBProdutosPRO_MARGEM.AsExtended:=0;
+  end;
+  //precos das tabelas de venda.
+  for N:=1 to 6 do
+  DM.TBProdutos.FieldByName('PRO_PRECO'+N.ToString).AsExtended:=Decimais(DM.TBProdutosPRO_PRECOVENDA.AsExtended+
+    ((DM.TBProdutosPRO_PRECOVENDA.AsExtended/100.00)*DM.TBProdutos.FieldByName('PRO_MARGEM'+N.ToString).AsExtended),8);
+end;
+
+function LerRegraFiscal(DM: TDMFirenet; Req: THorseRequest; Padrao: Integer): Integer;
+//PRO_REGRAFISCAL da tela. E obrigatorio no banco (NOT NULL, FK para REGRASFISCAIS): vazio usa o Padrao (no inserir, o
+//PAR_REGRAFISCALPADRAO, como o AfterInsert do Firenet) e, sem ele, pede a regra.
+begin
+  Result:=SoNumeros(Req.ContentFields.Field('PRO_REGRAFISCAL').AsString);
+  if Result=0 then Result:=Padrao;
+  if Result=0 then
+  raise Exception.Create('Informe a regra fiscal (aba Reforma Tributária).');
+  DM.Query1.Close;
+  DM.Query1.SQL.Text:='select RGF_CODIGO from REGRASFISCAIS where RGF_CODIGO=:codigo';
+  DM.Query1.ParamByName('codigo').AsInteger:=Result;
+  DM.Query1.Open;
+  if DM.Query1.IsEmpty then
+  raise Exception.Create('Regra fiscal '+Result.ToString+' não encontrada.');
+  DM.Query1.Close;
 end;
 
 end.

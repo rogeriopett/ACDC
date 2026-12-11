@@ -1,6 +1,8 @@
 //Atualizacoes:
 //2026.11.19 - Logo dos relatorios pelo CarregarLogoSVGFast (EMP_LOGOSVG da base da empresa), no lugar da variavel LOGO (GetEmpresaLogo); removido o log do caminho da logo.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
+//2026.12.10 - Rota do modulo Clinica (RegistrarModulo): bloqueada nas empresas sem o modulo habilitado.
 unit Firenet.Consultas;
 
 interface
@@ -63,6 +65,7 @@ begin
   RegistrarFuncao('firenet/consultas','rel03',        'Consultas','Relatório por solicitante');
   RegistrarFuncao('firenet/consultas','rel04',        'Consultas','Relatório por convênio');
   RegistrarFuncao('firenet/consultas','rel07',        'Consultas','Relatório por tipo de exame');
+  RegistrarModulo('firenet/consultas',MODULO_CLINICA); //modulo Clinica: a empresa precisa ter o modulo habilitado.
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -242,6 +245,7 @@ var
   COS_CLIENTE, COS_CODIGO, COS_CONVENIO, COS_MEDICO, COS_SOLICITANTE: Integer;
   COS_FIM: TSQLTimeStamp;
 begin
+  Usuario:=nil;
   try
     COS_CLIENTE    :=Req.ContentFields.Field('COS_CLIENTE').AsInteger;
     COS_CODIGO     :=Req.ContentFields.Field('COS_CODIGO').AsInteger;
@@ -308,6 +312,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -315,6 +320,7 @@ var
   Retorno, Usuario: TJSONObject;
   COS_CLIENTE, COS_CONVENIO, COS_MEDICO, COS_SOLICITANTE, TotalReposicoes: Integer;
 begin
+  Usuario:=nil;
   try
     COS_CLIENTE    :=Req.ContentFields.Field('COS_CLIENTE').AsInteger;
     COS_CONVENIO   :=Req.ContentFields.Field('COS_CONVENIO').AsInteger;
@@ -386,6 +392,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -430,6 +437,7 @@ var
   COS_CODIGO: Integer;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     COS_CODIGO:=Req.ContentFields.Field('COS_CODIGO').AsInteger;
 
@@ -472,6 +480,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Reabrir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -479,6 +488,7 @@ var
   COS_CODIGO: Integer;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     COS_CODIGO:=Req.ContentFields.Field('COS_CODIGO').AsInteger;
 
@@ -521,6 +531,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Cancelar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -529,6 +540,7 @@ var
   Reposicao: String;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     COS_CODIGO:=Req.ContentFields.Field('COS_CODIGO').AsInteger;
     Reposicao:=Req.ContentFields.Field('reposicao').AsString;
@@ -583,6 +595,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Multiplicar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -592,6 +605,7 @@ var
   COS_DTVENCIMENTO: TDate;
   Listagem: TJSONArray;
 begin
+  Usuario:=nil;
   try
     COS_CODIGO:=Req.ContentFields.Field('COS_CODIGO').AsInteger;
 
@@ -680,6 +694,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Reagendar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -690,6 +705,7 @@ var
   COS_DATAFIM2, COS_DATAINICIO2: TDate;
   COS_HORAFIM, COS_HORAINICIO: TTime;
 begin
+  Usuario:=nil;
   try
     COS_CODIGO     :=Req.ContentFields.Field('COS_CODIGO').AsInteger;
     COS_DATAFIM    :=Req.ContentFields.Field('COS_DATAFIM').AsString;
@@ -784,6 +800,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Agenda(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -1027,6 +1044,7 @@ var
   Retorno, Usuario: TJSONObject;
   CSI_CODIGO, CSI_CONSULTA, CSI_EXAME: Integer;
 begin
+  Usuario:=nil;
   try
     CSI_CODIGO  :=SoNumeros(Req.ContentFields.Field('CSI_CODIGO').AsString);
     CSI_CONSULTA:=SoNumeros(Req.ContentFields.Field('CSI_CONSULTA').AsString);
@@ -1073,6 +1091,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function InserirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -1081,6 +1100,7 @@ var
   CSI_CONSULTA, CSI_EXAME: Integer;
   CPI_PORCENTAGEM: Extended;
 begin
+  Usuario:=nil;
   try
     CSI_CONSULTA:=SoNumeros(Req.ContentFields.Field('CSI_CONSULTA').AsString);
     CSI_EXAME   :=SoNumeros(Req.ContentFields.Field('CSI_EXAME').AsString);
@@ -1116,6 +1136,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function ExcluirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

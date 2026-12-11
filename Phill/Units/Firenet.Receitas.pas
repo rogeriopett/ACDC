@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - op=relatorio: relatorio ReceitasFast (copiado do Firenet), todos os registros, em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Receitas;
 
 interface
@@ -169,6 +170,7 @@ var
   Listagem: TJSONArray;
   REC_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     REC_CODIGO:=SoNumeros(Req.ContentFields.Field('REC_CODIGO').AsString);
 
@@ -205,11 +207,13 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 var Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     Usuario:=GetUserFromToken(Req);
 
@@ -243,6 +247,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

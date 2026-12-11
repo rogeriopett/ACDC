@@ -1719,7 +1719,7 @@ object FormClassTrib: TFormClassTrib
     Width = 57
     Height = 21
     Style = csDropDownList
-    DataField = 'CLT_REDBASE'
+    DataField = 'CLT_MONOFASICO'
     DataSource = DM.DSClassTrib
     Enabled = False
     Items.Strings = (
@@ -1734,7 +1734,7 @@ object FormClassTrib: TFormClassTrib
     Width = 57
     Height = 21
     Style = csDropDownList
-    DataField = 'CLT_REDBASE'
+    DataField = 'CLT_MONORETENCAO'
     DataSource = DM.DSClassTrib
     Enabled = False
     Items.Strings = (
@@ -1749,7 +1749,7 @@ object FormClassTrib: TFormClassTrib
     Width = 57
     Height = 21
     Style = csDropDownList
-    DataField = 'CLT_REDBASE'
+    DataField = 'CLT_MONORETIDO'
     DataSource = DM.DSClassTrib
     Enabled = False
     Items.Strings = (
@@ -1764,7 +1764,7 @@ object FormClassTrib: TFormClassTrib
     Width = 57
     Height = 21
     Style = csDropDownList
-    DataField = 'CLT_REDBASE'
+    DataField = 'CLT_MONODIFERIMENTO'
     DataSource = DM.DSClassTrib
     Enabled = False
     Items.Strings = (

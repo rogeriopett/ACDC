@@ -6,17 +6,17 @@ object DM: TDM
   object DSUsuarios: TDataSource
     DataSet = TBUsuarios
     OnStateChange = DSUsuariosStateChange
-    Left = 904
+    Left = 936
     Top = 488
   end
   object DSEmpresa: TDataSource
     DataSet = TBEmpresa
-    Left = 1000
+    Left = 1032
     Top = 168
   end
   object DSParametros: TDataSource
     DataSet = TBParametros
-    Left = 136
+    Left = 168
     Top = 488
   end
   object DSAcessos: TDataSource
@@ -29,18 +29,18 @@ object DM: TDM
     DataSet = TBTelas
     OnStateChange = DSTelasStateChange
     OnDataChange = DSTelasDataChange
-    Left = 840
+    Left = 872
     Top = 488
   end
   object DSComponentes: TDataSource
     DataSet = TBComponentes
-    Left = 520
+    Left = 552
     Top = 168
   end
   object DSClientes: TDataSource
     DataSet = TBClientes
     OnStateChange = DSClientesStateChange
-    Left = 488
+    Left = 520
     Top = 168
   end
   object DSAtividades: TDataSource
@@ -52,31 +52,31 @@ object DM: TDM
   object DSFornecedores: TDataSource
     DataSet = TBFornecedores
     OnStateChange = DSFornecedoresStateChange
-    Left = 168
+    Left = 200
     Top = 328
   end
   object DSDespesas: TDataSource
     DataSet = TBDespesas
     OnStateChange = DSDespesasStateChange
-    Left = 936
+    Left = 968
     Top = 168
   end
   object DSReceitas: TDataSource
     DataSet = TBReceitas
     OnStateChange = DSReceitasStateChange
-    Left = 552
+    Left = 584
     Top = 488
   end
   object DSGrupos: TDataSource
     DataSet = TBGrupos
     OnStateChange = DSGruposStateChange
-    Left = 200
+    Left = 232
     Top = 328
   end
   object DSFamilias: TDataSource
     DataSet = TBFamilias
     OnStateChange = DSFamiliasStateChange
-    Left = 72
+    Left = 104
     Top = 328
   end
   object DSCaixa: TDataSource
@@ -94,75 +94,75 @@ object DM: TDM
   object DSPagar: TDataSource
     DataSet = TBPagar
     OnStateChange = DSPagarStateChange
-    Left = 72
+    Left = 104
     Top = 488
   end
   object DSReceber: TDataSource
     DataSet = TBReceber
     OnStateChange = DSReceberStateChange
-    Left = 488
+    Left = 520
     Top = 488
   end
   object DSVendedores: TDataSource
     DataSet = TBVendedores
     OnStateChange = DSVendedoresStateChange
     OnDataChange = DSVendedoresDataChange
-    Left = 1000
+    Left = 1032
     Top = 488
   end
   object DSContas: TDataSource
     DataSet = TBContas
     OnStateChange = DSContasStateChange
-    Left = 680
+    Left = 712
     Top = 168
   end
   object DSProdutos: TDataSource
     DataSet = TBProdutos
     OnStateChange = DSProdutosStateChange
     OnDataChange = DSProdutosDataChange
-    Left = 296
+    Left = 328
     Top = 488
   end
   object DSTabPreco: TDataSource
     DataSet = TBTabPreco
     OnStateChange = DSTabPrecoStateChange
-    Left = 776
+    Left = 808
     Top = 488
   end
   object DSEstoque: TDataSource
     DataSet = TBEstoque
     OnStateChange = DSEstoqueStateChange
-    Left = 1096
+    Left = 1128
     Top = 168
   end
   object DSNaturezas: TDataSource
     DataSet = TBNaturezas
     OnStateChange = DSNaturezasStateChange
-    Left = 584
+    Left = 616
     Top = 328
   end
   object DSContasMov: TDataSource
     DataSet = TBContasMov
     OnStateChange = DSContasMovStateChange
     OnDataChange = DSContasMovDataChange
-    Left = 712
+    Left = 744
     Top = 168
   end
   object DSVendas: TDataSource
     DataSet = TBVendas
     OnStateChange = DSVendasStateChange
-    Left = 936
+    Left = 968
     Top = 488
   end
   object DSVendasItens: TDataSource
     DataSet = TBVendasItens
-    Left = 968
+    Left = 1000
     Top = 488
   end
   object DSCondicoes: TDataSource
     DataSet = TBCondicoes
     OnStateChange = DSCondicoesStateChange
-    Left = 616
+    Left = 648
     Top = 168
   end
   object DSAliquotas: TDataSource
@@ -174,39 +174,39 @@ object DM: TDM
   object DSModulos: TDataSource
     DataSet = TBModulos
     OnStateChange = DSModulosStateChange
-    Left = 552
+    Left = 584
     Top = 328
   end
   object DSCompras: TDataSource
     DataSet = TBCompras
     OnStateChange = DSComprasStateChange
-    Left = 552
+    Left = 584
     Top = 168
   end
   object DSComprasItens: TDataSource
     DataSet = TBComprasItens
-    Left = 584
+    Left = 616
     Top = 168
   end
   object DSServicos: TDataSource
     DataSet = TBServicos
     OnStateChange = DSServicosStateChange
-    Left = 648
+    Left = 680
     Top = 488
   end
   object DSServicosItens: TDataSource
     DataSet = TBServicosItens
-    Left = 744
+    Left = 776
     Top = 488
   end
   object DSProdutosComp: TDataSource
     DataSet = TBProdutosComp
     OnStateChange = DSProdutosCompStateChange
-    Left = 360
+    Left = 392
     Top = 488
   end
   object DSVersao: TDataSource
-    Left = 1096
+    Left = 1128
     Top = 488
   end
   object DSAlmoxarifados: TDataSource
@@ -218,7 +218,7 @@ object DM: TDM
   object DSProdutosQtde: TDataSource
     DataSet = TBProdutosQtde
     OnStateChange = DSEstoqueStateChange
-    Left = 456
+    Left = 488
     Top = 488
   end
   object IdMessage1: TIdMessage
@@ -238,23 +238,23 @@ object DM: TDM
   object DSNfce: TDataSource
     DataSet = TBNfce
     OnStateChange = DSNfceStateChange
-    Left = 648
+    Left = 680
     Top = 328
   end
   object DSNfceItens: TDataSource
     DataSet = TBNfceItens
-    Left = 712
+    Left = 744
     Top = 328
   end
   object DSNotas: TDataSource
     DataSet = TBNotas
     OnStateChange = DSNotasStateChange
-    Left = 1128
+    Left = 1160
     Top = 328
   end
   object DSNotasItens: TDataSource
     DataSet = TBNotasItens
-    Left = 40
+    Left = 72
     Top = 488
   end
   object DSAgrupadores: TDataSource
@@ -265,43 +265,43 @@ object DM: TDM
   end
   object DSNotasCodigo: TDataSource
     DataSet = TBNotasCodigo
-    Left = 1160
-    Top = 328
+    Left = 40
+    Top = 488
   end
   object DSLotes: TDataSource
     DataSet = TBLotes
     OnStateChange = DSLotesStateChange
     OnDataChange = DSLotesDataChange
-    Left = 392
+    Left = 424
     Top = 328
   end
   object DSProducao: TDataSource
     DataSet = TBProducao
     OnStateChange = DSProducaoStateChange
-    Left = 200
+    Left = 232
     Top = 488
   end
   object DSProducaoItens: TDataSource
     DataSet = TBProducaoItens
-    Left = 232
+    Left = 264
     Top = 488
   end
   object DSMailings: TDataSource
     DataSet = TBMailings
     OnStateChange = DSMailingsStateChange
-    Left = 424
+    Left = 456
     Top = 328
   end
   object DSEstados: TDataSource
     DataSet = TBEstados
     OnStateChange = DSEstadosStateChange
-    Left = 1064
+    Left = 1096
     Top = 168
   end
   object DSCidades: TDataSource
     DataSet = TBCidades
     OnStateChange = DSCidadesStateChange
-    Left = 392
+    Left = 424
     Top = 168
   end
   object DSBairros: TDataSource
@@ -313,211 +313,211 @@ object DM: TDM
   object DSRuas: TDataSource
     DataSet = TBRuas
     OnStateChange = DSRuasStateChange
-    Left = 616
+    Left = 648
     Top = 488
   end
   object DSNfe: TDataSource
     DataSet = TBNfe
     OnStateChange = DSNfeStateChange
-    Left = 808
+    Left = 840
     Top = 328
   end
   object DSNfeItens: TDataSource
     DataSet = TBNfeItens
-    Left = 936
+    Left = 968
     Top = 328
   end
   object DSNfeCodigo: TDataSource
     DataSet = TBNfeCodigo
-    Left = 872
+    Left = 904
     Top = 328
   end
   object DSIcms: TDataSource
     DataSet = TBIcms
     OnStateChange = DSIcmsStateChange
-    Left = 264
+    Left = 296
     Top = 328
   end
   object DSIpi: TDataSource
     DataSet = TBIpi
     OnStateChange = DSIpiStateChange
-    Left = 296
+    Left = 328
     Top = 328
   end
   object DSPiscofins: TDataSource
     DataSet = TBPiscofins
     OnStateChange = DSPiscofinsStateChange
-    Left = 168
+    Left = 200
     Top = 488
   end
   object DSClassFiscal: TDataSource
     DataSet = TBClassFiscal
     OnStateChange = DSClassFiscalStateChange
-    Left = 424
+    Left = 456
     Top = 168
   end
   object DSIss: TDataSource
     DataSet = TBIss
     OnStateChange = DSIssStateChange
-    Left = 328
+    Left = 360
     Top = 328
   end
   object DSServicosHoras: TDataSource
     DataSet = TBServicosHoras
     OnStateChange = DSServicosHorasStateChange
-    Left = 712
+    Left = 744
     Top = 488
   end
   object DSCondicoesItens: TDataSource
     DataSet = TBCondicoesItens
     OnStateChange = DSCondicoesItensStateChange
-    Left = 648
+    Left = 680
     Top = 168
   end
   object DSNfeCCe: TDataSource
     DataSet = TBNfeCce
     OnStateChange = DSNfeCCeStateChange
-    Left = 840
+    Left = 872
     Top = 328
   end
   object DSNfeRef: TDataSource
     DataSet = TBNfeRef
-    Left = 1000
+    Left = 1032
     Top = 328
   end
   object DSProducaoItensComp: TDataSource
     DataSet = TBProducaoItensComp
-    Left = 264
+    Left = 296
     Top = 488
   end
   object DSReceberItens: TDataSource
     DataSet = TBReceberItens
     OnStateChange = DSReceberItensStateChange
-    Left = 520
+    Left = 552
     Top = 488
   end
   object DSLocs: TDataSource
     DataSet = TBLocs
     OnDataChange = DSLocsDataChange
-    Left = 360
+    Left = 392
     Top = 328
   end
   object DSProdutosCodigos: TDataSource
     DataSet = TBProdutosCodigos
     OnStateChange = DSProdutosCodigosStateChange
-    Left = 328
+    Left = 360
     Top = 488
   end
   object DSNfeInutilizadas: TDataSource
     DataSet = TBNfeInutilizadas
     OnStateChange = DSNfeInutilizadasStateChange
-    Left = 904
+    Left = 936
     Top = 328
   end
   object DSPaises: TDataSource
     DataSet = TBPaises
     OnStateChange = DSPaisesStateChange
-    Left = 104
+    Left = 136
     Top = 488
   end
   object DSNfceInutilizadas: TDataSource
     DataSet = TBNfceInutilizadas
-    Left = 680
+    Left = 712
     Top = 328
   end
   object DSEcf: TDataSource
     DataSet = TBEcf
     OnStateChange = DSEcfStateChange
-    Left = 968
+    Left = 1000
     Top = 168
   end
   object DSCupom: TDataSource
     DataSet = TBCupom
     OnStateChange = DSCupomStateChange
-    Left = 872
+    Left = 904
     Top = 168
   end
   object DSCupomItens: TDataSource
     DataSet = TBCupomItens
     OnStateChange = DSCupomStateChange
-    Left = 904
+    Left = 936
     Top = 168
   end
   object DSNfse: TDataSource
     DataSet = TBNfse
     OnStateChange = DSNfseStateChange
-    Left = 1032
+    Left = 1064
     Top = 328
   end
   object DSNfseItens: TDataSource
     DataSet = TBNfseItens
-    Left = 1096
+    Left = 1128
     Top = 328
   end
   object DSNfseCodigo: TDataSource
     DataSet = TBNfseCodigo
-    Left = 1064
+    Left = 1096
     Top = 328
   end
   object DSHoras: TDataSource
     DataSet = TBHoras
     OnStateChange = DSHorasStateChange
-    Left = 232
+    Left = 264
     Top = 328
   end
   object DSNfeItensAdicoes: TDataSource
     DataSet = TBNfeItensAdicoes
     OnStateChange = DSNfeItensAdicoesStateChange
-    Left = 968
+    Left = 1000
     Top = 328
   end
   object DSEtiquetas: TDataSource
     DataSet = TBEtiquetas
     OnStateChange = DSEtiquetasStateChange
-    Left = 40
+    Left = 72
     Top = 328
   end
   object DSVias: TDataSource
     DataSet = TBVias
     OnStateChange = DSViasStateChange
-    Left = 1128
+    Left = 1160
     Top = 488
   end
   object DSConvenios: TDataSource
     DataSet = TBConvenios
     OnStateChange = DSConveniosStateChange
-    Left = 776
+    Left = 808
     Top = 168
   end
   object DSTaxas: TDataSource
     DataSet = TBTaxas
     OnStateChange = DSTaxasStateChange
-    Left = 808
+    Left = 840
     Top = 488
   end
   object DSProdutosFotos: TDataSource
     DataSet = TBProdutosFotos
     OnStateChange = DSProdutosFotosStateChange
     OnDataChange = DSProdutosFotosDataChange
-    Left = 424
+    Left = 456
     Top = 488
   end
   object DSContatos: TDataSource
     DataSet = TBContatos
     OnStateChange = DSContatosStateChange
-    Left = 744
+    Left = 776
     Top = 168
   end
   object DSEtapas: TDataSource
     DataSet = TBEtapas
     OnStateChange = DSEtapasStateChange
-    Left = 1128
-    Top = 168
+    Left = 40
+    Top = 328
   end
   object DSProdutosEtapas: TDataSource
     DataSet = TBProdutosEtapas
     OnStateChange = DSProdutosEtapasStateChange
-    Left = 392
+    Left = 424
     Top = 488
   end
   object DSAux: TDataSource
@@ -528,13 +528,13 @@ object DM: TDM
   object DSMetas: TDataSource
     DataSet = TBMetas
     OnStateChange = DSMetasStateChange
-    Left = 488
+    Left = 520
     Top = 328
   end
   object DSMetasConfig: TDataSource
     DataSet = TBMetasConfig
     OnStateChange = DSMetasConfigStateChange
-    Left = 520
+    Left = 552
     Top = 328
   end
   object DSBeneficios: TDataSource
@@ -546,47 +546,47 @@ object DM: TDM
   object DSManifestacoes: TDataSource
     DataSet = TBManifestacoes
     OnDataChange = DSManifestacoesDataChange
-    Left = 456
+    Left = 488
     Top = 328
   end
   object DSEquipamentos: TDataSource
     DataSet = TBEquipamentos
     OnStateChange = DSEquipamentosStateChange
-    Left = 1032
+    Left = 1064
     Top = 168
   end
   object DSChecklists: TDataSource
     DataSet = TBChecklists
     OnStateChange = DSChecklistsStateChange
-    Left = 328
+    Left = 360
     Top = 168
   end
   object DSChecklistsItens: TDataSource
     DataSet = TBChecklistsItens
-    Left = 360
+    Left = 392
     Top = 168
   end
   object DSServicosCheck: TDataSource
     DataSet = TBServicosCheck
     OnStateChange = DSServicosCheckStateChange
-    Left = 680
+    Left = 712
     Top = 488
   end
   object DSTributos: TDataSource
     DataSet = TBTributos
-    Left = 872
+    Left = 904
     Top = 488
   end
   object DSVendedoresHistTipos: TDataSource
     DataSet = TBVendedoresHistTipos
     OnStateChange = DSVendedoresHistTiposStateChange
-    Left = 1064
+    Left = 1096
     Top = 488
   end
   object DSVendedoresHist: TDataSource
     DataSet = TBVendedoresHist
     OnStateChange = DSVendedoresHistStateChange
-    Left = 1032
+    Left = 1064
     Top = 488
   end
   object FDConnection1: TFDConnection
@@ -1665,7 +1665,7 @@ object DM: TDM
       'select * from CHECKLISTS'
       'where CHK_CODIGO=:codigo'
       '')
-    Left = 328
+    Left = 360
     Top = 72
     ParamData = <
       item
@@ -1754,13 +1754,13 @@ object DM: TDM
       '  CHK_HRATUALIZACAO, CHK_HRCADASTRO, CHK_STATUS, CHK_USUARIO'
       'FROM CHECKLISTS'
       'WHERE CHK_CODIGO = :OLD_CHK_CODIGO')
-    Left = 328
+    Left = 360
     Top = 104
   end
   object TRChecklists: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 328
+    Left = 360
     Top = 136
   end
   object TBChecklistsItens: TFDQuery
@@ -1773,7 +1773,7 @@ object DM: TDM
       'where CKI_CHECKLIST=:CHK_CODIGO'
       'order by CKI_DESCRICAO'
       '')
-    Left = 360
+    Left = 392
     Top = 72
     ParamData = <
       item
@@ -1828,19 +1828,19 @@ object DM: TDM
       'SELECT CKI_CHECKLIST, CKI_CODIGO, CKI_DESCRICAO, CKI_STATUS'
       'FROM CHECKLISTSITENS'
       'WHERE CKI_CODIGO = :OLD_CKI_CODIGO')
-    Left = 360
+    Left = 392
     Top = 104
   end
   object TRChecklistsItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 360
+    Left = 392
     Top = 136
   end
   object TRCidades: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 392
+    Left = 424
     Top = 136
   end
   object UPCidades: TFDUpdateSQL
@@ -1869,7 +1869,7 @@ object DM: TDM
       'SELECT CID_CODIGO, CID_DIMOB, CID_ESTADO, CID_NOME, CID_PAIS'
       'FROM CIDADES'
       'WHERE CID_CODIGO = :OLD_CID_CODIGO')
-    Left = 392
+    Left = 424
     Top = 104
   end
   object TBCidades: TFDQuery
@@ -1893,7 +1893,7 @@ object DM: TDM
       'left join PAISES on CID_PAIS=PAI_CODIGO'
       'where CID_CODIGO=:codigo'
       '')
-    Left = 392
+    Left = 424
     Top = 72
     ParamData = <
       item
@@ -1951,7 +1951,7 @@ object DM: TDM
   object TRClassFiscal: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 424
+    Left = 456
     Top = 136
   end
   object UPClassFiscal: TFDUpdateSQL
@@ -2037,7 +2037,7 @@ object DM: TDM
       
         'WHERE CLF_CODIGO = :OLD_CLF_CODIGO AND CLF_EXCECAO = :OLD_CLF_EX' +
         'CECAO')
-    Left = 424
+    Left = 456
     Top = 104
   end
   object TBClassFiscal: TFDQuery
@@ -2053,7 +2053,7 @@ object DM: TDM
       'CLF_CODIGO=:codigo and '
       'CLF_EXCECAO=:excecao'
       '')
-    Left = 424
+    Left = 456
     Top = 72
     ParamData = <
       item
@@ -2141,7 +2141,7 @@ object DM: TDM
   object TRClientes: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 488
+    Left = 520
     Top = 136
   end
   object UPClientes: TFDUpdateSQL
@@ -2486,7 +2486,7 @@ object DM: TDM
       '  CLI_TIPOPESSOA, CLI_TRANSPORTADORA, CLI_USUARIO, CLI_VENDEDOR'
       'FROM CLIENTES'
       'WHERE CLI_CODIGO = :OLD_CLI_CODIGO')
-    Left = 488
+    Left = 520
     Top = 104
   end
   object TBClientes: TFDQuery
@@ -2627,7 +2627,7 @@ object DM: TDM
       'left join TAXAS on CLI_TAXA=TAX_CODIGO'
       'where CLI_CODIGO=:codigo'
       '')
-    Left = 488
+    Left = 520
     Top = 72
     ParamData = <
       item
@@ -3201,7 +3201,7 @@ object DM: TDM
   object TRComponentes: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 520
+    Left = 552
     Top = 136
   end
   object UPComponentes: TFDUpdateSQL
@@ -3234,7 +3234,7 @@ object DM: TDM
       
         'WHERE COM_COMPONENTE = :OLD_COM_COMPONENTE AND COM_TELA = :OLD_C' +
         'OM_TELA')
-    Left = 520
+    Left = 552
     Top = 104
   end
   object TBComponentes: TFDQuery
@@ -3245,7 +3245,7 @@ object DM: TDM
       'select * from COMPONENTES'
       'order by COM_TELA, COM_COMPONENTE'
       '')
-    Left = 520
+    Left = 552
     Top = 72
     object TBComponentesCOM_COMPONENTE: TStringField
       FieldName = 'COM_COMPONENTE'
@@ -3275,7 +3275,7 @@ object DM: TDM
   object TRCompras: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 552
+    Left = 584
     Top = 136
   end
   object UPCompras: TFDUpdateSQL
@@ -3684,7 +3684,7 @@ object DM: TDM
       '  COM_VEICULORNTC, COM_VOLUMES, COM_VOLUMESNUM'
       'FROM COMPRAS'
       'WHERE COM_CODIGO = :OLD_COM_CODIGO')
-    Left = 552
+    Left = 584
     Top = 104
   end
   object TBCompras: TFDQuery
@@ -3813,7 +3813,7 @@ object DM: TDM
       'left join NATUREZAS on COM_CFOP=NAT_CODIGO'
       'where COM_CODIGO=:codigo'
       '')
-    Left = 552
+    Left = 584
     Top = 72
     ParamData = <
       item
@@ -4398,7 +4398,7 @@ object DM: TDM
   object TRComprasItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 584
+    Left = 616
     Top = 136
   end
   object UPComprasItens: TFDUpdateSQL
@@ -4742,7 +4742,7 @@ object DM: TDM
       '  COI_VALORTRIBUTOSMUN, COI_VALORUNIT'
       'FROM COMPRASITENS'
       'WHERE COI_CODIGO = :OLD_COI_CODIGO')
-    Left = 584
+    Left = 616
     Top = 104
   end
   object TBComprasItens: TFDQuery
@@ -4872,7 +4872,7 @@ object DM: TDM
         'left join PISCOFINS as COFINS on COI_CSTCOFINS=COFINS.PIS_CODIGO' +
         ' '
       'where COI_COMPRA=:COM_CODIGO')
-    Left = 584
+    Left = 616
     Top = 72
     ParamData = <
       item
@@ -5441,7 +5441,7 @@ object DM: TDM
   object TRCondicoes: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 616
+    Left = 648
     Top = 136
   end
   object UPCondicoes: TFDUpdateSQL
@@ -5547,7 +5547,7 @@ object DM: TDM
       '  CPG_TOTALPORCENTAGEM, CPG_USUARIO'
       'FROM CONDICOES'
       'WHERE CPG_CODIGO = :OLD_CPG_CODIGO')
-    Left = 616
+    Left = 648
     Top = 104
   end
   object TBCondicoes: TFDQuery
@@ -5590,7 +5590,7 @@ object DM: TDM
       'left join CONTAS on CPG_CONTA=CON_CODIGO'
       'where CPG_CODIGO=:codigo'
       '')
-    Left = 616
+    Left = 648
     Top = 72
     ParamData = <
       item
@@ -5727,7 +5727,7 @@ object DM: TDM
   object TRCondicoesItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 648
+    Left = 680
     Top = 136
   end
   object UPCondicoesItens: TFDUpdateSQL
@@ -5756,7 +5756,7 @@ object DM: TDM
       'SELECT CPI_CODIGO, CPI_CONDICAO, CPI_DIAS, CPI_PORCENTAGEM'
       'FROM CONDICOESITENS'
       'WHERE CPI_CODIGO = :OLD_CPI_CODIGO')
-    Left = 648
+    Left = 680
     Top = 104
   end
   object TBCondicoesItens: TFDQuery
@@ -5775,7 +5775,7 @@ object DM: TDM
       'where CPI_CONDICAO=:CPG_CODIGO'
       'order by CPI_DIAS'
       '')
-    Left = 648
+    Left = 680
     Top = 72
     ParamData = <
       item
@@ -5808,7 +5808,7 @@ object DM: TDM
   object TRContas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 680
+    Left = 712
     Top = 136
   end
   object UPContas: TFDUpdateSQL
@@ -5818,23 +5818,22 @@ object DM: TDM
       '(CON_AGENCIA, CON_AGENCIADIGITO, CON_ATUALIZAR, '
       '  CON_BAIXACODIGO, CON_BANCO, CON_CARTEIRA, '
       '  CON_CARTEIRACOD, CON_CEDENTE, CON_CEDENTEDIGITO, '
-      '  CON_CEDENTEDOC, CON_CEDENTENOME, CON_CHAVEPIX, '
-      '  CON_CHAVEPIXTIPO, CON_CLIENTID, CON_CLIENTSECRET, '
-      '  CON_CNPJ, CON_CODIGO, CON_CONTA, CON_CONTADIGITO, '
-      '  CON_CONTATO, CON_CONVENIO, CON_DESCONTOTIPO, '
-      '  CON_DIASBAIXA, CON_DIASPROTESTO, CON_DTATUALIZACAO, '
-      '  CON_DTCADASTRO, CON_ESPECIE, CON_ESPECIEDOC, '
-      '  CON_FONE1, CON_FONE2, CON_HRATUALIZACAO, '
-      '  CON_HRCADASTRO, CON_INSTRUCAO1, CON_INSTRUCAO2, '
-      '  CON_INSTRUCAO3, CON_INSTRUCAO4, CON_INSTRUCAO5, '
-      '  CON_KEYUSER, CON_LAYOUT, CON_LOCALPAGTO, '
-      '  CON_MODALIDADE, CON_MORACODIGO, CON_MORAJUROS, '
-      '  CON_MORATIPO, CON_MULTA, CON_MULTATIPO, CON_NOME, '
-      
-        '  CON_NOSSONUMDIGITOS, CON_NOSSONUMFORMATAR, CON_PROTESTOCODIGO,' +
-        ' '
-      '  CON_PROTESTOTIPO, CON_SALDO, CON_STATUS, '
-      '  CON_TIPOCOBRANCA, CON_USUARIO, CON_VALORBOLETO)'
+      '  CON_CEDENTEDOC, CON_CEDENTENOME, CON_CERTIFICADOCRT, '
+      '  CON_CERTIFICADOKEY, CON_CHAVEPIX, CON_CHAVEPIXTIPO, '
+      '  CON_CLIENTID, CON_CLIENTSECRET, CON_CNPJ, '
+      '  CON_CODIGO, CON_CONTA, CON_CONTADIGITO, CON_CONTATO, '
+      '  CON_CONVENIO, CON_DESCONTOTIPO, CON_DIASBAIXA, '
+      '  CON_DIASPROTESTO, CON_DTATUALIZACAO, CON_DTCADASTRO, '
+      '  CON_ESPECIE, CON_ESPECIEDOC, CON_FONE1, CON_FONE2, '
+      '  CON_HRATUALIZACAO, CON_HRCADASTRO, CON_INSTRUCAO1, '
+      '  CON_INSTRUCAO2, CON_INSTRUCAO3, CON_INSTRUCAO4, '
+      '  CON_INSTRUCAO5, CON_KEYUSER, CON_LAYOUT, '
+      '  CON_LOCALPAGTO, CON_MODALIDADE, CON_MORACODIGO, '
+      '  CON_MORAJUROS, CON_MORATIPO, CON_MULTA, CON_MULTATIPO, '
+      '  CON_NOME, CON_NOSSONUMDIGITOS, CON_NOSSONUMFORMATAR, '
+      '  CON_PROTESTOCODIGO, CON_PROTESTOTIPO, CON_SALDO, '
+      '  CON_STATUS, CON_TIPOCOBRANCA, CON_USUARIO, '
+      '  CON_VALORBOLETO)'
       
         'VALUES (:NEW_CON_AGENCIA, :NEW_CON_AGENCIADIGITO, :NEW_CON_ATUAL' +
         'IZAR, '
@@ -5842,50 +5841,60 @@ object DM: TDM
       
         '  :NEW_CON_CARTEIRACOD, :NEW_CON_CEDENTE, :NEW_CON_CEDENTEDIGITO' +
         ', '
-      '  :NEW_CON_CEDENTEDOC, :NEW_CON_CEDENTENOME, :NEW_CON_CHAVEPIX, '
       
-        '  :NEW_CON_CHAVEPIXTIPO, :NEW_CON_CLIENTID, :NEW_CON_CLIENTSECRE' +
-        'T, '
+        '  :NEW_CON_CEDENTEDOC, :NEW_CON_CEDENTENOME, :NEW_CON_CERTIFICAD' +
+        'OCRT, '
       
-        '  :NEW_CON_CNPJ, gen_id(GEN_CONTAS,1), :NEW_CON_CONTA, :NEW_CON_' +
-        'CONTADIGITO, '
-      '  :NEW_CON_CONTATO, :NEW_CON_CONVENIO, :NEW_CON_DESCONTOTIPO, '
+        '  :NEW_CON_CERTIFICADOKEY, :NEW_CON_CHAVEPIX, :NEW_CON_CHAVEPIXT' +
+        'IPO, '
+      '  :NEW_CON_CLIENTID, :NEW_CON_CLIENTSECRET, :NEW_CON_CNPJ, '
       
-        '  :NEW_CON_DIASBAIXA, :NEW_CON_DIASPROTESTO, :NEW_CON_DTATUALIZA' +
-        'CAO, '
-      '  :NEW_CON_DTCADASTRO, :NEW_CON_ESPECIE, :NEW_CON_ESPECIEDOC, '
-      '  :NEW_CON_FONE1, :NEW_CON_FONE2, :NEW_CON_HRATUALIZACAO, '
+        '  gen_id(GEN_CONTAS,1), :NEW_CON_CONTA, :NEW_CON_CONTADIGITO, :N' +
+        'EW_CON_CONTATO, '
+      '  :NEW_CON_CONVENIO, :NEW_CON_DESCONTOTIPO, :NEW_CON_DIASBAIXA, '
       
-        '  :NEW_CON_HRCADASTRO, :NEW_CON_INSTRUCAO1, :NEW_CON_INSTRUCAO2,' +
+        '  :NEW_CON_DIASPROTESTO, :NEW_CON_DTATUALIZACAO, :NEW_CON_DTCADA' +
+        'STRO, '
+      
+        '  :NEW_CON_ESPECIE, :NEW_CON_ESPECIEDOC, :NEW_CON_FONE1, :NEW_CO' +
+        'N_FONE2, '
+      
+        '  :NEW_CON_HRATUALIZACAO, :NEW_CON_HRCADASTRO, :NEW_CON_INSTRUCA' +
+        'O1, '
+      
+        '  :NEW_CON_INSTRUCAO2, :NEW_CON_INSTRUCAO3, :NEW_CON_INSTRUCAO4,' +
+        ' '
+      '  :NEW_CON_INSTRUCAO5, :NEW_CON_KEYUSER, :NEW_CON_LAYOUT, '
+      
+        '  :NEW_CON_LOCALPAGTO, :NEW_CON_MODALIDADE, :NEW_CON_MORACODIGO,' +
         ' '
       
-        '  :NEW_CON_INSTRUCAO3, :NEW_CON_INSTRUCAO4, :NEW_CON_INSTRUCAO5,' +
-        ' '
-      '  :NEW_CON_KEYUSER, :NEW_CON_LAYOUT, :NEW_CON_LOCALPAGTO, '
-      '  :NEW_CON_MODALIDADE, :NEW_CON_MORACODIGO, :NEW_CON_MORAJUROS, '
+        '  :NEW_CON_MORAJUROS, :NEW_CON_MORATIPO, :NEW_CON_MULTA, :NEW_CO' +
+        'N_MULTATIPO, '
       
-        '  :NEW_CON_MORATIPO, :NEW_CON_MULTA, :NEW_CON_MULTATIPO, :NEW_CO' +
-        'N_NOME, '
+        '  :NEW_CON_NOME, :NEW_CON_NOSSONUMDIGITOS, :NEW_CON_NOSSONUMFORM' +
+        'ATAR, '
       
-        '  :NEW_CON_NOSSONUMDIGITOS, :NEW_CON_NOSSONUMFORMATAR, :NEW_CON_' +
-        'PROTESTOCODIGO, '
-      '  :NEW_CON_PROTESTOTIPO, :NEW_CON_SALDO, :NEW_CON_STATUS, '
-      '  :NEW_CON_TIPOCOBRANCA, :NEW_CON_USUARIO, :NEW_CON_VALORBOLETO)'
+        '  :NEW_CON_PROTESTOCODIGO, :NEW_CON_PROTESTOTIPO, :NEW_CON_SALDO' +
+        ', '
+      '  :NEW_CON_STATUS, :NEW_CON_TIPOCOBRANCA, :NEW_CON_USUARIO, '
+      '  :NEW_CON_VALORBOLETO)'
       
         'RETURNING CON_AGENCIA, CON_AGENCIADIGITO, CON_ATUALIZAR, CON_BAI' +
         'XACODIGO, CON_BANCO, CON_CARTEIRA, CON_CARTEIRACOD, CON_CEDENTE,' +
-        ' CON_CEDENTEDIGITO, CON_CEDENTEDOC, CON_CEDENTENOME, CON_CHAVEPI' +
-        'X, CON_CHAVEPIXTIPO, CON_CLIENTID, CON_CLIENTSECRET, CON_CNPJ, C' +
-        'ON_CODIGO, CON_CONTA, CON_CONTADIGITO, CON_CONTATO, CON_CONVENIO' +
-        ', CON_DESCONTOTIPO, CON_DIASBAIXA, CON_DIASPROTESTO, CON_DTATUAL' +
-        'IZACAO, CON_DTCADASTRO, CON_ESPECIE, CON_ESPECIEDOC, CON_FONE1, ' +
-        'CON_FONE2, CON_HRATUALIZACAO, CON_HRCADASTRO, CON_INSTRUCAO1, CO' +
-        'N_INSTRUCAO2, CON_INSTRUCAO3, CON_INSTRUCAO4, CON_INSTRUCAO5, CO' +
-        'N_KEYUSER, CON_LAYOUT, CON_LOCALPAGTO, CON_MODALIDADE, CON_MORAC' +
-        'ODIGO, CON_MORAJUROS, CON_MORATIPO, CON_MULTA, CON_MULTATIPO, CO' +
-        'N_NOME, CON_NOSSONUMDIGITOS, CON_NOSSONUMFORMATAR, CON_PROTESTOC' +
-        'ODIGO, CON_PROTESTOTIPO, CON_SALDO, CON_STATUS, CON_TIPOCOBRANCA' +
-        ', CON_USUARIO, CON_VALORBOLETO')
+        ' CON_CEDENTEDIGITO, CON_CEDENTEDOC, CON_CEDENTENOME, CON_CERTIFI' +
+        'CADOCRT, CON_CERTIFICADOKEY, CON_CHAVEPIX, CON_CHAVEPIXTIPO, CON' +
+        '_CLIENTID, CON_CLIENTSECRET, CON_CNPJ, CON_CODIGO, CON_CONTA, CO' +
+        'N_CONTADIGITO, CON_CONTATO, CON_CONVENIO, CON_DESCONTOTIPO, CON_' +
+        'DIASBAIXA, CON_DIASPROTESTO, CON_DTATUALIZACAO, CON_DTCADASTRO, ' +
+        'CON_ESPECIE, CON_ESPECIEDOC, CON_FONE1, CON_FONE2, CON_HRATUALIZ' +
+        'ACAO, CON_HRCADASTRO, CON_INSTRUCAO1, CON_INSTRUCAO2, CON_INSTRU' +
+        'CAO3, CON_INSTRUCAO4, CON_INSTRUCAO5, CON_KEYUSER, CON_LAYOUT, C' +
+        'ON_LOCALPAGTO, CON_MODALIDADE, CON_MORACODIGO, CON_MORAJUROS, CO' +
+        'N_MORATIPO, CON_MULTA, CON_MULTATIPO, CON_NOME, CON_NOSSONUMDIGI' +
+        'TOS, CON_NOSSONUMFORMATAR, CON_PROTESTOCODIGO, CON_PROTESTOTIPO,' +
+        ' CON_SALDO, CON_STATUS, CON_TIPOCOBRANCA, CON_USUARIO, CON_VALOR' +
+        'BOLETO')
     ModifySQL.Strings = (
       'UPDATE CONTAS'
       
@@ -5902,8 +5911,11 @@ object DM: TDM
         '  CON_CEDENTEDIGITO = :NEW_CON_CEDENTEDIGITO, CON_CEDENTEDOC = :' +
         'NEW_CON_CEDENTEDOC, '
       
-        '  CON_CEDENTENOME = :NEW_CON_CEDENTENOME, CON_CHAVEPIX = :NEW_CO' +
-        'N_CHAVEPIX, '
+        '  CON_CEDENTENOME = :NEW_CON_CEDENTENOME, CON_CERTIFICADOCRT = :' +
+        'NEW_CON_CERTIFICADOCRT, '
+      
+        '  CON_CERTIFICADOKEY = :NEW_CON_CERTIFICADOKEY, CON_CHAVEPIX = :' +
+        'NEW_CON_CHAVEPIX, '
       
         '  CON_CHAVEPIXTIPO = :NEW_CON_CHAVEPIXTIPO, CON_CLIENTID = :NEW_' +
         'CON_CLIENTID, '
@@ -5970,18 +5982,19 @@ object DM: TDM
       
         'RETURNING CON_AGENCIA, CON_AGENCIADIGITO, CON_ATUALIZAR, CON_BAI' +
         'XACODIGO, CON_BANCO, CON_CARTEIRA, CON_CARTEIRACOD, CON_CEDENTE,' +
-        ' CON_CEDENTEDIGITO, CON_CEDENTEDOC, CON_CEDENTENOME, CON_CHAVEPI' +
-        'X, CON_CHAVEPIXTIPO, CON_CLIENTID, CON_CLIENTSECRET, CON_CNPJ, C' +
-        'ON_CODIGO, CON_CONTA, CON_CONTADIGITO, CON_CONTATO, CON_CONVENIO' +
-        ', CON_DESCONTOTIPO, CON_DIASBAIXA, CON_DIASPROTESTO, CON_DTATUAL' +
-        'IZACAO, CON_DTCADASTRO, CON_ESPECIE, CON_ESPECIEDOC, CON_FONE1, ' +
-        'CON_FONE2, CON_HRATUALIZACAO, CON_HRCADASTRO, CON_INSTRUCAO1, CO' +
-        'N_INSTRUCAO2, CON_INSTRUCAO3, CON_INSTRUCAO4, CON_INSTRUCAO5, CO' +
-        'N_KEYUSER, CON_LAYOUT, CON_LOCALPAGTO, CON_MODALIDADE, CON_MORAC' +
-        'ODIGO, CON_MORAJUROS, CON_MORATIPO, CON_MULTA, CON_MULTATIPO, CO' +
-        'N_NOME, CON_NOSSONUMDIGITOS, CON_NOSSONUMFORMATAR, CON_PROTESTOC' +
-        'ODIGO, CON_PROTESTOTIPO, CON_SALDO, CON_STATUS, CON_TIPOCOBRANCA' +
-        ', CON_USUARIO, CON_VALORBOLETO')
+        ' CON_CEDENTEDIGITO, CON_CEDENTEDOC, CON_CEDENTENOME, CON_CERTIFI' +
+        'CADOCRT, CON_CERTIFICADOKEY, CON_CHAVEPIX, CON_CHAVEPIXTIPO, CON' +
+        '_CLIENTID, CON_CLIENTSECRET, CON_CNPJ, CON_CODIGO, CON_CONTA, CO' +
+        'N_CONTADIGITO, CON_CONTATO, CON_CONVENIO, CON_DESCONTOTIPO, CON_' +
+        'DIASBAIXA, CON_DIASPROTESTO, CON_DTATUALIZACAO, CON_DTCADASTRO, ' +
+        'CON_ESPECIE, CON_ESPECIEDOC, CON_FONE1, CON_FONE2, CON_HRATUALIZ' +
+        'ACAO, CON_HRCADASTRO, CON_INSTRUCAO1, CON_INSTRUCAO2, CON_INSTRU' +
+        'CAO3, CON_INSTRUCAO4, CON_INSTRUCAO5, CON_KEYUSER, CON_LAYOUT, C' +
+        'ON_LOCALPAGTO, CON_MODALIDADE, CON_MORACODIGO, CON_MORAJUROS, CO' +
+        'N_MORATIPO, CON_MULTA, CON_MULTATIPO, CON_NOME, CON_NOSSONUMDIGI' +
+        'TOS, CON_NOSSONUMFORMATAR, CON_PROTESTOCODIGO, CON_PROTESTOTIPO,' +
+        ' CON_SALDO, CON_STATUS, CON_TIPOCOBRANCA, CON_USUARIO, CON_VALOR' +
+        'BOLETO')
     DeleteSQL.Strings = (
       'DELETE FROM CONTAS'
       'WHERE CON_CODIGO = :OLD_CON_CODIGO')
@@ -5993,35 +6006,34 @@ object DM: TDM
         '  CON_BANCO, CON_CARTEIRA, CON_CARTEIRACOD, CON_CEDENTE, CON_CED' +
         'ENTEDIGITO, '
       
-        '  CON_CEDENTEDOC, CON_CEDENTENOME, CON_CHAVEPIX, CON_CHAVEPIXTIP' +
-        'O, '
+        '  CON_CEDENTEDOC, CON_CEDENTENOME, CON_CERTIFICADOCRT, CON_CERTI' +
+        'FICADOKEY, '
       
-        '  CON_CLIENTID, CON_CLIENTSECRET, CON_CNPJ, CON_CODIGO, CON_CONT' +
-        'A, '
-      '  CON_CONTADIGITO, CON_CONTATO, CON_CONVENIO, CON_DESCONTOTIPO, '
-      
-        '  CON_DIASBAIXA, CON_DIASPROTESTO, CON_DTATUALIZACAO, CON_DTCADA' +
-        'STRO, '
-      
-        '  CON_ESPECIE, CON_ESPECIEDOC, CON_FONE1, CON_FONE2, CON_HRATUAL' +
-        'IZACAO, '
-      
-        '  CON_HRCADASTRO, CON_INSTRUCAO1, CON_INSTRUCAO2, CON_INSTRUCAO3' +
+        '  CON_CHAVEPIX, CON_CHAVEPIXTIPO, CON_CLIENTID, CON_CLIENTSECRET' +
         ', '
-      '  CON_INSTRUCAO4, CON_INSTRUCAO5, CON_KEYUSER, CON_LAYOUT, '
       
-        '  CON_LOCALPAGTO, CON_MODALIDADE, CON_MORACODIGO, CON_MORAJUROS,' +
+        '  CON_CNPJ, CON_CODIGO, CON_CONTA, CON_CONTADIGITO, CON_CONTATO,' +
         ' '
       
-        '  CON_MORATIPO, CON_MULTA, CON_MULTATIPO, CON_NOME, CON_NOSSONUM' +
-        'DIGITOS, '
+        '  CON_CONVENIO, CON_DESCONTOTIPO, CON_DIASBAIXA, CON_DIASPROTEST' +
+        'O, '
+      
+        '  CON_DTATUALIZACAO, CON_DTCADASTRO, CON_ESPECIE, CON_ESPECIEDOC' +
+        ', '
+      '  CON_FONE1, CON_FONE2, CON_HRATUALIZACAO, CON_HRCADASTRO, '
+      
+        '  CON_INSTRUCAO1, CON_INSTRUCAO2, CON_INSTRUCAO3, CON_INSTRUCAO4' +
+        ', '
+      '  CON_INSTRUCAO5, CON_KEYUSER, CON_LAYOUT, CON_LOCALPAGTO, '
+      '  CON_MODALIDADE, CON_MORACODIGO, CON_MORAJUROS, CON_MORATIPO, '
+      '  CON_MULTA, CON_MULTATIPO, CON_NOME, CON_NOSSONUMDIGITOS, '
       '  CON_NOSSONUMFORMATAR, CON_PROTESTOCODIGO, CON_PROTESTOTIPO, '
       
         '  CON_SALDO, CON_STATUS, CON_TIPOCOBRANCA, CON_USUARIO, CON_VALO' +
         'RBOLETO'
       'FROM CONTAS'
       'WHERE CON_CODIGO = :OLD_CON_CODIGO')
-    Left = 680
+    Left = 712
     Top = 104
   end
   object TBContas: TFDQuery
@@ -6045,6 +6057,8 @@ object DM: TDM
       'CON_CEDENTEDIGITO,'
       'CON_CEDENTEDOC,'
       'CON_CEDENTENOME,'
+      'CON_CERTIFICADOCRT,'
+      'CON_CERTIFICADOKEY,'
       'CON_CHAVEPIX,'
       'CON_CHAVEPIXTIPO,'
       'CON_CLIENTID,'
@@ -6095,7 +6109,7 @@ object DM: TDM
       'left join BANCOS on CON_BANCO=BAN_CODIGO'
       'where CON_CODIGO=:codigo'
       '')
-    Left = 680
+    Left = 712
     Top = 72
     ParamData = <
       item
@@ -6151,6 +6165,14 @@ object DM: TDM
       FieldName = 'CON_CEDENTENOME'
       Origin = 'CON_CEDENTENOME'
       Size = 80
+    end
+    object TBContasCON_CERTIFICADOCRT: TBlobField
+      FieldName = 'CON_CERTIFICADOCRT'
+      Origin = 'CON_CERTIFICADOCRT'
+    end
+    object TBContasCON_CERTIFICADOKEY: TBlobField
+      FieldName = 'CON_CERTIFICADOKEY'
+      Origin = 'CON_CERTIFICADOKEY'
     end
     object TBContasCON_CHAVEPIX: TStringField
       FieldName = 'CON_CHAVEPIX'
@@ -6375,7 +6397,7 @@ object DM: TDM
   object TRContasMov: TFDTransaction
     Options.Isolation = xiRepeatableRead
     Connection = FDConnection1
-    Left = 712
+    Left = 744
     Top = 136
   end
   object UPContasMov: TFDUpdateSQL
@@ -6455,7 +6477,7 @@ object DM: TDM
       '  CMO_SALDOPOSTERIOR, CMO_TIPODOCTO, CMO_USUARIO, CMO_VALOR'
       'FROM CONTASMOV'
       'WHERE CMO_CODIGO = :OLD_CMO_CODIGO')
-    Left = 712
+    Left = 744
     Top = 104
   end
   object TBContasMov: TFDQuery
@@ -6491,7 +6513,7 @@ object DM: TDM
       'from CONTASMOV'
       'left join CONTAS on CMO_CONTA=CON_CODIGO'
       'where CMO_CODIGO=:codigo')
-    Left = 712
+    Left = 744
     Top = 72
     ParamData = <
       item
@@ -6591,7 +6613,7 @@ object DM: TDM
   object TRContatos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 744
+    Left = 776
     Top = 136
   end
   object UPContatos: TFDUpdateSQL
@@ -6643,7 +6665,7 @@ object DM: TDM
       '  CTT_NOME, CTT_USUARIO'
       'FROM CONTATOS'
       'WHERE CTT_CODIGO = :OLD_CTT_CODIGO')
-    Left = 744
+    Left = 776
     Top = 104
   end
   object TBContatos: TFDQuery
@@ -6659,7 +6681,7 @@ object DM: TDM
     SQL.Strings = (
       'select * from CONTATOS where CTT_CLIENTE=:CLI_CODIGO'
       '')
-    Left = 744
+    Left = 776
     Top = 72
     ParamData = <
       item
@@ -6715,7 +6737,7 @@ object DM: TDM
   object TRConvenios: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 776
+    Left = 808
     Top = 136
   end
   object UPConvenios: TFDUpdateSQL
@@ -6769,7 +6791,7 @@ object DM: TDM
       '  COV_USUARIO'
       'FROM CONVENIOS'
       'WHERE COV_CODIGO = :OLD_COV_CODIGO')
-    Left = 776
+    Left = 808
     Top = 104
   end
   object TBConvenios: TFDQuery
@@ -6784,7 +6806,7 @@ object DM: TDM
       'select * from CONVENIOS'
       'where COV_CODIGO=:codigo'
       '')
-    Left = 776
+    Left = 808
     Top = 72
     ParamData = <
       item
@@ -6836,7 +6858,7 @@ object DM: TDM
   object TRCupom: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 872
+    Left = 904
     Top = 136
   end
   object UPCupom: TFDUpdateSQL
@@ -6924,7 +6946,7 @@ object DM: TDM
       '  CUP_VENDA, CUP_VENDEDOR'
       'FROM CUPOM'
       'WHERE CUP_CODIGO = :OLD_CUP_CODIGO')
-    Left = 872
+    Left = 904
     Top = 104
   end
   object TBCupom: TFDQuery
@@ -6971,7 +6993,7 @@ object DM: TDM
       'left join CONDICOES on CUP_CONDICAO=CPG_CODIGO'
       'where CUP_CODIGO=:codigo'
       '')
-    Left = 872
+    Left = 904
     Top = 72
     ParamData = <
       item
@@ -7125,7 +7147,7 @@ object DM: TDM
   object TRCupomItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 904
+    Left = 936
     Top = 136
   end
   object UPCupomItens: TFDUpdateSQL
@@ -7177,7 +7199,7 @@ object DM: TDM
       '  CUI_VALORUNIT'
       'FROM CUPOMITENS'
       'WHERE CUI_CODIGO = :OLD_CUI_CODIGO')
-    Left = 904
+    Left = 936
     Top = 104
   end
   object TBCupomItens: TFDQuery
@@ -7201,7 +7223,7 @@ object DM: TDM
       'where CUI_CUPOM=:CUP_CODIGO'
       'order by CUI_CODIGO'
       '')
-    Left = 904
+    Left = 936
     Top = 72
     ParamData = <
       item
@@ -7273,7 +7295,7 @@ object DM: TDM
   object TRDespesas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 936
+    Left = 968
     Top = 136
   end
   object UPDespesas: TFDUpdateSQL
@@ -7323,7 +7345,7 @@ object DM: TDM
       '  DES_DTCADASTRO, DES_HRATUALIZACAO, DES_HRCADASTRO, DES_USUARIO'
       'FROM DESPESAS'
       'WHERE DES_CODIGO = :OLD_DES_CODIGO')
-    Left = 936
+    Left = 968
     Top = 104
   end
   object TBDespesas: TFDQuery
@@ -7349,7 +7371,7 @@ object DM: TDM
       'left join AGRUPADORES on DES_AGRUPADOR=AGR_CODIGO'
       'where DES_CODIGO=:codigo'
       '')
-    Left = 936
+    Left = 968
     Top = 72
     ParamData = <
       item
@@ -7403,7 +7425,7 @@ object DM: TDM
   object TREcf: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 968
+    Left = 1000
     Top = 136
   end
   object UPEcf: TFDUpdateSQL
@@ -7458,7 +7480,7 @@ object DM: TDM
       '  ECF_SERIAL, ECF_STATUS, ECF_USUARIO'
       'FROM ECF'
       'WHERE ECF_CODIGO = :OLD_ECF_CODIGO')
-    Left = 968
+    Left = 1000
     Top = 104
   end
   object TBEcf: TFDQuery
@@ -7473,7 +7495,7 @@ object DM: TDM
       'select * from ECF'
       'where ECF_CODIGO=:codigo'
       '')
-    Left = 968
+    Left = 1000
     Top = 72
     ParamData = <
       item
@@ -7534,7 +7556,7 @@ object DM: TDM
   object TREmpresa: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1000
+    Left = 1032
     Top = 136
   end
   object UPEmpresa: TFDUpdateSQL
@@ -7742,7 +7764,7 @@ object DM: TDM
       '  EMP_PAISCODIGO, EMP_REGIMEAPURACAOISS, EMP_SUPERSENHA'
       'FROM EMPRESA'
       'WHERE EMP_CODIGO = :OLD_EMP_CODIGO')
-    Left = 1000
+    Left = 1032
     Top = 104
   end
   object TBEmpresa: TFDQuery
@@ -7815,7 +7837,7 @@ object DM: TDM
       'left join FORNECEDORES on EMP_CONTABILIDADE=FOR_CODIGO'
       'where EMP_CODIGO=1'
       '')
-    Left = 1000
+    Left = 1032
     Top = 72
     object TBEmpresaEMP_BAIRRO: TStringField
       FieldName = 'EMP_BAIRRO'
@@ -8103,7 +8125,7 @@ object DM: TDM
   object TREquipamentos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1032
+    Left = 1064
     Top = 136
   end
   object UPEquipamentos: TFDUpdateSQL
@@ -8211,7 +8233,7 @@ object DM: TDM
       '  EQP_USUARIO'
       'FROM EQUIPAMENTOS'
       'WHERE EQP_CODIGO = :OLD_EQP_CODIGO')
-    Left = 1032
+    Left = 1064
     Top = 104
   end
   object TBEquipamentos: TFDQuery
@@ -8259,7 +8281,7 @@ object DM: TDM
       'left join CLIENTES on EQP_CLIENTE=CLI_CODIGO'
       'where EQP_CODIGO=:codigo'
       '')
-    Left = 1032
+    Left = 1064
     Top = 72
     ParamData = <
       item
@@ -8413,7 +8435,7 @@ object DM: TDM
   object TREstados: TFDTransaction
     Options.Isolation = xiRepeatableRead
     Connection = FDConnection1
-    Left = 1064
+    Left = 1096
     Top = 136
   end
   object UPEstados: TFDUpdateSQL
@@ -8440,7 +8462,7 @@ object DM: TDM
       'SELECT ESD_CODIGO, ESD_NOME, ESD_PAIS, ESD_SIGLA'
       'FROM ESTADOS'
       'WHERE ESD_CODIGO = :OLD_ESD_CODIGO')
-    Left = 1064
+    Left = 1096
     Top = 104
   end
   object TBEstados: TFDQuery
@@ -8460,7 +8482,7 @@ object DM: TDM
       'left join PAISES on ESD_PAIS=PAI_CODIGO'
       'where ESD_CODIGO=:codigo'
       '')
-    Left = 1064
+    Left = 1096
     Top = 72
     ParamData = <
       item
@@ -8501,7 +8523,7 @@ object DM: TDM
   object TREstoque: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1096
+    Left = 1128
     Top = 136
   end
   object UPEstoque: TFDUpdateSQL
@@ -8589,7 +8611,7 @@ object DM: TDM
       '  EST_TRANSACAO, EST_USUARIO, EST_VALORUNIT, EST_VENDEDOR'
       'FROM ESTOQUE'
       'WHERE EST_CODIGO = :OLD_EST_CODIGO')
-    Left = 1096
+    Left = 1128
     Top = 104
   end
   object TBEstoque: TFDQuery
@@ -8641,7 +8663,7 @@ object DM: TDM
       'left join VENDEDORES on EST_VENDEDOR=VEN_CODIGO'
       'where EST_CODIGO=:codigo'
       '')
-    Left = 1096
+    Left = 1128
     Top = 72
     ParamData = <
       item
@@ -8798,8 +8820,8 @@ object DM: TDM
   object TREtapas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1128
-    Top = 136
+    Left = 40
+    Top = 296
   end
   object UPEtapas: TFDUpdateSQL
     Connection = FDConnection1
@@ -8855,8 +8877,8 @@ object DM: TDM
       '  ETP_TEMPODEC, ETP_TEMPOMIN, ETP_USUARIO'
       'FROM ETAPAS'
       'WHERE ETP_CODIGO = :OLD_ETP_CODIGO')
-    Left = 1128
-    Top = 104
+    Left = 40
+    Top = 264
   end
   object TBEtapas: TFDQuery
     BeforeInsert = TBEtapasBeforeInsert
@@ -8882,8 +8904,8 @@ object DM: TDM
       'from ETAPAS'
       'where ETP_CODIGO=:codigo'
       '')
-    Left = 1128
-    Top = 72
+    Left = 40
+    Top = 232
     ParamData = <
       item
         Name = 'CODIGO'
@@ -8943,7 +8965,7 @@ object DM: TDM
   object TREtiquetas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 40
+    Left = 72
     Top = 296
   end
   object UPEtiquetas: TFDUpdateSQL
@@ -8997,7 +9019,7 @@ object DM: TDM
       '  ETQ_USUARIO'
       'FROM ETIQUETAS'
       'WHERE ETQ_CODIGO = :OLD_ETQ_CODIGO')
-    Left = 40
+    Left = 72
     Top = 264
   end
   object TBEtiquetas: TFDQuery
@@ -9022,7 +9044,7 @@ object DM: TDM
       'from ETIQUETAS'
       'where ETQ_CODIGO=:codigo'
       '')
-    Left = 40
+    Left = 72
     Top = 232
     ParamData = <
       item
@@ -9074,7 +9096,7 @@ object DM: TDM
   object TRFamilias: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 72
+    Left = 104
     Top = 296
   end
   object UPFamilias: TFDUpdateSQL
@@ -9124,7 +9146,7 @@ object DM: TDM
       '  FAM_HRATUALIZACAO, FAM_HRCADASTRO, FAM_INTERNET, FAM_USUARIO'
       'FROM FAMILIAS'
       'WHERE FAM_CODIGO = :OLD_FAM_CODIGO')
-    Left = 72
+    Left = 104
     Top = 264
   end
   object TBFamilias: TFDQuery
@@ -9148,7 +9170,7 @@ object DM: TDM
       'from FAMILIAS'
       'where FAM_CODIGO=:codigo'
       '')
-    Left = 72
+    Left = 104
     Top = 232
     ParamData = <
       item
@@ -9195,7 +9217,7 @@ object DM: TDM
   object TRFornecedores: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 168
+    Left = 200
     Top = 296
   end
   object UPFornecedores: TFDUpdateSQL
@@ -9340,7 +9362,7 @@ object DM: TDM
       '  FOR_RG, FOR_SITE, FOR_STATUS, FOR_TIPOPESSOA, FOR_USUARIO'
       'FROM FORNECEDORES'
       'WHERE FOR_CODIGO = :OLD_FOR_CODIGO')
-    Left = 168
+    Left = 200
     Top = 264
   end
   object TBFornecedores: TFDQuery
@@ -9401,7 +9423,7 @@ object DM: TDM
       'left join ATIVIDADES on FOR_ATIVIDADE=ATI_CODIGO'
       'where FOR_CODIGO=:codigo'
       '')
-    Left = 168
+    Left = 200
     Top = 232
     ParamData = <
       item
@@ -9618,7 +9640,7 @@ object DM: TDM
   object TRGrupos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 200
+    Left = 232
     Top = 296
   end
   object UPGrupos: TFDUpdateSQL
@@ -9670,7 +9692,7 @@ object DM: TDM
       '  GRU_USUARIO'
       'FROM GRUPOS'
       'WHERE GRU_CODIGO = :OLD_GRU_CODIGO')
-    Left = 200
+    Left = 232
     Top = 264
   end
   object TBGrupos: TFDQuery
@@ -9695,7 +9717,7 @@ object DM: TDM
       'from GRUPOS'
       'where GRU_CODIGO=:codigo'
       '')
-    Left = 200
+    Left = 232
     Top = 232
     ParamData = <
       item
@@ -9747,7 +9769,7 @@ object DM: TDM
   object TRHoras: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 232
+    Left = 264
     Top = 296
   end
   object UPHoras: TFDUpdateSQL
@@ -9812,7 +9834,7 @@ object DM: TDM
       '  HOR_SALDOPOSTERIOR, HOR_TRANSACAO, HOR_USUARIO, HOR_VENDEDOR'
       'FROM HORAS'
       'WHERE HOR_CODIGO = :OLD_HOR_CODIGO')
-    Left = 232
+    Left = 264
     Top = 264
   end
   object TBHoras: TFDQuery
@@ -9844,7 +9866,7 @@ object DM: TDM
       'left join VENDEDORES on HOR_VENDEDOR=VEN_CODIGO'
       'where HOR_CODIGO=:codigo'
       '')
-    Left = 232
+    Left = 264
     Top = 232
     ParamData = <
       item
@@ -9916,7 +9938,7 @@ object DM: TDM
   object TRIcms: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 264
+    Left = 296
     Top = 296
   end
   object UPIcms: TFDUpdateSQL
@@ -9966,7 +9988,7 @@ object DM: TDM
       '  ICM_DTCADASTRO, ICM_HRATUALIZACAO, ICM_HRCADASTRO, ICM_USUARIO'
       'FROM ICMS'
       'WHERE ICM_CODIGO = :OLD_ICM_CODIGO')
-    Left = 264
+    Left = 296
     Top = 264
   end
   object TBIcms: TFDQuery
@@ -9990,7 +10012,7 @@ object DM: TDM
       'from ICMS '
       'where ICM_CODIGO=:codigo'
       '')
-    Left = 264
+    Left = 296
     Top = 232
     ParamData = <
       item
@@ -10038,7 +10060,7 @@ object DM: TDM
   object TRIpi: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 296
+    Left = 328
     Top = 296
   end
   object UPIpi: TFDUpdateSQL
@@ -10084,7 +10106,7 @@ object DM: TDM
       '  IPI_HRATUALIZACAO, IPI_HRCADASTRO, IPI_USUARIO'
       'FROM IPI'
       'WHERE IPI_CODIGO = :OLD_IPI_CODIGO')
-    Left = 296
+    Left = 328
     Top = 264
   end
   object TBIpi: TFDQuery
@@ -10107,7 +10129,7 @@ object DM: TDM
       'from IPI '
       'where IPI_CODIGO=:codigo'
       '')
-    Left = 296
+    Left = 328
     Top = 232
     ParamData = <
       item
@@ -10150,7 +10172,7 @@ object DM: TDM
   object TRIss: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 328
+    Left = 360
     Top = 296
   end
   object UPIss: TFDUpdateSQL
@@ -10215,7 +10237,7 @@ object DM: TDM
       '  ISS_DTCADASTRO, ISS_HRATUALIZACAO, ISS_HRCADASTRO, ISS_USUARIO'
       'FROM ISS'
       'WHERE ISS_CODIGO = :OLD_ISS_CODIGO')
-    Left = 328
+    Left = 360
     Top = 264
   end
   object TBIss: TFDQuery
@@ -10242,7 +10264,7 @@ object DM: TDM
       'from ISS '
       'where ISS_CODIGO=:codigo'
       '')
-    Left = 328
+    Left = 360
     Top = 232
     ParamData = <
       item
@@ -10307,7 +10329,7 @@ object DM: TDM
   object TRLocs: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 360
+    Left = 392
     Top = 296
   end
   object UPLocs: TFDUpdateSQL
@@ -10342,7 +10364,7 @@ object DM: TDM
         'LA'
       'FROM LOCS'
       'WHERE LOS_CODIGO = :OLD_LOS_CODIGO')
-    Left = 360
+    Left = 392
     Top = 264
   end
   object TBLocs: TFDQuery
@@ -10364,7 +10386,7 @@ object DM: TDM
       'left join TELAS on LOS_NOMEFORM=TEL_NOMEFORM'
       'where TEL_STATUS='#39'A'#39' order by LOS_TELA'
       '')
-    Left = 360
+    Left = 392
     Top = 232
     object TBLocsLOS_CAMPO: TStringField
       FieldName = 'LOS_CAMPO'
@@ -10522,7 +10544,7 @@ object DM: TDM
   object TRLotes: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 392
+    Left = 424
     Top = 296
   end
   object UPLotes: TFDUpdateSQL
@@ -10588,7 +10610,7 @@ object DM: TDM
         'DADE'
       'FROM LOTES'
       'WHERE LOT_CODIGO = :OLD_LOT_CODIGO')
-    Left = 392
+    Left = 424
     Top = 264
   end
   object TBLotes: TFDQuery
@@ -10623,7 +10645,7 @@ object DM: TDM
       'where LOT_PRODUTO=:PRO_CODIGO'
       'order by LOT_VALIDADE desc, LOT_LOTE'
       '')
-    Left = 392
+    Left = 424
     Top = 232
     ParamData = <
       item
@@ -10710,7 +10732,7 @@ object DM: TDM
   object TRMailings: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 424
+    Left = 456
     Top = 296
   end
   object UPMailings: TFDUpdateSQL
@@ -10756,7 +10778,7 @@ object DM: TDM
       '  MAI_HRATUALIZACAO, MAI_HRCADASTRO, MAI_USUARIO'
       'FROM MAILINGS'
       'WHERE MAI_CODIGO = :OLD_MAI_CODIGO')
-    Left = 424
+    Left = 456
     Top = 264
   end
   object TBMailings: TFDQuery
@@ -10779,7 +10801,7 @@ object DM: TDM
       'from MAILINGS'
       'where MAI_CODIGO=:codigo'
       '')
-    Left = 424
+    Left = 456
     Top = 232
     ParamData = <
       item
@@ -10821,7 +10843,7 @@ object DM: TDM
   object TRManifestacoes: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 456
+    Left = 488
     Top = 296
   end
   object UPManifestacoes: TFDUpdateSQL
@@ -10948,7 +10970,7 @@ object DM: TDM
       '  MAN_USUARIO, MAN_VALORNOTA, MAN_XML'
       'FROM MANIFESTACOES'
       'WHERE MAN_CODIGO = :OLD_MAN_CODIGO')
-    Left = 456
+    Left = 488
     Top = 264
   end
   object TBManifestacoes: TFDQuery
@@ -10995,7 +11017,7 @@ object DM: TDM
       'from MANIFESTACOES'
       'where MAN_CODIGO=:codigo'
       '')
-    Left = 456
+    Left = 488
     Top = 232
     ParamData = <
       item
@@ -11152,7 +11174,7 @@ object DM: TDM
   object TRMetas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 488
+    Left = 520
     Top = 296
   end
   object UPMetas: TFDUpdateSQL
@@ -11256,7 +11278,7 @@ object DM: TDM
       '  MET_TOTALVENDASCOMISSIONADAS, MET_USUARIO, MET_VENDEDOR'
       'FROM METAS'
       'WHERE MET_CODIGO = :OLD_MET_CODIGO')
-    Left = 488
+    Left = 520
     Top = 264
   end
   object TBMetas: TFDQuery
@@ -11296,7 +11318,7 @@ object DM: TDM
       'left join VENDEDORES on MET_VENDEDOR=VEN_CODIGO'
       'where MET_CODIGO=:codigo'
       '')
-    Left = 488
+    Left = 520
     Top = 232
     ParamData = <
       item
@@ -11431,7 +11453,7 @@ object DM: TDM
   object TRMetasConfig: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 520
+    Left = 552
     Top = 296
   end
   object UPMetasConfig: TFDUpdateSQL
@@ -11458,7 +11480,7 @@ object DM: TDM
       'SELECT MTG_CODIGO, MTG_FIM, MTG_INICIO, MTG_PORCENTAGEM'
       'FROM METASCONFIG'
       'WHERE MTG_CODIGO = :OLD_MTG_CODIGO')
-    Left = 520
+    Left = 552
     Top = 264
   end
   object TBMetasConfig: TFDQuery
@@ -11476,7 +11498,7 @@ object DM: TDM
       'from METASCONFIG'
       'order by MTG_CODIGO'
       '')
-    Left = 520
+    Left = 552
     Top = 232
     object TBMetasConfigMTG_CODIGO: TIntegerField
       FieldName = 'MTG_CODIGO'
@@ -11502,7 +11524,7 @@ object DM: TDM
   object TRModulos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 552
+    Left = 584
     Top = 296
   end
   object UPModulos: TFDUpdateSQL
@@ -11535,7 +11557,7 @@ object DM: TDM
       'SELECT MOD_ACESSO, MOD_BOTAO, MOD_CODIGO, MOD_MENUITEM, MOD_NOME'
       'FROM MODULOS'
       'WHERE MOD_CODIGO = :OLD_MOD_CODIGO')
-    Left = 552
+    Left = 584
     Top = 264
   end
   object TBModulos: TFDQuery
@@ -11553,7 +11575,7 @@ object DM: TDM
       'MOD_NOME'
       'from MODULOS'
       '')
-    Left = 552
+    Left = 584
     Top = 232
     object TBModulosMOD_ACESSO: TStringField
       FieldName = 'MOD_ACESSO'
@@ -11584,7 +11606,7 @@ object DM: TDM
   object TRNaturezas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 584
+    Left = 616
     Top = 296
   end
   object UPNaturezas: TFDUpdateSQL
@@ -11667,7 +11689,7 @@ object DM: TDM
       '  NAT_OBSERVACOES, NAT_USUARIO'
       'FROM NATUREZAS'
       'WHERE NAT_CODIGO = :OLD_NAT_CODIGO')
-    Left = 584
+    Left = 616
     Top = 264
   end
   object TBNaturezas: TFDQuery
@@ -11699,7 +11721,7 @@ object DM: TDM
       'from NATUREZAS'
       'where NAT_CODIGO=:codigo'
       '')
-    Left = 584
+    Left = 616
     Top = 232
     ParamData = <
       item
@@ -11787,7 +11809,7 @@ object DM: TDM
   object TRNfce: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 648
+    Left = 680
     Top = 296
   end
   object UPNfce: TFDUpdateSQL
@@ -12260,7 +12282,7 @@ object DM: TDM
       '  NFC_VALORTOTALRTC, NFC_VALORTROCO, NFC_VENDA, NFC_VENDEDOR'
       'FROM NFCE'
       'WHERE NFC_CODIGO = :OLD_NFC_CODIGO')
-    Left = 648
+    Left = 680
     Top = 264
   end
   object TBNfce: TFDQuery
@@ -12411,7 +12433,7 @@ object DM: TDM
       'left join NATUREZAS on NFC_CFOP=NAT_CODIGO'
       'where NFC_CODIGO=:codigo'
       '')
-    Left = 648
+    Left = 680
     Top = 232
     ParamData = <
       item
@@ -13132,7 +13154,7 @@ object DM: TDM
   object TRNfceInutilizadas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 680
+    Left = 712
     Top = 296
   end
   object UPNfceInutilizadas: TFDUpdateSQL
@@ -13197,7 +13219,7 @@ object DM: TDM
       '  FCI_USUARIO'
       'FROM NFCEINUTILIZADAS'
       'WHERE FCI_CODIGO = :OLD_FCI_CODIGO')
-    Left = 680
+    Left = 712
     Top = 264
   end
   object TBNfceInutilizadas: TFDQuery
@@ -13223,7 +13245,7 @@ object DM: TDM
       'from NFCEINUTILIZADAS'
       'where FCI_CODIGO=:codigo'
       '')
-    Left = 680
+    Left = 712
     Top = 232
     ParamData = <
       item
@@ -13296,7 +13318,7 @@ object DM: TDM
   object TRNfceItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 712
+    Left = 744
     Top = 296
   end
   object UPNfceItens: TFDUpdateSQL
@@ -13756,7 +13778,7 @@ object DM: TDM
       '  NCI_VALORTRIBUTOSMUN, NCI_VALORUNIT'
       'FROM NFCEITENS'
       'WHERE NCI_CODIGO = :OLD_NCI_CODIGO')
-    Left = 712
+    Left = 744
     Top = 264
   end
   object TBNfceItens: TFDQuery
@@ -13915,7 +13937,7 @@ object DM: TDM
       'where NCI_NOTA=:NFC_CODIGO'
       'order by NCI_SEQUENCIA'
       '')
-    Left = 712
+    Left = 744
     Top = 232
     ParamData = <
       item
@@ -14645,7 +14667,7 @@ object DM: TDM
   object TRNfe: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 808
+    Left = 840
     Top = 296
   end
   object UPNfe: TFDUpdateSQL
@@ -15362,7 +15384,7 @@ object DM: TDM
         'UMESNUM'
       'FROM NFE'
       'WHERE NFE_CODIGO = :OLD_NFE_CODIGO')
-    Left = 808
+    Left = 840
     Top = 264
   end
   object TBNfe: TFDQuery
@@ -15598,7 +15620,7 @@ object DM: TDM
         'esentantes.VEN_CODIGO'
       'where NFE_CODIGO=:codigo'
       '')
-    Left = 808
+    Left = 840
     Top = 232
     ParamData = <
       item
@@ -16702,7 +16724,7 @@ object DM: TDM
   object TRNfeCce: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 840
+    Left = 872
     Top = 296
   end
   object UPNfeCce: TFDUpdateSQL
@@ -16755,7 +16777,7 @@ object DM: TDM
       '  NCC_PROTOCOLODH, NCC_SEQUENCIAL, NCC_TEXTO, NCC_USUARIO'
       'FROM NFECCE'
       'WHERE NCC_CODIGO = :OLD_NCC_CODIGO')
-    Left = 840
+    Left = 872
     Top = 264
   end
   object TBNfeCce: TFDQuery
@@ -16791,7 +16813,7 @@ object DM: TDM
       'where NCC_NFE=:NFE_CODIGO'
       'order by NCC_SEQUENCIAL desc'
       '')
-    Left = 840
+    Left = 872
     Top = 232
     ParamData = <
       item
@@ -16861,7 +16883,7 @@ object DM: TDM
   object TRNfeCodigo: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 872
+    Left = 904
     Top = 296
   end
   object UPNfeCodigo: TFDUpdateSQL
@@ -16883,7 +16905,7 @@ object DM: TDM
       'SELECT NFE_CODIGO'
       'FROM NFECODIGO'
       'WHERE NFE_CODIGO = :OLD_NFE_CODIGO')
-    Left = 872
+    Left = 904
     Top = 264
   end
   object TBNfeCodigo: TFDQuery
@@ -16892,7 +16914,7 @@ object DM: TDM
     UpdateObject = UPNfeCodigo
     SQL.Strings = (
       'select * from NFECODIGO')
-    Left = 872
+    Left = 904
     Top = 232
     object TBNfeCodigoNFE_CODIGO: TIntegerField
       FieldName = 'NFE_CODIGO'
@@ -16903,7 +16925,7 @@ object DM: TDM
   object TRNfeInutilizadas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 904
+    Left = 936
     Top = 296
   end
   object UPNfeInutilizadas: TFDUpdateSQL
@@ -16968,7 +16990,7 @@ object DM: TDM
       '  NIN_USUARIO'
       'FROM NFEINUTILIZADAS'
       'WHERE NIN_CODIGO = :OLD_NIN_CODIGO')
-    Left = 904
+    Left = 936
     Top = 264
   end
   object TBNfeInutilizadas: TFDQuery
@@ -17002,7 +17024,7 @@ object DM: TDM
       'from NFEINUTILIZADAS'
       'where NIN_CODIGO=:codigo'
       '')
-    Left = 904
+    Left = 936
     Top = 232
     ParamData = <
       item
@@ -17075,7 +17097,7 @@ object DM: TDM
   object TRNfeItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 936
+    Left = 968
     Top = 296
   end
   object UPNfeItens: TFDUpdateSQL
@@ -17761,7 +17783,7 @@ object DM: TDM
       '  NFI_VALORUNIT'
       'FROM NFEITENS'
       'WHERE NFI_CODIGO = :OLD_NFI_CODIGO')
-    Left = 936
+    Left = 968
     Top = 264
   end
   object TBNfeItens: TFDQuery
@@ -17995,7 +18017,7 @@ object DM: TDM
         'S.CLT_CODIGO '
       'where NFI_NOTA=:NFE_CODIGO'
       'order by NFI_SEQUENCIA')
-    Left = 936
+    Left = 968
     Top = 232
     ParamData = <
       item
@@ -19108,7 +19130,7 @@ object DM: TDM
   object TRNfeItensAdicoes: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 968
+    Left = 1000
     Top = 296
   end
   object UPNfeItensAdicoes: TFDUpdateSQL
@@ -19148,7 +19170,7 @@ object DM: TDM
       '  NFA_NUMERO, NFA_SEQUENCIA'
       'FROM NFEITENSADICOES'
       'WHERE NFA_CODIGO = :OLD_NFA_CODIGO')
-    Left = 968
+    Left = 1000
     Top = 264
   end
   object TBNfeItensAdicoes: TFDQuery
@@ -19171,7 +19193,7 @@ object DM: TDM
       'from NFEITENSADICOES'
       'where NFA_NFEITEM=:NFI_CODIGO'
       '')
-    Left = 968
+    Left = 1000
     Top = 232
     ParamData = <
       item
@@ -19216,7 +19238,7 @@ object DM: TDM
   object TRNfeRef: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1000
+    Left = 1032
     Top = 296
   end
   object UPNfeRef: TFDUpdateSQL
@@ -19277,7 +19299,7 @@ object DM: TDM
       '  NFR_NFE, NFR_NUMERO, NFR_SERIE, NFR_TIPO'
       'FROM NFEREF'
       'WHERE NFR_CODIGO = :OLD_NFR_CODIGO')
-    Left = 1000
+    Left = 1032
     Top = 264
   end
   object TBNfeRef: TFDQuery
@@ -19306,7 +19328,7 @@ object DM: TDM
       'where NFR_NFE=:NFE_CODIGO'
       'order by NFR_TIPO'
       '')
-    Left = 1000
+    Left = 1032
     Top = 232
     ParamData = <
       item
@@ -19380,7 +19402,7 @@ object DM: TDM
   object TRNfse: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1032
+    Left = 1064
     Top = 296
   end
   object UPNfse: TFDUpdateSQL
@@ -19823,7 +19845,7 @@ object DM: TDM
       '  NFS_VALORPIS, NFS_VALORTOTALRTC, NFS_VENDA, NFS_VENDEDOR'
       'FROM NFSE'
       'WHERE NFS_CODIGO = :OLD_NFS_CODIGO')
-    Left = 1032
+    Left = 1064
     Top = 264
   end
   object TBNfse: TFDQuery
@@ -19957,7 +19979,7 @@ object DM: TDM
       'left join CONDICOES on NFS_CONDICAO=CPG_CODIGO'
       'left join VENDEDORES on NFS_VENDEDOR=VEN_CODIGO'
       'where NFS_CODIGO=:codigo')
-    Left = 1032
+    Left = 1064
     Top = 232
     ParamData = <
       item
@@ -20570,7 +20592,7 @@ object DM: TDM
   object TRNfseCodigo: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1064
+    Left = 1096
     Top = 296
   end
   object UPNfseCodigo: TFDUpdateSQL
@@ -20592,7 +20614,7 @@ object DM: TDM
       'SELECT NFS_CODIGO'
       'FROM NFSECODIGO'
       'WHERE NFS_CODIGO = :OLD_NFS_CODIGO')
-    Left = 1064
+    Left = 1096
     Top = 264
   end
   object TBNfseCodigo: TFDQuery
@@ -20602,7 +20624,7 @@ object DM: TDM
     SQL.Strings = (
       'select * from NFSECODIGO'
       '')
-    Left = 1064
+    Left = 1096
     Top = 232
     object TBNfseCodigoNFS_CODIGO: TIntegerField
       FieldName = 'NFS_CODIGO'
@@ -20613,7 +20635,7 @@ object DM: TDM
   object TRNfseItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1096
+    Left = 1128
     Top = 296
   end
   object UPNfseItens: TFDUpdateSQL
@@ -20868,7 +20890,7 @@ object DM: TDM
       '  NSI_VALORUNIT'
       'FROM NFSEITENS'
       'WHERE NSI_CODIGO = :OLD_NSI_CODIGO')
-    Left = 1096
+    Left = 1128
     Top = 264
   end
   object TBNfseItens: TFDQuery
@@ -20954,7 +20976,7 @@ object DM: TDM
       'left join NBS on NSI_NBS=NBS_CODIGO'
       'where NSI_NFSE=:NFS_CODIGO'
       'order by NSI_CODIGO')
-    Left = 1096
+    Left = 1128
     Top = 232
     ParamData = <
       item
@@ -21326,7 +21348,7 @@ object DM: TDM
   object TRNotas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1128
+    Left = 1160
     Top = 296
   end
   object UPNotas: TFDUpdateSQL
@@ -21823,7 +21845,7 @@ object DM: TDM
       '  NOT_VOLUMES, NOT_VOLUMESNUM'
       'FROM NOTAS'
       'WHERE NOT_CODIGO = :OLD_NOT_CODIGO')
-    Left = 1128
+    Left = 1160
     Top = 264
   end
   object TBNotas: TFDQuery
@@ -21990,7 +22012,7 @@ object DM: TDM
       'left join NATUREZAS on NOT_CFOP=NAT_CODIGO'
       'where NOT_CODIGO=:codigo'
       '')
-    Left = 1128
+    Left = 1160
     Top = 232
     ParamData = <
       item
@@ -22751,8 +22773,8 @@ object DM: TDM
   object TRNotasCodigo: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1160
-    Top = 296
+    Left = 40
+    Top = 456
   end
   object UPNotasCodigo: TFDUpdateSQL
     Connection = FDConnection1
@@ -22773,8 +22795,8 @@ object DM: TDM
       'SELECT NOT_CODIGO'
       'FROM NOTASCODIGO'
       'WHERE NOT_CODIGO = :OLD_NOT_CODIGO')
-    Left = 1160
-    Top = 264
+    Left = 40
+    Top = 424
   end
   object TBNotasCodigo: TFDQuery
     MasterSource = DSNotas
@@ -22784,8 +22806,8 @@ object DM: TDM
     SQL.Strings = (
       'select * from NOTASCODIGO'
       '')
-    Left = 1160
-    Top = 232
+    Left = 40
+    Top = 392
     object TBNotasCodigoNOT_CODIGO: TIntegerField
       FieldName = 'NOT_CODIGO'
       Origin = 'NOT_CODIGO'
@@ -22795,7 +22817,7 @@ object DM: TDM
   object TRNotasItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 40
+    Left = 72
     Top = 456
   end
   object UPNotasItens: TFDUpdateSQL
@@ -23312,7 +23334,7 @@ object DM: TDM
       '  NOI_VALORUNIT'
       'FROM NOTASITENS'
       'WHERE NOI_CODIGO = :OLD_NOI_CODIGO')
-    Left = 40
+    Left = 72
     Top = 424
   end
   object TBNotasItens: TFDQuery
@@ -23493,7 +23515,7 @@ object DM: TDM
         ' '
       'where NOI_NOTA=:NOT_CODIGO'
       '')
-    Left = 40
+    Left = 72
     Top = 392
     ParamData = <
       item
@@ -24335,7 +24357,7 @@ object DM: TDM
   object TRPagar: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 72
+    Left = 104
     Top = 456
   end
   object UPPagar: TFDUpdateSQL
@@ -24476,7 +24498,7 @@ object DM: TDM
       '  PAG_VALORORIGINAL, PAG_VALORPAGO'
       'FROM PAGAR'
       'WHERE PAG_CODIGO = :OLD_PAG_CODIGO')
-    Left = 72
+    Left = 104
     Top = 424
   end
   object TBPagar: TFDQuery
@@ -24535,7 +24557,7 @@ object DM: TDM
       'left join CONTAS on PAG_CONTA=CON_CODIGO'
       'where PAG_CODIGO=:codigo'
       '')
-    Left = 72
+    Left = 104
     Top = 392
     ParamData = <
       item
@@ -24745,7 +24767,7 @@ object DM: TDM
   object TRPaises: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 104
+    Left = 136
     Top = 456
   end
   object UPPaises: TFDUpdateSQL
@@ -24769,7 +24791,7 @@ object DM: TDM
       'SELECT PAI_CODIGO, PAI_NOME, PAI_SIGLA'
       'FROM PAISES'
       'WHERE PAI_CODIGO = :OLD_PAI_CODIGO')
-    Left = 104
+    Left = 136
     Top = 424
   end
   object TBPaises: TFDQuery
@@ -24786,7 +24808,7 @@ object DM: TDM
       'from PAISES'
       'where PAI_CODIGO=:codigo'
       '')
-    Left = 104
+    Left = 136
     Top = 392
     ParamData = <
       item
@@ -24814,7 +24836,7 @@ object DM: TDM
   object TRParametros: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 136
+    Left = 168
     Top = 456
   end
   object UPParametros: TFDUpdateSQL
@@ -26321,7 +26343,7 @@ object DM: TDM
       '  PAR_ZAPSERVIDOR, PAR_ZAPUSUARIO'
       'FROM PARAMETROS'
       'WHERE PAR_CODIGO = :OLD_PAR_CODIGO')
-    Left = 136
+    Left = 168
     Top = 424
   end
   object TBParametros: TFDQuery
@@ -26690,7 +26712,7 @@ object DM: TDM
       'PAR_ZAPUSUARIO'
       'from PARAMETROS'
       'where PAR_CODIGO=1')
-    Left = 136
+    Left = 168
     Top = 392
     object TBParametrosPAR_ABRIRLOCPRODUTOS: TStringField
       FieldName = 'PAR_ABRIRLOCPRODUTOS'
@@ -28364,7 +28386,7 @@ object DM: TDM
   object TRPiscofins: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 168
+    Left = 200
     Top = 456
   end
   object UPPiscofins: TFDUpdateSQL
@@ -28410,7 +28432,7 @@ object DM: TDM
       '  PIS_HRATUALIZACAO, PIS_HRCADASTRO, PIS_USUARIO'
       'FROM PISCOFINS'
       'WHERE PIS_CODIGO = :OLD_PIS_CODIGO')
-    Left = 168
+    Left = 200
     Top = 424
   end
   object TBPiscofins: TFDQuery
@@ -28433,7 +28455,7 @@ object DM: TDM
       'from PISCOFINS '
       'where PIS_CODIGO=:codigo'
       '')
-    Left = 168
+    Left = 200
     Top = 392
     ParamData = <
       item
@@ -28476,7 +28498,7 @@ object DM: TDM
   object TRProducao: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 200
+    Left = 232
     Top = 456
   end
   object UPProducao: TFDUpdateSQL
@@ -28543,7 +28565,7 @@ object DM: TDM
       '  PRD_USUARIO'
       'FROM PRODUCAO'
       'WHERE PRD_CODIGO = :OLD_PRD_CODIGO')
-    Left = 200
+    Left = 232
     Top = 424
   end
   object TBProducao: TFDQuery
@@ -28583,7 +28605,7 @@ object DM: TDM
       'left join CLIENTES on PRD_CLIENTE=CLI_CODIGO'
       'where PRD_CODIGO=:codigo'
       '')
-    Left = 200
+    Left = 232
     Top = 392
     ParamData = <
       item
@@ -28712,7 +28734,7 @@ object DM: TDM
   object TRProducaoItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 232
+    Left = 264
     Top = 456
   end
   object UPProducaoItens: TFDUpdateSQL
@@ -28750,7 +28772,7 @@ object DM: TDM
         'PDI_QUANTIDADE'
       'FROM PRODUCAOITENS'
       'WHERE PDI_CODIGO = :OLD_PDI_CODIGO')
-    Left = 232
+    Left = 264
     Top = 424
   end
   object TBProducaoItens: TFDQuery
@@ -28774,7 +28796,7 @@ object DM: TDM
       'where PDI_PRODUCAO=:PRD_CODIGO'
       'order by PRO_NOME'
       '')
-    Left = 232
+    Left = 264
     Top = 392
     ParamData = <
       item
@@ -28825,7 +28847,7 @@ object DM: TDM
   object TRProducaoItensComp: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 264
+    Left = 296
     Top = 456
   end
   object UPProducaoItensComp: TFDUpdateSQL
@@ -28874,7 +28896,7 @@ object DM: TDM
         'NITARIA'
       'FROM PRODUCAOITENSCOMP'
       'WHERE PDC_CODIGO = :OLD_PDC_CODIGO')
-    Left = 264
+    Left = 296
     Top = 424
   end
   object TBProducaoItensComp: TFDQuery
@@ -28904,7 +28926,7 @@ object DM: TDM
       'where PDC_PRODUCAOITEM=:PDI_CODIGO'
       'order by PDC_ORDEM, PDC_CODIGO'
       '')
-    Left = 264
+    Left = 296
     Top = 392
     ParamData = <
       item
@@ -28984,7 +29006,7 @@ object DM: TDM
   object TRProdutos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 296
+    Left = 328
     Top = 456
   end
   object UPProdutos: TFDUpdateSQL
@@ -29324,7 +29346,7 @@ object DM: TDM
       '  PRO_TIPOITEM, PRO_TRIBUTO, PRO_TROCA, PRO_UNIDADE, PRO_USUARIO'
       'FROM PRODUTOS'
       'WHERE PRO_CODIGO = :OLD_PRO_CODIGO')
-    Left = 296
+    Left = 328
     Top = 424
   end
   object TBProdutos: TFDQuery
@@ -29558,7 +29580,7 @@ object DM: TDM
       '--  PRO_TABPRECO6 = :PRO_TABPRECO6,'
       ''
       '')
-    Left = 296
+    Left = 328
     Top = 392
     ParamData = <
       item
@@ -30466,7 +30488,7 @@ object DM: TDM
   object TRProdutosCodigos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 328
+    Left = 360
     Top = 456
   end
   object UPProdutosCodigos: TFDUpdateSQL
@@ -30520,7 +30542,7 @@ object DM: TDM
       '  PCO_USUARIO'
       'FROM PRODUTOSCODIGOS'
       'WHERE PCO_CODIGO = :OLD_PCO_CODIGO')
-    Left = 328
+    Left = 360
     Top = 424
   end
   object TBProdutosCodigos: TFDQuery
@@ -30550,7 +30572,7 @@ object DM: TDM
       'where PCO_PRODUTO=:PRO_CODIGO'
       'order by FOR_NOME'
       '')
-    Left = 328
+    Left = 360
     Top = 392
     ParamData = <
       item
@@ -30608,7 +30630,7 @@ object DM: TDM
   object TRProdutosComp: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 360
+    Left = 392
     Top = 456
   end
   object UPProdutosComp: TFDUpdateSQL
@@ -30659,7 +30681,7 @@ object DM: TDM
       '  PRC_QUANTIDADE, PRC_USUARIO'
       'FROM PRODUTOSCOMP'
       'WHERE PRC_CODIGO = :OLD_PRC_CODIGO')
-    Left = 360
+    Left = 392
     Top = 424
   end
   object TBProdutosComp: TFDQuery
@@ -30696,7 +30718,7 @@ object DM: TDM
       'where PRC_PRODUTO=:PRO_CODIGO'
       'order by PRC_ORDEM, PRO_NOME'
       '')
-    Left = 360
+    Left = 392
     Top = 392
     ParamData = <
       item
@@ -30795,7 +30817,7 @@ object DM: TDM
   object TRProdutosEtapas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 392
+    Left = 424
     Top = 456
   end
   object UPProdutosEtapas: TFDUpdateSQL
@@ -30847,7 +30869,7 @@ object DM: TDM
       '  PET_USUARIO'
       'FROM PRODUTOSETAPAS'
       'WHERE PET_CODIGO = :OLD_PET_CODIGO')
-    Left = 392
+    Left = 424
     Top = 424
   end
   object TBProdutosEtapas: TFDQuery
@@ -30882,7 +30904,7 @@ object DM: TDM
       'where PET_PRODUTO=:PRO_CODIGO'
       'order by PET_ORDEM'
       '')
-    Left = 392
+    Left = 424
     Top = 392
     ParamData = <
       item
@@ -30966,7 +30988,7 @@ object DM: TDM
   object TRProdutosFotos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 424
+    Left = 456
     Top = 456
   end
   object UPProdutosFotos: TFDUpdateSQL
@@ -31020,7 +31042,7 @@ object DM: TDM
       '  PRF_USUARIO'
       'FROM PRODUTOSFOTOS'
       'WHERE PRF_CODIGO = :OLD_PRF_CODIGO')
-    Left = 424
+    Left = 456
     Top = 424
   end
   object TBProdutosFotos: TFDQuery
@@ -31049,7 +31071,7 @@ object DM: TDM
       'where PRF_PRODUTO=:PRO_CODIGO'
       'order by PRF_CODIGO desc'
       '')
-    Left = 424
+    Left = 456
     Top = 392
     ParamData = <
       item
@@ -31106,7 +31128,7 @@ object DM: TDM
   object TRProdutosQtde: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 456
+    Left = 488
     Top = 456
   end
   object UPProdutosQtde: TFDUpdateSQL
@@ -31139,7 +31161,7 @@ object DM: TDM
       
         'WHERE PRQ_ALMOXARIFADO = :OLD_PRQ_ALMOXARIFADO AND PRQ_PRODUTO =' +
         ' :OLD_PRQ_PRODUTO')
-    Left = 456
+    Left = 488
     Top = 424
   end
   object TBProdutosQtde: TFDQuery
@@ -31158,7 +31180,7 @@ object DM: TDM
       'left join ALMOXARIFADOS on PRQ_ALMOXARIFADO=ALM_CODIGO'
       'where PRQ_PRODUTO=:PRO_CODIGO and ALM_STATUS='#39'A'#39
       '')
-    Left = 456
+    Left = 488
     Top = 392
     ParamData = <
       item
@@ -31194,7 +31216,7 @@ object DM: TDM
   object TRReceber: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 488
+    Left = 520
     Top = 456
   end
   object UPReceber: TFDUpdateSQL
@@ -31371,7 +31393,7 @@ object DM: TDM
       '  REE_VALORSEMDESCONTO, REE_VENDA, REE_VENDEDOR'
       'FROM RECEBER'
       'WHERE REE_CODIGO = :OLD_REE_CODIGO')
-    Left = 488
+    Left = 520
     Top = 424
   end
   object TBReceber: TFDQuery
@@ -31461,7 +31483,7 @@ object DM: TDM
         'esentantes.VEN_CODIGO'
       'where REE_CODIGO=:codigo'
       '')
-    Left = 488
+    Left = 520
     Top = 392
     ParamData = <
       item
@@ -31814,7 +31836,7 @@ object DM: TDM
   object TRReceberItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 520
+    Left = 552
     Top = 456
   end
   object UPReceberItens: TFDUpdateSQL
@@ -31841,7 +31863,7 @@ object DM: TDM
       'SELECT REI_CODIGO, REI_DESCRICAO, REI_RECEBER, REI_VALOR'
       'FROM RECEBERITENS'
       'WHERE REI_CODIGO = :OLD_REI_CODIGO')
-    Left = 520
+    Left = 552
     Top = 424
   end
   object TBReceberItens: TFDQuery
@@ -31863,7 +31885,7 @@ object DM: TDM
       'where REI_RECEBER=:REE_CODIGO'
       'order by REI_DESCRICAO'
       '')
-    Left = 520
+    Left = 552
     Top = 392
     ParamData = <
       item
@@ -31896,7 +31918,7 @@ object DM: TDM
   object TRReceitas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 552
+    Left = 584
     Top = 456
   end
   object UPReceitas: TFDUpdateSQL
@@ -31946,7 +31968,7 @@ object DM: TDM
       '  REC_DTCADASTRO, REC_HRATUALIZACAO, REC_HRCADASTRO, REC_USUARIO'
       'FROM RECEITAS'
       'WHERE REC_CODIGO = :OLD_REC_CODIGO')
-    Left = 552
+    Left = 584
     Top = 424
   end
   object TBReceitas: TFDQuery
@@ -31972,7 +31994,7 @@ object DM: TDM
       'left join AGRUPADORES on REC_AGRUPADOR=AGR_CODIGO'
       'where REC_CODIGO=:codigo'
       '')
-    Left = 552
+    Left = 584
     Top = 392
     ParamData = <
       item
@@ -32026,7 +32048,7 @@ object DM: TDM
   object TRRuas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 616
+    Left = 648
     Top = 456
   end
   object UPRuas: TFDUpdateSQL
@@ -32063,7 +32085,7 @@ object DM: TDM
       '  RUA_PAIS'
       'FROM RUAS'
       'WHERE RUA_CODIGO = :OLD_RUA_CODIGO')
-    Left = 616
+    Left = 648
     Top = 424
   end
   object TBRuas: TFDQuery
@@ -32093,7 +32115,7 @@ object DM: TDM
       'left join PAISES on ESD_PAIS=PAI_CODIGO'
       'where RUA_CODIGO=:codigo'
       '')
-    Left = 616
+    Left = 648
     Top = 392
     ParamData = <
       item
@@ -32177,7 +32199,7 @@ object DM: TDM
   object TRServicos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 648
+    Left = 680
     Top = 456
   end
   object UPServicos: TFDUpdateSQL
@@ -32587,7 +32609,7 @@ object DM: TDM
         'LRTC'
       'FROM SERVICOS'
       'WHERE SER_CODIGO = :OLD_SER_CODIGO')
-    Left = 648
+    Left = 680
     Top = 424
   end
   object TBServicos: TFDQuery
@@ -32734,7 +32756,7 @@ object DM: TDM
       'left join NATUREZAS on SER_CFOP=NAT_CODIGO'
       'where SER_CODIGO=:codigo'
       '')
-    Left = 648
+    Left = 680
     Top = 392
     ParamData = <
       item
@@ -33463,7 +33485,7 @@ object DM: TDM
   object TRServicosCheck: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 680
+    Left = 712
     Top = 456
   end
   object UPServicosCheck: TFDUpdateSQL
@@ -33502,7 +33524,7 @@ object DM: TDM
       '  SCK_SERVICO, SCK_STATUS'
       'FROM SERVICOSCHECK'
       'WHERE SCK_CODIGO = :OLD_SCK_CODIGO')
-    Left = 680
+    Left = 712
     Top = 424
   end
   object TBServicosCheck: TFDQuery
@@ -33526,7 +33548,7 @@ object DM: TDM
       'where SCK_SERVICO=:SER_CODIGO'
       'order by CKI_DESCRICAO'
       '')
-    Left = 680
+    Left = 712
     Top = 392
     ParamData = <
       item
@@ -33584,7 +33606,7 @@ object DM: TDM
   object TRServicosHoras: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 712
+    Left = 744
     Top = 456
   end
   object UPServicosHoras: TFDUpdateSQL
@@ -33660,7 +33682,7 @@ object DM: TDM
       '  SEH_TOTALHORASDEC, SEH_TOTALHORASMIN, SEH_USUARIO'
       'FROM SERVICOSHORAS'
       'WHERE SEH_CODIGO = :OLD_SEH_CODIGO')
-    Left = 712
+    Left = 744
     Top = 424
   end
   object TBServicosHoras: TFDQuery
@@ -33699,7 +33721,7 @@ object DM: TDM
       'where SEH_SERVICO=:SER_CODIGO'
       'order by SEH_DATA desc, SEH_FUNCIONARIO'
       '')
-    Left = 712
+    Left = 744
     Top = 392
     ParamData = <
       item
@@ -33789,7 +33811,7 @@ object DM: TDM
   object TRServicosItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 744
+    Left = 776
     Top = 456
   end
   object UPServicosItens: TFDUpdateSQL
@@ -34339,7 +34361,7 @@ object DM: TDM
       '  SEI_VALORTRIBUTOSIMP, SEI_VALORTRIBUTOSMUN, SEI_VALORUNIT'
       'FROM SERVICOSITENS'
       'WHERE SEI_CODIGO = :OLD_SEI_CODIGO')
-    Left = 744
+    Left = 776
     Top = 424
   end
   object TBServicosItens: TFDQuery
@@ -34526,7 +34548,7 @@ object DM: TDM
         ' '
       'where SEI_SERVICO=:SER_CODIGO'
       '')
-    Left = 744
+    Left = 776
     Top = 392
     ParamData = <
       item
@@ -35384,7 +35406,7 @@ object DM: TDM
   object TRTabPreco: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 776
+    Left = 808
     Top = 456
   end
   object UPTabPreco: TFDUpdateSQL
@@ -35458,7 +35480,7 @@ object DM: TDM
       '  TAB_MARGEM4, TAB_MARGEM5, TAB_MARGEM6, TAB_USUARIO'
       'FROM TABPRECO'
       'WHERE TAB_CODIGO = :OLD_TAB_CODIGO')
-    Left = 776
+    Left = 808
     Top = 424
   end
   object TBTabPreco: TFDQuery
@@ -35487,7 +35509,7 @@ object DM: TDM
       'TAB_USUARIO'
       'from TABPRECO'
       '')
-    Left = 776
+    Left = 808
     Top = 392
     object TBTabPrecoTAB_CODIGO: TIntegerField
       FieldName = 'TAB_CODIGO'
@@ -35571,7 +35593,7 @@ object DM: TDM
   object TRTaxas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 808
+    Left = 840
     Top = 456
   end
   object UPTaxas: TFDUpdateSQL
@@ -35623,7 +35645,7 @@ object DM: TDM
       '  TAX_USUARIO, TAX_VALOR'
       'FROM TAXAS'
       'WHERE TAX_CODIGO = :OLD_TAX_CODIGO')
-    Left = 808
+    Left = 840
     Top = 424
   end
   object TBTaxas: TFDQuery
@@ -35649,7 +35671,7 @@ object DM: TDM
       'from TAXAS'
       'where TAX_CODIGO=:codigo'
       '')
-    Left = 808
+    Left = 840
     Top = 392
     ParamData = <
       item
@@ -35706,7 +35728,7 @@ object DM: TDM
   object TRTelas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 840
+    Left = 872
     Top = 456
   end
   object UPTelas: TFDUpdateSQL
@@ -35733,7 +35755,7 @@ object DM: TDM
       'SELECT TEL_DESCRICAO, TEL_MODULO, TEL_NOMEFORM, TEL_STATUS'
       'FROM TELAS'
       'WHERE TEL_NOMEFORM = :OLD_TEL_NOMEFORM')
-    Left = 840
+    Left = 872
     Top = 424
   end
   object TBTelas: TFDQuery
@@ -35754,7 +35776,7 @@ object DM: TDM
       'where TEL_STATUS='#39'A'#39
       'order by TEL_DESCRICAO'
       '')
-    Left = 840
+    Left = 872
     Top = 392
     object TBTelasTEL_DESCRICAO: TStringField
       FieldName = 'TEL_DESCRICAO'
@@ -35790,7 +35812,7 @@ object DM: TDM
   object TRTributos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 872
+    Left = 904
     Top = 456
   end
   object UPTributos: TFDUpdateSQL
@@ -35830,7 +35852,7 @@ object DM: TDM
       '  TRI_CSTPIS, TRI_SERVICO'
       'FROM TRIBUTOS'
       'WHERE TRI_CODIGO = :OLD_TRI_CODIGO')
-    Left = 872
+    Left = 904
     Top = 424
   end
   object TBTributos: TFDQuery
@@ -35850,7 +35872,7 @@ object DM: TDM
       'where TRI_CODIGO=:codigo'
       'order by TRI_CODIGO'
       '')
-    Left = 872
+    Left = 904
     Top = 392
     ParamData = <
       item
@@ -35896,7 +35918,7 @@ object DM: TDM
   object TRUsuarios: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 904
+    Left = 936
     Top = 456
   end
   object UPUsuarios: TFDUpdateSQL
@@ -35962,7 +35984,7 @@ object DM: TDM
       '  USU_STATUS, USU_TEMA, USU_VENDEDOR'
       'FROM USUARIOS'
       'WHERE USU_CODIGO = :OLD_USU_CODIGO')
-    Left = 904
+    Left = 936
     Top = 424
   end
   object TBUsuarios: TFDQuery
@@ -35997,7 +36019,7 @@ object DM: TDM
       'left join VENDEDORES on USU_VENDEDOR=VEN_CODIGO'
       'where USU_CODIGO=:codigo'
       '')
-    Left = 904
+    Left = 936
     Top = 392
     ParamData = <
       item
@@ -36091,7 +36113,7 @@ object DM: TDM
   object TRVendas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 936
+    Left = 968
     Top = 456
   end
   object UPVendas: TFDUpdateSQL
@@ -36771,7 +36793,7 @@ object DM: TDM
       '  VED_VIAINTERNETSTATUS, VED_VOLUMES, VED_VOLUMESNUM'
       'FROM VENDAS'
       'WHERE VED_CODIGO = :OLD_VED_CODIGO')
-    Left = 936
+    Left = 968
     Top = 424
   end
   object TBVendas: TFDQuery
@@ -36990,7 +37012,7 @@ object DM: TDM
         'esentantes.VEN_CODIGO'
       'where VED_CODIGO=:codigo'
       '')
-    Left = 936
+    Left = 968
     Top = 392
     ParamData = <
       item
@@ -38018,7 +38040,7 @@ object DM: TDM
   object TRVendasItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 968
+    Left = 1000
     Top = 456
   end
   object UPVendasItens: TFDUpdateSQL
@@ -38705,7 +38727,7 @@ object DM: TDM
       '  VEI_VALORUNIT, VEI_VENDA'
       'FROM VENDASITENS'
       'WHERE VEI_CODIGO = :OLD_VEI_CODIGO')
-    Left = 968
+    Left = 1000
     Top = 424
   end
   object TBVendasItens: TFDQuery
@@ -38940,7 +38962,7 @@ object DM: TDM
       'where VEI_VENDA=:VED_CODIGO'
       'order by VEI_SEQUENCIA'
       '')
-    Left = 968
+    Left = 1000
     Top = 392
     ParamData = <
       item
@@ -40042,7 +40064,7 @@ object DM: TDM
   object TRVendedores: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1000
+    Left = 1032
     Top = 456
   end
   object UPVendedores: TFDUpdateSQL
@@ -40059,8 +40081,7 @@ object DM: TDM
       '  VEN_IE, VEN_MOSTRARAGENDA, VEN_NOME, VEN_NUMERO, '
       '  VEN_OBSERVACOES, VEN_REGPROFISSIONAL, VEN_RG, '
       '  VEN_SALARIOBASE, VEN_SALDOATUAL, VEN_SALDOHORAS, '
-      '  VEN_SITE, VEN_STATUS, VEN_TIPOPESSOA, VEN_USUARIO, '
-      '  VEN_ZAPINSTANCIA)'
+      '  VEN_SITE, VEN_STATUS, VEN_TIPOPESSOA, VEN_USUARIO)'
       
         'VALUES (:NEW_VEN_ATUALIZAR, :NEW_VEN_BAIRRO, :NEW_VEN_CEP, :NEW_' +
         'VEN_CIDADE, '
@@ -40089,8 +40110,7 @@ object DM: TDM
         ', '
       
         '  :NEW_VEN_SITE, :NEW_VEN_STATUS, :NEW_VEN_TIPOPESSOA, :NEW_VEN_' +
-        'USUARIO, '
-      '  :NEW_VEN_ZAPINSTANCIA)'
+        'USUARIO)'
       
         'RETURNING VEN_ATUALIZAR, VEN_BAIRRO, VEN_CEP, VEN_CIDADE, VEN_CI' +
         'DADECODIGO, VEN_CNPJ, VEN_CODIGO, VEN_COMISSAO, VEN_COMISSAOTIPO' +
@@ -40100,7 +40120,7 @@ object DM: TDM
         '_FONE3, VEN_HRATUALIZACAO, VEN_HRCADASTRO, VEN_IE, VEN_MOSTRARAG' +
         'ENDA, VEN_NOME, VEN_NUMERO, VEN_OBSERVACOES, VEN_REGPROFISSIONAL' +
         ', VEN_RG, VEN_SALARIOBASE, VEN_SALDOATUAL, VEN_SALDOHORAS, VEN_S' +
-        'ITE, VEN_STATUS, VEN_TIPOPESSOA, VEN_USUARIO, VEN_ZAPINSTANCIA')
+        'ITE, VEN_STATUS, VEN_TIPOPESSOA, VEN_USUARIO')
     ModifySQL.Strings = (
       'UPDATE VENDEDORES'
       
@@ -40149,8 +40169,7 @@ object DM: TDM
       '  VEN_SITE = :NEW_VEN_SITE, VEN_STATUS = :NEW_VEN_STATUS, '
       
         '  VEN_TIPOPESSOA = :NEW_VEN_TIPOPESSOA, VEN_USUARIO = :NEW_VEN_U' +
-        'SUARIO, '
-      '  VEN_ZAPINSTANCIA = :NEW_VEN_ZAPINSTANCIA'
+        'SUARIO'
       'WHERE VEN_CODIGO = :OLD_VEN_CODIGO'
       
         'RETURNING VEN_ATUALIZAR, VEN_BAIRRO, VEN_CEP, VEN_CIDADE, VEN_CI' +
@@ -40161,7 +40180,7 @@ object DM: TDM
         '_FONE3, VEN_HRATUALIZACAO, VEN_HRCADASTRO, VEN_IE, VEN_MOSTRARAG' +
         'ENDA, VEN_NOME, VEN_NUMERO, VEN_OBSERVACOES, VEN_REGPROFISSIONAL' +
         ', VEN_RG, VEN_SALARIOBASE, VEN_SALDOATUAL, VEN_SALDOHORAS, VEN_S' +
-        'ITE, VEN_STATUS, VEN_TIPOPESSOA, VEN_USUARIO, VEN_ZAPINSTANCIA')
+        'ITE, VEN_STATUS, VEN_TIPOPESSOA, VEN_USUARIO')
     DeleteSQL.Strings = (
       'DELETE FROM VENDEDORES'
       'WHERE VEN_CODIGO = :OLD_VEN_CODIGO')
@@ -40190,10 +40209,10 @@ object DM: TDM
       
         '  VEN_SALDOATUAL, VEN_SALDOHORAS, VEN_SITE, VEN_STATUS, VEN_TIPO' +
         'PESSOA, '
-      '  VEN_USUARIO, VEN_ZAPINSTANCIA'
+      '  VEN_USUARIO'
       'FROM VENDEDORES'
       'WHERE VEN_CODIGO = :OLD_VEN_CODIGO')
-    Left = 1000
+    Left = 1032
     Top = 424
   end
   object TBVendedores: TFDQuery
@@ -40246,15 +40265,12 @@ object DM: TDM
       'VEN_SITE,'
       'VEN_TIPOPESSOA,'
       'VEN_USUARIO,'
-      'VEN_ZAPINSTANCIA,'
-      'EMC_NOME,'
-      'ZIN_NOME'
+      'EMC_NOME'
       'from VENDEDORES'
       'left join EMAILSCONTAS on VEN_EMAILCONTA=EMC_CODIGO'
-      'left join ZAPINSTANCIAS on VEN_ZAPINSTANCIA=ZIN_CODIGO'
       'where VEN_CODIGO=:codigo'
       '')
-    Left = 1000
+    Left = 1032
     Top = 392
     ParamData = <
       item
@@ -40452,10 +40468,6 @@ object DM: TDM
       FieldName = 'VEN_USUARIO'
       Origin = 'VEN_USUARIO'
     end
-    object TBVendedoresVEN_ZAPINSTANCIA: TIntegerField
-      FieldName = 'VEN_ZAPINSTANCIA'
-      Origin = 'VEN_ZAPINSTANCIA'
-    end
     object TBVendedoresEMC_NOME: TStringField
       AutoGenerateValue = arDefault
       FieldName = 'EMC_NOME'
@@ -40463,19 +40475,11 @@ object DM: TDM
       ProviderFlags = []
       Size = 80
     end
-    object TBVendedoresZIN_NOME: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'ZIN_NOME'
-      Origin = 'ZIN_NOME'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 80
-    end
   end
   object TRVendedoresHist: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1032
+    Left = 1064
     Top = 456
   end
   object UPVendedoresHist: TFDUpdateSQL
@@ -40531,7 +40535,7 @@ object DM: TDM
       '  VEH_USUARIO, VEH_VENDEDOR'
       'FROM VENDEDORESHIST'
       'WHERE VEH_CODIGO = :OLD_VEH_CODIGO')
-    Left = 1032
+    Left = 1064
     Top = 424
   end
   object TBVendedoresHist: TFDQuery
@@ -40563,7 +40567,7 @@ object DM: TDM
       'where VEH_VENDEDOR=:VEN_CODIGO'
       'order by VEH_DATA desc, VEH_CODIGO desc'
       '')
-    Left = 1032
+    Left = 1064
     Top = 392
     ParamData = <
       item
@@ -40632,7 +40636,7 @@ object DM: TDM
   object TRVendedoresHistTipos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1064
+    Left = 1096
     Top = 456
   end
   object UPVendedoresHistTipos: TFDUpdateSQL
@@ -40680,7 +40684,7 @@ object DM: TDM
       '  VHT_HRATUALIZACAO, VHT_HRCADASTRO, VHT_STATUS, VHT_USUARIO'
       'FROM VENDEDORESHISTTIPOS'
       'WHERE VHT_CODIGO = :OLD_VHT_CODIGO')
-    Left = 1064
+    Left = 1096
     Top = 424
   end
   object TBVendedoresHistTipos: TFDQuery
@@ -40704,7 +40708,7 @@ object DM: TDM
       'from VENDEDORESHISTTIPOS '
       'where VHT_CODIGO=:codigo'
       '')
-    Left = 1064
+    Left = 1096
     Top = 392
     ParamData = <
       item
@@ -40751,12 +40755,12 @@ object DM: TDM
   object TRVersao: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1096
+    Left = 1128
     Top = 456
   end
   object UPVersao: TFDUpdateSQL
     Connection = FDConnection1
-    Left = 1096
+    Left = 1128
     Top = 424
   end
   object TBVersao: TFDQuery
@@ -40766,7 +40770,7 @@ object DM: TDM
     SQL.Strings = (
       'select * from VERSAO'
       '')
-    Left = 1096
+    Left = 1128
     Top = 392
     object TBVersaoVER_VERSAOBASE: TStringField
       FieldName = 'VER_VERSAOBASE'
@@ -40779,7 +40783,7 @@ object DM: TDM
   object TRVias: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1128
+    Left = 1160
     Top = 456
   end
   object UPVias: TFDUpdateSQL
@@ -40827,7 +40831,7 @@ object DM: TDM
       '  VIA_HRATUALIZACAO, VIA_HRCADASTRO, VIA_STATUS, VIA_USUARIO'
       'FROM VIAS'
       'WHERE VIA_CODIGO = :OLD_VIA_CODIGO')
-    Left = 1128
+    Left = 1160
     Top = 424
   end
   object TBVias: TFDQuery
@@ -40851,7 +40855,7 @@ object DM: TDM
       'from VIAS '
       'where VIA_CODIGO=:codigo'
       '')
-    Left = 1128
+    Left = 1160
     Top = 392
     ParamData = <
       item
@@ -40995,13 +40999,13 @@ object DM: TDM
   end
   object DSNfcePagamentos: TDataSource
     DataSet = TBNfcePagamentos
-    Left = 776
+    Left = 808
     Top = 328
   end
   object TRNfcePagamentos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 776
+    Left = 808
     Top = 296
   end
   object UPNfcePagamentos: TFDUpdateSQL
@@ -41028,7 +41032,7 @@ object DM: TDM
       'SELECT NCP_CODIGO, NCP_CONDICAO, NCP_NFCE, NCP_VALOR'
       'FROM NFCEPAGAMENTOS'
       'WHERE NCP_CODIGO = :OLD_NCP_CODIGO')
-    Left = 776
+    Left = 808
     Top = 264
   end
   object TBNfcePagamentos: TFDQuery
@@ -41055,7 +41059,7 @@ object DM: TDM
       'where NCP_NFCE=:NFC_CODIGO'
       'order by CPG_DESCRICAO'
       '')
-    Left = 776
+    Left = 808
     Top = 232
     ParamData = <
       item
@@ -41140,13 +41144,13 @@ object DM: TDM
   end
   object DSNfceLogs: TDataSource
     DataSet = TBNfceLogs
-    Left = 744
+    Left = 776
     Top = 328
   end
   object TRNfceLogs: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 744
+    Left = 776
     Top = 296
   end
   object UPNfceLogs: TFDUpdateSQL
@@ -41185,7 +41189,7 @@ object DM: TDM
       '  NCL_USUARIO'
       'FROM NFCELOGS'
       'WHERE NCL_CODIGO = :OLD_NCL_CODIGO')
-    Left = 744
+    Left = 776
     Top = 264
   end
   object TBNfceLogs: TFDQuery
@@ -41206,7 +41210,7 @@ object DM: TDM
       'where NCL_CODIGO=:codigo'
       'order by NCL_CODIGO'
       '')
-    Left = 744
+    Left = 776
     Top = 232
     ParamData = <
       item
@@ -41249,13 +41253,13 @@ object DM: TDM
   object DSCst: TDataSource
     DataSet = TBCst
     OnStateChange = DSCstStateChange
-    Left = 840
+    Left = 872
     Top = 168
   end
   object TRCst: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 840
+    Left = 872
     Top = 136
   end
   object UPCst: TFDUpdateSQL
@@ -41333,7 +41337,7 @@ object DM: TDM
       '  CST_REDBASE, CST_TRANSFCREDITO, CST_USUARIO'
       'FROM CST'
       'WHERE CST_CODIGO = :OLD_CST_CODIGO')
-    Left = 840
+    Left = 872
     Top = 104
   end
   object TBCst: TFDQuery
@@ -41364,7 +41368,7 @@ object DM: TDM
       'from CST'
       'where CST_CODIGO=:codigo'
       '')
-    Left = 840
+    Left = 872
     Top = 72
     ParamData = <
       item
@@ -41499,7 +41503,7 @@ object DM: TDM
       'from CLASSTRIB '
       'where CLT_CODIGO=:codigo'
       '')
-    Left = 456
+    Left = 488
     Top = 72
     ParamData = <
       item
@@ -41864,31 +41868,31 @@ object DM: TDM
       '  CLT_TIPORECEITA, CLT_TRIBUTACAOREGULAR, CLT_USUARIO'
       'FROM CLASSTRIB'
       'WHERE CLT_CODIGO = :OLD_CLT_CODIGO')
-    Left = 456
+    Left = 488
     Top = 104
   end
   object TRClassTrib: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 456
+    Left = 488
     Top = 136
   end
   object DSClassTrib: TDataSource
     DataSet = TBClassTrib
     OnStateChange = DSClassTribStateChange
-    Left = 456
+    Left = 488
     Top = 168
   end
   object DSCreditoPres: TDataSource
     DataSet = TBCreditoPres
     OnStateChange = DSCreditoPresStateChange
-    Left = 808
+    Left = 840
     Top = 168
   end
   object TRCreditoPres: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 808
+    Left = 840
     Top = 136
   end
   object UPCreditoPres: TFDUpdateSQL
@@ -41945,7 +41949,7 @@ object DM: TDM
       '  CPR_HRCADASTRO, CPR_IBS, CPR_USUARIO'
       'FROM CREDITOPRES'
       'WHERE CPR_CODIGO = :OLD_CPR_CODIGO')
-    Left = 808
+    Left = 840
     Top = 104
   end
   object TBCreditoPres: TFDQuery
@@ -41973,7 +41977,7 @@ object DM: TDM
       'from CREDITOPRES'
       'where CPR_CODIGO=:codigo'
       '')
-    Left = 808
+    Left = 840
     Top = 72
     ParamData = <
       item
@@ -42041,13 +42045,13 @@ object DM: TDM
   object DSRegrasFiscais: TDataSource
     DataSet = TBRegrasFiscais
     OnStateChange = DSRegrasFiscaisStateChange
-    Left = 584
+    Left = 616
     Top = 488
   end
   object TRRegrasFiscais: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 584
+    Left = 616
     Top = 456
   end
   object UPRegrasFiscais: TFDUpdateSQL
@@ -42128,7 +42132,7 @@ object DM: TDM
         'O'
       'FROM REGRASFISCAIS'
       'WHERE RGF_CODIGO = :OLD_RGF_CODIGO')
-    Left = 584
+    Left = 616
     Top = 424
   end
   object TBRegrasFiscais: TFDQuery
@@ -42194,7 +42198,7 @@ object DM: TDM
       'left join CREDITOPRES on RGF_CREDITOPRES=CPR_CODIGO'
       'where RGF_CODIGO=:codigo'
       '')
-    Left = 584
+    Left = 616
     Top = 392
     ParamData = <
       item
@@ -42492,13 +42496,13 @@ object DM: TDM
   object DSFci: TDataSource
     DataSet = TBFci
     OnStateChange = DSFciStateChange
-    Left = 104
+    Left = 136
     Top = 328
   end
   object TRFci: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 104
+    Left = 136
     Top = 296
   end
   object UPFci: TFDUpdateSQL
@@ -42559,7 +42563,7 @@ object DM: TDM
       '  PFI_QUANTIDADEITENS, PFI_STATUS, PFI_USUARIO'
       'FROM FCI'
       'WHERE PFI_CODIGO = :OLD_PFI_CODIGO')
-    Left = 104
+    Left = 136
     Top = 264
   end
   object TBFci: TFDQuery
@@ -42586,7 +42590,7 @@ object DM: TDM
       'from FCI'
       'where PFI_CODIGO=:codigo'
       '')
-    Left = 104
+    Left = 136
     Top = 232
     ParamData = <
       item
@@ -42674,7 +42678,7 @@ object DM: TDM
       'where FII_FCI=:PFI_CODIGO'
       'order by FII_CODIGO desc'
       '')
-    Left = 136
+    Left = 168
     Top = 232
     ParamData = <
       item
@@ -42791,31 +42795,31 @@ object DM: TDM
       '  FII_VALORSAIDA, FII_UNIDADE, FII_UNIDADEFCI'
       'FROM FCIITENS'
       'WHERE FII_CODIGO = :OLD_FII_CODIGO')
-    Left = 136
+    Left = 168
     Top = 264
   end
   object TRFciItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 136
+    Left = 168
     Top = 296
   end
   object DSFciItens: TDataSource
     DataSet = TBFciItens
     OnStateChange = DSFciItensStateChange
-    Left = 136
+    Left = 168
     Top = 328
   end
   object DSNbs: TDataSource
     DataSet = TBNbs
     OnStateChange = DSNbsStateChange
-    Left = 616
+    Left = 648
     Top = 328
   end
   object TRNbs: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 616
+    Left = 648
     Top = 296
   end
   object UPNbs: TFDUpdateSQL
@@ -42861,7 +42865,7 @@ object DM: TDM
       '  NBS_HRATUALIZACAO, NBS_HRCADASTRO, NBS_USUARIO'
       'FROM NBS'
       'WHERE NBS_CODIGO = :OLD_NBS_CODIGO')
-    Left = 616
+    Left = 648
     Top = 264
   end
   object TBNbs: TFDQuery
@@ -42884,7 +42888,7 @@ object DM: TDM
       'from NBS'
       'where NBS_CODIGO=:codigo'
       '')
-    Left = 616
+    Left = 648
     Top = 232
     ParamData = <
       item
@@ -42925,6 +42929,161 @@ object DM: TDM
     object TBNbsNBS_USUARIO: TStringField
       FieldName = 'NBS_USUARIO'
       Origin = 'NBS_USUARIO'
+    end
+  end
+  object DSCertificados: TDataSource
+    DataSet = TBCertificados
+    Left = 328
+    Top = 168
+  end
+  object TRCertificados: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 328
+    Top = 136
+  end
+  object UPCertificados: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO CERTIFICADOS'
+      '(CER_ARQUIVO, CER_ARQUIVONOME, CER_CERTIFICADORA, '
+      '  CER_CNPJ, CER_CODIGO, CER_DTCADASTRO, CER_DTVALIDADE, '
+      '  CER_HRCADASTRO, CER_NUMEROSERIE, CER_SENHA, '
+      '  CER_TITULAR, CER_USUARIO)'
+      
+        'VALUES (:NEW_CER_ARQUIVO, :NEW_CER_ARQUIVONOME, :NEW_CER_CERTIFI' +
+        'CADORA, '
+      
+        '  :NEW_CER_CNPJ, :NEW_CER_CODIGO, :NEW_CER_DTCADASTRO, :NEW_CER_' +
+        'DTVALIDADE, '
+      '  :NEW_CER_HRCADASTRO, :NEW_CER_NUMEROSERIE, :NEW_CER_SENHA, '
+      '  :NEW_CER_TITULAR, :NEW_CER_USUARIO)'
+      
+        'RETURNING CER_ARQUIVO, CER_ARQUIVONOME, CER_CERTIFICADORA, CER_C' +
+        'NPJ, CER_CODIGO, CER_DTCADASTRO, CER_DTVALIDADE, CER_HRCADASTRO,' +
+        ' CER_NUMEROSERIE, CER_SENHA, CER_TITULAR, CER_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE CERTIFICADOS'
+      
+        'SET CER_ARQUIVO = :NEW_CER_ARQUIVO, CER_ARQUIVONOME = :NEW_CER_A' +
+        'RQUIVONOME, '
+      
+        '  CER_CERTIFICADORA = :NEW_CER_CERTIFICADORA, CER_CNPJ = :NEW_CE' +
+        'R_CNPJ, '
+      
+        '  CER_CODIGO = :NEW_CER_CODIGO, CER_DTCADASTRO = :NEW_CER_DTCADA' +
+        'STRO, '
+      
+        '  CER_DTVALIDADE = :NEW_CER_DTVALIDADE, CER_HRCADASTRO = :NEW_CE' +
+        'R_HRCADASTRO, '
+      
+        '  CER_NUMEROSERIE = :NEW_CER_NUMEROSERIE, CER_SENHA = :NEW_CER_S' +
+        'ENHA, '
+      '  CER_TITULAR = :NEW_CER_TITULAR, CER_USUARIO = :NEW_CER_USUARIO'
+      'WHERE CER_CODIGO = :OLD_CER_CODIGO'
+      
+        'RETURNING CER_ARQUIVO, CER_ARQUIVONOME, CER_CERTIFICADORA, CER_C' +
+        'NPJ, CER_CODIGO, CER_DTCADASTRO, CER_DTVALIDADE, CER_HRCADASTRO,' +
+        ' CER_NUMEROSERIE, CER_SENHA, CER_TITULAR, CER_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM CERTIFICADOS'
+      'WHERE CER_CODIGO = :OLD_CER_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT CER_ARQUIVO, CER_ARQUIVONOME, CER_CERTIFICADORA, CER_CNPJ' +
+        ', CER_CODIGO, '
+      
+        '  CER_DTCADASTRO, CER_DTVALIDADE, CER_HRCADASTRO, CER_NUMEROSERI' +
+        'E, '
+      '  CER_SENHA, CER_TITULAR, CER_USUARIO'
+      'FROM CERTIFICADOS'
+      'WHERE CER_CODIGO = :OLD_CER_CODIGO')
+    Left = 328
+    Top = 104
+  end
+  object TBCertificados: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRCertificados
+    UpdateObject = UPCertificados
+    SQL.Strings = (
+      'select '
+      'CER_ARQUIVO,'
+      'CER_ARQUIVONOME,'
+      'CER_CERTIFICADORA,'
+      'CER_CNPJ,'
+      'CER_CODIGO,'
+      'CER_DTCADASTRO,'
+      'CER_DTVALIDADE,'
+      'CER_HRCADASTRO,'
+      'CER_NUMEROSERIE,'
+      'CER_SENHA,'
+      'CER_TITULAR,'
+      'CER_USUARIO'
+      'from CERTIFICADOS'
+      'where CER_CODIGO=:codigo'
+      '')
+    Left = 328
+    Top = 72
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBCertificadosCER_ARQUIVO: TBlobField
+      FieldName = 'CER_ARQUIVO'
+      Origin = 'CER_ARQUIVO'
+    end
+    object TBCertificadosCER_ARQUIVONOME: TStringField
+      FieldName = 'CER_ARQUIVONOME'
+      Origin = 'CER_ARQUIVONOME'
+      Size = 80
+    end
+    object TBCertificadosCER_CERTIFICADORA: TStringField
+      FieldName = 'CER_CERTIFICADORA'
+      Origin = 'CER_CERTIFICADORA'
+      Size = 300
+    end
+    object TBCertificadosCER_CNPJ: TStringField
+      FieldName = 'CER_CNPJ'
+      Origin = 'CER_CNPJ'
+    end
+    object TBCertificadosCER_CODIGO: TIntegerField
+      FieldName = 'CER_CODIGO'
+      Origin = 'CER_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object TBCertificadosCER_DTCADASTRO: TDateField
+      FieldName = 'CER_DTCADASTRO'
+      Origin = 'CER_DTCADASTRO'
+    end
+    object TBCertificadosCER_DTVALIDADE: TDateField
+      FieldName = 'CER_DTVALIDADE'
+      Origin = 'CER_DTVALIDADE'
+    end
+    object TBCertificadosCER_HRCADASTRO: TTimeField
+      FieldName = 'CER_HRCADASTRO'
+      Origin = 'CER_HRCADASTRO'
+    end
+    object TBCertificadosCER_NUMEROSERIE: TStringField
+      FieldName = 'CER_NUMEROSERIE'
+      Origin = 'CER_NUMEROSERIE'
+      Size = 50
+    end
+    object TBCertificadosCER_SENHA: TStringField
+      FieldName = 'CER_SENHA'
+      Origin = 'CER_SENHA'
+      Size = 40
+    end
+    object TBCertificadosCER_TITULAR: TStringField
+      FieldName = 'CER_TITULAR'
+      Origin = 'CER_TITULAR'
+      Size = 300
+    end
+    object TBCertificadosCER_USUARIO: TStringField
+      FieldName = 'CER_USUARIO'
+      Origin = 'CER_USUARIO'
     end
   end
 end

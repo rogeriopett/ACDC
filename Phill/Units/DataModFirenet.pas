@@ -5,6 +5,18 @@
 //2026.11.23 - TBNfeAfterInsert e TBNfeItensAfterInsert trazidos do DataMod do Firenet; AbrirEmpresaParametros (EMPRESA e PARAMETROS codigo 1, como no Firenet) chamado nos calculos e nos AfterInsert.
 //2026.11.23 - TBVendasAfterInsert e TBVendasItensAfterInsert atualizados pelo DataMod do Firenet (padroes e zeros da reforma tributaria, DAV, ente governamental, nota de debito/credito, campos NAT_ do join etc.).
 //2026.11.23 - TBNfe traz o nome do representante (VEN_NOME2), como o TBVendas.
+//2026.11.30 - TBRegrasFiscais/UPRegrasFiscais/TRRegrasFiscais copiadas do DataMod do Firenet (sem os eventos: auditoria e CSTs ficam na rota Firenet.RegrasFiscais).
+//2026.11.30 - TBClassTrib, TBCst e TBCreditoPres (com UP/TR) copiadas do DataMod do Firenet (sem os eventos: padroes e auditoria ficam nas rotas).
+//2026.11.30 - TBEtiquetas, UPEtiquetas e TREtiquetas copiadas do DataMod do Firenet (sem os eventos: padroes e auditoria ficam na rota /firenet/etiquetas).
+//2026.12.01 - TBMensalidades, UPMensalidades e TRMensalidades copiadas do DataMod2 do Firenet (sem os eventos: padroes e auditoria ficam na rota /firenet/mensalidades).
+//2026.12.01 - TBBoletos/UPBoletos/TRBoletos e TBBoletosItens/UPBoletosItens/TRBoletosItens copiadas do DataMod2 do Firenet (sem os eventos e sem o MasterSource: as regras ficam na rota /firenet/boletos e no BoletosCalculos).
+//2026.12.03 - TBNfeItens com MasterSource = DSNfe (como no Firenet e na TBVendasItens): sem ele os itens da NF-e abriam vazios
+//             (o visualizar nao mostrava os itens e o CalcularTotaisNFe nao os somava).
+//2026.12.03 - SimularCondicaoVenda/SimularCondicaoNfe: vencimento das parcelas no CONDICAOMEMO em dd/mm/aaaa (saia aaaa-mm-dd pelo FS do DM).
+//2026.12.11 - NFS-e: CalcularTotaisNFSe, CalcularTotaisNFSeItens (TBNfseItensBeforePost), SimularCondicaoNfse, TBNfseAfterInsert e
+//             TBNfseItensAfterInsert trazidos do DataMod do Firenet (o vendedor e o lote do TBNfseBeforePost ficam na rota firenet/nfses).
+//2026.12.11 - NFC-e: CalcularTotaisNFCe, CalcularTotaisNFCeItens (TBNfceItensBeforePost), TBNfceAfterInsert e TBNfceItensAfterInsert
+//             trazidos do DataMod do Firenet (a chave de acesso fica no NfceComum, depois do Post; auditoria e vendedor nas rotas).
 unit DataModFirenet;
 
 interface
@@ -426,36 +438,6 @@ type
     TBEmailsContasEMC_TLS: TStringField;
     TBEmailsContasEMC_USUARIO: TStringField;
     TBEmpresa: TFDQuery;
-    TBEmpresaEMP_BAIRRO: TStringField;
-    TBEmpresaEMP_CEP: TStringField;
-    TBEmpresaEMP_CIDADE: TStringField;
-    TBEmpresaEMP_CIDADECODIGO: TIntegerField;
-    TBEmpresaEMP_CNAE: TStringField;
-    TBEmpresaEMP_CNPJ: TStringField;
-    TBEmpresaEMP_CNPJPREFEITURA: TStringField;
-    TBEmpresaEMP_CODIGO: TIntegerField;
-    TBEmpresaEMP_CODIGOCLIENTE: TIntegerField;
-    TBEmpresaEMP_CONTABILIDADE: TIntegerField;
-    TBEmpresaEMP_EMAIL: TStringField;
-    TBEmpresaEMP_EMAILSUPORTE: TStringField;
-    TBEmpresaEMP_ENDERECO: TStringField;
-    TBEmpresaEMP_ENQUADRAMENTO: TStringField;
-    TBEmpresaEMP_ENQUADRAMENTOISS: TStringField;
-    TBEmpresaEMP_ESTADO: TStringField;
-    TBEmpresaEMP_ESTADOCODIGO: TIntegerField;
-    TBEmpresaEMP_FONE1: TStringField;
-    TBEmpresaEMP_FONE2: TStringField;
-    TBEmpresaEMP_HOMEPAGE: TStringField;
-    TBEmpresaEMP_HRATUALIZACAO: TTimeField;
-    TBEmpresaEMP_IE: TStringField;
-    TBEmpresaEMP_IM: TStringField;
-    TBEmpresaEMP_LOGO: TStringField;
-    TBEmpresaEMP_NOME: TStringField;
-    TBEmpresaEMP_NOMEFANTASIA: TStringField;
-    TBEmpresaEMP_NUMERO: TStringField;
-    TBEmpresaEMP_PAIS: TStringField;
-    TBEmpresaEMP_PAISCODIGO: TIntegerField;
-    TBEmpresaEMP_SUPERSENHA: TStringField;
     TBEstoque: TFDQuery;
     TBEstoqueALM_DESCRICAO: TStringField;
     TBEstoqueCLI_CODIGO: TIntegerField;
@@ -1675,23 +1657,11 @@ type
     TBProdutosRGF_DESCRICAO: TStringField;
     TBProdutosUNI_DESCRICAO: TStringField;
     TBReceber: TFDQuery;
-    TBReceberCLI_BAIRROCOB: TStringField;
-    TBReceberCLI_CEPCOB: TStringField;
-    TBReceberCLI_CIDADECOB: TStringField;
-    TBReceberCLI_CIDADECODIGOCOB: TIntegerField;
-    TBReceberCLI_CNPJCOB: TStringField;
-    TBReceberCLI_CODIGO: TIntegerField;
     TBReceberCLI_CPF: TStringField;
-    TBReceberCLI_ENDERECOCOB: TStringField;
-    TBReceberCLI_ESTADOCOB: TStringField;
-    TBReceberCLI_ESTADOCODIGOCOB: TIntegerField;
     TBReceberCLI_NOME: TStringField;
-    TBReceberCLI_NUMEROCOB: TStringField;
     TBReceberCLI_TIPOPESSOA: TStringField;
-    TBReceberCON_CODIGO: TIntegerField;
     TBReceberCON_NOME: TStringField;
     TBReceberCON_SALDO: TFMTBCDField;
-    TBReceberREC_CODIGO: TIntegerField;
     TBReceberREC_DESCRICAO: TStringField;
     TBReceberREE_ACRESCIMOPORC: TFMTBCDField;
     TBReceberREE_ACRESCIMOPORCPAGO: TFMTBCDField;
@@ -1738,7 +1708,6 @@ type
     TBReceberREE_VALORSEMDESCONTO: TFMTBCDField;
     TBReceberREE_VENDA: TIntegerField;
     TBReceberREE_VENDEDOR: TIntegerField;
-    TBReceberVEN_CODIGO: TIntegerField;
     TBReceberVEN_NOME: TStringField;
     TBReceitas: TFDQuery;
     TBReceitasAGR_DESCRICAO: TStringField;
@@ -2420,6 +2389,1116 @@ type
     TBTelevendasVEN_NOME: TStringField;
     TBTelevendasVIA_DESCRICAO: TStringField;
     TBTelevendasCLI_NOME: TStringField;
+    TBClassTrib: TFDQuery;
+    TBClassTribCLT_ALIQCBSRED: TFMTBCDField;
+    TBClassTribCLT_ALIQIBSRED: TFMTBCDField;
+    TBClassTribCLT_CODIGO: TStringField;
+    TBClassTribCLT_CREDITOPRESUMIDO: TStringField;
+    TBClassTribCLT_DESCRICAO: TStringField;
+    TBClassTribCLT_DOCBPE: TStringField;
+    TBClassTribCLT_DOCBPETA: TStringField;
+    TBClassTribCLT_DOCBPETM: TStringField;
+    TBClassTribCLT_DOCCTE: TStringField;
+    TBClassTribCLT_DOCCTEOS: TStringField;
+    TBClassTribCLT_DOCDERE: TStringField;
+    TBClassTribCLT_DOCDIR: TStringField;
+    TBClassTribCLT_DOCDUIMP: TStringField;
+    TBClassTribCLT_DOCNFAG: TStringField;
+    TBClassTribCLT_DOCNFCE: TStringField;
+    TBClassTribCLT_DOCNFCOM: TStringField;
+    TBClassTribCLT_DOCNFE: TStringField;
+    TBClassTribCLT_DOCNFEABI: TStringField;
+    TBClassTribCLT_DOCNFGAS: TStringField;
+    TBClassTribCLT_DOCNFSE: TStringField;
+    TBClassTribCLT_DOCNFSEVIA: TStringField;
+    TBClassTribCLT_DOCNF3E: TStringField;
+    TBClassTribCLT_DTATUALIZACAO: TDateField;
+    TBClassTribCLT_DTCADASTRO: TDateField;
+    TBClassTribCLT_DTPUBLICACAO: TDateField;
+    TBClassTribCLT_DTVIGENCIAFIM: TDateField;
+    TBClassTribCLT_DTVIGENCIAINICIO: TDateField;
+    TBClassTribCLT_ESTORNOCREDITO: TStringField;
+    TBClassTribCLT_HRATUALIZACAO: TTimeField;
+    TBClassTribCLT_HRCADASTRO: TTimeField;
+    TBClassTribCLT_LINK: TStringField;
+    TBClassTribCLT_MONODIFERIMENTO: TStringField;
+    TBClassTribCLT_MONOFASICO: TStringField;
+    TBClassTribCLT_MONORETENCAO: TStringField;
+    TBClassTribCLT_MONORETIDO: TStringField;
+    TBClassTribCLT_REDBASE: TStringField;
+    TBClassTribCLT_TIPOALIQUOTA: TStringField;
+    TBClassTribCLT_TIPORECEITA: TStringField;
+    TBClassTribCLT_TRIBUTACAOREGULAR: TStringField;
+    TBClassTribCLT_USUARIO: TStringField;
+    TRClassTrib: TFDTransaction;
+    UPClassTrib: TFDUpdateSQL;
+    TBCst: TFDQuery;
+    TBCstCST_AJUSTECREDITO: TStringField;
+    TBCstCST_CREDPRESIBSZFM: TStringField;
+    TBCstCST_CODIGO: TStringField;
+    TBCstCST_DESCRICAO: TStringField;
+    TBCstCST_DIFERIMENTO: TStringField;
+    TBCstCST_DTATUALIZACAO: TDateField;
+    TBCstCST_DTCADASTRO: TDateField;
+    TBCstCST_EXIGETRIBUTACAO: TStringField;
+    TBCstCST_HRATUALIZACAO: TTimeField;
+    TBCstCST_HRCADASTRO: TTimeField;
+    TBCstCST_MONOFASICA: TStringField;
+    TBCstCST_REDALIQUOTA: TStringField;
+    TBCstCST_REDBASE: TStringField;
+    TBCstCST_TRANSFCREDITO: TStringField;
+    TBCstCST_USUARIO: TStringField;
+    TRCst: TFDTransaction;
+    UPCst: TFDUpdateSQL;
+    TBCreditoPres: TFDQuery;
+    TBCreditoPresCPR_APROPRIADFE: TStringField;
+    TBCreditoPresCPR_APROPRIAEVENTO: TStringField;
+    TBCreditoPresCPR_CBS: TStringField;
+    TBCreditoPresCPR_CODIGO: TIntegerField;
+    TBCreditoPresCPR_DEDUZTOTAL: TStringField;
+    TBCreditoPresCPR_DESCRICAO: TStringField;
+    TBCreditoPresCPR_DTATUALIZACAO: TDateField;
+    TBCreditoPresCPR_DTCADASTRO: TDateField;
+    TBCreditoPresCPR_HRATUALIZACAO: TTimeField;
+    TBCreditoPresCPR_HRCADASTRO: TTimeField;
+    TBCreditoPresCPR_IBS: TStringField;
+    TBCreditoPresCPR_USUARIO: TStringField;
+    TRBoletos: TFDTransaction;
+    UPBoletos: TFDUpdateSQL;
+    TBBoletos: TFDQuery;
+    TBBoletosBOL_ACEITE: TStringField;
+    TBBoletosBOL_BAIRRO: TStringField;
+    TBBoletosBOL_BAIXACODIGO: TIntegerField;
+    TBBoletosBOL_BAIXADOPOR: TStringField;
+    TBBoletosBOL_CARTEIRA: TStringField;
+    TBBoletosBOL_CARTEIRACOD: TIntegerField;
+    TBBoletosBOL_CEP: TStringField;
+    TBBoletosBOL_CIDADE: TStringField;
+    TBBoletosBOL_CLIENTE: TIntegerField;
+    TBBoletosBOL_CNPJ: TStringField;
+    TBBoletosBOL_CODIGO: TIntegerField;
+    TBBoletosBOL_CODIGOBARRAS: TStringField;
+    TBBoletosBOL_CODIGOSOLICITACAO: TStringField;
+    TBBoletosBOL_COMPLEMENTO: TStringField;
+    TBBoletosBOL_CONTA: TIntegerField;
+    TBBoletosBOL_CONVENIO: TStringField;
+    TBBoletosBOL_CPF: TStringField;
+    TBBoletosBOL_DESCONTOTIPO: TStringField;
+    TBBoletosBOL_DESCPORC: TFMTBCDField;
+    TBBoletosBOL_DESCTIPO: TStringField;
+    TBBoletosBOL_DESCVALOR: TFMTBCDField;
+    TBBoletosBOL_DIASBAIXA: TIntegerField;
+    TBBoletosBOL_DIASPROTESTO: TIntegerField;
+    TBBoletosBOL_DTATUALIZACAO: TDateField;
+    TBBoletosBOL_DTBAIXABANCO: TDateField;
+    TBBoletosBOL_DTCADASTRO: TDateField;
+    TBBoletosBOL_DTDESCONTO: TDateField;
+    TBBoletosBOL_DTJUROSAPOS: TDateField;
+    TBBoletosBOL_DTPAGAMENTO: TDateField;
+    TBBoletosBOL_DTPROTESTO: TDateField;
+    TBBoletosBOL_DTVENCIMENTO: TDateField;
+    TBBoletosBOL_ENDERECO: TStringField;
+    TBBoletosBOL_ESPECIE: TStringField;
+    TBBoletosBOL_ESPECIEDOC: TStringField;
+    TBBoletosBOL_ESTADO: TStringField;
+    TBBoletosBOL_GEROUREMESSA: TStringField;
+    TBBoletosBOL_HRATUALIZACAO: TTimeField;
+    TBBoletosBOL_HRCADASTRO: TTimeField;
+    TBBoletosBOL_INSTRUCAO1: TStringField;
+    TBBoletosBOL_INSTRUCAO2: TStringField;
+    TBBoletosBOL_INSTRUCAO3: TStringField;
+    TBBoletosBOL_INSTRUCAO4: TStringField;
+    TBBoletosBOL_INSTRUCAO5: TStringField;
+    TBBoletosBOL_LINHADIGITAVEL: TStringField;
+    TBBoletosBOL_LOCALPAGTO: TStringField;
+    TBBoletosBOL_MODALIDADE: TIntegerField;
+    TBBoletosBOL_MORACODIGO: TStringField;
+    TBBoletosBOL_MORAJUROS: TFMTBCDField;
+    TBBoletosBOL_MORATIPO: TStringField;
+    TBBoletosBOL_MULTA: TFMTBCDField;
+    TBBoletosBOL_MULTATIPO: TStringField;
+    TBBoletosBOL_NOME: TStringField;
+    TBBoletosBOL_NOSSONUMERO: TStringField;
+    TBBoletosBOL_NUMERO: TStringField;
+    TBBoletosBOL_OBSERVACOES: TMemoField;
+    TBBoletosBOL_PROTESTOCODIGO: TIntegerField;
+    TBBoletosBOL_PROTESTOTIPO: TStringField;
+    TBBoletosBOL_QRCODEPIX: TStringField;
+    TBBoletosBOL_STATUS: TStringField;
+    TBBoletosBOL_TIPOPESSOA: TStringField;
+    TBBoletosBOL_USUARIO: TStringField;
+    TBBoletosBOL_VALORBOLETO: TFMTBCDField;
+    TBBoletosBOL_VALORITENS: TFMTBCDField;
+    TBBoletosBOL_VALORJUROS: TFMTBCDField;
+    TBBoletosBOL_VALORMULTA: TFMTBCDField;
+    TBBoletosBOL_VALORPAGO: TFMTBCDField;
+    TBBoletosBOL_VALORTOTAL: TFMTBCDField;
+    TBBoletosBAN_NOME: TStringField;
+    TBBoletosCON_AGENCIA: TStringField;
+    TBBoletosCON_AGENCIADIGITO: TIntegerField;
+    TBBoletosCON_BANCO: TIntegerField;
+    TBBoletosCON_CEDENTE: TStringField;
+    TBBoletosCON_CEDENTEDIGITO: TIntegerField;
+    TBBoletosCON_CEDENTENOME: TStringField;
+    TBBoletosCON_CHAVEPIX: TStringField;
+    TBBoletosCON_CLIENTID: TStringField;
+    TBBoletosCON_CLIENTSECRET: TStringField;
+    TBBoletosCON_CONTA: TStringField;
+    TBBoletosCON_CONTADIGITO: TIntegerField;
+    TBBoletosCON_KEYUSER: TStringField;
+    TBBoletosCON_NOME: TStringField;
+    TBBoletosCON_NOSSONUMDIGITOS: TIntegerField;
+    TBBoletosCON_NOSSONUMFORMATAR: TStringField;
+    TBBoletosCON_TIPOCOBRANCA: TStringField;
+    TBBoletosCON_VALORBOLETO: TFMTBCDField;
+    TRBoletosItens: TFDTransaction;
+    UPBoletosItens: TFDUpdateSQL;
+    TBBoletosItens: TFDQuery;
+    TBBoletosItensBOI_BOLETO: TIntegerField;
+    TBBoletosItensBOI_CODIGO: TIntegerField;
+    TBBoletosItensBOI_RECEBER: TIntegerField;
+    TBBoletosItensREE_CLIENTE: TIntegerField;
+    TBBoletosItensREE_CONTA: TIntegerField;
+    TBBoletosItensREE_DTEMISSAO: TDateField;
+    TBBoletosItensREE_DTPAGAMENTO: TDateField;
+    TBBoletosItensREE_DTVENCIMENTO: TDateField;
+    TBBoletosItensREE_NUMDOCTO: TStringField;
+    TBBoletosItensREE_PARCELANUM: TIntegerField;
+    TBBoletosItensREE_PARCELAQTDE: TIntegerField;
+    TBBoletosItensREE_STATUS: TStringField;
+    TBBoletosItensREE_TIPODOCTO: TStringField;
+    TBBoletosItensREE_VALOR: TFMTBCDField;
+    TBBoletosItensREE_VALORPAGO: TFMTBCDField;
+    TBBoletosItensREE_VENDEDOR: TIntegerField;
+    TBMensalidades: TFDQuery;
+    TBMensalidadesCLI_NOME: TStringField;
+    TBMensalidadesCON_NOME: TStringField;
+    TBMensalidadesMNS_CLIENTE: TIntegerField;
+    TBMensalidadesMNS_CODIGO: TIntegerField;
+    TBMensalidadesMNS_CONTA: TIntegerField;
+    TBMensalidadesMNS_DESCRICAO: TStringField;
+    TBMensalidadesMNS_DTATUALIZACAO: TDateField;
+    TBMensalidadesMNS_DTCADASTRO: TDateField;
+    TBMensalidadesMNS_HRATUALIZACAO: TTimeField;
+    TBMensalidadesMNS_HRCADASTRO: TTimeField;
+    TBMensalidadesMNS_PERIODO: TStringField;
+    TBMensalidadesMNS_RECEITA: TIntegerField;
+    TBMensalidadesMNS_STATUS: TStringField;
+    TBMensalidadesMNS_TIPODOCTO: TStringField;
+    TBMensalidadesMNS_USUARIO: TStringField;
+    TBMensalidadesMNS_VALOR: TFMTBCDField;
+    TBMensalidadesMNS_VENCIMENTO: TIntegerField;
+    TBMensalidadesREC_DESCRICAO: TStringField;
+    TRMensalidades: TFDTransaction;
+    UPMensalidades: TFDUpdateSQL;
+    TBEtiquetas: TFDQuery;
+    TBEtiquetasETQ_CODIGO: TIntegerField;
+    TBEtiquetasETQ_CONTEUDO: TMemoField;
+    TBEtiquetasETQ_DESCRICAO: TStringField;
+    TBEtiquetasETQ_DTATUALIZACAO: TDateField;
+    TBEtiquetasETQ_DTCADASTRO: TDateField;
+    TBEtiquetasETQ_HRATUALIZACAO: TTimeField;
+    TBEtiquetasETQ_HRCADASTRO: TTimeField;
+    TBEtiquetasETQ_STATUS: TStringField;
+    TBEtiquetasETQ_USUARIO: TStringField;
+    TREtiquetas: TFDTransaction;
+    UPEtiquetas: TFDUpdateSQL;
+    TRCreditoPres: TFDTransaction;
+    UPCreditoPres: TFDUpdateSQL;
+    TBRegrasFiscais: TFDQuery;
+    TBRegrasFiscaisCLT_DESCRICAO_IC: TStringField;
+    TBRegrasFiscaisCLT_ALIQCBSRED_IC: TFMTBCDField;
+    TBRegrasFiscaisCLT_ALIQIBSRED_IC: TFMTBCDField;
+    TBRegrasFiscaisCLT_CREDITOPRESUMIDO_IC: TStringField;
+    TBRegrasFiscaisCLT_MONODIFERIMENTO_IC: TStringField;
+    TBRegrasFiscaisCLT_MONOFASICO_IC: TStringField;
+    TBRegrasFiscaisCLT_MONORETENCAO_IC: TStringField;
+    TBRegrasFiscaisCLT_MONORETIDO_IC: TStringField;
+    TBRegrasFiscaisCLT_REDBASE_IC: TStringField;
+    TBRegrasFiscaisCLT_TIPOALIQUOTA_IC: TStringField;
+    TBRegrasFiscaisCLT_TRIBUTACAOREGULAR_IC: TStringField;
+    TBRegrasFiscaisCLT_DESCRICAO_IS: TStringField;
+    TBRegrasFiscaisCLT_ALIQCBSRED_IS: TFMTBCDField;
+    TBRegrasFiscaisCLT_ALIQIBSRED_IS: TFMTBCDField;
+    TBRegrasFiscaisCLT_CREDITOPRESUMIDO_IS: TStringField;
+    TBRegrasFiscaisCLT_MONODIFERIMENTO_IS: TStringField;
+    TBRegrasFiscaisCLT_MONOFASICO_IS: TStringField;
+    TBRegrasFiscaisCLT_MONORETENCAO_IS: TStringField;
+    TBRegrasFiscaisCLT_MONORETIDO_IS: TStringField;
+    TBRegrasFiscaisCLT_REDBASE_IS: TStringField;
+    TBRegrasFiscaisCLT_TIPOALIQUOTA_IS: TStringField;
+    TBRegrasFiscaisCLT_TRIBUTACAOREGULAR_IS: TStringField;
+    TBRegrasFiscaisRGF_ALIQCBS: TFMTBCDField;
+    TBRegrasFiscaisRGF_ALIQIBSMUN: TFMTBCDField;
+    TBRegrasFiscaisRGF_ALIQIBSUF: TFMTBCDField;
+    TBRegrasFiscaisRGF_ALIQIS: TFMTBCDField;
+    TBRegrasFiscaisRGF_CLASSTRIBIBSCBS: TStringField;
+    TBRegrasFiscaisRGF_CLASSTRIBIS: TStringField;
+    TBRegrasFiscaisRGF_CODIGO: TIntegerField;
+    TBRegrasFiscaisRGF_CREDITOPRES: TIntegerField;
+    TBRegrasFiscaisRGF_CSTIBSCBS: TStringField;
+    TBRegrasFiscaisRGF_CSTIS: TStringField;
+    TBRegrasFiscaisRGF_DESCRICAO: TStringField;
+    TBRegrasFiscaisRGF_DTATUALIZACAO: TDateField;
+    TBRegrasFiscaisRGF_DTCADASTRO: TDateField;
+    TBRegrasFiscaisRGF_HRATUALIZACAO: TTimeField;
+    TBRegrasFiscaisRGF_HRCADASTRO: TTimeField;
+    TBRegrasFiscaisRGF_OBSERVACOES: TMemoField;
+    TBRegrasFiscaisRGF_USUARIO: TStringField;
+    TBRegrasFiscaisCPR_APROPRIADFE: TStringField;
+    TBRegrasFiscaisCPR_APROPRIAEVENTO: TStringField;
+    TBRegrasFiscaisCPR_CBS: TStringField;
+    TBRegrasFiscaisCPR_DEDUZTOTAL: TStringField;
+    TBRegrasFiscaisCPR_DESCRICAO: TStringField;
+    TBRegrasFiscaisCPR_IBS: TStringField;
+    TRRegrasFiscais: TFDTransaction;
+    UPRegrasFiscais: TFDUpdateSQL;
+    TBReceberREE_REPRESENTANTE: TIntegerField;
+    TBReceberCLI_BAIRRO: TStringField;
+    TBReceberCLI_CEP: TStringField;
+    TBReceberCLI_CIDADE: TStringField;
+    TBReceberCLI_CIDADECODIGO: TIntegerField;
+    TBReceberCLI_CNPJ: TStringField;
+    TBReceberCLI_ENDERECO: TStringField;
+    TBReceberCLI_ESTADO: TStringField;
+    TBReceberCLI_ESTADOCODIGO: TIntegerField;
+    TBReceberCLI_NUMERO: TStringField;
+    TBReceberVEN_NOME1: TStringField;
+    TBEmpresaEMP_BAIRRO: TStringField;
+    TBEmpresaEMP_CEP: TStringField;
+    TBEmpresaEMP_CIDADE: TStringField;
+    TBEmpresaEMP_CIDADECODIGO: TIntegerField;
+    TBEmpresaEMP_CNAE: TStringField;
+    TBEmpresaEMP_CNPJ: TStringField;
+    TBEmpresaEMP_CNPJPREFEITURA: TStringField;
+    TBEmpresaEMP_CODIGO: TIntegerField;
+    TBEmpresaEMP_CONTABILIDADE: TIntegerField;
+    TBEmpresaEMP_DATALIBERACAO: TStringField;
+    TBEmpresaEMP_DATAULTUTILIZACAO: TStringField;
+    TBEmpresaEMP_DIASLIBERACAO: TStringField;
+    TBEmpresaEMP_EMAIL: TStringField;
+    TBEmpresaEMP_EMAILSUPORTE: TStringField;
+    TBEmpresaEMP_ENDERECO: TStringField;
+    TBEmpresaEMP_ENQUADRAMENTO: TStringField;
+    TBEmpresaEMP_ENQUADRAMENTOISS: TStringField;
+    TBEmpresaEMP_ENQUADRAMENTOISS2: TStringField;
+    TBEmpresaEMP_ESTADO: TStringField;
+    TBEmpresaEMP_ESTADOCODIGO: TIntegerField;
+    TBEmpresaEMP_FONE1: TStringField;
+    TBEmpresaEMP_FONE2: TStringField;
+    TBEmpresaEMP_HASH: TStringField;
+    TBEmpresaEMP_HOMEPAGE: TStringField;
+    TBEmpresaEMP_HRATUALIZACAO: TTimeField;
+    TBEmpresaEMP_IE: TStringField;
+    TBEmpresaEMP_IM: TStringField;
+    TBEmpresaEMP_IMINFORMAR: TStringField;
+    TBEmpresaEMP_LEITURA: TStringField;
+    TBEmpresaEMP_LIBERADO: TStringField;
+    TBEmpresaEMP_LIMITEUSUARIOS: TStringField;
+    TBEmpresaEMP_LOGO: TStringField;
+    TBEmpresaEMP_LOGOSVG: TMemoField;
+    TBEmpresaEMP_NOME: TStringField;
+    TBEmpresaEMP_NOMEFANTASIA: TStringField;
+    TBEmpresaEMP_NUMERO: TStringField;
+    TBEmpresaEMP_PAIS: TStringField;
+    TBEmpresaEMP_PAISCODIGO: TIntegerField;
+    TBEmpresaEMP_REGIMEAPURACAOISS: TStringField;
+    TBEmpresaEMP_SUPERSENHA: TStringField;
+    TBEmpresaFOR_CNPJ: TStringField;
+    TBEmpresaFOR_NOME: TStringField;
+    TBNfeRef: TFDQuery;
+    TRNfeRef: TFDTransaction;
+    UPNfeRef: TFDUpdateSQL;
+    TBNfeRefNFR_ANOMES: TStringField;
+    TBNfeRefNFR_CHAVEACESSO: TStringField;
+    TBNfeRefNFR_CNPJEMITENTE: TStringField;
+    TBNfeRefNFR_CODIGO: TIntegerField;
+    TBNfeRefNFR_COO: TIntegerField;
+    TBNfeRefNFR_CPFEMITENTE: TStringField;
+    TBNfeRefNFR_ESTADOCODIGO: TIntegerField;
+    TBNfeRefNFR_IEEMITENTE: TStringField;
+    TBNfeRefNFR_MODELO: TStringField;
+    TBNfeRefNFR_NFE: TIntegerField;
+    TBNfeRefNFR_NUMERO: TIntegerField;
+    TBNfeRefNFR_SERIE: TIntegerField;
+    TBNfeRefNFR_TIPO: TStringField;
+    TBNfeItensAdicoes: TFDQuery;
+    TRNfeItensAdicoes: TFDTransaction;
+    UPNfeItensAdicoes: TFDUpdateSQL;
+    TBNfeItensAdicoesNFA_CODIGO: TIntegerField;
+    TBNfeItensAdicoesNFA_NFEITEM: TIntegerField;
+    TBNfeItensAdicoesNFA_NUMERO: TIntegerField;
+    TBNfeItensAdicoesNFA_SEQUENCIA: TIntegerField;
+    TBNfeItensAdicoesNFA_FABRICANTE: TStringField;
+    TBNfeItensAdicoesNFA_DESCONTODI: TFMTBCDField;
+    TBNfeItensAdicoesNFA_DRAWBACK: TStringField;
+    TBNfeCce: TFDQuery;
+    TRNfeCce: TFDTransaction;
+    UPNfeCce: TFDUpdateSQL;
+    TBNfeCceNCC_CODIGO: TIntegerField;
+    TBNfeCceNCC_DATA: TDateField;
+    TBNfeCceNCC_DTATUALIZACAO: TDateField;
+    TBNfeCceNCC_DTCADASTRO: TDateField;
+    TBNfeCceNCC_HORA: TTimeField;
+    TBNfeCceNCC_HRATUALIZACAO: TTimeField;
+    TBNfeCceNCC_HRCADASTRO: TTimeField;
+    TBNfeCceNCC_NFE: TIntegerField;
+    TBNfeCceNCC_PROTOCOLO: TStringField;
+    TBNfeCceNCC_PROTOCOLODH: TStringField;
+    TBNfeCceNCC_SEQUENCIAL: TIntegerField;
+    TBNfeCceNCC_TEXTO: TStringField;
+    TBNfeCceNCC_USUARIO: TStringField;
+    TBNfeInutilizadas: TFDQuery;
+    TRNfeInutilizadas: TFDTransaction;
+    UPNfeInutilizadas: TFDUpdateSQL;
+    TBNfeInutilizadasNIN_ANO: TStringField;
+    TBNfeInutilizadasNIN_CODIGO: TIntegerField;
+    TBNfeInutilizadasNIN_DTATUALIZACAO: TDateField;
+    TBNfeInutilizadasNIN_DTCADASTRO: TDateField;
+    TBNfeInutilizadasNIN_HRATUALIZACAO: TTimeField;
+    TBNfeInutilizadasNIN_HRCADASTRO: TTimeField;
+    TBNfeInutilizadasNIN_JUSTIFICATIVA: TStringField;
+    TBNfeInutilizadasNIN_MODELO: TIntegerField;
+    TBNfeInutilizadasNIN_NUMFINAL: TIntegerField;
+    TBNfeInutilizadasNIN_NUMINICIAL: TIntegerField;
+    TBNfeInutilizadasNIN_PROTOCOLO: TStringField;
+    TBNfeInutilizadasNIN_PROTOCOLODH: TStringField;
+    TBNfeInutilizadasNIN_SERIE: TIntegerField;
+    TBNfeInutilizadasNIN_USUARIO: TStringField;
+    TBProdutosCodigos: TFDQuery;
+    TRProdutosCodigos: TFDTransaction;
+    UPProdutosCodigos: TFDUpdateSQL;
+    TBProdutosCodigosPCO_CODIGO: TIntegerField;
+    TBProdutosCodigosPCO_CODIGOFORNECEDOR: TStringField;
+    TBProdutosCodigosPCO_DTATUALIZACAO: TDateField;
+    TBProdutosCodigosPCO_DTCADASTRO: TDateField;
+    TBProdutosCodigosPCO_FORNECEDOR: TIntegerField;
+    TBProdutosCodigosPCO_HRATUALIZACAO: TTimeField;
+    TBProdutosCodigosPCO_HRCADASTRO: TTimeField;
+    TBProdutosCodigosPCO_PRODUTO: TIntegerField;
+    TBProdutosCodigosPCO_USUARIO: TStringField;
+    TBProdutosCodigosFOR_NOME: TStringField;
+    TBProdutosFotos: TFDQuery;
+    TRProdutosFotos: TFDTransaction;
+    UPProdutosFotos: TFDUpdateSQL;
+    TBProdutosFotosPRF_ARQUIVO: TStringField;
+    TBProdutosFotosPRF_CODIGO: TIntegerField;
+    TBProdutosFotosPRF_DESCRICAO: TStringField;
+    TBProdutosFotosPRF_DTATUALIZACAO: TDateField;
+    TBProdutosFotosPRF_DTCADASTRO: TDateField;
+    TBProdutosFotosPRF_HRATUALIZACAO: TTimeField;
+    TBProdutosFotosPRF_HRCADASTRO: TTimeField;
+    TBProdutosFotosPRF_PRINCIPAL: TStringField;
+    TBProdutosFotosPRF_PRODUTO: TIntegerField;
+    TBProdutosFotosPRF_USUARIO: TStringField;
+    TBProdutosComp: TFDQuery;
+    TRProdutosComp: TFDTransaction;
+    UPProdutosComp: TFDUpdateSQL;
+    TBProdutosCompPRC_BAIXAR: TStringField;
+    TBProdutosCompPRC_CODIGO: TIntegerField;
+    TBProdutosCompPRC_DTATUALIZACAO: TDateField;
+    TBProdutosCompPRC_DTCADASTRO: TDateField;
+    TBProdutosCompPRC_HRATUALIZACAO: TTimeField;
+    TBProdutosCompPRC_HRCADASTRO: TTimeField;
+    TBProdutosCompPRC_ORDEM: TIntegerField;
+    TBProdutosCompPRC_PRODUTO: TIntegerField;
+    TBProdutosCompPRC_PRODUTOCOMP: TIntegerField;
+    TBProdutosCompPRC_QUANTIDADE: TFMTBCDField;
+    TBProdutosCompPRC_USUARIO: TStringField;
+    TBProdutosCompPRO_COMPOSTO: TStringField;
+    TBProdutosCompPRO_NOME: TStringField;
+    TBProdutosCompPRO_PRECOCUSTO: TFMTBCDField;
+    TBProdutosCompPRO_PRECOCUSTOCOMP: TFMTBCDField;
+    TBProdutosCompPRO_UNIDADE: TStringField;
+    TBLotes: TFDQuery;
+    TRLotes: TFDTransaction;
+    UPLotes: TFDUpdateSQL;
+    TBLotesLOT_CODIGO: TIntegerField;
+    TBLotesLOT_COMPRA: TIntegerField;
+    TBLotesLOT_DTATUALIZACAO: TDateField;
+    TBLotesLOT_DTCADASTRO: TDateField;
+    TBLotesLOT_FABRICACAO: TDateField;
+    TBLotesLOT_HRATUALIZACAO: TTimeField;
+    TBLotesLOT_HRCADASTRO: TTimeField;
+    TBLotesLOT_LOTE: TStringField;
+    TBLotesLOT_PRODUTO: TIntegerField;
+    TBLotesLOT_PROPRIO: TStringField;
+    TBLotesLOT_QUANTIDADE: TFMTBCDField;
+    TBLotesLOT_STATUS: TStringField;
+    TBLotesLOT_VALIDADE: TDateField;
+    TBLotesLOT_USUARIO: TStringField;
+    TBLotesCOM_NOTADATA: TDateField;
+    TBLotesCOM_NOTANUMERO: TIntegerField;
+    TBCursos: TFDQuery;
+    TRCursos: TFDTransaction;
+    UPCursos: TFDUpdateSQL;
+    TBCursosCUR_CODIGO: TIntegerField;
+    TBCursosCUR_DESCRICAO: TStringField;
+    TBCursosCUR_DTATUALIZACAO: TDateField;
+    TBCursosCUR_DTCADASTRO: TDateField;
+    TBCursosCUR_HRATUALIZACAO: TTimeField;
+    TBCursosCUR_HRCADASTRO: TTimeField;
+    TBCursosCUR_STATUS: TStringField;
+    TBCursosCUR_USUARIO: TStringField;
+    TBFeriados: TFDQuery;
+    TRFeriados: TFDTransaction;
+    UPFeriados: TFDUpdateSQL;
+    TBFeriadosFRD_DATA: TDateField;
+    TBFeriadosFRD_DESCRICAO: TStringField;
+    TBFeriadosFRD_DTATUALIZACAO: TDateField;
+    TBFeriadosFRD_DTCADASTRO: TDateField;
+    TBFeriadosFRD_HRATUALIZACAO: TTimeField;
+    TBFeriadosFRD_HRCADASTRO: TTimeField;
+    TBFeriadosFRD_USUARIO: TStringField;
+    TBMatriculas: TFDQuery;
+    TRMatriculas: TFDTransaction;
+    UPMatriculas: TFDUpdateSQL;
+    TBTurmas: TFDQuery;
+    TRTurmas: TFDTransaction;
+    UPTurmas: TFDUpdateSQL;
+    TBTurmasTUR_ANO: TStringField;
+    TBTurmasTUR_CARGAHORARIA: TStringField;
+    TBTurmasTUR_CODIGO: TIntegerField;
+    TBTurmasTUR_CURSO: TIntegerField;
+    TBTurmasTUR_DESCRICAO: TStringField;
+    TBTurmasTUR_DOMINGO: TStringField;
+    TBTurmasTUR_DOMINGOVEZES: TIntegerField;
+    TBTurmasTUR_DTATUALIZACAO: TDateField;
+    TBTurmasTUR_DTCADASTRO: TDateField;
+    TBTurmasTUR_DTINICIO: TDateField;
+    TBTurmasTUR_DTTERMINO: TDateField;
+    TBTurmasTUR_ENCONTROS: TIntegerField;
+    TBTurmasTUR_FERIASINICIO: TDateField;
+    TBTurmasTUR_FERIASTERMINO: TDateField;
+    TBTurmasTUR_HORAAULA: TTimeField;
+    TBTurmasTUR_HORAAULAMIN: TIntegerField;
+    TBTurmasTUR_HORARIO: TStringField;
+    TBTurmasTUR_HRATUALIZACAO: TTimeField;
+    TBTurmasTUR_HRCADASTRO: TTimeField;
+    TBTurmasTUR_MEDIAMINIMA: TFMTBCDField;
+    TBTurmasTUR_OBSERVACOES: TMemoField;
+    TBTurmasTUR_PERIODO: TIntegerField;
+    TBTurmasTUR_PROFESSOR: TIntegerField;
+    TBTurmasTUR_QUARTA: TStringField;
+    TBTurmasTUR_QUARTAVEZES: TIntegerField;
+    TBTurmasTUR_QUINTA: TStringField;
+    TBTurmasTUR_QUINTAVEZES: TIntegerField;
+    TBTurmasTUR_SABADO: TStringField;
+    TBTurmasTUR_SABADOVEZES: TIntegerField;
+    TBTurmasTUR_SALA: TStringField;
+    TBTurmasTUR_SEGUNDA: TStringField;
+    TBTurmasTUR_SEGUNDAVEZES: TIntegerField;
+    TBTurmasTUR_SEXTA: TStringField;
+    TBTurmasTUR_SEXTAVEZES: TIntegerField;
+    TBTurmasTUR_STATUS: TStringField;
+    TBTurmasTUR_TERCA: TStringField;
+    TBTurmasTUR_TERCAVEZES: TIntegerField;
+    TBTurmasTUR_USUARIO: TStringField;
+    TBTurmasCUR_DESCRICAO: TStringField;
+    TBTurmasVEN_NOME: TStringField;
+    TBMatriculasMAT_APROVADO: TStringField;
+    TBMatriculasMAT_CLIENTE: TIntegerField;
+    TBMatriculasMAT_CODIGO: TIntegerField;
+    TBMatriculasMAT_CONCEITODISCURSO: TStringField;
+    TBMatriculasMAT_CONCEITOEXERCICIOS: TStringField;
+    TBMatriculasMAT_CONCEITOGERAL: TStringField;
+    TBMatriculasMAT_CONCEITOLITERATURA: TStringField;
+    TBMatriculasMAT_CONTABILIZAR: TStringField;
+    TBMatriculasMAT_DESISTENCIA: TIntegerField;
+    TBMatriculasMAT_DTATUALIZACAO: TDateField;
+    TBMatriculasMAT_DTCADASTRO: TDateField;
+    TBMatriculasMAT_HRATUALIZACAO: TTimeField;
+    TBMatriculasMAT_HRCADASTRO: TTimeField;
+    TBMatriculasMAT_MEDIAEXERCICIOS: TFMTBCDField;
+    TBMatriculasMAT_MEDIAFINAL: TFMTBCDField;
+    TBMatriculasMAT_OBSERVACOES: TMemoField;
+    TBMatriculasMAT_STATUS: TStringField;
+    TBMatriculasMAT_TIPO: TStringField;
+    TBMatriculasMAT_TIPOMATRICULA: TStringField;
+    TBMatriculasMAT_TURMA: TIntegerField;
+    TBMatriculasMAT_USUARIO: TStringField;
+    TBMatriculasMAT_VENDA: TIntegerField;
+    TBMatriculasMAT_VENDAMATERIAL: TIntegerField;
+    TBMatriculasMAT_VENDEDOR: TIntegerField;
+    TBMatriculasVEN_NOME: TStringField;
+    TBChamadas: TFDQuery;
+    TRChamadas: TFDTransaction;
+    UPChamadas: TFDUpdateSQL;
+    TBChamadasCHA_CALENDARIO: TIntegerField;
+    TBChamadasCHA_CLIENTE: TIntegerField;
+    TBChamadasCHA_CODIGO: TIntegerField;
+    TBChamadasCHA_MATRICULA: TIntegerField;
+    TBChamadasCHA_PRESENCA: TStringField;
+    TBChamadasCAL_DATA: TDateField;
+    TBChamadasCLI_NOME: TStringField;
+    TBChamadasMAT_STATUS: TStringField;
+    TBCalendarios: TFDQuery;
+    TRCalendarios: TFDTransaction;
+    UPCalendarios: TFDUpdateSQL;
+    TBCalendariosCAL_CODIGO: TIntegerField;
+    TBCalendariosCAL_CONTADOR: TIntegerField;
+    TBCalendariosCAL_DATA: TDateField;
+    TBCalendariosCAL_STATUSCHAMADA: TStringField;
+    TBCalendariosCAL_TIPO: TStringField;
+    TBCalendariosCAL_TURMA: TIntegerField;
+    TBConteudos: TFDQuery;
+    TRConteudos: TFDTransaction;
+    UPConteudos: TFDUpdateSQL;
+    TBConteudosCTO_CALENDARIO: TIntegerField;
+    TBConteudosCTO_CODIGO: TIntegerField;
+    TBConteudosCTO_CONTEUDO: TMemoField;
+    TBConteudosCTO_DTATUALIZACAO: TDateField;
+    TBConteudosCTO_DTCADASTRO: TDateField;
+    TBConteudosCTO_HRATUALIZACAO: TTimeField;
+    TBConteudosCTO_HRCADASTRO: TTimeField;
+    TBConteudosCTO_USUARIO: TStringField;
+    TBAvaliacoesTipo: TFDQuery;
+    TRAvaliacoesTipo: TFDTransaction;
+    UPAvaliacoesTipo: TFDUpdateSQL;
+    TBAvaliacoesTipoAVT_CODIGO: TIntegerField;
+    TBAvaliacoesTipoAVT_DESCRICAO: TStringField;
+    TBAvaliacoesTipoAVT_DTATUALIZACAO: TDateField;
+    TBAvaliacoesTipoAVT_DTCADASTRO: TDateField;
+    TBAvaliacoesTipoAVT_HRATUALIZACAO: TTimeField;
+    TBAvaliacoesTipoAVT_HRCADASTRO: TTimeField;
+    TBAvaliacoesTipoAVT_USUARIO: TStringField;
+    TBAvaliacoes: TFDQuery;
+    TRAvaliacoes: TFDTransaction;
+    UPAvaliacoes: TFDUpdateSQL;
+    TBAvaliacoesAVA_CODIGO: TIntegerField;
+    TBAvaliacoesAVA_CONTAMEDIA: TStringField;
+    TBAvaliacoesAVA_DTATUALIZACAO: TDateField;
+    TBAvaliacoesAVA_DTCADASTRO: TDateField;
+    TBAvaliacoesAVA_HRATUALIZACAO: TTimeField;
+    TBAvaliacoesAVA_HRCADASTRO: TTimeField;
+    TBAvaliacoesAVA_MATRICULA: TIntegerField;
+    TBAvaliacoesAVA_NOTA: TFMTBCDField;
+    TBAvaliacoesAVA_TIPO: TIntegerField;
+    TBAvaliacoesAVA_USUARIO: TStringField;
+    TBAvaliacoesCLI_NOME: TStringField;
+    TBAvaliacoesAVT_DESCRICAO: TStringField;
+    TBExercicios: TFDQuery;
+    TRExercicios: TFDTransaction;
+    UPExercicios: TFDUpdateSQL;
+    TBExerciciosEXE_CODIGO: TIntegerField;
+    TBExerciciosEXE_DESCRICAO: TStringField;
+    TBExerciciosEXE_DTATUALIZACAO: TDateField;
+    TBExerciciosEXE_DTCADASTRO: TDateField;
+    TBExerciciosEXE_HRATUALIZACAO: TTimeField;
+    TBExerciciosEXE_HRCADASTRO: TTimeField;
+    TBExerciciosEXE_MATRICULA: TIntegerField;
+    TBExerciciosEXE_NOTA: TFMTBCDField;
+    TBExerciciosEXE_NOTAREVISAO: TFMTBCDField;
+    TBExerciciosEXE_USUARIO: TStringField;
+    TBExerciciosCLI_NOME: TStringField;
+    TRNfce: TFDTransaction;
+    UPNfce: TFDUpdateSQL;
+    TBNfce: TFDQuery;
+    TBNfceNFC_ACREPORC: TFMTBCDField;
+    TBNfceNFC_ACREVALOR: TFMTBCDField;
+    TBNfceNFC_ALIQICMSCREDSN: TFMTBCDField;
+    TBNfceNFC_BAIRRO: TStringField;
+    TBNfceNFC_BASECOFINS: TFMTBCDField;
+    TBNfceNFC_BASECOFINSST: TFMTBCDField;
+    TBNfceNFC_BASEIBSCBS: TFMTBCDField;
+    TBNfceNFC_BASEICMS: TFMTBCDField;
+    TBNfceNFC_BASEICMSST: TFMTBCDField;
+    TBNfceNFC_BASEIPI: TFMTBCDField;
+    TBNfceNFC_BASEIS: TFMTBCDField;
+    TBNfceNFC_BASEPIS: TFMTBCDField;
+    TBNfceNFC_BASEPISST: TFMTBCDField;
+    TBNfceNFC_CBSCREDPRES: TFMTBCDField;
+    TBNfceNFC_CBSCREDPRESSUS: TFMTBCDField;
+    TBNfceNFC_CBSDEVOLUCAO: TFMTBCDField;
+    TBNfceNFC_CBSDIFERIMENTO: TFMTBCDField;
+    TBNfceNFC_CBSMONO: TFMTBCDField;
+    TBNfceNFC_CBSMONORETENCAO: TFMTBCDField;
+    TBNfceNFC_CBSMONORETIDO: TFMTBCDField;
+    TBNfceNFC_CBSVALOR: TFMTBCDField;
+    TBNfceNFC_CEP: TStringField;
+    TBNfceNFC_CFOP: TIntegerField;
+    TBNfceNFC_CHAVEACESSO: TStringField;
+    TBNfceNFC_CIDADE: TStringField;
+    TBNfceNFC_CIDADECODIGO: TIntegerField;
+    TBNfceNFC_CLIENTE: TIntegerField;
+    TBNfceNFC_CNPJ: TStringField;
+    TBNfceNFC_CODIGO: TIntegerField;
+    TBNfceNFC_CODIGONFCE: TIntegerField;
+    TBNfceNFC_CODIGONUMERICO: TStringField;
+    TBNfceNFC_COMISSAO: TFMTBCDField;
+    TBNfceNFC_COMISSAOPOR: TStringField;
+    TBNfceNFC_COMPLEMENTO: TStringField;
+    TBNfceNFC_CONDICAO: TIntegerField;
+    TBNfceNFC_CONTATO: TStringField;
+    TBNfceNFC_CONTINGENCIA: TStringField;
+    TBNfceNFC_CPF: TStringField;
+    TBNfceNFC_CUSTOTOTAL: TFMTBCDField;
+    TBNfceNFC_DESCPORC: TFMTBCDField;
+    TBNfceNFC_DESCVALOR: TFMTBCDField;
+    TBNfceNFC_DTATUALIZACAO: TDateField;
+    TBNfceNFC_DTCADASTRO: TDateField;
+    TBNfceNFC_DTEMISSAO: TDateField;
+    TBNfceNFC_ENDERECO: TStringField;
+    TBNfceNFC_ESTADO: TStringField;
+    TBNfceNFC_ESTADOCODIGO: TIntegerField;
+    TBNfceNFC_FINALIDADE: TStringField;
+    TBNfceNFC_FONE1: TStringField;
+    TBNfceNFC_FORMAPAGTO: TStringField;
+    TBNfceNFC_GOVERNAMENTAL: TStringField;
+    TBNfceNFC_GOVERNAMENTALALIQRED: TFMTBCDField;
+    TBNfceNFC_GOVERNAMENTALOP: TStringField;
+    TBNfceNFC_HRATUALIZACAO: TTimeField;
+    TBNfceNFC_HRCADASTRO: TTimeField;
+    TBNfceNFC_IBSCREDPRES: TFMTBCDField;
+    TBNfceNFC_IBSCREDPRESSUS: TFMTBCDField;
+    TBNfceNFC_IBSMONO: TFMTBCDField;
+    TBNfceNFC_IBSMONORETENCAO: TFMTBCDField;
+    TBNfceNFC_IBSMONORETIDO: TFMTBCDField;
+    TBNfceNFC_IBSMUNDEVOLUCAO: TFMTBCDField;
+    TBNfceNFC_IBSMUNDIFERIMENTO: TFMTBCDField;
+    TBNfceNFC_IBSMUNVALOR: TFMTBCDField;
+    TBNfceNFC_IBSUFDEVOLUCAO: TFMTBCDField;
+    TBNfceNFC_IBSUFDIFERIMENTO: TFMTBCDField;
+    TBNfceNFC_IBSUFVALOR: TFMTBCDField;
+    TBNfceNFC_IBSVALOR: TFMTBCDField;
+    TBNfceNFC_IE: TStringField;
+    TBNfceNFC_INFOADICFISCO: TMemoField;
+    TBNfceNFC_LUCROPORC: TFMTBCDField;
+    TBNfceNFC_LUCROVALOR: TFMTBCDField;
+    TBNfceNFC_MODELO: TIntegerField;
+    TBNfceNFC_MOTIVOCANCELAMENTO: TStringField;
+    TBNfceNFC_MOTIVOINUTILIZACAO: TStringField;
+    TBNfceNFC_MOVIMENTAESTOQUE: TStringField;
+    TBNfceNFC_MOVIMENTAFINANCEIRO: TStringField;
+    TBNfceNFC_NOME: TStringField;
+    TBNfceNFC_NOTACREDITO: TStringField;
+    TBNfceNFC_NOTADEBITO: TStringField;
+    TBNfceNFC_NUMERO: TStringField;
+    TBNfceNFC_OBSERVACOES: TMemoField;
+    TBNfceNFC_PESOBRUTO: TFMTBCDField;
+    TBNfceNFC_PESOLIQ: TFMTBCDField;
+    TBNfceNFC_PROTOCOLO: TStringField;
+    TBNfceNFC_PROTOCOLOCANC: TStringField;
+    TBNfceNFC_PROTOCOLOCANCDH: TStringField;
+    TBNfceNFC_PROTOCOLODH: TStringField;
+    TBNfceNFC_PROTOCOLOINUT: TStringField;
+    TBNfceNFC_PROTOCOLOINUTDH: TStringField;
+    TBNfceNFC_QRCODE: TStringField;
+    TBNfceNFC_SEQUENCIAITEM: TIntegerField;
+    TBNfceNFC_SERIE: TIntegerField;
+    TBNfceNFC_STATUS: TStringField;
+    TBNfceNFC_TABELAPRECO: TStringField;
+    TBNfceNFC_TIPOATENDIMENTO: TStringField;
+    TBNfceNFC_TIPOCONSUMIDOR: TStringField;
+    TBNfceNFC_TIPOEMISSAO: TStringField;
+    TBNfceNFC_TIPOOPERACAO: TStringField;
+    TBNfceNFC_TOTALCOFINS: TFMTBCDField;
+    TBNfceNFC_TOTALCOFINSST: TFMTBCDField;
+    TBNfceNFC_TOTALCOMISSAO: TFMTBCDField;
+    TBNfceNFC_TOTALFCP: TFMTBCDField;
+    TBNfceNFC_TOTALFCPST: TFMTBCDField;
+    TBNfceNFC_TOTALICMS: TFMTBCDField;
+    TBNfceNFC_TOTALICMSCREDSN: TFMTBCDField;
+    TBNfceNFC_TOTALICMSST: TFMTBCDField;
+    TBNfceNFC_TOTALICMSUFDEST: TFMTBCDField;
+    TBNfceNFC_TOTALICMSUFREMET: TFMTBCDField;
+    TBNfceNFC_TOTALIPI: TFMTBCDField;
+    TBNfceNFC_TOTALIS: TFMTBCDField;
+    TBNfceNFC_TOTALPIS: TFMTBCDField;
+    TBNfceNFC_TOTALPISST: TFMTBCDField;
+    TBNfceNFC_TOTALPRODUTOS: TFMTBCDField;
+    TBNfceNFC_TOTALTRIBUTOS: TFMTBCDField;
+    TBNfceNFC_TOTALTRIBUTOSEST: TFMTBCDField;
+    TBNfceNFC_TOTALTRIBUTOSFED: TFMTBCDField;
+    TBNfceNFC_TOTALTRIBUTOSIMP: TFMTBCDField;
+    TBNfceNFC_TOTALTRIBUTOSMUN: TFMTBCDField;
+    TBNfceNFC_USUARIO: TStringField;
+    TBNfceNFC_VALORFRETE: TFMTBCDField;
+    TBNfceNFC_VALORRECEBIDO: TFMTBCDField;
+    TBNfceNFC_VALORTOTAL: TFMTBCDField;
+    TBNfceNFC_VALORTOTALRTC: TFMTBCDField;
+    TBNfceNFC_VALORTROCO: TFMTBCDField;
+    TBNfceNFC_VENDA: TIntegerField;
+    TBNfceNFC_VENDEDOR: TIntegerField;
+    TBNfceCPG_DESCRICAO: TStringField;
+    TBNfceNAT_CALCULACOMISSAO: TStringField;
+    TBNfceNAT_CALCULACREDITOSN: TStringField;
+    TBNfceNAT_DESCRICAO: TStringField;
+    TBNfceVEN_NOME: TStringField;
+    TRNfceInutilizadas: TFDTransaction;
+    UPNfceInutilizadas: TFDUpdateSQL;
+    TBNfceInutilizadas: TFDQuery;
+    TBNfceInutilizadasFCI_CODIGO: TIntegerField;
+    TBNfceInutilizadasFCI_ANO: TStringField;
+    TBNfceInutilizadasFCI_DTATUALIZACAO: TDateField;
+    TBNfceInutilizadasFCI_DTCADASTRO: TDateField;
+    TBNfceInutilizadasFCI_HRATUALIZACAO: TTimeField;
+    TBNfceInutilizadasFCI_HRCADASTRO: TTimeField;
+    TBNfceInutilizadasFCI_JUSTIFICATIVA: TStringField;
+    TBNfceInutilizadasFCI_MODELO: TIntegerField;
+    TBNfceInutilizadasFCI_NUMFINAL: TIntegerField;
+    TBNfceInutilizadasFCI_NUMINICIAL: TIntegerField;
+    TBNfceInutilizadasFCI_PROTOCOLO: TStringField;
+    TBNfceInutilizadasFCI_PROTOCOLODH: TStringField;
+    TBNfceInutilizadasFCI_SERIE: TIntegerField;
+    TBNfceInutilizadasFCI_USUARIO: TStringField;
+    TRNfceItens: TFDTransaction;
+    UPNfceItens: TFDUpdateSQL;
+    TBNfceItens: TFDQuery;
+    TBNfceItensNCI_ALIQCBS: TFMTBCDField;
+    TBNfceItensNCI_ALIQCBSCREDPRES: TFMTBCDField;
+    TBNfceItensNCI_ALIQCBSDIF: TFMTBCDField;
+    TBNfceItensNCI_ALIQCBSEFE: TFMTBCDField;
+    TBNfceItensNCI_ALIQCBSRED: TFMTBCDField;
+    TBNfceItensNCI_ALIQCOFINS: TFMTBCDField;
+    TBNfceItensNCI_ALIQCOFINSST: TFMTBCDField;
+    TBNfceItensNCI_ALIQFCP: TFMTBCDField;
+    TBNfceItensNCI_ALIQFCPST: TFMTBCDField;
+    TBNfceItensNCI_ALIQIBSCREDPRES: TFMTBCDField;
+    TBNfceItensNCI_ALIQIBSMUN: TFMTBCDField;
+    TBNfceItensNCI_ALIQIBSMUNDIF: TFMTBCDField;
+    TBNfceItensNCI_ALIQIBSMUNEFE: TFMTBCDField;
+    TBNfceItensNCI_ALIQIBSMUNRED: TFMTBCDField;
+    TBNfceItensNCI_ALIQIBSUF: TFMTBCDField;
+    TBNfceItensNCI_ALIQIBSUFDIF: TFMTBCDField;
+    TBNfceItensNCI_ALIQIBSUFEFE: TFMTBCDField;
+    TBNfceItensNCI_ALIQIBSUFRED: TFMTBCDField;
+    TBNfceItensNCI_ALIQICMS: TFMTBCDField;
+    TBNfceItensNCI_ALIQICMSADICST: TFMTBCDField;
+    TBNfceItensNCI_ALIQICMSINTER: TFMTBCDField;
+    TBNfceItensNCI_ALIQICMSINTERPART: TFMTBCDField;
+    TBNfceItensNCI_ALIQICMSRED: TFMTBCDField;
+    TBNfceItensNCI_ALIQICMSST: TFMTBCDField;
+    TBNfceItensNCI_ALIQIPI: TFMTBCDField;
+    TBNfceItensNCI_ALIQISESP: TFMTBCDField;
+    TBNfceItensNCI_ALIQIS: TFMTBCDField;
+    TBNfceItensNCI_ALIQPIS: TFMTBCDField;
+    TBNfceItensNCI_ALIQPISST: TFMTBCDField;
+    TBNfceItensNCI_ALMOXARIFADO: TIntegerField;
+    TBNfceItensNCI_BASECOFINS: TFMTBCDField;
+    TBNfceItensNCI_BASECOFINSST: TFMTBCDField;
+    TBNfceItensNCI_BASEIBSCBS: TFMTBCDField;
+    TBNfceItensNCI_BASEICMS: TFMTBCDField;
+    TBNfceItensNCI_BASEICMSRED: TFMTBCDField;
+    TBNfceItensNCI_BASEICMSST: TFMTBCDField;
+    TBNfceItensNCI_BASEIPI: TFMTBCDField;
+    TBNfceItensNCI_BASEIS: TFMTBCDField;
+    TBNfceItensNCI_BASEPIS: TFMTBCDField;
+    TBNfceItensNCI_BASEPISST: TFMTBCDField;
+    TBNfceItensNCI_BENEFICIO: TStringField;
+    TBNfceItensNCI_CBSCREDITOPRES: TIntegerField;
+    TBNfceItensNCI_CEST: TStringField;
+    TBNfceItensNCI_CFOP: TIntegerField;
+    TBNfceItensNCI_CLASSFISCAL: TStringField;
+    TBNfceItensNCI_CLASSTRIBIBSCBS: TStringField;
+    TBNfceItensNCI_CLASSTRIBIS: TStringField;
+    TBNfceItensNCI_CODIGO: TIntegerField;
+    TBNfceItensNCI_CODIGOBARRAS: TStringField;
+    TBNfceItensNCI_COMISSAO: TFMTBCDField;
+    TBNfceItensNCI_COMPLEMENTO: TStringField;
+    TBNfceItensNCI_COMPOEBASEICMS: TStringField;
+    TBNfceItensNCI_COMPOEBASEICMSST: TStringField;
+    TBNfceItensNCI_CONVERSAO: TFMTBCDField;
+    TBNfceItensNCI_CSTCOFINS: TIntegerField;
+    TBNfceItensNCI_CSTIBSCBS: TStringField;
+    TBNfceItensNCI_CSTICMS: TIntegerField;
+    TBNfceItensNCI_CSTIPI: TIntegerField;
+    TBNfceItensNCI_CSTIS: TStringField;
+    TBNfceItensNCI_CSTPIS: TIntegerField;
+    TBNfceItensNCI_DESCPORC: TFMTBCDField;
+    TBNfceItensNCI_DESCRICAO: TStringField;
+    TBNfceItensNCI_DESCVALOR: TFMTBCDField;
+    TBNfceItensNCI_EXCECAO: TIntegerField;
+    TBNfceItensNCI_IBSCREDITOPRES: TIntegerField;
+    TBNfceItensNCI_LUCROPORC: TFMTBCDField;
+    TBNfceItensNCI_LUCROVALOR: TFMTBCDField;
+    TBNfceItensNCI_MODICMS: TStringField;
+    TBNfceItensNCI_MODICMSST: TStringField;
+    TBNfceItensNCI_NOTA: TIntegerField;
+    TBNfceItensNCI_ORIGEM: TStringField;
+    TBNfceItensNCI_PESO: TFMTBCDField;
+    TBNfceItensNCI_PESOTOTAL: TFMTBCDField;
+    TBNfceItensNCI_PRECOCUSTO: TFMTBCDField;
+    TBNfceItensNCI_PRECOCUSTOTOTAL: TFMTBCDField;
+    TBNfceItensNCI_PRODUTO: TIntegerField;
+    TBNfceItensNCI_PRODUTOREAL: TIntegerField;
+    TBNfceItensNCI_QUANTIDADE: TFMTBCDField;
+    TBNfceItensNCI_SEQUENCIA: TIntegerField;
+    TBNfceItensNCI_SOMACOFINSST: TStringField;
+    TBNfceItensNCI_SOMAPISST: TStringField;
+    TBNfceItensNCI_TIPO: TStringField;
+    TBNfceItensNCI_UNIDADE: TStringField;
+    TBNfceItensNCI_VALORACESSORIAS: TFMTBCDField;
+    TBNfceItensNCI_VALORCBS: TFMTBCDField;
+    TBNfceItensNCI_VALORCBSCREDPRES: TFMTBCDField;
+    TBNfceItensNCI_VALORCBSCREDPRESSUS: TFMTBCDField;
+    TBNfceItensNCI_VALORCBSDEV: TFMTBCDField;
+    TBNfceItensNCI_VALORCBSDIF: TFMTBCDField;
+    TBNfceItensNCI_VALORCOFINS: TFMTBCDField;
+    TBNfceItensNCI_VALORCOFINSST: TFMTBCDField;
+    TBNfceItensNCI_VALORCOMISSAO: TFMTBCDField;
+    TBNfceItensNCI_VALORFCP: TFMTBCDField;
+    TBNfceItensNCI_VALORFCPST: TFMTBCDField;
+    TBNfceItensNCI_VALORFRETE: TFMTBCDField;
+    TBNfceItensNCI_VALORIBS: TFMTBCDField;
+    TBNfceItensNCI_VALORIBSCREDPRES: TFMTBCDField;
+    TBNfceItensNCI_VALORIBSCREDPRESSUS: TFMTBCDField;
+    TBNfceItensNCI_VALORIBSMUN: TFMTBCDField;
+    TBNfceItensNCI_VALORIBSMUNDEV: TFMTBCDField;
+    TBNfceItensNCI_VALORIBSMUNDIF: TFMTBCDField;
+    TBNfceItensNCI_VALORIBSUF: TFMTBCDField;
+    TBNfceItensNCI_VALORIBSUFDEV: TFMTBCDField;
+    TBNfceItensNCI_VALORIBSUFDIF: TFMTBCDField;
+    TBNfceItensNCI_VALORICMS: TFMTBCDField;
+    TBNfceItensNCI_VALORICMSCREDSN: TFMTBCDField;
+    TBNfceItensNCI_VALORICMSST: TFMTBCDField;
+    TBNfceItensNCI_VALORICMSUFDEST: TFMTBCDField;
+    TBNfceItensNCI_VALORICMSUFREMET: TFMTBCDField;
+    TBNfceItensNCI_VALORIPI: TFMTBCDField;
+    TBNfceItensNCI_VALORIS: TFMTBCDField;
+    TBNfceItensNCI_VALORPIS: TFMTBCDField;
+    TBNfceItensNCI_VALORPISST: TFMTBCDField;
+    TBNfceItensNCI_VALORTOTAL: TFMTBCDField;
+    TBNfceItensNCI_VALORTOTALBRUTO: TFMTBCDField;
+    TBNfceItensNCI_VALORTRIBUTOS: TFMTBCDField;
+    TBNfceItensNCI_VALORTRIBUTOSEST: TFMTBCDField;
+    TBNfceItensNCI_VALORTRIBUTOSFED: TFMTBCDField;
+    TBNfceItensNCI_VALORTRIBUTOSIMP: TFMTBCDField;
+    TBNfceItensNCI_VALORTRIBUTOSMUN: TFMTBCDField;
+    TBNfceItensNCI_VALORUNIT: TFMTBCDField;
+    TBNfceItensALM_DESCRICAO: TStringField;
+    TBNfceItensCLF_DESCRICAO: TStringField;
+    TBNfceItensICM_CALCULACREDITOSN: TStringField;
+    TBNfceItensICM_DESCRICAO: TStringField;
+    TBNfceItensIPI_DESCRICAO: TStringField;
+    TBNfceItensNAT_CALCULACOMISSAO: TStringField;
+    TBNfceItensNAT_CALCULACREDITOSN: TStringField;
+    TBNfceItensNAT_DESCRICAO: TStringField;
+    TBNfceItensPIS_DESCRICAOCOFINS: TStringField;
+    TBNfceItensPIS_DESCRICAOPIS: TStringField;
+    TRNfcePagamentos: TFDTransaction;
+    UPNfcePagamentos: TFDUpdateSQL;
+    TBNfcePagamentos: TFDQuery;
+    TBNfcePagamentosNCP_CODIGO: TIntegerField;
+    TBNfcePagamentosNCP_CONDICAO: TIntegerField;
+    TBNfcePagamentosNCP_NFCE: TIntegerField;
+    TBNfcePagamentosNCP_VALOR: TFMTBCDField;
+    TBNfcePagamentosCPG_DESCRICAO: TStringField;
+    TBNfcePagamentosCPG_MEIOPAGAMENTO: TStringField;
+    TBNfcePagamentosCPG_TIPOINTEGRACAO: TStringField;
+    TBNfcePagamentosCPG_TOTALPARCELAS: TIntegerField;
+    TRNfceLogs: TFDTransaction;
+    UPNfceLogs: TFDUpdateSQL;
+    TBNfceLogs: TFDQuery;
+    TBNfceLogsNCL_CODIGO: TIntegerField;
+    TBNfceLogsNCL_DATA: TDateField;
+    TBNfceLogsNCL_DESCRICAO: TMemoField;
+    TBNfceLogsNCL_HORA: TTimeField;
+    TBNfceLogsNCL_NFCE: TIntegerField;
+    TBNfceLogsNCL_NOME: TStringField;
+    TBNfceLogsNCL_USUARIO: TStringField;
+    TRNbs: TFDTransaction;
+    UPNbs: TFDUpdateSQL;
+    TBNbs: TFDQuery;
+    TBNbsNBS_CODIGO: TStringField;
+    TBNbsNBS_DESCRICAO: TStringField;
+    TBNbsNBS_DTATUALIZACAO: TDateField;
+    TBNbsNBS_DTCADASTRO: TDateField;
+    TBNbsNBS_HRATUALIZACAO: TTimeField;
+    TBNbsNBS_HRCADASTRO: TTimeField;
+    TBNbsNBS_USUARIO: TStringField;
+    TRNfse: TFDTransaction;
+    UPNfse: TFDUpdateSQL;
+    TBNfse: TFDQuery;
+    TBNfseNFS_BAIXADATA: TDateField;
+    TBNfseNFS_BAIXAPOR: TStringField;
+    TBNfseNFS_BASEIBSCBS: TFMTBCDField;
+    TBNfseNFS_BASEIS: TFMTBCDField;
+    TBNfseNFS_BASEISS: TFMTBCDField;
+    TBNfseNFS_CANCELAMENTOCODIGO: TStringField;
+    TBNfseNFS_CANCELAMENTODATA: TDateField;
+    TBNfseNFS_CANCELAMENTOHORA: TTimeField;
+    TBNfseNFS_CANCELAMENTOMOTIVO: TStringField;
+    TBNfseNFS_CBSCREDPRES: TFMTBCDField;
+    TBNfseNFS_CBSCREDPRESSUS: TFMTBCDField;
+    TBNfseNFS_CBSDEVOLUCAO: TFMTBCDField;
+    TBNfseNFS_CBSDIFERIMENTO: TFMTBCDField;
+    TBNfseNFS_CBSMONO: TFMTBCDField;
+    TBNfseNFS_CBSMONORETENCAO: TFMTBCDField;
+    TBNfseNFS_CBSMONORETIDO: TFMTBCDField;
+    TBNfseNFS_CBSVALOR: TFMTBCDField;
+    TBNfseNFS_CHAVEACESSO: TStringField;
+    TBNfseNFS_CLIENTE: TIntegerField;
+    TBNfseNFS_CODIGO: TIntegerField;
+    TBNfseNFS_CONDICAO: TIntegerField;
+    TBNfseNFS_CONDICAOMEMO: TMemoField;
+    TBNfseNFS_CONSULTADA: TStringField;
+    TBNfseNFS_CSTISS: TStringField;
+    TBNfseNFS_DIAPREFERENCIAL: TIntegerField;
+    TBNfseNFS_DTATUALIZACAO: TDateField;
+    TBNfseNFS_DTCADASTRO: TDateField;
+    TBNfseNFS_DTEMISSAO: TDateField;
+    TBNfseNFS_FINALIDADE: TStringField;
+    TBNfseNFS_FORMAPAGTO: TStringField;
+    TBNfseNFS_GOVERNAMENTAL: TStringField;
+    TBNfseNFS_GOVERNAMENTALALIQRED: TFMTBCDField;
+    TBNfseNFS_GOVERNAMENTALOP: TStringField;
+    TBNfseNFS_HRATUALIZACAO: TTimeField;
+    TBNfseNFS_HRCADASTRO: TTimeField;
+    TBNfseNFS_IBSCREDPRES: TFMTBCDField;
+    TBNfseNFS_IBSCREDPRESSUS: TFMTBCDField;
+    TBNfseNFS_IBSMONO: TFMTBCDField;
+    TBNfseNFS_IBSMONORETENCAO: TFMTBCDField;
+    TBNfseNFS_IBSMONORETIDO: TFMTBCDField;
+    TBNfseNFS_IBSMUNDEVOLUCAO: TFMTBCDField;
+    TBNfseNFS_IBSMUNDIFERIMENTO: TFMTBCDField;
+    TBNfseNFS_IBSMUNVALOR: TFMTBCDField;
+    TBNfseNFS_IBSUFDEVOLUCAO: TFMTBCDField;
+    TBNfseNFS_IBSUFDIFERIMENTO: TFMTBCDField;
+    TBNfseNFS_IBSUFVALOR: TFMTBCDField;
+    TBNfseNFS_IBSVALOR: TFMTBCDField;
+    TBNfseNFS_IDDPS: TStringField;
+    TBNfseNFS_INFOADICIONAIS: TMemoField;
+    TBNfseNFS_INTERMEDIARIOCPFCNPJ: TStringField;
+    TBNfseNFS_INTERMEDIARIOIM: TIntegerField;
+    TBNfseNFS_INTERMEDIARIONOME: TStringField;
+    TBNfseNFS_LINK: TStringField;
+    TBNfseNFS_LOTE: TIntegerField;
+    TBNfseNFS_MOVIMENTAFINANCEIRO: TStringField;
+    TBNfseNFS_NUMERONOTA: TIntegerField;
+    TBNfseNFS_OBRAART: TIntegerField;
+    TBNfseNFS_OBRACODIGO: TIntegerField;
+    TBNfseNFS_OBSERVACOES: TMemoField;
+    TBNfseNFS_PROTOCOLO: TStringField;
+    TBNfseNFS_PROTOCOLODH: TStringField;
+    TBNfseNFS_RECIBO: TStringField;
+    TBNfseNFS_RECIBODH: TStringField;
+    TBNfseNFS_RETENCAO: TStringField;
+    TBNfseNFS_RETENCAORESP: TStringField;
+    TBNfseNFS_SERIE: TStringField;
+    TBNfseNFS_SIMPLESNACIONAL: TStringField;
+    TBNfseNFS_STATUS: TStringField;
+    TBNfseNFS_TOMBAIRRO: TStringField;
+    TBNfseNFS_TOMCEP: TStringField;
+    TBNfseNFS_TOMCIDADE: TStringField;
+    TBNfseNFS_TOMCIDADECODIGO: TIntegerField;
+    TBNfseNFS_TOMCNPJ: TStringField;
+    TBNfseNFS_TOMCOMPLEMENTO: TStringField;
+    TBNfseNFS_TOMCONTATO: TStringField;
+    TBNfseNFS_TOMCPF: TStringField;
+    TBNfseNFS_TOMEMAIL: TStringField;
+    TBNfseNFS_TOMENDERECO: TStringField;
+    TBNfseNFS_TOMESTADO: TStringField;
+    TBNfseNFS_TOMESTADOCODIGO: TIntegerField;
+    TBNfseNFS_TOMFONE1: TStringField;
+    TBNfseNFS_TOMFONE2: TStringField;
+    TBNfseNFS_TOMIE: TStringField;
+    TBNfseNFS_TOMIM: TIntegerField;
+    TBNfseNFS_TOMNOME: TStringField;
+    TBNfseNFS_TOMNUMERO: TStringField;
+    TBNfseNFS_TOMPAIS: TStringField;
+    TBNfseNFS_TOMPAISCODIGO: TIntegerField;
+    TBNfseNFS_TOMSITE: TStringField;
+    TBNfseNFS_TOMTIPOPESSOA: TStringField;
+    TBNfseNFS_TOTALDEDUCOES: TFMTBCDField;
+    TBNfseNFS_TOTALDESCCOND: TFMTBCDField;
+    TBNfseNFS_TOTALDESCINCOND: TFMTBCDField;
+    TBNfseNFS_TOTALIS: TFMTBCDField;
+    TBNfseNFS_TOTALISS: TFMTBCDField;
+    TBNfseNFS_TOTALSERVICOS: TFMTBCDField;
+    TBNfseNFS_TOTALTRIBUTOS: TFMTBCDField;
+    TBNfseNFS_TOTALTRIBUTOSEST: TFMTBCDField;
+    TBNfseNFS_TOTALTRIBUTOSFED: TFMTBCDField;
+    TBNfseNFS_TOTALTRIBUTOSIMP: TFMTBCDField;
+    TBNfseNFS_TOTALTRIBUTOSMUN: TFMTBCDField;
+    TBNfseNFS_USUARIO: TStringField;
+    TBNfseNFS_VALORCOFINS: TFMTBCDField;
+    TBNfseNFS_VALORCREDITO: TFMTBCDField;
+    TBNfseNFS_VALORCSLL: TFMTBCDField;
+    TBNfseNFS_VALORINSS: TFMTBCDField;
+    TBNfseNFS_VALORIR: TFMTBCDField;
+    TBNfseNFS_VALORISSRETIDO: TFMTBCDField;
+    TBNfseNFS_VALORLIQUIDO: TFMTBCDField;
+    TBNfseNFS_VALOROUTRASRET: TFMTBCDField;
+    TBNfseNFS_VALORPIS: TFMTBCDField;
+    TBNfseNFS_VALORTOTALRTC: TFMTBCDField;
+    TBNfseNFS_VENDA: TIntegerField;
+    TBNfseNFS_VENDEDOR: TIntegerField;
+    TBNfseCPG_DESCRICAO: TStringField;
+    TBNfseVEN_NOME: TStringField;
+    TRNfseCodigo: TFDTransaction;
+    UPNfseCodigo: TFDUpdateSQL;
+    TBNfseCodigo: TFDQuery;
+    TBNfseCodigoNFS_CODIGO: TIntegerField;
+    TRNfseItens: TFDTransaction;
+    UPNfseItens: TFDUpdateSQL;
+    TBNfseItens: TFDQuery;
+    TBNfseItensNSI_ALIQCBS: TFMTBCDField;
+    TBNfseItensNSI_ALIQCBSCREDPRES: TFMTBCDField;
+    TBNfseItensNSI_ALIQCBSDIF: TFMTBCDField;
+    TBNfseItensNSI_ALIQCBSEFE: TFMTBCDField;
+    TBNfseItensNSI_ALIQCBSRED: TFMTBCDField;
+    TBNfseItensNSI_ALIQIBSCREDPRES: TFMTBCDField;
+    TBNfseItensNSI_ALIQIBSMUN: TFMTBCDField;
+    TBNfseItensNSI_ALIQIBSMUNDIF: TFMTBCDField;
+    TBNfseItensNSI_ALIQIBSMUNEFE: TFMTBCDField;
+    TBNfseItensNSI_ALIQIBSMUNRED: TFMTBCDField;
+    TBNfseItensNSI_ALIQIBSUF: TFMTBCDField;
+    TBNfseItensNSI_ALIQIBSUFDIF: TFMTBCDField;
+    TBNfseItensNSI_ALIQIBSUFEFE: TFMTBCDField;
+    TBNfseItensNSI_ALIQIBSUFRED: TFMTBCDField;
+    TBNfseItensNSI_ALIQIS: TFMTBCDField;
+    TBNfseItensNSI_ALIQISESP: TFMTBCDField;
+    TBNfseItensNSI_ALIQUOTA: TFMTBCDField;
+    TBNfseItensNSI_BASEIBSCBS: TFMTBCDField;
+    TBNfseItensNSI_BASEIS: TFMTBCDField;
+    TBNfseItensNSI_BASEISS: TFMTBCDField;
+    TBNfseItensNSI_CBSCREDITOPRES: TIntegerField;
+    TBNfseItensNSI_CIDADE: TStringField;
+    TBNfseItensNSI_CIDADECODIGO: TIntegerField;
+    TBNfseItensNSI_CLASSTRIBIBSCBS: TStringField;
+    TBNfseItensNSI_CLASSTRIBIS: TStringField;
+    TBNfseItensNSI_CODIGO: TIntegerField;
+    TBNfseItensNSI_CSTIBSCBS: TStringField;
+    TBNfseItensNSI_CSTIS: TStringField;
+    TBNfseItensNSI_DESCRICAO: TMemoField;
+    TBNfseItensNSI_IBSCREDITOPRES: TIntegerField;
+    TBNfseItensNSI_NBS: TStringField;
+    TBNfseItensNSI_NFSE: TIntegerField;
+    TBNfseItensNSI_PAIS: TIntegerField;
+    TBNfseItensNSI_PRESTADONOPAIS: TStringField;
+    TBNfseItensNSI_PRODUTO: TIntegerField;
+    TBNfseItensNSI_QUANTIDADE: TFMTBCDField;
+    TBNfseItensNSI_SERVICO: TStringField;
+    TBNfseItensNSI_VALORCBS: TFMTBCDField;
+    TBNfseItensNSI_VALORCBSCREDPRES: TFMTBCDField;
+    TBNfseItensNSI_VALORCBSCREDPRESSUS: TFMTBCDField;
+    TBNfseItensNSI_VALORCBSDEV: TFMTBCDField;
+    TBNfseItensNSI_VALORCBSDIF: TFMTBCDField;
+    TBNfseItensNSI_VALORDEDUCOES: TFMTBCDField;
+    TBNfseItensNSI_VALORDESCCOND: TFMTBCDField;
+    TBNfseItensNSI_VALORDESCINCOND: TFMTBCDField;
+    TBNfseItensNSI_VALORIBS: TFMTBCDField;
+    TBNfseItensNSI_VALORIBSCREDPRES: TFMTBCDField;
+    TBNfseItensNSI_VALORIBSCREDPRESSUS: TFMTBCDField;
+    TBNfseItensNSI_VALORIBSMUN: TFMTBCDField;
+    TBNfseItensNSI_VALORIBSMUNDEV: TFMTBCDField;
+    TBNfseItensNSI_VALORIBSMUNDIF: TFMTBCDField;
+    TBNfseItensNSI_VALORIBSUF: TFMTBCDField;
+    TBNfseItensNSI_VALORIBSUFDEV: TFMTBCDField;
+    TBNfseItensNSI_VALORIBSUFDIF: TFMTBCDField;
+    TBNfseItensNSI_VALORIS: TFMTBCDField;
+    TBNfseItensNSI_VALORISS: TFMTBCDField;
+    TBNfseItensNSI_VALORTOTAL: TFMTBCDField;
+    TBNfseItensNSI_VALORTRIBUTOS: TFMTBCDField;
+    TBNfseItensNSI_VALORTRIBUTOSEST: TFMTBCDField;
+    TBNfseItensNSI_VALORTRIBUTOSFED: TFMTBCDField;
+    TBNfseItensNSI_VALORTRIBUTOSIMP: TFMTBCDField;
+    TBNfseItensNSI_VALORTRIBUTOSMUN: TFMTBCDField;
+    TBNfseItensNSI_VALORUNIT: TFMTBCDField;
+    TBNfseItensISS_DESCRICAO: TStringField;
+    TBNfseItensNBS_DESCRICAO: TStringField;
+    TBNfseItensPRO_NOME: TStringField;
     procedure DataModuleCreate(Sender: TObject);
     procedure TBVendasAfterInsert(DataSet: TDataSet);
     procedure TBVendasItensAfterInsert(DataSet: TDataSet);
@@ -2427,16 +3506,27 @@ type
     procedure TBNfeItensBeforePost(DataSet: TDataSet);
     procedure TBNfeAfterInsert(DataSet: TDataSet);
     procedure TBNfeItensAfterInsert(DataSet: TDataSet);
+    procedure TBNfseAfterInsert(DataSet: TDataSet);
+    procedure TBNfseItensAfterInsert(DataSet: TDataSet);
+    procedure TBNfseItensBeforePost(DataSet: TDataSet);
+    procedure TBNfceAfterInsert(DataSet: TDataSet);
+    procedure TBNfceItensAfterInsert(DataSet: TDataSet);
+    procedure TBNfceItensBeforePost(DataSet: TDataSet);
   private
     procedure SimularCondicaoVenda;
     procedure CalcularTotaisVendaItens;
     procedure SimularCondicaoNfe;
     procedure CalcularTotaisNFeItens;
+    procedure SimularCondicaoNfse;
+    procedure CalcularTotaisNFSeItens;
+    procedure CalcularTotaisNFCeItens;
     { Private declarations }
   public
     { Public declarations }
     procedure CalcularTotaisVenda(DarPost: Boolean);
     procedure CalcularTotaisNFe(DarPost: Boolean);
+    procedure CalcularTotaisNFSe(DarPost: Boolean);
+    procedure CalcularTotaisNFCe(DarPost: Boolean);
     procedure AbrirEmpresaParametros;
     procedure SetarBancoEmpresa(Empresa: String);
   end;
@@ -2857,7 +3947,7 @@ begin
         if SomaParcelas < TBVendasVED_VALORTOTAL.Value then ValorParcela:=ValorParcela+(TBVendasVED_VALORTOTAL.AsExtended-SomaParcelas);
       end;
 
-      TextoCondicao:=TextoCondicao+AT(IntToStr(ParcelaAtual),' ',8,taLeft)+DateToStr(Vencimento,FS)+AT(Format('%m',[ValorParcela]),' ',15,taRight)+AT(Format('%8.2f',[TBCondicoesItensCPI_PORCENTAGEM.AsExtended]),' ',15,taRight)+#13#10;
+      TextoCondicao:=TextoCondicao+AT(IntToStr(ParcelaAtual),' ',8,taLeft)+FormatDateTime('dd"/"mm"/"yyyy',Vencimento)+AT(Format('%m',[ValorParcela]),' ',15,taRight)+AT(Format('%8.2f',[TBCondicoesItensCPI_PORCENTAGEM.AsExtended]),' ',15,taRight)+#13#10;
       TBCondicoesItens.Next;
     end;
   end else
@@ -3913,7 +5003,7 @@ begin
         if SomaParcelas < TBNfeNFE_VALORTOTAL.Value then ValorParcela:=ValorParcela+(TBNfeNFE_VALORTOTAL.AsExtended-SomaParcelas);
       end;
 
-      TextoCondicao:=TextoCondicao+AT(IntToStr(ParcelaAtual),' ',8,taLeft)+DateToStr(Vencimento,FS)+AT(Format('%m',[ValorParcela]),' ',15,taRight)+AT(Format('%8.2f',[TBCondicoesItensCPI_PORCENTAGEM.AsExtended]),' ',15,taRight)+#13#10;
+      TextoCondicao:=TextoCondicao+AT(IntToStr(ParcelaAtual),' ',8,taLeft)+FormatDateTime('dd"/"mm"/"yyyy',Vencimento)+AT(Format('%m',[ValorParcela]),' ',15,taRight)+AT(Format('%8.2f',[TBCondicoesItensCPI_PORCENTAGEM.AsExtended]),' ',15,taRight)+#13#10;
       TBCondicoesItens.Next;
     end;
   end else
@@ -4618,6 +5708,1091 @@ begin
   TBNfeItensNAT_DESCRICAO.Value:=TBNfeNFE_CFOPDESC.Value;
   TBNfeItensNAT_CALCULACOMISSAO.Value:=TBNfeNAT_CALCULACOMISSAO.Value;
   TBNfeItensNAT_CALCULACREDITOSN.Value:=TBNfeNAT_CALCULACREDITOSN.Value;
+end;
+
+procedure TDMFirenet.CalcularTotaisNFSe(DarPost: Boolean);
+//CalcularTotaisNFSe do DataMod do Firenet: soma os itens da NFS-e na capa (TBNfse em Edit) e refaz a simulacao da condicao.
+begin
+  AbrirEmpresaParametros; //no Phill a empresa e os parametros nao ficam abertos como no Firenet.
+  TBNfse.Edit;
+  Query1.Close;
+  Query1.SQL.Clear;
+  Query1.SQL.Add('select '+
+    'sum(NSI_BASEIBSCBS) as BASEIBSCBS, '+
+    'sum(NSI_BASEIS) as BASEIS, '+
+    'sum(NSI_BASEISS) as BASEISS, '+
+    'sum(NSI_VALORCBSCREDPRES) as VALORCBSCREDPRES, '+
+    'sum(NSI_VALORCBSCREDPRESSUS) as VALORCBSCREDPRESSUS, '+
+    'sum(NSI_VALORCBSDIF) as VALORCBSDIF, '+
+    'sum(NSI_VALORCBSDEV) as VALORCBSDEV, '+
+    'sum(NSI_VALORCBS) as VALORCBS, '+
+    'sum(NSI_VALORDEDUCOES) as VALORDEDUCOES, '+
+    'sum(NSI_VALORDESCCOND) as VALORDESCCOND, '+
+    'sum(NSI_VALORDESCINCOND) as VALORDESCINCOND, '+
+    'sum(NSI_VALORIBSCREDPRES) as VALORIBSCREDPRES, '+
+    'sum(NSI_VALORIBSCREDPRESSUS) as VALORIBSCREDPRESSUS, '+
+    'sum(NSI_VALORIBSMUNDIF) as VALORIBSMUNDIF, '+
+    'sum(NSI_VALORIBSMUNDEV) as VALORIBSMUNDEV, '+
+    'sum(NSI_VALORIBSMUN) as VALORIBSMUN, '+
+    'sum(NSI_VALORIBSUFDIF) as VALORIBSUFDIF, '+
+    'sum(NSI_VALORIBSUFDEV) as VALORIBSUFDEV, '+
+    'sum(NSI_VALORIBSUF) as VALORIBSUF, '+
+    'sum(NSI_VALORIBS) as VALORIBS, '+
+    'sum(NSI_VALORIS) as VALORIS, '+
+    'sum(NSI_VALORISS) as VALORISS, '+
+    'sum(NSI_VALORTOTAL) as TOTALSERVICOS, '+
+    'sum(NSI_VALORTRIBUTOS) as VALORTRIBUTOS, '+
+    'sum(NSI_VALORTRIBUTOSEST) as VALORTRIBUTOSEST, '+
+    'sum(NSI_VALORTRIBUTOSFED) as VALORTRIBUTOSFED, '+
+    'sum(NSI_VALORTRIBUTOSIMP) as VALORTRIBUTOSIMP, '+
+    'sum(NSI_VALORTRIBUTOSMUN) as VALORTRIBUTOSMUN '+
+    'from NFSEITENS where NSI_NFSE=:nota'
+  );
+  Query1.ParamByName('nota').AsInteger:=TBNfseNFS_CODIGO.Value;
+  Query1.Open;
+
+  //atualiza totais na tabela NFSE.
+  TBNfseNFS_BASEISS.AsExtended         :=Query1.FieldByName('BASEISS').AsExtended;
+  TBNfseNFS_TOTALDEDUCOES.AsExtended   :=Query1.FieldByName('VALORDEDUCOES').AsExtended;
+  TBNfseNFS_TOTALDESCCOND.AsExtended   :=Query1.FieldByName('VALORDESCCOND').AsExtended;
+  TBNfseNFS_TOTALDESCINCOND.AsExtended :=Query1.FieldByName('VALORDESCINCOND').AsExtended;
+  TBNfseNFS_TOTALISS.AsExtended        :=Query1.FieldByName('VALORISS').AsExtended;
+  TBNfseNFS_TOTALSERVICOS.AsExtended   :=Query1.FieldByName('TOTALSERVICOS').AsExtended;
+  TBNfseNFS_TOTALTRIBUTOS.AsExtended   :=Decimais(Query1.FieldByName('VALORTRIBUTOS').AsExtended,2);
+  TBNfseNFS_TOTALTRIBUTOSEST.AsExtended:=Decimais(Query1.FieldByName('VALORTRIBUTOSEST').AsExtended,2);
+  TBNfseNFS_TOTALTRIBUTOSFED.AsExtended:=Decimais(Query1.FieldByName('VALORTRIBUTOSFED').AsExtended,2);
+  TBNfseNFS_TOTALTRIBUTOSIMP.AsExtended:=Decimais(Query1.FieldByName('VALORTRIBUTOSIMP').AsExtended,2);
+  TBNfseNFS_TOTALTRIBUTOSMUN.AsExtended:=Decimais(Query1.FieldByName('VALORTRIBUTOSMUN').AsExtended,2);
+  if (TBNfseNFS_RETENCAO.Value='R - RETENCAO') or (TBNfseNFS_RETENCAO.Value='S - SUBSTITUICAO TRIBUTARIA') then
+  TBNfseNFS_VALORISSRETIDO.AsExtended  :=TBNfseNFS_TOTALISS.AsExtended else
+  TBNfseNFS_VALORISSRETIDO.AsExtended  :=0;
+
+  TBNfseNFS_VALORLIQUIDO.AsExtended:=
+      TBNfseNFS_TOTALSERVICOS.AsExtended
+    - TBNfseNFS_VALORCOFINS.AsExtended
+    - TBNfseNFS_VALORCSLL.AsExtended
+    - TBNfseNFS_VALORINSS.AsExtended
+    - TBNfseNFS_VALORIR.AsExtended
+    - TBNfseNFS_VALORISSRETIDO.AsExtended
+    - TBNfseNFS_VALOROUTRASRET.AsExtended
+    - TBNfseNFS_VALORPIS.AsExtended
+    - TBNfseNFS_TOTALDESCCOND.AsExtended
+    - TBNfseNFS_TOTALDESCINCOND.AsExtended;
+
+  {$REGION 'Reforma tributaria'}
+  TBNfseNFS_BASEIBSCBS.AsExtended       :=Query1.FieldByName('BASEIBSCBS').AsExtended;
+  TBNfseNFS_BASEIS.AsExtended           :=Query1.FieldByName('BASEIS').AsExtended;
+
+  TBNfseNFS_CBSCREDPRES.AsExtended      :=Query1.FieldByName('VALORCBSCREDPRES').AsExtended;
+  TBNfseNFS_CBSCREDPRESSUS.AsExtended   :=Query1.FieldByName('VALORCBSCREDPRESSUS').AsExtended;
+  TBNfseNFS_CBSDEVOLUCAO.AsExtended     :=Query1.FieldByName('VALORCBSDEV').AsExtended;
+  TBNfseNFS_CBSDIFERIMENTO.AsExtended   :=Query1.FieldByName('VALORCBSDIF').AsExtended;
+  TBNfseNFS_CBSMONO.AsExtended          :=0;
+  TBNfseNFS_CBSMONORETENCAO.AsExtended  :=0;
+  TBNfseNFS_CBSMONORETIDO.AsExtended    :=0;
+  TBNfseNFS_CBSVALOR.AsExtended         :=Query1.FieldByName('VALORCBS').AsExtended;
+
+  TBNfseNFS_IBSUFDIFERIMENTO.AsExtended :=Query1.FieldByName('VALORIBSUFDIF').AsExtended;
+  TBNfseNFS_IBSUFDEVOLUCAO.AsExtended   :=Query1.FieldByName('VALORIBSUFDEV').AsExtended;
+  TBNfseNFS_IBSUFVALOR.AsExtended       :=Query1.FieldByName('VALORIBSUF').AsExtended;
+  TBNfseNFS_IBSMUNDIFERIMENTO.AsExtended:=Query1.FieldByName('VALORIBSMUNDIF').AsExtended;
+  TBNfseNFS_IBSMUNDEVOLUCAO.AsExtended  :=Query1.FieldByName('VALORIBSMUNDEV').AsExtended;
+  TBNfseNFS_IBSMUNVALOR.AsExtended      :=Query1.FieldByName('VALORIBSMUN').AsExtended;
+  TBNfseNFS_IBSVALOR.AsExtended         :=Query1.FieldByName('VALORIBS').AsExtended;
+  TBNfseNFS_IBSCREDPRES.AsExtended      :=Query1.FieldByName('VALORIBSCREDPRES').AsExtended;
+  TBNfseNFS_IBSCREDPRESSUS.AsExtended   :=Query1.FieldByName('VALORIBSCREDPRESSUS').AsExtended;
+
+  TBNfseNFS_TOTALIS.AsExtended          :=Query1.FieldByName('VALORIS').AsExtended;
+
+  TBNfseNFS_VALORTOTALRTC.AsExtended:=
+      TBNfseNFS_VALORLIQUIDO.AsExtended
+    + TBNfseNFS_IBSVALOR.AsExtended
+    + TBNfseNFS_CBSVALOR.AsExtended;
+  {$ENDREGION}
+
+  if TBNfseNFS_STATUS.Value='A' then
+  SimularCondicaoNfse;
+
+  Query1.Close;
+  if DarPost then TBNfse.Post;
+end;
+
+procedure TDMFirenet.SimularCondicaoNfse;
+//SimularCondicaoNfse do DataMod do Firenet (texto da simulacao das parcelas no NFS_CONDICAOMEMO).
+var ValorParcela, SomaParcelas, ValorTotal: Currency;
+  ParcelaAtual, DiasPrimeiraParcela: Integer;
+  Vencimento: TDate;
+  A,M,D: Word;
+  TextoCondicao: WideString;
+begin
+  //AbortIf(TBNfseNFS_STATUS.Value='F','Nota já finalizada.'); //no Phill so e chamada com a nota em aberto.
+
+  TBNfse.Edit;
+  TBCondicoes.Close;
+  TBCondicoes.ParamByName('codigo').AsInteger:=TBNfseNFS_CONDICAO.Value;
+  TBCondicoes.Open;
+  TBCondicoesItens.Open;
+
+  if TBNfseNFS_MOVIMENTAFINANCEIRO.Value='S' then
+  begin
+    TextoCondicao:='Condição: '+IntToStr(TBNfseNFS_CONDICAO.Value)+' - '+TBNfseCPG_DESCRICAO.Value+#13#10+
+                   '=================================================='+#13#10+
+                   'Parcela Vencimento          Valor              %  '+#13#10;
+    ParcelaAtual:=0;
+    TBCondicoesItens.First;
+    DiasPrimeiraParcela:=TBCondicoesItensCPI_DIAS.Value;
+
+    ValorTotal:=TBNfseNFS_VALORLIQUIDO.AsExtended;
+    SomaParcelas:=0;
+    while not TBCondicoesItens.Eof do
+    begin
+      Inc(ParcelaAtual);
+      //gera data de vencimento.
+      if TBCondicoesCPG_MENSAL.Value='S' then //condição com período mensal. (30 dias).
+      begin
+        if (ParcelaAtual=1) and (TBCondicoesItensCPI_DIAS.Value=0) then //primeira parcela com dias=0 é considerado como entrada.
+        Vencimento:=TBNfseNFS_DTEMISSAO.Value else
+        if DiasPrimeiraParcela=0 then
+        Vencimento:=IncMonth(TBNfseNFS_DTEMISSAO.Value,ParcelaAtual-1) else
+        Vencimento:=IncMonth(TBNfseNFS_DTEMISSAO.Value,ParcelaAtual); //parcela atual conterá o número de meses.
+      end else
+      Vencimento:=TBNfseNFS_DTEMISSAO.Value+TBCondicoesItensCPI_DIAS.Value;
+      if (TBNfseNFS_DIAPREFERENCIAL.Value<>0) and (TBCondicoesItensCPI_DIAS.Value>0) then
+      begin
+        DecodeDate(Vencimento,A,M,D);
+        Vencimento:=EncodeDate(A,M,TBNfseNFS_DIAPREFERENCIAL.Value);
+      end;
+
+      //checa se pode gerar o vencimento nos finais de semana ou somente dias úteis.
+      if TBCondicoesCPG_SOMENTEDIASUTEIS.Value='S' then
+      begin
+        if DayOfWeek(Vencimento)=1 then //domingo
+        Vencimento:=Vencimento + 1 else
+        if DayOfWeek(Vencimento)=7 then //sabado.
+        Vencimento:=Vencimento + 2;
+      end;
+
+      //se é pra dividir em parcelas iguais e a divisão do valor total pela quantidade de parcelas dá uma divisão exata, blz... senão utiliza a porcentagem do item da condição de pagto.
+      if (TBCondicoesCPG_PARCELASIGUAIS.Value='S') and (Frac(ValorTotal / TBCondicoesCPG_TOTALPARCELAS.Value)=0) then
+      ValorParcela:=ValorTotal / TBCondicoesCPG_TOTALPARCELAS.Value else
+      ValorParcela:=(ValorTotal/100.00)*TBCondicoesItensCPI_PORCENTAGEM.AsExtended;
+      ValorParcela:=Decimais(ValorParcela,2);
+      SomaParcelas:=SomaParcelas+ValorParcela;
+
+      //verifica o valor da ultima parcela.
+      if ParcelaAtual=TBCondicoesCPG_TOTALPARCELAS.Value then
+      begin
+        if SomaParcelas > TBNfseNFS_VALORLIQUIDO.AsExtended then ValorParcela:=ValorParcela-(SomaParcelas-TBNfseNFS_VALORLIQUIDO.AsExtended);
+        if SomaParcelas < TBNfseNFS_VALORLIQUIDO.AsExtended then ValorParcela:=ValorParcela+(TBNfseNFS_VALORLIQUIDO.AsExtended-SomaParcelas);
+      end;
+
+      TextoCondicao:=TextoCondicao+AT(IntToStr(ParcelaAtual),' ',8,taLeft)+FormatDateTime('dd"/"mm"/"yyyy',Vencimento)+AT(Format('%m',[ValorParcela]),' ',15,taRight)+AT(Format('%8.2f',[TBCondicoesItensCPI_PORCENTAGEM.AsExtended]),' ',15,taRight)+#13#10;
+      TBCondicoesItens.Next;
+    end;
+  end else
+  TextoCondicao:='ESTA NOTA NAO MOVIMENTA FINANCEIRO.';
+  TBNfseNFS_CONDICAOMEMO.Value:=TextoCondicao;
+end;
+
+procedure TDMFirenet.CalcularTotaisNFSeItens;
+//CalcularTotaisNFSeItens do DataMod do Firenet (chamado no TBNfseItensBeforePost): ISS, tributos aproximados (ISS), IS e IBS/CBS.
+begin
+  AbrirEmpresaParametros; //no Phill a empresa e os parametros nao ficam abertos como no Firenet.
+
+  //calcula o valor bruto.
+  TBNfseItensNSI_VALORTOTAL.AsExtended:=Decimais((TBNfseItensNSI_QUANTIDADE.AsExtended*TBNfseItensNSI_VALORUNIT.AsExtended),2);
+
+  {$REGION 'Calcula valor do ISS'}
+  if TBNfseItensNSI_ALIQUOTA.AsExtended>0 then
+  begin
+    TBNfseItensNSI_BASEISS.AsExtended:=TBNfseItensNSI_VALORTOTAL.AsExtended - TBNfseItensNSI_VALORDEDUCOES.AsExtended - TBNfseItensNSI_VALORDESCINCOND.AsExtended;
+    TBNfseItensNSI_VALORISS.AsExtended:=Decimais((TBNfseItensNSI_BASEISS.AsExtended/100)*TBNfseItensNSI_ALIQUOTA.AsExtended,2);
+  end else
+  begin
+    TBNfseItensNSI_BASEISS.AsExtended:=0;
+    TBNfseItensNSI_VALORISS.AsExtended:=0;
+  end;
+  {$ENDREGION}
+
+  {$REGION 'Calcula o total aproximado dos tributos'}
+  TBIss.Close;
+  TBIss.ParamByName('codigo').AsString:=TBNfseItensNSI_SERVICO.Value;
+  TBIss.Open;
+  TBNfseItensNSI_VALORTRIBUTOSEST.AsExtended:=Decimais((TBNfseItensNSI_VALORTOTAL.AsExtended/100)*TBIssISS_ALIQUOTAESTADUAL.AsExtended,2);
+  TBNfseItensNSI_VALORTRIBUTOSFED.AsExtended:=Decimais((TBNfseItensNSI_VALORTOTAL.AsExtended/100)*TBIssISS_ALIQUOTANACIONAL.AsExtended,2);
+  TBNfseItensNSI_VALORTRIBUTOSMUN.AsExtended:=Decimais((TBNfseItensNSI_VALORTOTAL.AsExtended/100)*TBIssISS_ALIQUOTAMUNICIPAL.AsExtended,2);
+  TBNfseItensNSI_VALORTRIBUTOSIMP.AsExtended:=Decimais((TBNfseItensNSI_VALORTOTAL.AsExtended/100)*TBIssISS_ALIQUOTAIMPORTACAO.AsExtended,2);
+  TBNfseItensNSI_VALORTRIBUTOS.AsExtended:=TBNfseItensNSI_VALORTRIBUTOSEST.AsExtended+TBNfseItensNSI_VALORTRIBUTOSFED.AsExtended+TBNfseItensNSI_VALORTRIBUTOSMUN.AsExtended+TBNfseItensNSI_VALORTRIBUTOSIMP.AsExtended;
+  TBIss.Close;
+  {$ENDREGION}
+
+  //calculos da reforma tributária.
+  {$REGION 'calcula valor do IS.'}
+  TBNfseItensNSI_BASEIS.AsExtended:=0;
+  TBNfseItensNSI_VALORIS.AsExtended:=0;
+  if TBNfseItensNSI_ALIQIS.AsExtended>0 then
+  begin
+    //base de calculo do IS: valor total - ISS (os outros componentes da NF-e nao existem na NFS-e).
+    TBNfseItensNSI_BASEIS.AsExtended:=Decimais(TBNfseItensNSI_VALORTOTAL.AsExtended - TBNfseItensNSI_VALORISS.AsExtended, 2);
+    TBNfseItensNSI_VALORIS.AsExtended:=Decimais((TBNfseItensNSI_BASEIS.AsExtended/100)*TBNfseItensNSI_ALIQIS.AsExtended,2);
+  end;
+  if TBNfseItensNSI_ALIQISESP.AsExtended>0 then
+  TBNfseItensNSI_VALORIS.AsExtended:=TBNfseItensNSI_VALORIS.AsExtended + Decimais((TBNfseItensNSI_QUANTIDADE.AsExtended/100)*TBNfseItensNSI_ALIQISESP.AsExtended,2);
+  {$ENDREGION}
+
+  {$REGION 'composicao da base de calculo IBSCBS'}
+  //base: valor total - ISS + IS (os outros componentes da NF-e nao existem na NFS-e).
+  TBNfseItensNSI_BASEIBSCBS.AsExtended:=Decimais(
+      TBNfseItensNSI_VALORTOTAL.AsExtended
+    - TBNfseItensNSI_VALORISS.AsExtended
+    + TBNfseItensNSI_VALORIS.AsExtended, 2
+  );
+  {$ENDREGION}
+
+  {$REGION 'calcula aliquota efetiva IBS'}
+  //pAliqEfet = pIBSUF x (1 - pRedAliq / 100).
+  TBNfseItensNSI_ALIQIBSMUNEFE.AsExtended:=0;
+  if TBNfseItensNSI_ALIQIBSMUNRED.AsExtended > 0 then
+  TBNfseItensNSI_ALIQIBSMUNEFE.AsExtended:=Decimais(TBNfseItensNSI_ALIQIBSMUN.AsExtended * (1-TBNfseItensNSI_ALIQIBSMUNRED.AsExtended/100), 4);
+  if TBNfseNFS_GOVERNAMENTALALIQRED.AsExtended > 0 then
+  TBNfseItensNSI_ALIQIBSMUNEFE.AsExtended:=Decimais(TBNfseItensNSI_ALIQIBSMUN.AsExtended * (1-TBNfseItensNSI_ALIQIBSMUNRED.AsExtended/100) * (1-TBNfseNFS_GOVERNAMENTALALIQRED.AsExtended/100), 4);
+
+  TBNfseItensNSI_ALIQIBSUFEFE.AsExtended:=0;
+  if TBNfseItensNSI_ALIQIBSUFRED.AsExtended > 0 then
+  TBNfseItensNSI_ALIQIBSUFEFE.AsExtended:=Decimais(TBNfseItensNSI_ALIQIBSUF.AsExtended * (1-TBNfseItensNSI_ALIQIBSUFRED.AsExtended/100), 4);
+  if TBNfseNFS_GOVERNAMENTALALIQRED.AsExtended > 0 then
+  TBNfseItensNSI_ALIQIBSUFEFE.AsExtended:=Decimais(TBNfseItensNSI_ALIQIBSUF.AsExtended * (1-TBNfseItensNSI_ALIQIBSUFRED.AsExtended/100) * (1-TBNfseNFS_GOVERNAMENTALALIQRED.AsExtended/100), 4);
+  {$ENDREGION}
+
+  {$REGION 'calcula aliquota efetiva CBS'}
+  //pAliqEfet = pCBS x (1 - pRedAliq / 100) x (1 - gCompraGov/pRedutor / 100), com 4 casas decimais.
+  TBNfseItensNSI_ALIQCBSEFE.AsExtended:=0;
+  if TBNfseItensNSI_ALIQCBSRED.AsExtended > 0 then
+  TBNfseItensNSI_ALIQCBSEFE.AsExtended:=Decimais(TBNfseItensNSI_ALIQCBS.AsExtended * (1-TBNfseItensNSI_ALIQCBSRED.AsExtended/100), 4);
+  if TBNfseNFS_GOVERNAMENTALALIQRED.AsExtended > 0 then
+  TBNfseItensNSI_ALIQCBSEFE.AsExtended:=Decimais(TBNfseItensNSI_ALIQCBS.AsExtended * (1-TBNfseItensNSI_ALIQCBSRED.AsExtended/100) * (1-TBNfseNFS_GOVERNAMENTALALIQRED.AsExtended/100), 4);
+  {$ENDREGION}
+
+  {$REGION 'calcula diferimento IBSCBS'}
+  //IBS mun diferimento.
+  if TBNfseItensNSI_ALIQIBSMUNDIF.AsExtended>0 then
+  begin
+    TBNfseItensNSI_VALORIBSMUNDIF.AsExtended:=Decimais(TBNfseItensNSI_BASEIBSCBS.AsExtended * (TBNfseItensNSI_ALIQIBSMUN.AsExtended/100) * (TBNfseItensNSI_ALIQIBSMUNDIF.AsExtended/100),2);
+    if TBNfseItensNSI_ALIQIBSMUNEFE.AsExtended>0 then
+    TBNfseItensNSI_VALORIBSMUNDIF.AsExtended:=Decimais(TBNfseItensNSI_BASEIBSCBS.AsExtended * (TBNfseItensNSI_ALIQIBSMUNEFE.AsExtended/100) * (TBNfseItensNSI_ALIQIBSMUNDIF.AsExtended/100),2);
+  end;
+
+  //IBS uf diferimento.
+  if TBNfseItensNSI_ALIQIBSUFDIF.AsExtended>0 then
+  begin
+    TBNfseItensNSI_VALORIBSUFDIF.AsExtended:=Decimais(TBNfseItensNSI_BASEIBSCBS.AsExtended * (TBNfseItensNSI_ALIQIBSUF.AsExtended/100) * (TBNfseItensNSI_ALIQIBSUFDIF.AsExtended/100) ,2);
+    if TBNfseItensNSI_ALIQIBSUFEFE.AsExtended>0 then
+    TBNfseItensNSI_VALORIBSUFDIF.AsExtended:=Decimais(TBNfseItensNSI_BASEIBSCBS.AsExtended * (TBNfseItensNSI_ALIQIBSUFEFE.AsExtended/100) * (TBNfseItensNSI_ALIQIBSUFDIF.AsExtended/100) ,2);
+  end;
+
+  //CBS diferimento
+  if TBNfseItensNSI_ALIQCBSDIF.AsExtended>0 then
+  begin
+    TBNfseItensNSI_VALORCBSDIF.AsExtended:=Decimais(TBNfseItensNSI_BASEIBSCBS.AsExtended * (TBNfseItensNSI_ALIQCBS.AsExtended/100) * (TBNfseItensNSI_ALIQCBSDIF.AsExtended/100), 2);
+    if TBNfseItensNSI_ALIQCBSEFE.AsExtended>0 then
+    TBNfseItensNSI_VALORCBSDIF.AsExtended:=Decimais(TBNfseItensNSI_BASEIBSCBS.AsExtended * (TBNfseItensNSI_ALIQCBSEFE.AsExtended/100) * (TBNfseItensNSI_ALIQCBSDIF.AsExtended/100), 2);
+  end;
+  {$ENDREGION}
+
+  {$REGION 'calcula valor do IBSCBS'}
+  //vIBSUF = (gIBSCBS/vBC x (pIBSUF / 100)) - vDif - vDevTrib, ou com a aliquota efetiva.
+  if TBNfseItensNSI_ALIQIBSMUN.AsExtended>0 then
+  TBNfseItensNSI_VALORIBSMUN.AsExtended:=Decimais(
+      TBNfseItensNSI_BASEIBSCBS.AsExtended
+    * (TBNfseItensNSI_ALIQIBSMUN.AsExtended/100)
+    - TBNfseItensNSI_VALORIBSMUNDIF.AsExtended
+    - TBNfseItensNSI_VALORIBSMUNDEV.AsExtended,2
+  );
+  if ((TBNfseItensNSI_ALIQIBSMUNEFE.AsExtended>0) or (TBNfseItensNSI_ALIQIBSMUNRED.AsExtended=100)) then
+  TBNfseItensNSI_VALORIBSMUN.AsExtended:=Decimais(
+      TBNfseItensNSI_BASEIBSCBS.AsExtended
+    * (TBNfseItensNSI_ALIQIBSMUNEFE.AsExtended/100)
+    - TBNfseItensNSI_VALORIBSMUNDIF.AsExtended
+    - TBNfseItensNSI_VALORIBSMUNDEV.AsExtended,2
+  );
+
+  if TBNfseItensNSI_ALIQIBSUF.AsExtended>0 then
+  TBNfseItensNSI_VALORIBSUF.AsExtended:=Decimais(
+      TBNfseItensNSI_BASEIBSCBS.AsExtended
+    * (TBNfseItensNSI_ALIQIBSUF.AsExtended/100)
+    - TBNfseItensNSI_VALORIBSUFDIF.AsExtended
+    - TBNfseItensNSI_VALORIBSUFDEV.AsExtended, 2
+  );
+  if ((TBNfseItensNSI_ALIQIBSUFEFE.AsExtended>0) or (TBNfseItensNSI_ALIQIBSUFRED.AsExtended=100)) then
+  TBNfseItensNSI_VALORIBSUF.AsExtended:=Decimais(
+      TBNfseItensNSI_BASEIBSCBS.AsExtended
+    * (TBNfseItensNSI_ALIQIBSUFEFE.AsExtended/100)
+    - TBNfseItensNSI_VALORIBSUFDIF.AsExtended
+    - TBNfseItensNSI_VALORIBSUFDEV.AsExtended ,2
+  );
+  TBNfseItensNSI_VALORIBS.AsExtended:=Decimais(TBNfseItensNSI_VALORIBSMUN.AsExtended + TBNfseItensNSI_VALORIBSUF.AsExtended,2);
+
+  //vCBS = (gIBSCBS/vBC x (pCBS / 100)) - vDif - vDevTrib
+  TBNfseItensNSI_VALORCBS.AsExtended:=Decimais(
+      TBNfseItensNSI_BASEIBSCBS.AsExtended
+    * (TBNfseItensNSI_ALIQCBS.AsExtended/100)
+    - TBNfseItensNSI_VALORCBSDIF.AsExtended
+    - TBNfseItensNSI_VALORCBSDEV.AsExtended, 2
+  );
+  if ((TBNfseItensNSI_ALIQCBSEFE.AsExtended>0) or (TBNfseItensNSI_ALIQCBSRED.AsExtended=100)) then
+  TBNfseItensNSI_VALORCBS.AsExtended:=Decimais(
+      TBNfseItensNSI_BASEIBSCBS.AsExtended
+    * (TBNfseItensNSI_ALIQCBSEFE.AsExtended/100)
+    - TBNfseItensNSI_VALORCBSDIF.AsExtended
+    - TBNfseItensNSI_VALORCBSDEV.AsExtended, 2
+  );
+  {$ENDREGION}
+end;
+
+procedure TDMFirenet.TBNfseItensBeforePost(DataSet: TDataSet);
+begin
+  CalcularTotaisNFSeItens;
+end;
+
+procedure TDMFirenet.TBNfseAfterInsert(DataSet: TDataSet);
+//TBNfseAfterInsert do DataMod do Firenet. O vendedor (UsuarioVendedor no Firenet) e o lote (TBNfseBeforePost) ficam na rota
+//firenet/nfses, que tem a requisicao.
+begin
+  AbrirEmpresaParametros; //no Phill a empresa e os parametros nao ficam abertos como no Firenet.
+  TBNfseNFS_BASEIBSCBS.AsExtended:=0;
+  TBNfseNFS_BASEIS.AsExtended:=0;
+  TBNfseNFS_BASEISS.AsExtended:=0;
+  TBNfseNFS_CBSCREDPRES.AsExtended:=0;
+  TBNfseNFS_CBSCREDPRESSUS.AsExtended:=0;
+  TBNfseNFS_CBSDEVOLUCAO.AsExtended:=0;
+  TBNfseNFS_CBSDIFERIMENTO.AsExtended:=0;
+  TBNfseNFS_CBSMONO.AsExtended:=0;
+  TBNfseNFS_CBSMONORETENCAO.AsExtended:=0;
+  TBNfseNFS_CBSMONORETIDO.AsExtended:=0;
+  TBNfseNFS_CBSVALOR.AsExtended:=0;
+  TBNfseNFS_CSTISS.Value:='1 - TRIBUTACAO NO MUNICIPIO';
+  TBNfseNFS_CONSULTADA.Value:='N';
+  TBNfseNFS_DIAPREFERENCIAL.Value:=0;
+  TBNfseNFS_DTCADASTRO.Value:=Date;
+  TBNfseNFS_DTEMISSAO.Value:=Date;
+  TBNfseNFS_GOVERNAMENTAL.Value:='0 - NENHUM';
+  TBNfseNFS_GOVERNAMENTALALIQRED.AsExtended:=0;
+  TBNfseNFS_GOVERNAMENTALOP.Value:='0 - NENHUM';
+  TBNfseNFS_FINALIDADE.Value:='0 - NFS-E REGULAR';
+  TBNfseNFS_HRCADASTRO.Value:=Time;
+  TBNfseNFS_IBSCREDPRES.AsExtended:=0;
+  TBNfseNFS_IBSCREDPRESSUS.AsExtended:=0;
+  TBNfseNFS_IBSMONO.AsExtended:=0;
+  TBNfseNFS_IBSMONORETENCAO.AsExtended:=0;
+  TBNfseNFS_IBSMONORETIDO.AsExtended:=0;
+  TBNfseNFS_IBSMUNDEVOLUCAO.AsExtended:=0;
+  TBNfseNFS_IBSMUNDIFERIMENTO.AsExtended:=0;
+  TBNfseNFS_IBSMUNVALOR.AsExtended:=0;
+  TBNfseNFS_IBSUFDEVOLUCAO.AsExtended:=0;
+  TBNfseNFS_IBSUFDIFERIMENTO.AsExtended:=0;
+  TBNfseNFS_IBSUFVALOR.AsExtended:=0;
+  TBNfseNFS_IBSVALOR.AsExtended:=0;
+  TBNfseNFS_INFOADICIONAIS.Value:=TBParametrosPAR_NFSEINFOADICIONAIS.Value;
+  TBNfseNFS_RETENCAO.Value:=TBParametrosPAR_NFSERETENCAO.Value;
+  TBNfseNFS_RETENCAORESP.Value:=TBParametrosPAR_NFSERETENCAORESP.Value;
+  TBNfseNFS_MOVIMENTAFINANCEIRO.Value:='S';
+  TBNfseNFS_SERIE.Value:=TBParametrosPAR_NFSESERIE.Value;
+  if TBEmpresaEMP_ENQUADRAMENTO.Value='1 - SIMPLES NACIONAL' then
+  TBNfseNFS_SIMPLESNACIONAL.Value:='S' else
+  TBNfseNFS_SIMPLESNACIONAL.Value:='N';
+  TBNfseNFS_STATUS.Value:='A';
+  TBNfseNFS_TOTALDEDUCOES.AsExtended:=0;
+  TBNfseNFS_TOTALDESCCOND.AsExtended:=0;
+  TBNfseNFS_TOTALDESCINCOND.AsExtended:=0;
+  TBNfseNFS_TOTALIS.AsExtended:=0;
+  TBNfseNFS_TOTALISS.AsExtended:=0;
+  TBNfseNFS_TOTALSERVICOS.AsExtended:=0;
+  TBNfseNFS_VALORCOFINS.AsExtended:=0;
+  TBNfseNFS_VALORCSLL.AsExtended:=0;
+  TBNfseNFS_VALORINSS.AsExtended:=0;
+  TBNfseNFS_VALORIR.AsExtended:=0;
+  TBNfseNFS_VALORISSRETIDO.AsExtended:=0;
+  TBNfseNFS_VALORLIQUIDO.AsExtended:=0;
+  TBNfseNFS_VALOROUTRASRET.AsExtended:=0;
+  TBNfseNFS_VALORPIS.AsExtended:=0;
+  TBNfseNFS_VALORTOTALRTC.AsExtended:=0;
+  //TBNfseNFS_VENDEDOR.Value:=UsuarioVendedor; //na rota (VendedorUsuario).
+end;
+
+procedure TDMFirenet.TBNfseItensAfterInsert(DataSet: TDataSet);
+//TBNfseItensAfterInsert do DataMod do Firenet: padroes do item e o servico padrao (PAR_NFSESERVICO).
+begin
+  AbrirEmpresaParametros; //no Phill a empresa e os parametros nao ficam abertos como no Firenet.
+  TBIss.Close;
+  TBIss.ParamByName('codigo').AsString:=TBParametrosPAR_NFSESERVICO.Value;
+  TBIss.Open;
+  TBNfseItensNSI_NFSE.Value:=TBNfseNFS_CODIGO.Value;
+  TBNfseItensNSI_ALIQCBS.AsExtended:=0;
+  TBNfseItensNSI_ALIQCBSCREDPRES.AsExtended:=0;
+  TBNfseItensNSI_ALIQCBSDIF.AsExtended:=0;
+  TBNfseItensNSI_ALIQCBSEFE.AsExtended:=0;
+  TBNfseItensNSI_ALIQCBSRED.AsExtended:=0;
+  TBNfseItensNSI_ALIQIBSCREDPRES.AsExtended:=0;
+  TBNfseItensNSI_ALIQIBSMUN.AsExtended:=0;
+  TBNfseItensNSI_ALIQIBSMUNDIF.AsExtended:=0;
+  TBNfseItensNSI_ALIQIBSMUNEFE.AsExtended:=0;
+  TBNfseItensNSI_ALIQIBSMUNRED.AsExtended:=0;
+  TBNfseItensNSI_ALIQIBSUF.AsExtended:=0;
+  TBNfseItensNSI_ALIQIBSUFDIF.AsExtended:=0;
+  TBNfseItensNSI_ALIQIBSUFEFE.AsExtended:=0;
+  TBNfseItensNSI_ALIQIBSUFRED.AsExtended:=0;
+  TBNfseItensNSI_ALIQIS.AsExtended:=0;
+  TBNfseItensNSI_ALIQUOTA.AsExtended:=TBIssISS_ALIQUOTAMUNICIPAL.AsExtended;
+  TBNfseItensNSI_BASEIBSCBS.AsExtended:=0;
+  TBNfseItensNSI_BASEIS.AsExtended:=0;
+  TBNfseItensNSI_BASEISS.AsExtended:=0;
+  TBNfseItensNSI_CBSCREDITOPRES.Value:=0;
+  TBNfseItensNSI_CIDADE.Value:=TBEmpresaEMP_CIDADE.Value;
+  TBNfseItensNSI_CIDADECODIGO.Value:=TBEmpresaEMP_CIDADECODIGO.Value;
+  TBNfseItensNSI_IBSCREDITOPRES.Value:=0;
+  TBNfseItensNSI_PAIS.Value:=1058; //Brasil.
+  TBNfseItensNSI_PRESTADONOPAIS.Value:='S';
+  TBNfseItensNSI_QUANTIDADE.AsExtended:=1;
+  TBNfseItensNSI_SERVICO.Value:=TBIssISS_CODIGO.Value;
+  TBNfseItensNSI_VALORCBS.AsExtended:=0;
+  TBNfseItensNSI_VALORCBSCREDPRES.AsExtended:=0;
+  TBNfseItensNSI_VALORCBSCREDPRESSUS.AsExtended:=0;
+  TBNfseItensNSI_VALORCBSDEV.AsExtended:=0;
+  TBNfseItensNSI_VALORCBSDIF.AsExtended:=0;
+  TBNfseItensNSI_VALORDEDUCOES.AsExtended:=0;
+  TBNfseItensNSI_VALORDESCCOND.AsExtended:=0;
+  TBNfseItensNSI_VALORDESCINCOND.AsExtended:=0;
+  TBNfseItensNSI_VALORIBS.AsExtended:=0;
+  TBNfseItensNSI_VALORIBSCREDPRES.AsExtended:=0;
+  TBNfseItensNSI_VALORIBSCREDPRESSUS.AsExtended:=0;
+  TBNfseItensNSI_VALORIBSMUN.AsExtended:=0;
+  TBNfseItensNSI_VALORIBSMUNDEV.AsExtended:=0;
+  TBNfseItensNSI_VALORIBSMUNDIF.AsExtended:=0;
+  TBNfseItensNSI_VALORIBSUF.AsExtended:=0;
+  TBNfseItensNSI_VALORIBSUFDEV.AsExtended:=0;
+  TBNfseItensNSI_VALORIBSUFDIF.AsExtended:=0;
+  TBNfseItensNSI_VALORIS.AsExtended:=0;
+  TBNfseItensNSI_VALORUNIT.AsExtended:=0;
+  TBNfseItensNSI_VALORTOTAL.AsExtended:=0;
+  TBNfseItensISS_DESCRICAO.Value:=TBIssISS_DESCRICAO.Value;
+  TBIss.Close;
+end;
+
+procedure TDMFirenet.CalcularTotaisNFCe(DarPost: Boolean);
+//CalcularTotaisNFCe do DataMod do Firenet: soma os itens da NFC-e na capa (TBNfce em Edit), total, desconto medio, lucro e troco.
+begin
+  AbrirEmpresaParametros; //no Phill a empresa e os parametros nao ficam abertos como no Firenet.
+  TBNfce.Edit;
+  Query1.Close;
+  Query1.SQL.Clear;
+  Query1.SQL.Add('select '+
+    'count(*) as QTDEITENS, '+
+    'sum(NCI_BASECOFINS) as BASECOFINS, '+
+    'sum(NCI_BASECOFINSST) as BASECOFINSST, '+
+    'sum(NCI_BASEIBSCBS) as BASEIBSCBS, '+
+    'sum(NCI_BASEICMS) as BASEICMS, '+
+    'sum(NCI_BASEICMSST) as BASEICMSST, '+
+    'sum(NCI_BASEIPI) as BASEIPI, '+
+    'sum(NCI_BASEIS) as BASEIS, '+
+    'sum(NCI_BASEPIS) as BASEPIS, '+
+    'sum(NCI_BASEPISST) as BASEPISST, '+
+    'sum(NCI_DESCPORC) as PORCDESCONTO, '+
+    'sum(NCI_DESCVALOR) as VALORDESCONTO, '+
+    'sum(NCI_PESOTOTAL) as PESOTOTAL, '+
+    'sum(NCI_PRECOCUSTOTOTAL) as PRECOCUSTOTOTAL, '+
+    'max(NCI_SEQUENCIA) as SEQUENCIA, '+
+    'sum(NCI_VALORACESSORIAS) as VALORACESSORIAS, '+
+    'sum(NCI_VALORCBSCREDPRES) as VALORCBSCREDPRES, '+
+    'sum(NCI_VALORCBSCREDPRESSUS) as VALORCBSCREDPRESSUS, '+
+    'sum(NCI_VALORCBSDIF) as VALORCBSDIF, '+
+    'sum(NCI_VALORCBSDEV) as VALORCBSDEV, '+
+    'sum(NCI_VALORCBS) as VALORCBS, '+
+    'sum(NCI_VALORCOFINS) as VALORCOFINS, '+
+    'sum(NCI_VALORCOFINSST) as VALORCOFINSST, '+
+    'sum(NCI_VALORCOMISSAO) as VALORCOMISSAO, '+
+    'sum(NCI_VALORFCP) as VALORFCP, '+
+    'sum(NCI_VALORFCPST) as VALORFCPST, '+
+    'sum(NCI_VALORFRETE) as VALORFRETE, '+
+    'sum(NCI_VALORIBSCREDPRES) as VALORIBSCREDPRES, '+
+    'sum(NCI_VALORIBSCREDPRESSUS) as VALORIBSCREDPRESSUS, '+
+    'sum(NCI_VALORIBSMUNDIF) as VALORIBSMUNDIF, '+
+    'sum(NCI_VALORIBSMUNDEV) as VALORIBSMUNDEV, '+
+    'sum(NCI_VALORIBSMUN) as VALORIBSMUN, '+
+    'sum(NCI_VALORIBSUFDIF) as VALORIBSUFDIF, '+
+    'sum(NCI_VALORIBSUFDEV) as VALORIBSUFDEV, '+
+    'sum(NCI_VALORIBSUF) as VALORIBSUF, '+
+    'sum(NCI_VALORIBS) as VALORIBS, '+
+    'sum(NCI_VALORICMS) as VALORICMS, '+
+    'sum(NCI_VALORICMSCREDSN) as VALORICMSCREDSN, '+
+    'sum(NCI_VALORICMSST) as VALORICMSST, '+
+    'sum(NCI_VALORICMSUFDEST) as VALORICMSUFDEST, '+
+    'sum(NCI_VALORICMSUFREMET) as VALORICMSUFREMET, '+
+    'sum(NCI_VALORIPI) as VALORIPI, '+
+    'sum(NCI_VALORIS) as VALORIS, '+
+    'sum(NCI_VALORPIS) as VALORPIS, '+
+    'sum(NCI_VALORPISST) as VALORPISST, '+
+    'sum(NCI_VALORTOTAL) as TOTALPRODUTOS, '+
+    'sum(NCI_VALORTOTALBRUTO) as VALORTOTALBRUTO, '+
+    'sum(NCI_VALORTRIBUTOS) as VALORTRIBUTOS, '+
+    'sum(NCI_VALORTRIBUTOSEST) as VALORTRIBUTOSEST, '+
+    'sum(NCI_VALORTRIBUTOSFED) as VALORTRIBUTOSFED, '+
+    'sum(NCI_VALORTRIBUTOSIMP) as VALORTRIBUTOSIMP, '+
+    'sum(NCI_VALORTRIBUTOSMUN) as VALORTRIBUTOSMUN '+
+    'from NFCEITENS where NCI_NOTA=:nota'
+  );
+  Query1.ParamByName('nota').AsInteger:=TBNfceNFC_CODIGO.Value;
+  Query1.Open;
+
+  //atualiza totais na tabela NFCE.
+  TBNfceNFC_ACREPORC.AsExtended         :=0;
+  if (Query1.FieldByName('VALORACESSORIAS').AsExtended > 0) and (Query1.FieldByName('TOTALPRODUTOS').AsExtended <> 0) then
+  TBNfceNFC_ACREPORC.AsExtended         :=Decimais((Query1.FieldByName('VALORACESSORIAS').AsExtended * 100) / Query1.FieldByName('TOTALPRODUTOS').AsExtended, 8);
+  TBNfceNFC_ACREVALOR.AsExtended        :=Query1.FieldByName('VALORACESSORIAS').AsExtended;
+  TBNfceNFC_BASECOFINS.AsExtended       :=Query1.FieldByName('BASECOFINS').AsExtended;
+  TBNfceNFC_BASECOFINSST.AsExtended     :=Query1.FieldByName('BASECOFINSST').AsExtended;
+  TBNfceNFC_BASEICMS.AsExtended         :=Query1.FieldByName('BASEICMS').AsExtended;
+  TBNfceNFC_BASEICMSST.AsExtended       :=Query1.FieldByName('BASEICMSST').AsExtended;
+  TBNfceNFC_BASEIPI.AsExtended          :=Query1.FieldByName('BASEIPI').AsExtended;
+  TBNfceNFC_BASEPIS.AsExtended          :=Query1.FieldByName('BASEPIS').AsExtended;
+  TBNfceNFC_BASEPISST.AsExtended        :=Query1.FieldByName('BASEPISST').AsExtended;
+  TBNfceNFC_CUSTOTOTAL.AsExtended       :=Query1.FieldByName('PRECOCUSTOTOTAL').AsExtended;
+  TBNfceNFC_DESCVALOR.AsExtended        :=Decimais(Query1.FieldByName('VALORDESCONTO').AsExtended,2); //o desconto dos itens ja contem o do frete, seguro e acessorias.
+  if TBParametrosPAR_CALCULARPESOLIQUIDO.Value='S' then
+  TBNfceNFC_PESOLIQ.AsExtended          :=Query1.FieldByName('PESOTOTAL').AsExtended;
+  TBNfceNFC_SEQUENCIAITEM.Value         :=Query1.FieldByName('SEQUENCIA').AsInteger;
+  TBNfceNFC_TOTALCOFINS.AsExtended      :=Query1.FieldByName('VALORCOFINS').AsExtended;
+  TBNfceNFC_TOTALCOFINSST.AsExtended    :=Query1.FieldByName('VALORCOFINSST').AsExtended;
+  TBNfceNFC_TOTALCOMISSAO.AsExtended    :=Query1.FieldByName('VALORCOMISSAO').AsExtended;
+  TBNfceNFC_TOTALFCP.AsExtended         :=Query1.FieldByName('VALORFCP').AsExtended;
+  TBNfceNFC_TOTALFCPST.AsExtended       :=Query1.FieldByName('VALORFCPST').AsExtended;
+  TBNfceNFC_TOTALICMS.AsExtended        :=Query1.FieldByName('VALORICMS').AsExtended;
+  TBNfceNFC_TOTALICMSCREDSN.AsExtended  :=Query1.FieldByName('VALORICMSCREDSN').AsExtended;
+  TBNfceNFC_TOTALICMSST.AsExtended      :=Query1.FieldByName('VALORICMSST').AsExtended;
+  TBNfceNFC_TOTALICMSUFDEST.AsExtended  :=Query1.FieldByName('VALORICMSUFDEST').AsExtended;
+  TBNfceNFC_TOTALICMSUFREMET.AsExtended :=Query1.FieldByName('VALORICMSUFREMET').AsExtended;
+  TBNfceNFC_TOTALIPI.AsExtended         :=0; //nfce nao tem IPI.
+  TBNfceNFC_TOTALPIS.AsExtended         :=Query1.FieldByName('VALORPIS').AsExtended;
+  TBNfceNFC_TOTALPISST.AsExtended       :=Query1.FieldByName('VALORPISST').AsExtended;
+  TBNfceNFC_TOTALPRODUTOS.AsExtended    :=Query1.FieldByName('TOTALPRODUTOS').AsExtended;
+  TBNfceNFC_TOTALTRIBUTOS.AsExtended    :=Decimais(Query1.FieldByName('VALORTRIBUTOS').AsExtended,2);
+  TBNfceNFC_TOTALTRIBUTOSEST.AsExtended :=Decimais(Query1.FieldByName('VALORTRIBUTOSEST').AsExtended,2);
+  TBNfceNFC_TOTALTRIBUTOSFED.AsExtended :=Decimais(Query1.FieldByName('VALORTRIBUTOSFED').AsExtended,2);
+  TBNfceNFC_TOTALTRIBUTOSIMP.AsExtended :=Decimais(Query1.FieldByName('VALORTRIBUTOSIMP').AsExtended,2);
+  TBNfceNFC_TOTALTRIBUTOSMUN.AsExtended :=Decimais(Query1.FieldByName('VALORTRIBUTOSMUN').AsExtended,2);
+  TBNfceNFC_VALORFRETE.AsExtended       :=Query1.FieldByName('VALORFRETE').AsExtended;
+
+  {$REGION 'Reforma tributaria'}
+  TBNfceNFC_BASEIBSCBS.AsExtended       :=Query1.FieldByName('BASEIBSCBS').AsExtended;
+  TBNfceNFC_BASEIS.AsExtended           :=Query1.FieldByName('BASEIS').AsExtended;
+
+  TBNfceNFC_CBSCREDPRES.AsExtended      :=Query1.FieldByName('VALORCBSCREDPRES').AsExtended;
+  TBNfceNFC_CBSCREDPRESSUS.AsExtended   :=Query1.FieldByName('VALORCBSCREDPRESSUS').AsExtended;
+  TBNfceNFC_CBSDEVOLUCAO.AsExtended     :=Query1.FieldByName('VALORCBSDEV').AsExtended;
+  TBNfceNFC_CBSDIFERIMENTO.AsExtended   :=Query1.FieldByName('VALORCBSDIF').AsExtended;
+  TBNfceNFC_CBSMONO.AsExtended          :=0;
+  TBNfceNFC_CBSMONORETENCAO.AsExtended  :=0;
+  TBNfceNFC_CBSMONORETIDO.AsExtended    :=0;
+  TBNfceNFC_CBSVALOR.AsExtended         :=Query1.FieldByName('VALORCBS').AsExtended;
+
+  TBNfceNFC_IBSUFDIFERIMENTO.AsExtended :=Query1.FieldByName('VALORIBSUFDIF').AsExtended;
+  TBNfceNFC_IBSUFDEVOLUCAO.AsExtended   :=Query1.FieldByName('VALORIBSUFDEV').AsExtended;
+  TBNfceNFC_IBSUFVALOR.AsExtended       :=Query1.FieldByName('VALORIBSUF').AsExtended;
+  TBNfceNFC_IBSMUNDIFERIMENTO.AsExtended:=Query1.FieldByName('VALORIBSMUNDIF').AsExtended;
+  TBNfceNFC_IBSMUNDEVOLUCAO.AsExtended  :=Query1.FieldByName('VALORIBSMUNDEV').AsExtended;
+  TBNfceNFC_IBSMUNVALOR.AsExtended      :=Query1.FieldByName('VALORIBSMUN').AsExtended;
+  TBNfceNFC_IBSVALOR.AsExtended         :=Query1.FieldByName('VALORIBS').AsExtended;
+  TBNfceNFC_IBSCREDPRES.AsExtended      :=Query1.FieldByName('VALORIBSCREDPRES').AsExtended;
+  TBNfceNFC_IBSCREDPRESSUS.AsExtended   :=Query1.FieldByName('VALORIBSCREDPRESSUS').AsExtended;
+
+  TBNfceNFC_TOTALIS.AsExtended          :=Query1.FieldByName('VALORIS').AsExtended;
+
+  TBNfceNFC_VALORTOTALRTC.AsExtended:=
+      TBNfceNFC_TOTALPRODUTOS.AsExtended //na nfe e o totalbruto.
+    - TBNfceNFC_DESCVALOR.AsExtended
+    - TBNfceNFC_VALORFRETE.AsExtended
+    + TBNfceNFC_IBSVALOR.AsExtended
+    + TBNfceNFC_CBSVALOR.AsExtended;
+  {$ENDREGION}
+
+  //valor total: vProd + vST + vFrete + vOutro + vIPI - vDesc.
+  TBNfceNFC_VALORTOTAL.AsExtended:=Decimais(TBNfceNFC_TOTALPRODUTOS.AsExtended
+    + TBNfceNFC_VALORFRETE.AsExtended
+    + TBNfceNFC_TOTALICMSST.AsExtended
+    + TBNfceNFC_TOTALIPI.AsExtended
+    + TBNfceNFC_ACREVALOR.AsExtended
+    - TBNfceNFC_DESCVALOR.AsExtended,2);
+
+  //a porcentagem de desconto e sempre pelo total do cupom: a media dos itens da a porcentagem informada no total.
+  if Query1.FieldByName('QTDEITENS').AsInteger > 0 then
+  TBNfceNFC_DESCPORC.AsExtended:=Decimais(Query1.FieldByName('PORCDESCONTO').AsExtended / Query1.FieldByName('QTDEITENS').AsInteger, 8) else
+  TBNfceNFC_DESCPORC.AsExtended:=0;
+
+  //lucro da venda.
+  TBNfceNFC_LUCROVALOR.AsExtended:=TBNfceNFC_VALORTOTAL.AsExtended-TBNfceNFC_CUSTOTOTAL.AsExtended;
+  if TBNfceNFC_LUCROVALOR.AsExtended<>0 then
+  begin
+    if TBNfceNFC_VALORTOTAL.AsExtended=0 then
+    TBNfceNFC_LUCROPORC.AsExtended:=(-100.0) else
+    TBNfceNFC_LUCROPORC.AsExtended:=(TBNfceNFC_LUCROVALOR.AsExtended/TBNfceNFC_VALORTOTAL.AsExtended)*100.0;
+  end;
+
+  //valor do troco.
+  TBNfceNFC_VALORTROCO.AsExtended:=0;
+  if TBNfceNFC_VALORRECEBIDO.AsExtended > TBNfceNFC_VALORTOTAL.AsExtended then
+  TBNfceNFC_VALORTROCO.AsExtended:=TBNfceNFC_VALORRECEBIDO.AsExtended - TBNfceNFC_VALORTOTAL.AsExtended;
+
+  Query1.Close;
+  if DarPost then TBNfce.Post;
+end;
+
+procedure TDMFirenet.CalcularTotaisNFCeItens;
+//CalcularTotaisNFCeItens do DataMod do Firenet (chamado no TBNfceItensBeforePost). A NFC-e nao tem IPI, II nem ISS.
+var BC, ICMS: Extended;
+begin
+  AbrirEmpresaParametros; //no Phill a empresa e os parametros nao ficam abertos como no Firenet.
+
+  //valor bruto e valor total.
+  TBNfceItensNCI_VALORTOTALBRUTO.AsExtended:=Decimais((TBNfceItensNCI_QUANTIDADE.AsExtended*TBNfceItensNCI_VALORUNIT.AsExtended),2);
+  TBNfceItensNCI_VALORTOTAL.AsExtended:=Decimais((TBNfceItensNCI_QUANTIDADE.AsExtended*TBNfceItensNCI_VALORUNIT.AsExtended),2);
+
+  //peso total do produto.
+  if TBParametrosPAR_CALCULARPESOLIQUIDO.Value='S' then
+  TBNfceItensNCI_PESOTOTAL.AsExtended:=TBNfceItensNCI_QUANTIDADE.AsExtended*TBNfceItensNCI_PESO.AsExtended;
+
+  //IPI: a nfce nao tem.
+  TBNfceItensNCI_BASEIPI.AsExtended:=0;
+  TBNfceItensNCI_VALORIPI.AsExtended:=0;
+
+  {$REGION 'calcula valor do ICMS'}
+  //base = total + frete + seguro + acessorias - desconto.
+  TBNfceItensNCI_BASEICMS.AsExtended:=0;
+  TBNfceItensNCI_VALORICMS.AsExtended:=0;
+  TBNfceItensNCI_VALORICMSUFDEST.AsExtended:=0;
+  TBNfceItensNCI_VALORICMSUFREMET.AsExtended:=0;
+  TBNfceItensNCI_VALORFCP.AsExtended:=0;
+  if TBNfceItensNCI_COMPOEBASEICMS.Value='S' then
+  begin
+    TBNfceItensNCI_BASEICMS.AsExtended:=TBNfceItensNCI_VALORTOTAL.AsExtended;
+
+    if TBNfceNFC_TIPOCONSUMIDOR.Value='1 - CONSUMIDOR FINAL' then
+    TBNfceItensNCI_BASEICMS.AsExtended:=TBNfceItensNCI_BASEICMS.AsExtended+TBNfceItensNCI_VALORIPI.AsExtended;
+
+    if TBNfceItensNCI_ALIQICMSRED.AsExtended<>0 then
+    TBNfceItensNCI_BASEICMS.AsExtended:=Decimais(TBNfceItensNCI_BASEICMS.AsExtended-((TBNfceItensNCI_BASEICMS.AsExtended/100)*TBNfceItensNCI_ALIQICMSRED.AsExtended),2);
+    TBNfceItensNCI_VALORICMS.AsExtended:=Decimais(((TBNfceItensNCI_BASEICMS.AsExtended/100.00)*TBNfceItensNCI_ALIQICMS.AsExtended),2);
+
+    //ICMS na UF do destinatario e do remetente e FCP.
+    if TBEmpresaEMP_ESTADO.Value<>TBNfceNFC_ESTADO.Value then
+    begin
+      ICMS:=(TBNfceItensNCI_BASEICMS.AsExtended/100.00) * (Abs(TBNfceItensNCI_ALIQICMS.AsExtended-TBNfceItensNCI_ALIQICMSINTER.AsExtended));
+      TBNfceItensNCI_VALORICMSUFDEST.AsExtended:=Decimais((ICMS/100.00) * TBNfceItensNCI_ALIQICMSINTERPART.AsExtended,2);
+      TBNfceItensNCI_VALORICMSUFREMET.AsExtended:=Decimais((ICMS/100.00) * (100-TBNfceItensNCI_ALIQICMSINTERPART.AsExtended),2);
+      TBNfceItensNCI_VALORFCP.AsExtended:=(TBNfceItensNCI_BASEICMS.AsExtended/100.00) * TBNfceItensNCI_ALIQFCP.AsExtended;
+    end;
+  end;
+  {$ENDREGION}
+
+  {$REGION 'calcula valor do ICMS ST.'}
+  //base=total+frete+seguro+acessorias+mva * aliq uf emitente - icmsnormal.
+  TBNfceItensNCI_BASEICMSST.AsExtended:=0;
+  TBNfceItensNCI_VALORICMSST.AsExtended:=0;
+  TBNfceItensNCI_VALORFCPST.AsExtended:=0;
+  if (TBNfceItensNCI_COMPOEBASEICMSST.Value='S') and (TBNfceItensNCI_ALIQICMSST.AsExtended>0) then
+  begin
+    BC:=TBNfceItensNCI_VALORTOTAL.AsExtended+TBNfceItensNCI_VALORIPI.AsExtended;
+    if TBNfceItensNCI_ALIQICMSRED.AsExtended<>0 then
+    BC:=Decimais(BC-((BC/100)*TBNfceItensNCI_ALIQICMSRED.AsExtended),2);
+    ICMS:=Decimais(((BC/100)*TBNfceItensNCI_ALIQICMS.AsExtended),2);
+
+    TBNfceItensNCI_BASEICMSST.AsExtended:=Decimais(((TBNfceItensNCI_VALORTOTAL.AsExtended+TBNfceItensNCI_VALORIPI.AsExtended)+
+                                                    ((TBNfceItensNCI_VALORTOTAL.AsExtended+TBNfceItensNCI_VALORIPI.AsExtended)/100) *
+                                                      TBNfceItensNCI_ALIQICMSADICST.AsExtended),2);
+    TBNfceItensNCI_VALORICMSST.AsExtended:=Decimais(((TBNfceItensNCI_BASEICMSST.AsExtended/100)*TBNfceItensNCI_ALIQICMSST.AsExtended)-ICMS,2);
+    TBNfceItensNCI_VALORFCPST.AsExtended:=(TBNfceItensNCI_BASEICMSST.AsExtended/100.00) * TBNfceItensNCI_ALIQFCPST.AsExtended;
+  end;
+  {$ENDREGION}
+
+  //credito do simples nacional.
+  TBNfceItensNCI_VALORICMSCREDSN.AsExtended:=0;
+  if (TBNfceItensICM_CALCULACREDITOSN.Value='S') and (TBNfceItensNAT_CALCULACREDITOSN.Value='S') then
+  TBNfceItensNCI_VALORICMSCREDSN.AsExtended:=Decimais((TBNfceItensNCI_VALORTOTAL.AsExtended/100)*TBNfceNFC_ALIQICMSCREDSN.AsExtended,2);
+
+  {$REGION 'PIS, PIS ST, COFINS e COFINS ST'}
+  TBNfceItensNCI_BASEPIS.AsExtended:=0;
+  TBNfceItensNCI_VALORPIS.AsExtended:=0;
+  if TBNfceItensNCI_ALIQPIS.AsExtended>0 then
+  begin
+    TBNfceItensNCI_BASEPIS.AsExtended:=TBNfceItensNCI_VALORTOTAL.AsExtended;
+    TBNfceItensNCI_VALORPIS.AsExtended:=Decimais((TBNfceItensNCI_BASEPIS.AsExtended/100)*TBNfceItensNCI_ALIQPIS.AsExtended,2);
+  end;
+
+  TBNfceItensNCI_BASEPISST.AsExtended:=0;
+  TBNfceItensNCI_VALORPISST.AsExtended:=0;
+  if TBNfceItensNCI_ALIQPISST.AsExtended>0 then
+  begin
+    TBNfceItensNCI_BASEPISST.AsExtended:=TBNfceItensNCI_VALORTOTAL.AsExtended;
+    TBNfceItensNCI_VALORPISST.AsExtended:=Decimais((TBNfceItensNCI_BASEPISST.AsExtended/100)*TBNfceItensNCI_ALIQPISST.AsExtended,2);
+  end;
+
+  TBNfceItensNCI_BASECOFINS.AsExtended:=0;
+  TBNfceItensNCI_VALORCOFINS.AsExtended:=0;
+  if TBNfceItensNCI_ALIQCOFINS.AsExtended>0 then
+  begin
+    TBNfceItensNCI_BASECOFINS.AsExtended:=TBNfceItensNCI_VALORTOTAL.AsExtended;
+    TBNfceItensNCI_VALORCOFINS.AsExtended:=Decimais((TBNfceItensNCI_BASECOFINS.AsExtended/100)*TBNfceItensNCI_ALIQCOFINS.AsExtended,2);
+  end;
+
+  TBNfceItensNCI_BASECOFINSST.AsExtended:=0;
+  TBNfceItensNCI_VALORCOFINSST.AsExtended:=0;
+  if TBNfceItensNCI_ALIQCOFINSST.AsExtended>0 then
+  begin
+    TBNfceItensNCI_BASECOFINSST.AsExtended:=TBNfceItensNCI_VALORTOTAL.AsExtended;
+    TBNfceItensNCI_VALORCOFINSST.AsExtended:=Decimais((TBNfceItensNCI_BASECOFINSST.AsExtended/100)*TBNfceItensNCI_ALIQCOFINSST.AsExtended,2);
+  end;
+  {$ENDREGION}
+
+  //comissao do vendedor sobre o item: (valor total - IPI - ICMSST) / 100 * %comissao.
+  if TBNfceItensNAT_CALCULACOMISSAO.Value='S' then
+  TBNfceItensNCI_VALORCOMISSAO.AsExtended:=Decimais((((TBNfceItensNCI_VALORTOTAL.AsExtended-TBNfceItensNCI_VALORIPI.AsExtended-TBNfceItensNCI_VALORICMSST.AsExtended)/100.0)*TBNfceItensNCI_COMISSAO.AsExtended),2) else
+  TBNfceItensNCI_VALORCOMISSAO.AsExtended:=0;
+
+  //lucro no item.
+  TBNfceItensNCI_PRECOCUSTOTOTAL.AsExtended:=TBNfceItensNCI_PRECOCUSTO.AsExtended*TBNfceItensNCI_QUANTIDADE.AsExtended;
+  TBNfceItensNCI_LUCROVALOR.AsExtended:=TBNfceItensNCI_VALORTOTAL.AsExtended-TBNfceItensNCI_PRECOCUSTOTOTAL.AsExtended;
+  if TBNfceItensNCI_LUCROVALOR.AsExtended<>0 then
+  begin
+    if TBNfceItensNCI_VALORTOTAL.AsExtended=0 then
+    TBNfceItensNCI_LUCROPORC.AsExtended:=(-100.0) else
+    TBNfceItensNCI_LUCROPORC.AsExtended:=(TBNfceItensNCI_LUCROVALOR.AsExtended/TBNfceItensNCI_VALORTOTAL.AsExtended)*100.0;
+  end;
+
+  {$REGION 'total aproximado dos tributos (lei da transparencia)'}
+  TBClassFiscal.Close;
+  TBClassFiscal.ParamByName('codigo').AsString:=TBNfceItensNCI_CLASSFISCAL.Value;
+  TBClassFiscal.ParamByName('excecao').AsInteger:=TBNfceItensNCI_EXCECAO.Value;
+  TBClassFiscal.Open;
+  if CharInSet((Copy(TBNfceItensNCI_ORIGEM.Value,1,1)+' ')[1],['0','3','4','5']) then //0,3,4,5 = produtos nacionais
+  begin
+    TBNfceItensNCI_VALORTRIBUTOSEST.AsExtended:=Decimais((TBNfceItensNCI_VALORTOTAL.AsExtended/100)*TBClassFiscalCLF_ALIQUOTAESTADUAL.AsExtended,2);
+    TBNfceItensNCI_VALORTRIBUTOSFED.AsExtended:=Decimais((TBNfceItensNCI_VALORTOTAL.AsExtended/100)*TBClassFiscalCLF_ALIQUOTANACIONAL.AsExtended,2);
+    TBNfceItensNCI_VALORTRIBUTOSMUN.AsExtended:=Decimais((TBNfceItensNCI_VALORTOTAL.AsExtended/100)*TBClassFiscalCLF_ALIQUOTAMUNICIPAL.AsExtended,2);
+    TBNfceItensNCI_VALORTRIBUTOSIMP.AsExtended:=0;
+    TBNfceItensNCI_VALORTRIBUTOS.AsExtended:=TBNfceItensNCI_VALORTRIBUTOSEST.AsExtended+TBNfceItensNCI_VALORTRIBUTOSFED.AsExtended+TBNfceItensNCI_VALORTRIBUTOSMUN.AsExtended;
+  end else
+  begin
+    TBNfceItensNCI_VALORTRIBUTOSEST.AsExtended:=0;
+    TBNfceItensNCI_VALORTRIBUTOSFED.AsExtended:=0;
+    TBNfceItensNCI_VALORTRIBUTOSMUN.AsExtended:=0;
+    TBNfceItensNCI_VALORTRIBUTOSIMP.AsExtended:=Decimais((TBNfceItensNCI_VALORTOTAL.AsExtended/100)*TBClassFiscalCLF_ALIQUOTAIMPORTACAO.AsExtended,2);
+    TBNfceItensNCI_VALORTRIBUTOS.AsExtended:=TBNfceItensNCI_VALORTRIBUTOSIMP.AsExtended;
+  end;
+  TBClassFiscal.Close;
+  {$ENDREGION}
+
+  //calculos da reforma tributaria.
+  {$REGION 'calcula valor do IS.'}
+  TBNfceItensNCI_BASEIS.AsExtended:=0;
+  TBNfceItensNCI_VALORIS.AsExtended:=0;
+  if TBNfceItensNCI_ALIQIS.AsExtended>0 then
+  begin
+    //base: vProd + vFrete + vOutro - vDesc - vPIS - vCOFINS - vICMS - vICMSUFDest - vFCP.
+    TBNfceItensNCI_BASEIS.AsExtended:=Decimais(
+        TBNfceItensNCI_VALORTOTALBRUTO.AsExtended
+      + TBNfceItensNCI_VALORFRETE.AsExtended
+      + TBNfceItensNCI_VALORACESSORIAS.AsExtended
+      - TBNfceItensNCI_DESCVALOR.AsExtended
+      - TBNfceItensNCI_VALORPIS.AsExtended
+      - TBNfceItensNCI_VALORCOFINS.AsExtended
+      - TBNfceItensNCI_VALORICMS.AsExtended
+      - TBNfceItensNCI_VALORICMSUFDEST.AsExtended
+      - TBNfceItensNCI_VALORFCP.AsExtended
+      , 2
+    );
+    TBNfceItensNCI_VALORIS.AsExtended:=Decimais((TBNfceItensNCI_BASEIS.AsExtended/100)*TBNfceItensNCI_ALIQIS.AsExtended,2);
+  end;
+  if TBNfceItensNCI_ALIQISESP.AsExtended>0 then
+  TBNfceItensNCI_VALORIS.AsExtended:=TBNfceItensNCI_VALORIS.AsExtended + Decimais((TBNfceItensNCI_QUANTIDADE.AsExtended/100)*TBNfceItensNCI_ALIQISESP.AsExtended,2);
+  {$ENDREGION}
+
+  {$REGION 'composicao da base de calculo IBSCBS'}
+  //base: vProd + vFrete + vOutro - vDesc - vPIS - vPISST - vCOFINS - vCOFINSST - vICMS - vICMSUFDest - vFCP + vIS.
+  TBNfceItensNCI_BASEIBSCBS.AsExtended:=Decimais(
+      TBNfceItensNCI_VALORTOTALBRUTO.AsExtended //qtde * valorunit
+    + TBNfceItensNCI_VALORFRETE.AsExtended
+    + TBNfceItensNCI_VALORACESSORIAS.AsExtended
+    - TBNfceItensNCI_DESCVALOR.AsExtended
+    - TBNfceItensNCI_VALORPIS.AsExtended
+    - TBNfceItensNCI_VALORPISST.AsExtended
+    - TBNfceItensNCI_VALORCOFINS.AsExtended
+    - TBNfceItensNCI_VALORCOFINSST.AsExtended
+    - TBNfceItensNCI_VALORICMS.AsExtended
+    - TBNfceItensNCI_VALORICMSUFDEST.AsExtended
+    - TBNfceItensNCI_VALORFCP.AsExtended
+    + TBNfceItensNCI_VALORIS.AsExtended, 2
+  );
+  if TBNfceItensNCI_SOMACOFINSST.Value='N' then TBNfceItensNCI_BASEIBSCBS.AsExtended:=Decimais(TBNfceItensNCI_BASEIBSCBS.AsExtended + TBNfceItensNCI_VALORCOFINSST.AsExtended,2);
+  if TBNfceItensNCI_SOMAPISST.Value='N' then TBNfceItensNCI_BASEIBSCBS.AsExtended:=Decimais(TBNfceItensNCI_BASEIBSCBS.AsExtended + TBNfceItensNCI_VALORPISST.AsExtended,2);
+  {$ENDREGION}
+
+  {$REGION 'calcula aliquota efetiva IBS'}
+  //pAliqEfet = pIBSUF x (1 - pRedAliq / 100).
+  TBNfceItensNCI_ALIQIBSMUNEFE.AsExtended:=0;
+  if TBNfceItensNCI_ALIQIBSMUNRED.AsExtended > 0 then
+  TBNfceItensNCI_ALIQIBSMUNEFE.AsExtended:=Decimais(TBNfceItensNCI_ALIQIBSMUN.AsExtended * (1-TBNfceItensNCI_ALIQIBSMUNRED.AsExtended/100), 4);
+  if TBNfceNFC_GOVERNAMENTALALIQRED.AsExtended > 0 then
+  TBNfceItensNCI_ALIQIBSMUNEFE.AsExtended:=Decimais(TBNfceItensNCI_ALIQIBSMUN.AsExtended * (1-TBNfceItensNCI_ALIQIBSMUNRED.AsExtended/100) * (1-TBNfceNFC_GOVERNAMENTALALIQRED.AsExtended/100), 4);
+
+  TBNfceItensNCI_ALIQIBSUFEFE.AsExtended:=0;
+  if TBNfceItensNCI_ALIQIBSUFRED.AsExtended > 0 then
+  TBNfceItensNCI_ALIQIBSUFEFE.AsExtended:=Decimais(TBNfceItensNCI_ALIQIBSUF.AsExtended * (1-TBNfceItensNCI_ALIQIBSUFRED.AsExtended/100), 4);
+  if TBNfceNFC_GOVERNAMENTALALIQRED.AsExtended > 0 then
+  TBNfceItensNCI_ALIQIBSUFEFE.AsExtended:=Decimais(TBNfceItensNCI_ALIQIBSUF.AsExtended * (1-TBNfceItensNCI_ALIQIBSUFRED.AsExtended/100) * (1-TBNfceNFC_GOVERNAMENTALALIQRED.AsExtended/100), 4);
+  {$ENDREGION}
+
+  {$REGION 'calcula aliquota efetiva CBS'}
+  //pAliqEfet = pCBS x (1 - pRedAliq / 100) x (1 - gCompraGov/pRedutor / 100), com 4 casas decimais.
+  TBNfceItensNCI_ALIQCBSEFE.AsExtended:=0;
+  if TBNfceItensNCI_ALIQCBSRED.AsExtended > 0 then
+  TBNfceItensNCI_ALIQCBSEFE.AsExtended:=Decimais(TBNfceItensNCI_ALIQCBS.AsExtended * (1-TBNfceItensNCI_ALIQCBSRED.AsExtended/100), 4);
+  if TBNfceNFC_GOVERNAMENTALALIQRED.AsExtended > 0 then
+  TBNfceItensNCI_ALIQCBSEFE.AsExtended:=Decimais(TBNfceItensNCI_ALIQCBS.AsExtended * (1-TBNfceItensNCI_ALIQCBSRED.AsExtended/100) * (1-TBNfceNFC_GOVERNAMENTALALIQRED.AsExtended/100), 4);
+  {$ENDREGION}
+
+  {$REGION 'calcula diferimento IBSCBS'}
+  if TBNfceItensNCI_ALIQIBSMUNDIF.AsExtended>0 then
+  begin
+    TBNfceItensNCI_VALORIBSMUNDIF.AsExtended:=Decimais(TBNfceItensNCI_BASEIBSCBS.AsExtended * (TBNfceItensNCI_ALIQIBSMUN.AsExtended/100) * (TBNfceItensNCI_ALIQIBSMUNDIF.AsExtended/100),2);
+    if TBNfceItensNCI_ALIQIBSMUNEFE.AsExtended>0 then
+    TBNfceItensNCI_VALORIBSMUNDIF.AsExtended:=Decimais(TBNfceItensNCI_BASEIBSCBS.AsExtended * (TBNfceItensNCI_ALIQIBSMUNEFE.AsExtended/100) * (TBNfceItensNCI_ALIQIBSMUNDIF.AsExtended/100),2);
+  end;
+
+  if TBNfceItensNCI_ALIQIBSUFDIF.AsExtended>0 then
+  begin
+    TBNfceItensNCI_VALORIBSUFDIF.AsExtended:=Decimais(TBNfceItensNCI_BASEIBSCBS.AsExtended * (TBNfceItensNCI_ALIQIBSUF.AsExtended/100) * (TBNfceItensNCI_ALIQIBSUFDIF.AsExtended/100) ,2);
+    if TBNfceItensNCI_ALIQIBSUFEFE.AsExtended>0 then
+    TBNfceItensNCI_VALORIBSUFDIF.AsExtended:=Decimais(TBNfceItensNCI_BASEIBSCBS.AsExtended * (TBNfceItensNCI_ALIQIBSUFEFE.AsExtended/100) * (TBNfceItensNCI_ALIQIBSUFDIF.AsExtended/100) ,2);
+  end;
+
+  if TBNfceItensNCI_ALIQCBSDIF.AsExtended>0 then
+  begin
+    TBNfceItensNCI_VALORCBSDIF.AsExtended:=Decimais(TBNfceItensNCI_BASEIBSCBS.AsExtended * (TBNfceItensNCI_ALIQCBS.AsExtended/100) * (TBNfceItensNCI_ALIQCBSDIF.AsExtended/100), 2);
+    if TBNfceItensNCI_ALIQCBSEFE.AsExtended>0 then
+    TBNfceItensNCI_VALORCBSDIF.AsExtended:=Decimais(TBNfceItensNCI_BASEIBSCBS.AsExtended * (TBNfceItensNCI_ALIQCBSEFE.AsExtended/100) * (TBNfceItensNCI_ALIQCBSDIF.AsExtended/100), 2);
+  end;
+  {$ENDREGION}
+
+  {$REGION 'calcula valor do IBSCBS'}
+  //vIBSUF = (gIBSCBS/vBC x (pIBSUF / 100)) - vDif - vDevTrib, ou com a aliquota efetiva.
+  if TBNfceItensNCI_ALIQIBSMUN.AsExtended>0 then
+  TBNfceItensNCI_VALORIBSMUN.AsExtended:=Decimais(
+      TBNfceItensNCI_BASEIBSCBS.AsExtended
+    * (TBNfceItensNCI_ALIQIBSMUN.AsExtended/100)
+    - TBNfceItensNCI_VALORIBSMUNDIF.AsExtended
+    - TBNfceItensNCI_VALORIBSMUNDEV.AsExtended,2
+  );
+  if ((TBNfceItensNCI_ALIQIBSMUNEFE.AsExtended>0) or (TBNfceItensNCI_ALIQIBSMUNRED.AsExtended=100)) then
+  TBNfceItensNCI_VALORIBSMUN.AsExtended:=Decimais(
+      TBNfceItensNCI_BASEIBSCBS.AsExtended
+    * (TBNfceItensNCI_ALIQIBSMUNEFE.AsExtended/100)
+    - TBNfceItensNCI_VALORIBSMUNDIF.AsExtended
+    - TBNfceItensNCI_VALORIBSMUNDEV.AsExtended,2
+  );
+
+  if TBNfceItensNCI_ALIQIBSUF.AsExtended>0 then
+  TBNfceItensNCI_VALORIBSUF.AsExtended:=Decimais(
+      TBNfceItensNCI_BASEIBSCBS.AsExtended
+    * (TBNfceItensNCI_ALIQIBSUF.AsExtended/100)
+    - TBNfceItensNCI_VALORIBSUFDIF.AsExtended
+    - TBNfceItensNCI_VALORIBSUFDEV.AsExtended, 2
+  );
+  if ((TBNfceItensNCI_ALIQIBSUFEFE.AsExtended>0) or (TBNfceItensNCI_ALIQIBSUFRED.AsExtended=100)) then
+  TBNfceItensNCI_VALORIBSUF.AsExtended:=Decimais(
+      TBNfceItensNCI_BASEIBSCBS.AsExtended
+    * (TBNfceItensNCI_ALIQIBSUFEFE.AsExtended/100)
+    - TBNfceItensNCI_VALORIBSUFDIF.AsExtended
+    - TBNfceItensNCI_VALORIBSUFDEV.AsExtended ,2
+  );
+  TBNfceItensNCI_VALORIBS.AsExtended:=Decimais(TBNfceItensNCI_VALORIBSMUN.AsExtended + TBNfceItensNCI_VALORIBSUF.AsExtended,2);
+
+  //vCBS = (gIBSCBS/vBC x (pCBS / 100)) - vDif - vDevTrib
+  TBNfceItensNCI_VALORCBS.AsExtended:=Decimais(
+      TBNfceItensNCI_BASEIBSCBS.AsExtended
+    * (TBNfceItensNCI_ALIQCBS.AsExtended/100)
+    - TBNfceItensNCI_VALORCBSDIF.AsExtended
+    - TBNfceItensNCI_VALORCBSDEV.AsExtended, 2
+  );
+  if ((TBNfceItensNCI_ALIQCBSEFE.AsExtended>0) or (TBNfceItensNCI_ALIQCBSRED.AsExtended=100)) then
+  TBNfceItensNCI_VALORCBS.AsExtended:=Decimais(
+      TBNfceItensNCI_BASEIBSCBS.AsExtended
+    * (TBNfceItensNCI_ALIQCBSEFE.AsExtended/100)
+    - TBNfceItensNCI_VALORCBSDIF.AsExtended
+    - TBNfceItensNCI_VALORCBSDEV.AsExtended, 2
+  );
+  {$ENDREGION}
+end;
+
+procedure TDMFirenet.TBNfceItensBeforePost(DataSet: TDataSet);
+begin
+  CalcularTotaisNFCeItens;
+end;
+
+procedure TDMFirenet.TBNfceAfterInsert(DataSet: TDataSet);
+//TBNfceAfterInsert do DataMod do Firenet. A chave de acesso fica para depois do Post (NfceComum.GerarChaveNovaNfce), porque o numero
+//(NFC_CODIGO) vem do GEN_NFCE no InsertSQL, como na NF-e do Phill. O vendedor (UsuarioVendedor) e a auditoria ficam nas rotas.
+begin
+  AbrirEmpresaParametros; //no Phill a empresa e os parametros nao ficam abertos como no Firenet.
+
+  //localiza a condicao de pagamento e a CFOP padrao.
+  TBCondicoes.Close;
+  TBCondicoes.ParamByName('codigo').AsInteger:=TBParametrosPAR_CONDICAOPADRAO.Value;
+  TBCondicoes.Open;
+  TBNaturezas.Close;
+  TBNaturezas.ParamByName('codigo').AsInteger:=TBParametrosPAR_CFOPPADRAO.Value;
+  TBNaturezas.Open;
+
+  TBNfceNFC_ACREPORC.AsExtended:=0;
+  TBNfceNFC_ACREVALOR.AsExtended:=0;
+  TBNfceNFC_ALIQICMSCREDSN.AsExtended:=TBParametrosPAR_CREDITOICMSSN.AsExtended;
+  TBNfceNFC_BASEIBSCBS.AsExtended:=0;
+  TBNfceNFC_BASEIS.AsExtended:=0;
+  TBNfceNFC_CBSCREDPRES.AsExtended:=0;
+  TBNfceNFC_CBSCREDPRESSUS.AsExtended:=0;
+  TBNfceNFC_CBSDEVOLUCAO.AsExtended:=0;
+  TBNfceNFC_CBSDIFERIMENTO.AsExtended:=0;
+  TBNfceNFC_CBSMONO.AsExtended:=0;
+  TBNfceNFC_CBSMONORETENCAO.AsExtended:=0;
+  TBNfceNFC_CBSMONORETIDO.AsExtended:=0;
+  TBNfceNFC_CBSVALOR.AsExtended:=0;
+  TBNfceNFC_CFOP.Value:=TBParametrosPAR_CFOPPADRAO.Value;
+  TBNfceNFC_CODIGONUMERICO.Value:=GerarSenha(8,False,False);
+  TBNfceNFC_COMISSAOPOR.Value:=TBParametrosPAR_COMISSAOPOR.Value;
+  TBNfceNFC_CONDICAO.Value:=TBParametrosPAR_CONDICAOPADRAO.Value;
+  TBNfceNFC_CONTINGENCIA.Value:='N';
+  if TBParametrosPAR_NFCETIPOEMISSAO.Value<>'1 - NORMAL' then
+  TBNfceNFC_CONTINGENCIA.Value:='S';
+  TBNfceNFC_CUSTOTOTAL.AsExtended:=0;
+  TBNfceNFC_DESCPORC.AsExtended:=0;
+  TBNfceNFC_DESCVALOR.AsExtended:=0;
+  TBNfceNFC_DTCADASTRO.Value:=Date;
+  TBNfceNFC_DTEMISSAO.Value:=TBNfceNFC_DTCADASTRO.Value;
+  TBNfceNFC_FINALIDADE.Value:='1 - NFE NORMAL';
+  TBNfceNFC_GOVERNAMENTAL.Value:='0 - NENHUM';
+  TBNfceNFC_GOVERNAMENTALALIQRED.AsExtended:=0;
+  TBNfceNFC_GOVERNAMENTALOP.Value:='0 - NENHUM';
+  TBNfceNFC_HRCADASTRO.Value:=Time;
+  TBNfceNFC_IBSCREDPRES.AsExtended:=0;
+  TBNfceNFC_IBSCREDPRESSUS.AsExtended:=0;
+  TBNfceNFC_IBSMONO.AsExtended:=0;
+  TBNfceNFC_IBSMONORETENCAO.AsExtended:=0;
+  TBNfceNFC_IBSMONORETIDO.AsExtended:=0;
+  TBNfceNFC_IBSMUNDEVOLUCAO.AsExtended:=0;
+  TBNfceNFC_IBSMUNDIFERIMENTO.AsExtended:=0;
+  TBNfceNFC_IBSMUNVALOR.AsExtended:=0;
+  TBNfceNFC_IBSUFDEVOLUCAO.AsExtended:=0;
+  TBNfceNFC_IBSUFDIFERIMENTO.AsExtended:=0;
+  TBNfceNFC_IBSUFVALOR.AsExtended:=0;
+  TBNfceNFC_IBSVALOR.AsExtended:=0;
+  TBNfceNFC_INFOADICFISCO.Value:=TBNaturezasNAT_OBSERVACOES.Value;
+  TBNfceNFC_LUCROPORC.AsExtended:=0;
+  TBNfceNFC_LUCROVALOR.AsExtended:=0;
+  TBNfceNFC_MODELO.Value:=TBParametrosPAR_NFCEMODELO.Value;
+  TBNfceNFC_MOVIMENTAESTOQUE.Value:=TBNaturezasNAT_MOVIMENTAESTOQUE.Value;
+  TBNfceNFC_MOVIMENTAFINANCEIRO.Value:=TBNaturezasNAT_MOVIMENTAFINANCEIRO.Value;
+  TBNfceNFC_NOTACREDITO.Value:='00 - NENHUM';
+  TBNfceNFC_NOTADEBITO.Value:='00 - NENHUM';
+  TBNfceNFC_SEQUENCIAITEM.Value:=0;
+  TBNfceNFC_SERIE.Value:=TBParametrosPAR_NFCESERIE.Value;
+  TBNfceNFC_STATUS.Value:='A'; //A=Aberto, F=Finalizada, C=Cancelada/estornada, I=Inutilizada.
+  TBNfceNFC_TABELAPRECO.Value:=TBParametrosPAR_TABELAPRECO.Value;
+  TBNfceNFC_TIPOATENDIMENTO.Value:=TBParametrosPAR_NFETIPOATENDIMENTO.Value;
+  TBNfceNFC_TIPOCONSUMIDOR.Value:=TBParametrosPAR_NFETIPOCONSUMIDOR.Value;
+  TBNfceNFC_TIPOEMISSAO.Value:=TBParametrosPAR_NFCETIPOEMISSAO.Value;
+  TBNfceNFC_TIPOOPERACAO.Value:='1 - OPERACAO INTERNA';
+  TBNfceNFC_TOTALCOFINS.AsExtended:=0;
+  TBNfceNFC_TOTALCOFINSST.AsExtended:=0;
+  TBNfceNFC_TOTALCOMISSAO.AsExtended:=0;
+  TBNfceNFC_TOTALFCP.AsExtended:=0;
+  TBNfceNFC_TOTALFCPST.AsExtended:=0;
+  TBNfceNFC_TOTALICMS.AsExtended:=0;
+  TBNfceNFC_TOTALICMSCREDSN.AsExtended:=0;
+  TBNfceNFC_TOTALICMSST.AsExtended:=0;
+  TBNfceNFC_TOTALICMSUFDEST.AsExtended:=0;
+  TBNfceNFC_TOTALICMSUFREMET.AsExtended:=0;
+  TBNfceNFC_TOTALIPI.AsExtended:=0;
+  TBNfceNFC_TOTALIS.AsExtended:=0;
+  TBNfceNFC_TOTALPIS.AsExtended:=0;
+  TBNfceNFC_TOTALPISST.AsExtended:=0;
+  TBNfceNFC_TOTALPRODUTOS.AsExtended:=0;
+  TBNfceNFC_TOTALTRIBUTOS.AsExtended:=0;
+  TBNfceNFC_TOTALTRIBUTOSEST.AsExtended:=0;
+  TBNfceNFC_TOTALTRIBUTOSFED.AsExtended:=0;
+  TBNfceNFC_TOTALTRIBUTOSIMP.AsExtended:=0;
+  TBNfceNFC_TOTALTRIBUTOSMUN.AsExtended:=0;
+  TBNfceNFC_VALORRECEBIDO.AsExtended:=0;
+  TBNfceNFC_VALORTOTAL.AsExtended:=0;
+  TBNfceNFC_VALORTOTALRTC.AsExtended:=0;
+  TBNfceNFC_VALORTROCO.AsExtended:=0;
+end;
+
+procedure TDMFirenet.TBNfceItensAfterInsert(DataSet: TDataSet);
+//TBNfceItensAfterInsert do DataMod do Firenet: padroes do item (a nota e a sequencia vem da capa aberta na TBNfce).
+begin
+  TBNfceItensNCI_ALIQCOFINS.AsExtended:=0;
+  TBNfceItensNCI_ALIQCOFINSST.AsExtended:=0;
+  TBNfceItensNCI_ALIQFCP.AsExtended:=0;
+  TBNfceItensNCI_ALIQFCPST.AsExtended:=0;
+  TBNfceItensNCI_ALIQICMS.AsExtended:=0;
+  TBNfceItensNCI_ALIQICMSADICST.AsExtended:=0;
+  TBNfceItensNCI_ALIQICMSINTER.AsExtended:=0;
+  TBNfceItensNCI_ALIQICMSINTERPART.AsExtended:=0;
+  TBNfceItensNCI_ALIQICMSRED.AsExtended:=0;
+  TBNfceItensNCI_ALIQICMSST.AsExtended:=0;
+  TBNfceItensNCI_ALIQIPI.AsExtended:=0;
+  TBNfceItensNCI_ALIQPIS.AsExtended:=0;
+  TBNfceItensNCI_ALIQPISST.AsExtended:=0;
+  TBNfceItensNCI_BASECOFINS.AsExtended:=0;
+  TBNfceItensNCI_BASECOFINSST.AsExtended:=0;
+  TBNfceItensNCI_BASEICMS.AsExtended:=0;
+  TBNfceItensNCI_BASEICMSRED.AsExtended:=0;
+  TBNfceItensNCI_BASEICMSST.AsExtended:=0;
+  TBNfceItensNCI_BASEIPI.AsExtended:=0;
+  TBNfceItensNCI_BASEPIS.AsExtended:=0;
+  TBNfceItensNCI_BASEPISST.AsExtended:=0;
+  TBNfceItensNCI_CFOP.Value:=TBNfceNFC_CFOP.Value;
+  TBNfceItensNCI_COMISSAO.AsExtended:=0;
+  TBNfceItensNCI_COMPOEBASEICMS.Value:='N';
+  TBNfceItensNCI_COMPOEBASEICMSST.Value:='N';
+  TBNfceItensNCI_CONVERSAO.AsExtended:=1;
+  TBNfceItensNCI_DESCPORC.AsExtended:=0;
+  TBNfceItensNCI_DESCVALOR.AsExtended:=0;
+  TBNfceItensNCI_EXCECAO.Value:=0;
+  TBNfceItensNCI_LUCROPORC.AsExtended:=0;
+  TBNfceItensNCI_LUCROVALOR.AsExtended:=0;
+  TBNfceItensNCI_MODICMS.Value:='3 - VALOR DA OPERACAO';
+  TBNfceItensNCI_MODICMSST.Value:='6 - VALOR DA OPERACAO';
+  TBNfceItensNCI_NOTA.Value:=TBNfceNFC_CODIGO.Value;
+  TBNfceItensNCI_ORIGEM.Value:='0 - NACIONAL';
+  TBNfceItensNCI_PRECOCUSTO.AsExtended:=0;
+  TBNfceItensNCI_PRECOCUSTOTOTAL.AsExtended:=0;
+  TBNfceItensNCI_PRODUTOREAL.Value:=0;
+  TBNfceItensNCI_QUANTIDADE.AsExtended:=1;
+  TBNfceItensNCI_SEQUENCIA.Value:=TBNfceNFC_SEQUENCIAITEM.Value+1;
+  TBNfceItensNCI_SOMACOFINSST.Value:='N';
+  TBNfceItensNCI_SOMAPISST.Value:='N';
+  TBNfceItensNCI_VALORACESSORIAS.AsExtended:=0;
+  TBNfceItensNCI_VALORCOFINS.AsExtended:=0;
+  TBNfceItensNCI_VALORCOFINSST.AsExtended:=0;
+  TBNfceItensNCI_VALORCOMISSAO.AsExtended:=0;
+  TBNfceItensNCI_VALORFCP.AsExtended:=0;
+  TBNfceItensNCI_VALORFCPST.AsExtended:=0;
+  TBNfceItensNCI_VALORFRETE.AsExtended:=0;
+  TBNfceItensNCI_VALORICMS.AsExtended:=0;
+  TBNfceItensNCI_VALORICMSCREDSN.AsExtended:=0;
+  TBNfceItensNCI_VALORICMSST.AsExtended:=0;
+  TBNfceItensNCI_VALORICMSUFDEST.AsExtended:=0;
+  TBNfceItensNCI_VALORICMSUFREMET.AsExtended:=0;
+  TBNfceItensNCI_VALORTOTAL.AsExtended:=0;
+  TBNfceItensNCI_VALORTOTALBRUTO.AsExtended:=0;
 end;
 
 procedure TDMFirenet.AbrirEmpresaParametros;

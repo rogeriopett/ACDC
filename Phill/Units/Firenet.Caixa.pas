@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.12.11 - GetUserFromToken: Usuario:=nil no inicio e FreeAndNil(Usuario) depois do try..except (Inserir e Transferir), como no resto do Phill.
 unit Firenet.Caixa;
 
 interface
@@ -176,6 +177,7 @@ var
   CAI_VALOR: Extended;
   CAI_DATA: TDate;
 begin
+  Usuario:=nil;
   try
     CAI_CLIENTE     :=SoNumeros(Req.ContentFields.Field('CAI_CLIENTE').AsString);
     CAI_CLIENTENOME :=San(Req.ContentFields.Field('CAI_CLIENTENOME').AsString);
@@ -249,6 +251,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario);
 end;
 
 function Transferir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -257,6 +260,7 @@ var
   DE, PARA: Integer;
   VALOR, SaldoAnterior: Extended;
 begin
+  Usuario:=nil;
   try
     DE   :=SoNumeros(Req.ContentFields.Field('de').AsString);
     PARA :=SoNumeros(Req.ContentFields.Field('para').AsString);
@@ -306,6 +310,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario);
 end;
 
 end.

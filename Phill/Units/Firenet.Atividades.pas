@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - op=relatorio: relatorio AtividadesFast (copiado do Firenet), todos os registros, em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Atividades;
 
 interface
@@ -169,6 +170,7 @@ var
   Listagem: TJSONArray;
   ATI_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     ATI_CODIGO:=SoNumeros(Req.ContentFields.Field('ATI_CODIGO').AsString);
     Usuario:=GetUserFromToken(Req);
@@ -204,6 +206,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -211,6 +214,7 @@ var
   ATI_DESCRICAO: String;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     ATI_DESCRICAO:=San(Req.ContentFields.Field('ATI_DESCRICAO').AsString);
     Usuario:=GetUserFromToken(Req);
@@ -244,6 +248,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

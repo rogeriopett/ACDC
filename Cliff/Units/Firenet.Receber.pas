@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.19 - Logo do relatorio (PDF) pelo CarregarLogoSVGFast (EMP_LOGOSVG), no lugar do logo_empresa_120x60.jpg.
 //2026.11.18 - Filtro de datas do listar lido com .AsDate (aaaa-mm-dd, formato do PettFieldDate do Brian) no lugar do StrToDate (dd/mm/aaaa).
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Receber;
 
 interface
@@ -72,6 +73,7 @@ var
   Listagem: TJSONArray;
   Retorno, Registro, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     DataInicial:=StrToDate('01/01/2000');
     DataFinal:=StrToDate('01/01/2030');
@@ -153,6 +155,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Visualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -198,6 +201,7 @@ var
   REE_VALORPAGO: Extended;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     REE_CODIGO:=Req.ContentFields.Field('REE_CODIGO').AsInteger;
     //REE_DTPAGAMENTO:=Req.ContentFields.Field('REE_DTPAGAMENTO').AsDate;
@@ -252,6 +256,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function EnviarPDF(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -262,6 +267,7 @@ var
   Anexos: TStringList;
   FormReceberFast: TFormReceberFast;
 begin
+  Usuario:=nil;
   try
     DataInicial:=StrToDate('01/01/2000');
     DataFinal:=StrToDate('01/01/2030');
@@ -369,6 +375,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 end.

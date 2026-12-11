@@ -17,9 +17,32 @@
 //2026.12.04 - Funcoes: Alterar campo movimentacao estoque/financeiro (nota em aberto) e Alterar calculos para manual/automatico (em
 //             aberto e sem protocolo), ops movestoque, movfinanceiro e manual, como no FormNfe do Firenet.
 //2026.12.04 - Funcoes: Localizar a NF-e no contas a receber e na movimentacao do estoque (NfesMovimentos, ops receber e estoque).
-import React, { useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+//2026.12.07 - Funcoes: Cancelar NF-e (op cancelar, com justificativa: SEFAZ e estorno do estoque/financeiro), Cancelar NF-e denegada
+//             (cancelardenegada), Inutilizar NF-e (inutilizar, agora na SEFAZ), Inutilizacao de faixa de NF-e (/nfesinutilizadas) e
+//             Cartas de correcao (NfesCCe), como no FormNfe do Firenet.
+//2026.12.07 - Botao Enviar: NF-e por e-mail (op email: EmailsEnviar com o XML, o DANFE e os boletos anexados) e por WhatsApp (op
+//             whatsapp + WhatsAppEnviar com a op enviarnfe), como o EnviarNFePorEmail1Click/EnviarNFePorWhatsApp1Click do FormNfe.
+//2026.12.07 - Menu Funcoes dividido: botoes Transmitir (enviar para a SEFAZ) e Finalizar, e os menus SEFAZ (consultar, protocolo,
+//             cancelar, inutilizar, cartas de correcao), XML (arquivos da nota), Funcoes (ajustes e localizar) e Utilitarios (o que nao
+//             depende da nota: inutilizacao de faixa, zipar XMLs do mes e status do servico; aparece tambem na listagem).
+//2026.12.07 - Nova NF-e: finalidade '1 - NFE NORMAL' e tipo de emissao do PAR_NFETIPOEMISSAO (op parametros), como no AfterInsert do Firenet.
+//2026.12.07 - Botao Atualizar Itens (NF-e em aberto e sem protocolo): AtualizarItens com a op atualizaritens (FormNfeAlterarProdutos).
+//2026.12.07 - Zipar arquivos XML pelo componente ZiparDFE (NF-e, NFC-e, NFS-e, CT-e e MDF-e, como o FormZiparDFE), no lugar do NfesZipar.
+//2026.12.09 - Aba Notas Referenciadas (aba do FormNfe do Firenet): grade com o tipo, o resumo e a chave; Incluir, Excluir Todas e clique
+//             na linha abrem o NfesReferenciadas (ops referenciada* de firenet/nfes; a lista vem no visualizar, REFERENCIADAS). Aviso
+//             quando a finalidade exige referencia (complementar e devolucao).
+//2026.12.09 - Grade dos itens: coluna DI (quantidade de adicoes, ADICOES do visualizar) que abre o item direto na aba Importacao, e
+//             aviso dos itens com DI sem adicao (no Firenet as adicoes ficavam no botao direito da grade).
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
+//2026.12.09 - Funcoes: Gerar boletos (NfesGerarBoletos, NF-e finalizada). Itens: menu com Reordenar e Excluir todos (ops reordenaritens e
+//             excluiritens, como o menu Itens do FormNfe) e a quantidade total ao lado (o Total Quantidade do Firenet).
+//2026.12.09 - Reordenar e Excluir Todos em dois botoes, no lugar do menu Itens.
+//2026.12.10 - Aviso de ambiente de homologacao (PAR_TIPOAMBIENTE da op parametros, buscada ao abrir a tela; 1 = producao, 2 = homologacao).
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
+import { PettAlert } from 'pett-componentes';
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -41,6 +64,7 @@ import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useLocalizar, CLIENTES, CONDICOES, FORNECEDORES, NATUREZAS, VENDEDORES  } from '../../Hooks/useLocalizar';
 import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
+import AtualizarItens from './AtualizarItens';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
 import ClientesLoc from '../../Componentes/Localizadores/ClientesLoc';
@@ -52,13 +76,18 @@ import NaturezasLoc from '../../Componentes/Localizadores/NaturezasLoc';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
 import NfesArquivos from './NfesArquivos';
-import NfesItens from './NfesItens';
+import NfesCCe from './NfesCCe';
+import NfesGerarBoletos from './NfesGerarBoletos';
+import NfesItens, { ABA_IMPORTACAO } from './NfesItens';
 import NfesMovimentos from './NfesMovimentos';
+import NfesReferenciadas, { formatarChave, resumoReferenciada, tiposReferenciada } from './NfesReferenciadas';
 import NfesRel from './NfesRel';
-import NfesZipar from './NfesZipar';
+import EmailsEnviar from './EmailsEnviar';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
+import WhatsAppEnviar from '../../Componentes/WhatsAppEnviar';
+import ZiparDFE from '../../Componentes/ZiparDFE';
 import { selectDiaVencimento, selectFinalidadeNfe, selectFormaPagamento, selectFrete, selectGovernamental, selectGovernamentalOp, selectIntermediador, selectNotaCredito, selectNotaDebito, selectStatusVendas, selectTipoAtendimento, selectTipoConsumidor, selectTipoEmissaoNfe, selectTipoOperacao } from '../../Combox.js';
-import { baixarBase64, pdfViewer, primeiroDiaMes, ultimoDiaMes, formatarDataStr, formatarDataStr2, formatarMoeda, tratarCatch, formatarDataFb, hoje, formatarMoedaStr } from '../../Funcoes';
+import { base64ParaBytes, baixarBase64, pdfViewer, primeiroDiaMes, ultimoDiaMes, formatarDataStr, formatarDataStr2, formatarMoeda, tratarCatch, formatarDataFb, hoje, formatarMoedaStr } from '../../Funcoes';
 
 const mapaClientes        = { NFE_CLIENTE: 'CLI_CODIGO', NFE_CONDICAO: 'CLI_CONDICAO', NFE_CONTATO: 'CLI_CONTATO', NFE_FORMAPAGTO: 'CPG_FORMAPAGTO', NFE_NOME: 'CLI_NOME', NFE_TIPOCONSUMIDOR: 'CLI_TIPOCONSUMIDOR', CPG_DESCRICAO: 'CPG_DESCRICAO', CPG_MEIOPAGAMENTO: 'CPG_MEIOPAGAMENTO' };
 const mapaCondicoes       = { NFE_CONDICAO: 'CPG_CODIGO', NFE_FORMAPAGTO: 'CPG_FORMAPAGTO', CPG_DESCRICAO: 'CPG_DESCRICAO', CPG_MEIOPAGAMENTO: 'CPG_MEIOPAGAMENTO' };
@@ -71,6 +100,7 @@ const mapaVendedores      = { NFE_VENDEDOR: 'VEN_CODIGO', VEN_NOME: 'VEN_NOME' }
 function Nfes() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { id } = useParams();
+    const navigate = useNavigate();
     const { localizar, selecionar } = useLocalizar();
     const [ listagem, setListagem ] = useState([]);
     const [ carregando, setCarregando ] = useState(false);
@@ -104,6 +134,11 @@ function Nfes() {
     const [ movimentos, setMovimentos ] = useState(''); // '' | 'receber' | 'estoque' (NfesMovimentos)
     const [ retornoSefaz, setRetornoSefaz ] = useState(null); // { titulo, texto }
     const [ protocolo, setProtocolo ] = useState(null);       // { PROTOCOLO, DATAHORA } com o modal aberto
+    const [ justificativa, setJustificativa ] = useState(null); // { op: 'cancelar' | 'inutilizar', TEXTO } com o modal aberto
+    const [ showCCe, setShowCCe ] = useState(false);
+    const [ showAtualizarItens, setShowAtualizarItens ] = useState(false);
+    const [ envioWhatsApp, setEnvioWhatsApp ] = useState(null); // { NFE_CLIENTE, MENSAGEM } do envio por WhatsApp aberto
+    const [ envioEmail, setEnvioEmail ] = useState(null);       // { inicial, anexos } do envio por e-mail aberto
     const [ operacao, setOperacao ] = useState('inserir');
     const [ operacaoItem, setOperacaoItem ] = useState('inserir');
     const [ showClientesLoc, setShowClientesLoc ] = useState(false);
@@ -114,7 +149,12 @@ function Nfes() {
     const [ showVendedoresLoc, setShowVendedoresLoc ] = useState(false);
     const [ showTransportadorasLoc, setShowTransportadorasLoc ] = useState(false);
     const [ showItem, setShowItem ] = useState(false);
-    
+    const [ abaItem, setAbaItem ] = useState(0);                  // aba em que o item abre (ABA_IMPORTACAO pela coluna DI)
+    const abrirNaImportacao = useRef(false);                       // clique na coluna DI: o rowSelect da grade vem depois
+    const [ referenciadaModal, setReferenciadaModal ] = useState(null); // { linha } com o NfesReferenciadas aberto (linha null = incluir)
+    const [ showGerarBoletos, setShowGerarBoletos ] = useState(false);
+    const [ homologacao, setHomologacao ] = useState(false); // PAR_TIPOAMBIENTE = 2
+
     async function listar(nPagina,bFinal,bLimpar) {
         if (!bFinal) {
             setCarregando(true);    
@@ -175,6 +215,23 @@ function Nfes() {
     useEffect(() => {
         if (Number(id) > 0) visualizar(id); else setOperacao('');
     },[id]);
+
+    // ambiente da NF-e (PAR_TIPOAMBIENTE, como o Phill le no envio: o primeiro caractere; 1 = producao, 2 = homologacao).
+    useEffect(() => {
+        async function lerAmbiente() {
+            const formData = new FormData();
+            formData.set('op','parametros');
+            formData.set('empresa',empresaSelecionada.value);
+            try {
+                const response = await Api.post('firenet/nfes',formData);
+                if (response.data.erro==='S') throw response;
+                setHomologacao(String(response.data.msg.PAR_TIPOAMBIENTE ?? '').trim().charAt(0)==='2');
+            } catch (error) {
+                tratarCatch('Nfes ambiente',error,logout);
+            }
+        }
+        lerAmbiente();
+    },[empresaSelecionada.value]);
 
     function carregarMais() {
         listar(pagina,final,false);
@@ -355,8 +412,8 @@ function Nfes() {
             NFE_VOLUMES: '',
             NFE_VOLUMESNUM: '',
             // vazios: o Phill mantem os padroes do AfterInsert (parametros).
-            NFE_FINALIDADE: '',
-            NFE_TIPOEMISSAO: '',
+            NFE_FINALIDADE: '1 - NFE NORMAL',
+            NFE_TIPOEMISSAO: valoresPadrao.PAR_NFETIPOEMISSAO || '',
             NFE_INTERMEDIADOR: '',
             NFE_INTERMEDIADORCNPJ: '',
             NFE_INTERMEDIADORCAD: '',
@@ -677,11 +734,59 @@ function Nfes() {
     }
 
     const onRowSelectItem = (event) => {
+        const naImportacao = abrirNaImportacao.current;
+        abrirNaImportacao.current = false;
         if (operacao==="visualizar") {
+            setAbaItem(naImportacao ? ABA_IMPORTACAO : 0);
             setNfeItem(event);
             editarItem(event);
         }
     };
+
+    // as adicoes sao gravadas na hora pelo NfesItens: so atualiza a quantidade na grade.
+    function adicoesAlteradas(codigo, quantidade) {
+        setNfeItens(prev => prev.map(i => String(i.NFI_CODIGO) === String(codigo) ? { ...i, ADICOES: quantidade } : i));
+    }
+
+    const bodyDI = (rowData) => {
+        if (!String(rowData.NFI_DINUMERO ?? '').trim()) return null;
+        const qtde = Number(rowData.ADICOES ?? 0);
+        return (
+            <span onClick={() => { abrirNaImportacao.current = true; }} style={{ cursor: 'pointer' }}>
+                <PettBadge variant={qtde > 0 ? 'blue' : 'orange'} outline={qtde > 0} contador={false} title="Abrir as adições da DI do item">
+                    {qtde > 0 ? `DI · ${qtde} ${qtde === 1 ? 'adição' : 'adições'}` : 'DI sem adição'}
+                </PettBadge>
+            </span>
+        );
+    };
+
+    // Notas referenciadas: a lista vem no visualizar (REFERENCIADAS) e as ops devolvem a lista atualizada.
+    const referenciadas = nfe.REFERENCIADAS ?? [];
+    const finalidade = String(nfe.NFE_FINALIDADE ?? '').charAt(0);
+    const exigeReferenciada = finalidade === '2' || finalidade === '4';
+    const itensDiSemAdicao = nfeItens.filter(i => String(i.NFI_DINUMERO ?? '').trim() && !(Number(i.ADICOES ?? 0) > 0)).length;
+
+    function referenciadasClose(lista) {
+        setReferenciadaModal(null);
+        if (Array.isArray(lista)) setNfe(prev => ({ ...prev, REFERENCIADAS: lista }));
+    }
+
+    async function excluirTodasReferenciadas() {
+        if (!await PettMensagem.confirmar('Excluir todas as notas referenciadas?', referenciadas.length + ' nota(s) referenciada(s) desta NF-e.')) return;
+        const formData = new FormData();
+        formData.set('op', 'referenciadaexcluirtodas');
+        formData.set('empresa', empresaSelecionada.value);
+        formData.set('NFE_CODIGO', nfe.NFE_CODIGO);
+        try {
+            const response = await Api.post('firenet/nfes', formData);
+            if (response.data.erro === 'S') throw response;
+            referenciadasClose(response.data.msg ?? []);
+        } catch (error) {
+            tratarCatch('Nfes referenciadaexcluirtodas', error, logout);
+        }
+    }
+
+    const rotuloTipoReferenciada = (tipo) => tiposReferenciada.find(t => t.valor === tipo)?.rotulo ?? tipo;
 
     // ###### FUNCOES (NF-e na SEFAZ) ######
 
@@ -746,6 +851,43 @@ function Nfes() {
         if (!r) return;
         getRegistro(nfe.NFE_CODIGO);
         setRetornoSefaz({ titulo: 'XML procNFe recriado', texto: 'Mensagem retorno: ' + r.MOTIVO + '\nProtocolo: ' + r.PROTOCOLO });
+    }
+
+    // ###### CANCELAMENTO E INUTILIZACAO ######
+
+    // ops cancelar, cancelardenegada e inutilizar: o retorno da SEFAZ e o log do estorno aparecem na janela do retorno.
+    async function cancelarInutilizar(op, extras = {}) {
+        const esperas = { cancelar: 'Cancelando a NF-e...', cancelardenegada: 'Consultando a NF-e na SEFAZ...', inutilizar: 'Inutilizando a NF-e na SEFAZ...' };
+        const r = await operacaoSefaz(op, esperas[op], extras);
+        if (!r) return false;
+        getRegistro(nfe.NFE_CODIGO);
+        const linhas = [ r.MOTIVO ];
+        if (r.PROTOCOLO) linhas.push('Protocolo: ' + r.PROTOCOLO + ' - ' + r.PROTOCOLODH);
+        if (r.LOG) linhas.push('', r.LOG);
+        setRetornoSefaz({ titulo: 'NF-e ' + nfe.NFE_CODIGO + (op==='inutilizar' ? ' inutilizada' : ' cancelada'), texto: linhas.join('\n') });
+        return true;
+    }
+
+    // CancelarNota1Click do Firenet: pede a justificativa. Se a nota ja tem o protocolo de cancelamento (o estorno falhou antes),
+    // o Phill so refaz o estorno.
+    async function cancelarNfe() {
+        if (nfe.NFE_PROTOCOLOCANC) {
+            const confirmou = await PettMensagem.confirmar('Refazer o estorno?', 'A NF-e ' + nfe.NFE_CODIGO + ' já foi cancelada na SEFAZ. O estorno do estoque, do financeiro e dos pontos será refeito.');
+            if (confirmou) cancelarInutilizar('cancelar');
+            return;
+        }
+        setJustificativa({ op: 'cancelar', TEXTO: '' });
+    }
+
+    async function cancelarDenegada() {
+        const confirmou = await PettMensagem.confirmar('Cancelar NF-e denegada?', 'A NF-e ' + nfe.NFE_CODIGO + ' será consultada na SEFAZ e, se foi denegada, cancelada no sistema (com o estorno do estoque e do financeiro, se já foi finalizada).');
+        if (confirmou) cancelarInutilizar('cancelardenegada');
+    }
+
+    async function confirmarJustificativa() {
+        const texto = String(justificativa.TEXTO ?? '').replace(/\s+/g, ' ').trim();
+        if (texto.length < 15) { PettMensagem.aviso('Ooops!', 'Informe a justificativa com no mínimo 15 caracteres.'); return; }
+        if (await cancelarInutilizar(justificativa.op, { JUSTIFICATIVA: texto })) setJustificativa(null);
     }
 
     async function gravarProtocolo() {
@@ -820,19 +962,77 @@ function Nfes() {
         }
     }
 
+    // ###### ENVIO POR E-MAIL E WHATSAPP ######
+    // EnviarNFePorEmail1Click/EnviarNFePorWhatsApp1Click do Firenet: so NF-e autorizada e finalizada ou cancelada. Vao o DANFE, o XML
+    // e, se as contas a receber da nota tiverem boleto, o PDF dos boletos.
+    async function enviarEmail() {
+        PettMensagem.carregando('Processando...', 'Preparando o e-mail com o DANFE e o XML...');
+        try {
+            const data = await chamarFuncao('email', { NFE_CODIGO: nfe.NFE_CODIGO });
+            PettMensagem.fechar();
+            const anexos = (data.msg.ANEXOS ?? []).map(a => new File([base64ParaBytes(a.ARQUIVO)], a.NOME, { type: a.TIPO }));
+            setEnvioEmail({ inicial: data.msg.EMAIL, anexos });
+        } catch (error) {
+            PettMensagem.fechar();
+            tratarCatch('Nfes email', error, logout);
+        }
+    }
+
+    async function enviarWhatsApp() {
+        PettMensagem.carregando('Processando...', 'Preparando o envio...');
+        try {
+            const data = await chamarFuncao('whatsapp', { NFE_CODIGO: nfe.NFE_CODIGO });
+            PettMensagem.fechar();
+            // sem o assunto padrao (PAR_NFEZAPASSUNTO), uma mensagem simples.
+            const mensagem = data.msg.MENSAGEM || ('Olá, ' + (nfe.NFE_NOME || '') + '!\nSegue a NF-e ' + nfe.NFE_CODIGO + '.');
+            setEnvioWhatsApp({ ...data.msg, MENSAGEM: mensagem });
+        } catch (error) {
+            PettMensagem.fechar();
+            tratarCatch('Nfes whatsapp', error, logout);
+        }
+    }
+
+    const podeEnviarCliente = !!nfe.NFE_PROTOCOLO && (nfe.NFE_STATUS==="F" || nfe.NFE_STATUS==="C");
+    const menuEnviar = [
+        { rotulo: 'NF-e por e-mail', onClick: enviarEmail, disabled: !podeEnviarCliente },
+        { rotulo: 'NF-e por WhatsApp', onClick: enviarWhatsApp, disabled: !podeEnviarCliente },
+    ];
+
     // Depois de autorizada (protocolo), finalizada, cancelada ou inutilizada, a NF-e não pode mais ser alterada.
     const nfeAberta = nfe.NFE_STATUS==="A" && !nfe.NFE_PROTOCOLO;
     const visualizando = operacao==="visualizar";
     const podeRecriarChave = visualizando && nfeAberta;
     const podeEnviar = visualizando && nfeAberta;
     const podeInformarProtocolo = visualizando && nfe.NFE_STATUS!=="F" && nfe.NFE_STATUS!=="C" && !nfe.NFE_PROTOCOLO;
-    const menuFuncoes = [
-        { rotulo: 'Enviar NF-e para a SEFAZ', onClick: enviarNfe, disabled: !podeEnviar },
-        { rotulo: 'Finalizar NF-e', onClick: finalizarNfe, disabled: !(visualizando && nfe.NFE_STATUS==="A" && nfe.NFE_PROTOCOLO) },
+    const podeFinalizar = visualizando && nfe.NFE_STATUS==="A" && !!nfe.NFE_PROTOCOLO;
+
+    // SEFAZ: o que vai e volta da SEFAZ para esta nota (a transmissao e a finalizacao sao botoes proprios).
+    const menuSefaz = [
         { rotulo: 'Consultar NF-e na SEFAZ', onClick: consultarNfe, disabled: !visualizando || !nfe.NFE_CHAVEACESSO },
         { rotulo: 'Informar protocolo de autorização', onClick: () => setProtocolo({ PROTOCOLO: '', DATAHORA: '' }), disabled: !podeInformarProtocolo },
-        { rotulo: 'Recriar XML procNFe', onClick: recriarProcNfe, disabled: !visualizando },
         { divisor: true },
+        { rotulo: 'Cancelar NF-e', onClick: cancelarNfe, disabled: !(visualizando && nfe.NFE_STATUS==="F") },
+        { rotulo: 'Cancelar NF-e denegada', onClick: cancelarDenegada, disabled: !(visualizando && nfe.NFE_CHAVEACESSO && nfe.NFE_STATUS!=="C" && nfe.NFE_STATUS!=="I") },
+        { rotulo: 'Inutilizar NF-e', onClick: () => setJustificativa({ op: 'inutilizar', TEXTO: '' }), disabled: !(visualizando && nfeAberta && nfe.NFE_CHAVEACESSO) },
+        { rotulo: 'Cartas de correção', onClick: () => setShowCCe(true), disabled: !(visualizando && nfe.NFE_STATUS==="F") },
+    ];
+
+    // XML: arquivos desta nota no servidor.
+    const menuXml = [
+        { rotulo: 'Arquivos XML da NF-e', onClick: () => setShowArquivos(true), disabled: !visualizando },
+        { rotulo: 'Baixar ZIP dos XMLs da NF-e', onClick: baixarZip, disabled: !visualizando || nfe.NFE_STATUS==="A" },
+        { rotulo: 'Recriar XML procNFe', onClick: recriarProcNfe, disabled: !visualizando },
+    ];
+
+    // Utilitarios: o que nao depende da nota aberta (aparece tambem na listagem).
+    const menuUtilitarios = [
+        { rotulo: 'Inutilização de faixa de NF-e', onClick: () => navigate('/nfesinutilizadas') },
+        { rotulo: 'Zipar arquivos XML', onClick: () => setShowZipar(true) },
+        { rotulo: 'Consultar status do serviço', onClick: consultarStatus },
+    ];
+
+    // Funcoes: ajustes e consultas internas da nota.
+    const menuFuncoes = [
         { rotulo: 'Recriar chave de acesso', onClick: recriarChave, disabled: !podeRecriarChave },
         { rotulo: 'Alterar campo movimentação estoque', disabled: !(visualizando && nfe.NFE_STATUS==="A"),
           onClick: () => alterarCampo('movestoque', 'NFE_MOVIMENTAESTOQUE', 'Deseja alterar o campo Mov. Estoque para '+(nfe.NFE_MOVIMENTAESTOQUE==='S' ? 'Não' : 'Sim')+'?') },
@@ -844,12 +1044,27 @@ function Nfes() {
         { rotulo: 'Localizar a NF-e no contas a receber', onClick: () => setMovimentos('receber'), disabled: !visualizando || nfe.NFE_STATUS==="A" },
         { rotulo: 'Localizar a NF-e na movimentação do estoque', onClick: () => setMovimentos('estoque'), disabled: !visualizando || nfe.NFE_STATUS==="A" },
         { divisor: true },
-        { rotulo: 'Arquivos XML da NF-e', onClick: () => setShowArquivos(true), disabled: operacao!=="visualizar" },
-        { rotulo: 'Baixar ZIP dos XMLs da NF-e', onClick: baixarZip, disabled: operacao!=="visualizar" || nfe.NFE_STATUS==="A" },
-        { rotulo: 'Zipar os XMLs do mês', onClick: () => setShowZipar(true) },
-        { divisor: true },
-        { rotulo: 'Consultar status do serviço', onClick: consultarStatus },
+        { rotulo: 'Gerar boletos', onClick: () => setShowGerarBoletos(true), disabled: !(visualizando && nfe.NFE_STATUS==="F") },
     ];
+
+    // menu Itens do FormNfe: as ops devolvem a NF-e (visualizar).
+    async function funcoesItens(op, pergunta) {
+        if (!await PettMensagem.confirmar('Itens da NF-e', pergunta)) return;
+        const formData = new FormData();
+        formData.set('op', op);
+        formData.set('empresa', empresaSelecionada.value);
+        formData.set('NFE_CODIGO', nfe.NFE_CODIGO);
+        try {
+            const response = await Api.post('firenet/nfes', formData);
+            if (response.data.erro === 'S') throw response;
+            setNfe(response.data.msg);
+            setNfeItens(response.data.msg.ITENS ?? []);
+        } catch (error) {
+            tratarCatch('Nfes ' + op, error, logout);
+        }
+    }
+
+    const quantidadeTotal = nfeItens.reduce((soma, i) => soma + Number(i.NFI_QUANTIDADE ?? 0), 0);
 
     const menuImprimir = [
         { rotulo: 'DANFE', onClick: () => danfe(false) },
@@ -884,11 +1099,25 @@ function Nfes() {
             <PettButton caption="Salvar"     icone="checkmark"   click={salvar} condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"   icone="cancel"      click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"   icone="cancel"      click={cancelarEdicao}   condicional={operacao==="atualizar"}/>
+            <PettButton caption="Transmitir" icone="upload_to_cloud" click={enviarNfe}    condicional={podeEnviar}/>
+            <PettButton caption="Finalizar"  icone="done"        click={finalizarNfe}     condicional={podeFinalizar}/>
             <PettButton caption="Imprimir"   icone="print"       menu={menuImprimir}      condicional={operacao==="visualizar"}/>
             <PettButton caption="Relatórios" icone="print"       click={ () => setShowRelatorios(true) } condicional={operacao==="visualizar" || operacao==="listar"}/>
-            <PettButton caption="Funções"    icone="menu"        menu={menuFuncoes}       condicional={operacao==="visualizar" || operacao==="listar"}/>
+            <PettButton caption="Enviar"     icone="paper_plane" menu={menuEnviar}        condicional={operacao==="visualizar"}/>
+            <PettButton caption="SEFAZ"      icone="nfe"         menu={menuSefaz}         condicional={operacao==="visualizar"}/>
+            <PettButton caption="XML"        icone="folder"      menu={menuXml}           condicional={operacao==="visualizar"}/>
+            <PettButton caption="Funções"    icone="menu"        menu={menuFuncoes}       condicional={operacao==="visualizar"}/>
+            <PettButton caption="Utilitários" icone="gear"       menu={menuUtilitarios}   condicional={operacao==="visualizar" || operacao==="listar"}/>
             <AtualizadoPor usuario={nfe.NFE_USUARIO} data={nfe.NFE_DTATUALIZACAO} hora={nfe.NFE_HRATUALIZACAO} condicional={operacao==="visualizar"}/>
         </BarraOpcoes>
+
+        <PettIf condicional={homologacao}>
+            <div className="container-fluid pt-3">
+                <PettAlert variant="orange" titulo="Ambiente de homologação">
+                    A NF-e está configurada para o ambiente de homologação (testes): as notas transmitidas não têm valor fiscal.
+                </PettAlert>
+            </div>
+        </PettIf>
 
         <PettIf condicional={operacao==="inserir" || operacao==="atualizar" || operacao==="visualizar"}>
             <ColunaCentral left="false" right="false" className="container-fluid pt-3">
@@ -989,20 +1218,45 @@ function Nfes() {
 
                             <div className="box shadow-sm">
                                 <PettIf condicional={visualizando && nfeAberta}>
-                                    <PettButton caption="Inserir Item" icone="plus" click={novoItem} />
+                                    <div className="d-flex flex-wrap align-items-center gap-1">
+                                        <PettButton caption="Inserir Item" icone="plus" click={novoItem} />
+                                        <PettButton caption="Atualizar Itens" icone="synchronize" click={() => setShowAtualizarItens(true)} condicional={nfeItens.length > 0}/>
+                                        <PettButton caption="Reordenar" icone="numbers" condicional={nfeItens.length > 0}
+                                            click={() => funcoesItens('reordenaritens', 'Renumerar a sequência dos itens pela ordem de inclusão?')}/>
+                                        <PettButton caption="Excluir Todos" icone="trash_can" condicional={nfeItens.length > 0}
+                                            click={() => funcoesItens('excluiritens', 'Eliminar todos os itens desta NF-e?')}/>
+                                        <PettIf condicional={nfeItens.length > 0}>
+                                            <span className="ms-auto me-2">
+                                                {nfeItens.length} {nfeItens.length === 1 ? 'item' : 'itens'} · quantidade total <strong>{quantidadeTotal.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}</strong>
+                                            </span>
+                                        </PettIf>
+                                    </div>
                                 </PettIf>
                                 <PettIf condicional={visualizando && !nfeAberta}>
-                                    <span className="ms-2">{nfe.NFE_STATUS==="A" ? 'Esta NF-e já foi autorizada e não pode ser alterada.' : 'Esta NF-e não está em aberto.'}</span>
+                                    <div className="d-flex flex-wrap gap-1">
+                                        <span className="ms-2">{nfe.NFE_STATUS==="A" ? 'Esta NF-e já foi autorizada e não pode ser alterada.' : 'Esta NF-e não está em aberto.'}</span>
+                                        <PettIf condicional={nfeItens.length > 0}>
+                                            <span className="ms-auto me-2">
+                                                {nfeItens.length} {nfeItens.length === 1 ? 'item' : 'itens'} · quantidade total <strong>{quantidadeTotal.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}</strong>
+                                            </span>
+                                        </PettIf>
+                                    </div>
                                 </PettIf>
                                 <PettIf condicional={operacao==="inserir" || operacao==="atualizar"}>
                                     <span className="ms-2">Salve ou Cancele as alterações antes de inserir/alterar itens</span>
                                 </PettIf>
                             </div>
+                            <PettIf condicional={visualizando && nfeAberta && itensDiSemAdicao > 0}>
+                                <PettAlert variant="orange" className="mt-2">
+                                    {itensDiSemAdicao === 1 ? '1 item tem' : itensDiSemAdicao + ' itens têm'} declaração de importação sem adição. Clique em "DI sem adição" para informar.
+                                </PettAlert>
+                            </PettIf>
                             <PettGrid className="mt-2" listagem={nfeItens} rowSelect={onRowSelectItem}>
                                 <PettColumn field="NFI_CODIGO" header="Código"></PettColumn>
                                 <PettColumn field="NFI_SEQUENCIA" header="Seq" align="right" alignHeader="right"></PettColumn>
                                 <PettColumn field="NFI_PRODUTO" header="Produto" align="right" alignHeader="right"></PettColumn>
                                 <PettColumn field="NFI_DESCRICAO" header="Descrição"></PettColumn>
+                                <PettColumn field="ADICOES" header="DI" body={bodyDI} align="center" alignHeader="center"></PettColumn>
                                 <PettColumn field="NFI_QUANTIDADE" header="Quantidade" align="right" alignHeader="right"></PettColumn>
                                 <PettColumn field="NFI_VALORUNIT" header="Valor Unitário" body={(rowData) => formatarMoeda(rowData,'NFI_VALORUNIT')} align="right" alignHeader="right"></PettColumn>
                                 <PettColumn field="NFI_VALORIPI" header="Valor IPI" body={(rowData) => formatarMoeda(rowData,'NFI_VALORIPI')} align="right" alignHeader="right"></PettColumn>
@@ -1054,6 +1308,35 @@ function Nfes() {
                                 <PettFieldText size="col-lg-3 col-md-3 col-sm-6" label="CADASTRO NO INTERMEDIADOR" name="NFE_INTERMEDIADORCAD" value={nfe.NFE_INTERMEDIADORCAD} set={setNfe} readOnly={disableFields} disabled={disableFields}/>
                                 <PettFieldTextArea size="col-lg-12 col-md-12 col-sm-12" label="SIMULAÇÃO" name="NFE_CONDICAOMEMO" value={nfe.NFE_CONDICAOMEMO} rows={10} autoResize readOnly disabled font="font-monospace"/>
                             </div>
+                        </PettTabPanel>
+                        <PettTabPanel header={referenciadas.length > 0 ? `Notas Referenciadas (${referenciadas.length})` : 'Notas Referenciadas'}>
+                            <PettIf condicional={visualizando && exigeReferenciada && referenciadas.length === 0}>
+                                <PettAlert variant="orange" className="mb-2">
+                                    A finalidade {nfe.NFE_FINALIDADE} exige {finalidade === '2' ? 'a NF-e que está sendo complementada' : 'o documento da mercadoria devolvida'} como nota referenciada.
+                                </PettAlert>
+                            </PettIf>
+                            <div className="box shadow-sm">
+                                <PettIf condicional={visualizando && nfeAberta}>
+                                    <div className="d-flex flex-wrap gap-1">
+                                        <PettButton caption="Incluir" icone="plus" click={() => setReferenciadaModal({ linha: null })}/>
+                                        <PettButton caption="Excluir Todas" icone="trash_can" click={excluirTodasReferenciadas} condicional={referenciadas.length > 0}/>
+                                    </div>
+                                </PettIf>
+                                <PettIf condicional={visualizando && !nfeAberta}>
+                                    <span className="ms-2">{nfe.NFE_STATUS==="A" ? 'Esta NF-e já foi autorizada e não pode ser alterada.' : 'Esta NF-e não está em aberto.'}</span>
+                                </PettIf>
+                                <PettIf condicional={operacao==="inserir" || operacao==="atualizar"}>
+                                    <span className="ms-2">Salve ou Cancele as alterações antes de incluir/alterar notas referenciadas</span>
+                                </PettIf>
+                            </div>
+                            <PettGrid className="mt-2" listagem={referenciadas} rowSelect={(linha) => { if (visualizando) setReferenciadaModal({ linha }); }}
+                                emptyMessage="Nenhuma nota referenciada. Use nas devoluções, nas notas complementares e de ajuste, e para citar o cupom fiscal ou o CT-e da operação.">
+                                <PettColumn field="NFR_TIPO" header="Tipo" body={(r) => <PettBadge variant="neutral" contador={false}>{rotuloTipoReferenciada(r.NFR_TIPO)}</PettBadge>}></PettColumn>
+                                <PettColumn header="Documento" body={(r) => resumoReferenciada(r)}></PettColumn>
+                                <PettColumn header="Chave de Acesso / Emitente" body={(r) => r.NFR_CHAVEACESSO
+                                    ? <span style={{ fontFamily: 'monospace', fontSize: '.85em' }}>{formatarChave(r.NFR_CHAVEACESSO)}</span>
+                                    : (r.NFR_CNPJEMITENTE || r.NFR_CPFEMITENTE || '')}></PettColumn>
+                            </PettGrid>
                         </PettTabPanel>
                         <PettTabPanel header="Totais">
                             <div className="row mb-3 g-1">
@@ -1296,7 +1579,12 @@ function Nfes() {
         <VendedoresLoc showModal={showVendedoresLoc} onCloseModal={(data) => { selecionar(data, setNfe, mapaVendedores); setShowVendedoresLoc(false); }}/>
         <VendedoresLoc showModal={showExpedidoresLoc} onCloseModal={(data) => { selecionar(data, setNfe, mapaExpedidores); setShowExpedidoresLoc(false); }}/>
         <VendedoresLoc showModal={showRepresentantesLoc} onCloseModal={(data) => { selecionar(data, setNfe, mapaRepresentantes); setShowRepresentantesLoc(false); }}/>
-        <NfesItens showModal={showItem} onCloseModal={itemClose} nfe={nfe} item={nfeItem} operacao={operacaoItem} />
+        <NfesItens showModal={showItem} onCloseModal={itemClose} nfe={nfe} item={nfeItem} operacao={operacaoItem} aba={abaItem} onAdicoesAlteradas={adicoesAlteradas}/>
+        <PettIf condicional={showGerarBoletos}>
+            <NfesGerarBoletos showModal={showGerarBoletos} nfe={nfe} onCloseModal={() => setShowGerarBoletos(false)}/>
+        </PettIf>
+        <NfesReferenciadas showModal={!!referenciadaModal} nfe={nfe} referenciada={referenciadaModal?.linha ?? null} editavel={visualizando && nfeAberta}
+            onCloseModal={referenciadasClose}/>
         <PettIf condicional={showRelatorios}>
             <NfesRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
         </PettIf>
@@ -1307,7 +1595,23 @@ function Nfes() {
             <NfesArquivos showModal={showArquivos} onCloseModal={() => setShowArquivos(false)} nfe={nfe}/>
         </PettIf>
         <PettIf condicional={showZipar}>
-            <NfesZipar showModal={showZipar} onCloseModal={() => setShowZipar(false)}/>
+            <ZiparDFE showModal={showZipar} onCloseModal={() => setShowZipar(false)} endpoint="firenet/nfes" tipo="NFE"/>
+        </PettIf>
+        <PettIf condicional={showCCe}>
+            <NfesCCe showModal={showCCe} nfe={nfe} onCloseModal={(alterou) => { setShowCCe(false); if (alterou) getRegistro(nfe.NFE_CODIGO); }}/>
+        </PettIf>
+        <PettIf condicional={showAtualizarItens}>
+            <AtualizarItens showModal={showAtualizarItens} endpoint="firenet/nfes" chave={{ NFE_CODIGO: nfe.NFE_CODIGO }} itens={nfeItens} prefixo="NFI_"
+                onCloseModal={(dados) => { setShowAtualizarItens(false); if (dados) getRegistro(nfe.NFE_CODIGO); }}/>
+        </PettIf>
+        <PettIf condicional={!!envioWhatsApp}>
+            <WhatsAppEnviar showModal={!!envioWhatsApp} titulo={'Enviar a NF-e ' + nfe.NFE_CODIGO + ' por WhatsApp'} cliente={envioWhatsApp?.NFE_CLIENTE}
+                mensagem={envioWhatsApp?.MENSAGEM} op="enviarnfe" dados={{ NFE_CODIGO: nfe.NFE_CODIGO }}
+                onCloseModal={() => setEnvioWhatsApp(null)}/>
+        </PettIf>
+        <PettIf condicional={!!envioEmail}>
+            <EmailsEnviar showModal={!!envioEmail} inicial={envioEmail?.inicial} anexosFixos={envioEmail?.anexos ?? []}
+                onCloseModal={() => setEnvioEmail(null)}/>
         </PettIf>
 
         <PettModal show={!!retornoSefaz} title={retornoSefaz?.titulo ?? ''} fechar={false} size="lg">
@@ -1329,6 +1633,23 @@ function Nfes() {
                 <div className="w-100 d-flex justify-content-end gap-1">
                     <PettButton caption="Gravar" icone="checkmark" click={gravarProtocolo}/>
                     <PettButton caption="Cancelar" icone="cancel" click={() => setProtocolo(null)}/>
+                </div>
+            </PettModal.Footer>
+        </PettModal>
+
+        <PettModal show={!!justificativa} title={(justificativa?.op==='inutilizar' ? 'Inutilizar a NF-e ' : 'Cancelar a NF-e ') + nfe.NFE_CODIGO} fechar={false} size="md">
+            <div className="row g-1">
+                <PettFieldTextArea size="col-12" label="JUSTIFICATIVA (MÍNIMO 15 CARACTERES)" name="TEXTO" value={justificativa?.TEXTO ?? ''} set={setJustificativa} rows={3} maxLength={120}/>
+            </div>
+            <div className="small mt-2">
+                {justificativa?.op==='inutilizar'
+                    ? 'O número da NF-e será inutilizado na SEFAZ. Depois disso, a nota não pode mais ser emitida nem alterada, e o pedido de venda dela fica inutilizado.'
+                    : 'O cancelamento é registrado na SEFAZ e, em seguida, o estoque é estornado, as contas a receber em aberto são canceladas e o pedido de venda é cancelado. As contas já baixadas aparecem no resultado, para o estorno manual.'}
+            </div>
+            <PettModal.Footer>
+                <div className="w-100 d-flex justify-content-end gap-1">
+                    <PettButton caption={justificativa?.op==='inutilizar' ? 'Inutilizar' : 'Cancelar NF-e'} icone="checkmark" click={confirmarJustificativa}/>
+                    <PettButton caption="Voltar" icone="cancel" click={() => setJustificativa(null)}/>
                 </div>
             </PettModal.Footer>
         </PettModal>

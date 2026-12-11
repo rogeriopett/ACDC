@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.18 - CLI_DTNASC com SetData (aaaa-mm-dd; vazio grava nulo em vez de 30/12/1899).
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Clientes;
 
 interface
@@ -82,6 +83,7 @@ var
   Listagem: TJSONArray;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     Pagina  :=Req.ContentFields.Field('pagina').AsInteger;
     Pesquisa:=San(Req.ContentFields.Field('pesquisa').AsString);
@@ -129,6 +131,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Visualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -174,6 +177,7 @@ var
   CLI_CODIGO: Integer;
   CLI_NOME: String;
 begin
+  Usuario:=nil;
   try
     CLI_CODIGO:=Req.ContentFields.Field('CLI_CODIGO').AsInteger;
     CLI_NOME:=San(Req.ContentFields.Field('CLI_NOME').AsString);
@@ -251,6 +255,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -258,6 +263,7 @@ var
   Retorno, Usuario: TJSONObject;
   CLI_NOME: String;
 begin
+  Usuario:=nil;
   try
     CLI_NOME:=Trim(San(Req.ContentFields.Field('CLI_NOME').AsString));
 
@@ -330,6 +336,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 //function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

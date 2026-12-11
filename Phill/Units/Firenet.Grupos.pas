@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - op=relatorio: relatorio GruposFast (copiado do Firenet), todos os registros, em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Grupos;
 
 interface
@@ -170,6 +171,7 @@ var
   GRU_CODIGO: Integer;
   GRU_DESCRICAO, GRU_INTERNET: String;
 begin
+  Usuario:=nil;
   try
     GRU_CODIGO:=SoNumeros(Req.ContentFields.Field('GRU_CODIGO').AsString);
     GRU_DESCRICAO:=San(Req.ContentFields.Field('GRU_DESCRICAO').AsString);
@@ -212,6 +214,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -219,6 +222,7 @@ var
   GRU_DESCRICAO, GRU_INTERNET: String;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     GRU_DESCRICAO:=San(Req.ContentFields.Field('GRU_DESCRICAO').AsString);
     GRU_INTERNET:=San(Req.ContentFields.Field('GRU_INTERNET').AsString);
@@ -258,6 +262,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

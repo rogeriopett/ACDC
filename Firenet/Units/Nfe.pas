@@ -3112,7 +3112,7 @@ begin
   AbortIf(DM.TBNfeNFE_STATUS.Value='A','Nota não finalizada ou não cancelada.');
 
   Application.CreateForm(TFormEstoqueLoc, FormEstoqueLoc);
-  FormReceberLoc.Edit3.Text:='NFE-'+DM.TBNfeNFE_CODIGO.Value.ToString;
+  FormEstoqueLoc.Edit3.Text:='NFE-'+DM.TBNfeNFE_CODIGO.Value.ToString;
   FormEstoqueLoc.QYEstoque.SQL.Clear;
   FormEstoqueLoc.QYEstoque.SQL.Add(
     'select EST_CODIGO, EST_PRODUTO, EST_QUANTIDADE, EST_VALORUNIT, EST_ESTOQUEANTERIOR, EST_ESTOQUEPOSTERIOR, '+

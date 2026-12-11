@@ -109,8 +109,8 @@
         <Icon_MainIcon>Firenet_Icon.ico</Icon_MainIcon>
         <DCC_DcuOutput>.\units\dcu</DCC_DcuOutput>
         <BT_BuildType>Debug</BT_BuildType>
-        <VerInfo_Build>4442</VerInfo_Build>
-        <VerInfo_Keys>CompanyName=Runtime Sistemas ©;FileDescription=Firenet - Gestão Comercial.®;FileVersion=15.0.15.4442;InternalName=Firenet.exe;LegalCopyright=Runtime Sistemas ©;LegalTrademarks=;OriginalFilename=Firenet.exe;ProductName=FIRENET;ProductVersion=15.0;Comments=Rogério Pett - Runtime Sistemas - runtimesistemas.com.br</VerInfo_Keys>
+        <VerInfo_Build>4449</VerInfo_Build>
+        <VerInfo_Keys>CompanyName=Runtime Sistemas ©;FileDescription=Firenet - Gestão Comercial.®;FileVersion=15.0.15.4449;InternalName=Firenet.exe;LegalCopyright=Runtime Sistemas ©;LegalTrademarks=;OriginalFilename=Firenet.exe;ProductName=FIRENET;ProductVersion=15.0;Comments=Rogério Pett - Runtime Sistemas - runtimesistemas.com.br</VerInfo_Keys>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win64)'!=''">
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
@@ -297,6 +297,9 @@
         </DCCReference>
         <DCCReference Include="Units\Certificados.pas">
             <Form>FormCertificados</Form>
+        </DCCReference>
+        <DCCReference Include="Units\CertificadosSelecionar.pas">
+            <Form>FormCertificadosSelecionar</Form>
         </DCCReference>
         <DCCReference Include="Units\Chamadas.pas">
             <Form>FormChamadas</Form>
@@ -1967,12 +1970,6 @@
         </DCCReference>
         <DCCReference Include="Units\Zap.pas">
             <Form>FormZap</Form>
-        </DCCReference>
-        <DCCReference Include="Units\ZapInstancias.pas">
-            <Form>FormZapInstancias</Form>
-        </DCCReference>
-        <DCCReference Include="Units\ZapInstanciasLoc.pas">
-            <Form>FormZapInstanciasLoc</Form>
         </DCCReference>
         <DCCReference Include="Units\ZapMensagens.pas">
             <Form>FormZapMensagens</Form>

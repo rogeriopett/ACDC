@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.12.08 - LoadJPEGPictureFile devolve True quando carrega (o Result:=True estava dentro do comentario e o ResizeImage
+//             dependia de lixo de memoria para redimensionar).
 unit ImageUtils;
 
 interface
@@ -105,7 +108,8 @@ begin
         JPEGImage.LoadFromFile(FilePath + FileName);
         // might fail...with an Exception.
         Bitmap.Assign(JPEGImage);
-        // Assign the image to our bitmap.Result := True;
+        // Assign the image to our bitmap.
+        Result := True;
         // Got it so return True.
       finally
         JPEGImage.Free;  // ...must get rid of the JPEG image. finally

@@ -14,7 +14,7 @@
   A chave da API e a senha do usuário de leitura são gravadas criptografadas
   com AES-256 (Windows CNG). A chave AES fica no executável: isso impede a
   leitura direta na tabela (IBExpert, backup), mas quem tiver o executável e
-  acesso ao banco consegue decifrar. A proteção principal é o IA_LEITURA não
+  acesso ao banco consegue decifrar. A proteção principal é o IASMIN não
   ter acesso às tabelas IASMIN e IASMINLOGS. }
 
 interface
@@ -72,6 +72,12 @@ const
   // Modelo sugerido quando o campo fica vazio. Para OpenAI/Gemini/compatível o
   // cliente precisa informar o modelo contratado.
   MODELO_PADRAO_ANTHROPIC = 'claude-opus-5-5';
+
+  // Usuário Firebird somente leitura da IA: sempre este, com esta senha (decisão de 30/11/2026).
+  // Criado pelo sql\criar_usuario_leitura.sql, pelo "Criar usuário da IAsmin" do Firenet e
+  // pelo "Criar usuário de leitura" do Angus (op criarusuario do Phill). Manter iguais nos três.
+  USUARIO_LEITURA = 'IASMIN';
+  SENHA_LEITURA = 'RUNTIMEIASMIN';
 
 { Pasta dos arquivos de contexto (01_instrucoes.md ... 06_exemplos.md):
   sempre <pasta do executável>\IAsmin. }
@@ -288,7 +294,7 @@ begin
   Result.MaxLinhas := 500;
   Result.TimeoutSeg := 180;
   Result.TimeoutSQLSeg := 60;
-  Result.DbUsuario := 'IA_LEITURA';
+  Result.DbUsuario := USUARIO_LEITURA;
 end;
 
 function Limitar(const S: string; Tamanho: Integer): string;

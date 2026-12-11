@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Receber;
 
 interface
@@ -199,6 +200,7 @@ var
   REE_VALOR: Extended;
   REE_DTEMISSAO, REE_DTVENCIMENTO, REE_DTJUROSAPOS: TDate;
 begin
+  Usuario:=nil;
   try
     REE_CODIGO   :=Req.ContentFields.Field('REE_CODIGO').AsInteger;
     REE_DESCRICAO:=San(Req.ContentFields.Field('REE_DESCRICAO').AsString);
@@ -300,6 +302,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -309,6 +312,7 @@ var
   REE_RECEITA, REE_CLIENTE, REE_CONTA, REE_VENDEDOR: Integer;
   REE_DTEMISSAO, REE_DTJUROSAPOS, REE_DTVENCIMENTO: TDate;
 begin
+  Usuario:=nil;
   try
     REE_DESCRICAO:=San(Req.ContentFields.Field('REE_DESCRICAO').AsString);
     REE_RECEITA  :=Req.ContentFields.Field('REE_RECEITA').AsInteger;
@@ -403,6 +407,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -447,6 +452,7 @@ var
   REE_CODIGO: Integer;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     REE_CODIGO:=Req.ContentFields.Field('REE_CODIGO').AsInteger;
 
@@ -498,6 +504,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Estornar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -505,6 +512,7 @@ var
   REE_CODIGO: Integer;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     REE_CODIGO:=Req.ContentFields.Field('REE_CODIGO').AsInteger;
 
@@ -551,6 +559,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Cancelar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -558,6 +567,7 @@ var
   REE_CODIGO: Integer;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     REE_CODIGO:=Req.ContentFields.Field('REE_CODIGO').AsInteger;
 
@@ -597,6 +607,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Multiplicar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -606,6 +617,7 @@ var
   REE_DTVENCIMENTO: TDate;
   Listagem: TJSONArray;
 begin
+  Usuario:=nil;
   try
     REE_CODIGO:=Req.ContentFields.Field('REE_CODIGO').AsInteger;
     Listagem:=TJSONArray.ParseJSONValue(Req.ContentFields.Field('listagem').AsString) as TJSONArray;
@@ -684,6 +696,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 end.

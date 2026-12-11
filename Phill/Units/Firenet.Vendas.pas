@@ -4,6 +4,35 @@
 //2026.11.23 - GerarNfe recalcula os totais da NF-e (CalcularTotaisNFe) e grava 0 no NFE_BASEIRRF/NFE_TOTALIRRF, como no Firenet.
 //2026.11.23 - Representante (VED_REPRESENTANTE) vem do Angus; no inserir, sem representante, assume o vendedor. A comissao do representante e recalculada quando ele muda.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Ops movestoque e movfinanceiro (AlterarMovimentacao): alternam o VED_MOVIMENTAESTOQUE/VED_MOVIMENTAFINANCEIRO do pedido em aberto, como no FormVendas do Firenet.
+//2026.11.30 - Atualizar, Inserir, Inutilizar, GerarNfe, AtualizarItem e InserirItem liberam o Usuario do GetUserFromToken (vazava memoria a cada chamada).
+//2026.11.30 - Op duplicar (Duplicar): copia a capa e os itens do pedido, como o DuplicarPedido1Click do FormVendas do Firenet, com a verificacao de estoque (VerificarSaldoEstoque).
+//2026.11.30 - Op entregar (MarcarEntregue), como o MarcarPedidoComoEntregue1Click do Firenet; Inutilizar com as mensagens do Firenet.
+//2026.11.30 - Op gerardav (GerarDav), como o GerarDAV1Click do FormVendas do Firenet.
+//2026.11.30 - ReordenarItens so faz o Commit da TRQuery1 se ela estiver ativa (o GerarDav dava "Transaction [TRQuery1] must be active").
+//2026.11.30 - Reforma tributaria nos itens: InserirItem/AtualizarItem gravam os campos de IBS/CBS/IS (GravarReformaItem); op regrafiscal (livre) devolve os valores da regra fiscal do produto, como o FormVendasItens do Firenet.
+//2026.11.30 - op regrafiscal com RGF_CODIGO: botao "Aplicar outra regra fiscal" do item (so CBS, reducoes e classificacoes, como o PngBitBtn1Click do FormVendasItens).
+//2026.11.30 - Ops recalcularcomissao e cancelarcomissao (menu Comissao do FormVendas do Firenet); o cancelar zera todos os itens.
+//2026.12.02 - Op imprimir (menu Imprimir do FormVendas) e rel01..rel31 (menu Relatorios, VendasRel), pelo VendasImpressao.
+//2026.12.03 - GerarNfe: chave de acesso logo depois de gravar a capa, com o numero do GEN_NFE (GerarChaveNovaNfe do NfeComum, como o
+//             TBNfeAfterPost do Firenet); antes a nota ficava sem chave.
+//2026.12.04 - GerarNfe devolve tambem o NFE_CODIGO da nota gerada, para o Angus abrir a NF-e.
+//2026.12.04 - GerarNfe grava NFE_DTATUALIZACAO e NFE_USUARIO na nota gerada (ficavam vazios; na insercao, os campos de atualizacao
+//             recebem os mesmos valores do cadastro).
+//2026.12.04 - VED_FRETE gravado com Trim, sem o San (ele tirava os parenteses das opcoes novas 3 - REMETENTE (PROPRIO) e 4 - DESTINATARIO (PROPRIO)).
+//2026.12.07 - Op atualizaritens (AtualizarItens: botao Atualizar itens do FormVendas/FormVendasAlterarProdutos), registrada.
+//2026.12.07 - Op alterarreceita (AlterarReceita: AlterarTipoDeReceita1Click do FormVendas), registrada.
+//2026.12.07 - Ops receber e estoque (Movimentos: LocalizarVendaNoContasAReceber1Click do FormVendas e, alem do Firenet, as
+//             movimentacoes do estoque), registradas.
+//2026.12.07 - Ops xmlabrir, xmlassociar, xmlcadastrar e xmlatualizar (VendasImportarXML: ImportarArquivoXML1Click do FormVendas), registradas.
+//2026.12.07 - Tabela de preco do cliente (CLI_TABELAPRECO) copiada para a capa (VED_TABELAPRECO) no inserir e, no atualizar,
+//             quando o cliente muda (CopiarTabelaCliente), como no Firenet; o preco dos itens segue a tabela da capa.
+//2026.12.07 - Op atualizarvalores (AtualizarValoresUnitarios: AtualizarOValorUnitarioDosItens1Click do FormVendas), registrada.
+//2026.12.09 - Ops excluiritens e reordenaritens (VendasItensFuncoes), registradas: Excluir todos e Reordenar os itens.
+//2026.12.09 - Op parametros devolve tambem o PAR_ALMOXARIFADOPADRAO e o ALM_DESCRICAO (padrao do almoxarifado do item novo, como o
+//             AfterInsert da TBVendasItens do Firenet).
+//2026.12.09 - Modalidade e modalidade ST do ICMS gravadas com Trim, sem o San: ele tirava os parenteses ("0 - MARGEM VALOR AGREGADO (%)"
+//             virava "... %") e o valor nao batia com as opcoes do Angus, que mostrava o campo vazio.
 unit Firenet.Vendas;
 
 interface
@@ -22,6 +51,16 @@ function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Parametros(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Inutilizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function GerarNfe(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function AlterarMovimentacao(DM: TDMFirenet; Req: THorseRequest; Estoque: Boolean): TJSONObject;
+function Duplicar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function MarcarEntregue(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function AlterarReceita(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function Movimentos(DM: TDMFirenet; Req: THorseRequest; const Operacao: String): TJSONObject;
+function AtualizarValoresUnitarios(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function GerarDav(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function RegraFiscalItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function RecalcularComissao(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function CancelarComissao(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 
 function VisualizarItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function AtualizarItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -29,6 +68,9 @@ function InserirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function ExcluirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 procedure ReordenarItens(DM: TDMFirenet; Venda: Integer);
 procedure SetarComissaoItem(DM: TDMFirenet);
+procedure CopiarTabelaCliente(DM: TDMFirenet);
+function VerificarSaldoEstoque(DM: TDMFirenet; Venda: Integer): String;
+procedure GravarReformaItem(DM: TDMFirenet; Req: THorseRequest);
 
 procedure CopiarCapaVendaParaNfe(DM: TDMFirenet);
 procedure CopiarItensVendaParaNfe(DM: TDMFirenet);
@@ -38,7 +80,7 @@ const
   Campos='VED_CLIENTE, VED_CODIGO, VED_DTCADASTRO, VED_DTEMISSAO, VED_NFE, VED_NOME, VED_PEDIDOCLIENTE, VED_STATUS, VED_VALORTOTAL, VED_VENDEDOR, VED_VIAINTERNET, VED_VIAINTERNETSTATUS, VEN_NOME';
 
 implementation
-uses Acessos, Funcoes, System.Math;
+uses Acessos, Funcoes, System.Math, Data.DB, VendasImpressao, NfeComum, AtualizarItens, VendasImportarXML, VendasItensFuncoes;
 
 procedure RegistrarRotas;
 begin
@@ -50,9 +92,59 @@ begin
   RegistrarFuncao('firenet/vendas','excluir',      'Vendas','Excluir');
   RegistrarFuncao('firenet/vendas','inutilizar',   'Vendas','Inutilizar numeração');
   RegistrarFuncao('firenet/vendas','gerarnfe',     'Vendas','Gerar NF-e');
+  RegistrarFuncao('firenet/vendas','movestoque',   'Vendas','Alterar campo movimentação estoque');
+  RegistrarFuncao('firenet/vendas','movfinanceiro','Vendas','Alterar campo movimentação financeiro');
+  RegistrarFuncao('firenet/vendas','duplicar',     'Vendas','Duplicar pedido');
+  RegistrarFuncao('firenet/vendas','entregar',     'Vendas','Marcar pedido como entregue');
+  RegistrarFuncao('firenet/vendas','gerardav',     'Vendas','Gerar DAV');
+  RegistrarFuncao('firenet/vendas','alterarreceita','Vendas','Alterar tipo de receita');
+  RegistrarFuncao('firenet/vendas','atualizarvalores','Vendas','Atualizar o valor unitário dos itens');
+  RegistrarFuncao('firenet/vendas','xmlabrir',     'Vendas','Importar XML: abrir o arquivo (cadastra fornecedor e unidades)');
+  RegistrarFuncao('firenet/vendas','xmlassociar',  'Vendas','Importar XML: informar o produto local');
+  RegistrarFuncao('firenet/vendas','xmlcadastrar', 'Vendas','Importar XML: cadastrar produtos');
+  RegistrarFuncao('firenet/vendas','xmlatualizar', 'Vendas','Importar XML: atualizar o pedido');
+  RegistrarFuncao('firenet/vendas','receber',      'Vendas','Localizar a venda no contas a receber');
+  RegistrarFuncao('firenet/vendas','estoque',      'Vendas','Localizar a venda na movimentação do estoque');
+  RegistrarFuncao('firenet/vendas','recalcularcomissao','Vendas','Recalcular comissão');
+  RegistrarFuncao('firenet/vendas','cancelarcomissao',  'Vendas','Cancelar comissão');
   RegistrarFuncao('firenet/vendas','atualizarItem','Vendas','Editar item');
   RegistrarFuncao('firenet/vendas','inserirItem',  'Vendas','Incluir item');
   RegistrarFuncao('firenet/vendas','excluirItem',  'Vendas','Excluir item');
+  RegistrarFuncao('firenet/vendas','atualizaritens','Vendas','Atualizar campos dos itens');
+  RegistrarFuncao('firenet/vendas','excluiritens',  'Vendas','Excluir todos os itens');
+  RegistrarFuncao('firenet/vendas','reordenaritens','Vendas','Reordenar itens');
+  RegistrarFuncao('firenet/vendas','imprimir',     'Vendas','Imprimir pedido, orçamento e etiquetas');
+  RegistrarFuncao('firenet/vendas','rel01','Vendas','Relatório: Análise valor de venda vs tabela de preço');
+  RegistrarFuncao('firenet/vendas','rel02','Vendas','Relatório: Comissões por vendedor analítico');
+  RegistrarFuncao('firenet/vendas','rel03','Vendas','Relatório: Comissões por vendedor sintético');
+  RegistrarFuncao('firenet/vendas','rel04','Vendas','Relatório: Curva ABC clientes');
+  RegistrarFuncao('firenet/vendas','rel05','Vendas','Relatório: Curva ABC produtos');
+  RegistrarFuncao('firenet/vendas','rel06','Vendas','Relatório: Frequencia de vendas mensal por vendedor');
+  RegistrarFuncao('firenet/vendas','rel07','Vendas','Relatório: Frequencia de vendas por vendedor');
+  RegistrarFuncao('firenet/vendas','rel08','Vendas','Relatório: Frequencia de vendas sem agrupamento');
+  RegistrarFuncao('firenet/vendas','rel09','Vendas','Relatório: Margem bruta');
+  RegistrarFuncao('firenet/vendas','rel10','Vendas','Relatório: Melhores clientes por item vendido');
+  RegistrarFuncao('firenet/vendas','rel11','Vendas','Relatório: Produtos vendidos por cliente');
+  RegistrarFuncao('firenet/vendas','rel12','Vendas','Relatório: Produtos vendidos por vendedor');
+  RegistrarFuncao('firenet/vendas','rel13','Vendas','Relatório: Protocolo de entrega a transportadora');
+  RegistrarFuncao('firenet/vendas','rel14','Vendas','Relatório: Rastreamento de lotes');
+  RegistrarFuncao('firenet/vendas','rel15','Vendas','Relatório: Trocas por vendedor');
+  RegistrarFuncao('firenet/vendas','rel16','Vendas','Relatório: Vendas por classificação fiscal');
+  RegistrarFuncao('firenet/vendas','rel17','Vendas','Relatório: Vendas por cliente');
+  RegistrarFuncao('firenet/vendas','rel18','Vendas','Relatório: Vendas por cliente com itens');
+  RegistrarFuncao('firenet/vendas','rel19','Vendas','Relatório: Vendas por condição de pagamento analítico');
+  RegistrarFuncao('firenet/vendas','rel20','Vendas','Relatório: Vendas por condição de pagamento sintético');
+  RegistrarFuncao('firenet/vendas','rel21','Vendas','Relatório: Vendas por família');
+  RegistrarFuncao('firenet/vendas','rel22','Vendas','Relatório: Vendas por grupo');
+  RegistrarFuncao('firenet/vendas','rel23','Vendas','Relatório: Vendas por marca');
+  RegistrarFuncao('firenet/vendas','rel24','Vendas','Relatório: Vendas por produto');
+  RegistrarFuncao('firenet/vendas','rel25','Vendas','Relatório: Vendas por ramo de atividade');
+  RegistrarFuncao('firenet/vendas','rel26','Vendas','Relatório: Vendas por vendedor analítico');
+  RegistrarFuncao('firenet/vendas','rel27','Vendas','Relatório: Vendas por vendedor e cidade');
+  RegistrarFuncao('firenet/vendas','rel28','Vendas','Relatório: Vendas por vendedor e estado');
+  RegistrarFuncao('firenet/vendas','rel29','Vendas','Relatório: Vendas por vendedor e tipo de frete');
+  RegistrarFuncao('firenet/vendas','rel30','Vendas','Relatório: Vendas por vendedor sintético');
+  RegistrarFuncao('firenet/vendas','rel31','Vendas','Relatório: Vendas por cliente com itens e data de entrega');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -76,20 +168,37 @@ begin
 
       DM.SetarBancoEmpresa(Empresa);
 
-      if Operacao='listar'      then Res.Send( Listar(DM,Req)     ).Status(200) else
-      if Operacao='visualizar'  then Res.Send( Visualizar(DM,Req) ).Status(200) else
-      if Operacao='atualizar'   then Res.Send( Atualizar(DM,Req)  ).Status(200) else
-      if Operacao='inserir'     then Res.Send( Inserir(DM,Req)    ).Status(200) else
-      if Operacao='excluir'     then Res.Send( Excluir(DM,Req)    ).Status(200) else
-      if Operacao='localizar'   then Res.Send( Localizar(DM,Req)  ).Status(200) else
-      if Operacao='parametros'  then Res.Send( Parametros(DM,Req) ).Status(200) else
-      if Operacao='inutilizar'  then Res.Send( Inutilizar(DM,Req) ).Status(200) else
-      if Operacao='gerarnfe'    then Res.Send( GerarNFe(DM,Req)   ).Status(200) else
+      if Operacao='imprimir'       then Res.Send( VendasImpressao.Imprimir(DM,Req) ).Status(200) else
+      if VendasImpressao.NumeroRelatorio(Operacao)>0 then Res.Send( VendasImpressao.Relatorio(DM,Req,VendasImpressao.NumeroRelatorio(Operacao)) ).Status(200) else
+      if Operacao='listar'         then Res.Send( Listar(DM,Req)     ).Status(200) else
+      if Operacao='visualizar'     then Res.Send( Visualizar(DM,Req) ).Status(200) else
+      if Operacao='atualizar'      then Res.Send( Atualizar(DM,Req)  ).Status(200) else
+      if Operacao='inserir'        then Res.Send( Inserir(DM,Req)    ).Status(200) else
+      if Operacao='excluir'        then Res.Send( Excluir(DM,Req)    ).Status(200) else
+      if Operacao='localizar'      then Res.Send( Localizar(DM,Req)  ).Status(200) else
+      if Operacao='parametros'     then Res.Send( Parametros(DM,Req) ).Status(200) else
+      if Operacao='inutilizar'     then Res.Send( Inutilizar(DM,Req) ).Status(200) else
+      if Operacao='gerarnfe'       then Res.Send( GerarNFe(DM,Req)   ).Status(200) else
+      if Operacao='movestoque'     then Res.Send( AlterarMovimentacao(DM,Req,True)  ).Status(200) else
+      if Operacao='movfinanceiro'  then Res.Send( AlterarMovimentacao(DM,Req,False) ).Status(200) else
+      if Operacao='duplicar'       then Res.Send( Duplicar(DM,Req)   ).Status(200) else
+      if Operacao='entregar'       then Res.Send( MarcarEntregue(DM,Req) ).Status(200) else
+      if Operacao='gerardav'       then Res.Send( GerarDav(DM,Req)   ).Status(200) else
+      if Operacao='alterarreceita' then Res.Send( AlterarReceita(DM,Req) ).Status(200) else
+      if Operacao='atualizarvalores' then Res.Send( AtualizarValoresUnitarios(DM,Req) ).Status(200) else
+      if (Operacao='xmlabrir') or (Operacao='xmlassociar') or (Operacao='xmlcadastrar') or (Operacao='xmlatualizar') then
+        Res.Send( VendasImportarXML.ImportarXML(DM,Req,Operacao,Visualizar) ).Status(200) else
+      if (Operacao='receber') or (Operacao='estoque') then Res.Send( Movimentos(DM,Req,Operacao) ).Status(200) else
+      if Operacao='regrafiscal'    then Res.Send( RegraFiscalItem(DM,Req) ).Status(200) else
+      if Operacao='recalcularcomissao' then Res.Send( RecalcularComissao(DM,Req) ).Status(200) else
+      if Operacao='cancelarcomissao'   then Res.Send( CancelarComissao(DM,Req)   ).Status(200) else
 
       if Operacao='visualizarItem' then Res.Send( VisualizarItem(DM,Req)  ).Status(200) else
       if Operacao='atualizarItem'  then Res.Send( AtualizarItem(DM,Req)   ).Status(200) else
       if Operacao='inserirItem'    then Res.Send( InserirItem(DM,Req)     ).Status(200) else
       if Operacao='excluirItem'    then Res.Send( ExcluirItem(DM,Req)     ).Status(200) else
+      if Operacao='atualizaritens' then Res.Send( AtualizarItens.AtualizarItensVenda(DM,Req,Visualizar) ).Status(200) else
+      if (Operacao='excluiritens') or (Operacao='reordenaritens') then Res.Send( VendasItensFuncoes.FuncoesItens(DM,Req,Operacao) ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -218,10 +327,11 @@ function Atualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 var
   Retorno, Registro, Usuario: TJSONObject;
   Listagem: TJSONArray;
-  VED_CODIGO, RepresentanteAnterior, VendedorAnterior: Integer;
+  VED_CODIGO, RepresentanteAnterior, VendedorAnterior, ClienteAnterior: Integer;
   VED_DESCRICAO, VED_STATUS, VED_TIPO: String;
   VED_VALOR: Extended;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO:=Req.ContentFields.Field('VED_CODIGO').AsInteger;
 
@@ -238,6 +348,7 @@ begin
     DM.TBVendas.Edit;
     RepresentanteAnterior:=DM.TBVendasVED_REPRESENTANTE.Value;
     VendedorAnterior:=DM.TBVendasVED_VENDEDOR.Value;
+    ClienteAnterior:=DM.TBVendasVED_CLIENTE.Value;
     //DM.TBVendasVED_ALIQICMSCREDSN.Value     :=
     DM.TBVendasVED_BAIRRO.Value             :=San(Req.ContentFields.Field('VED_BAIRRO').AsString);
     //DM.TBVendasVED_BAIXADATA.Value          :=
@@ -257,6 +368,7 @@ begin
     DM.TBVendasVED_CIDADE.Value             :=San(Req.ContentFields.Field('VED_CIDADE').AsString);
     DM.TBVendasVED_CIDADECODIGO.Value       :=Req.ContentFields.Field('VED_CIDADECODIGO').AsInteger;
     DM.TBVendasVED_CLIENTE.Value            :=Req.ContentFields.Field('VED_CLIENTE').AsInteger;
+    if DM.TBVendasVED_CLIENTE.Value<>ClienteAnterior then CopiarTabelaCliente(DM);
     DM.TBVendasVED_CNPJ.Value               :=FormatarCPFCNPJ(Req.ContentFields.Field('VED_CNPJ').AsString);
     //DM.TBVendasVED_CODIGO.Value             :=
     //DM.TBVendasVED_CODIMPORTACAO.Value      :=
@@ -293,7 +405,7 @@ begin
     DM.TBVendasVED_EXUFSAIDA.Value          :=San(Req.ContentFields.Field('VED_EXUFSAIDA').AsString);
     DM.TBVendasVED_FONE1.Value              :=FormatarFone(Req.ContentFields.Field('VED_FONE1').AsString);
     DM.TBVendasVED_FORMAPAGTO.Value         :=San(Req.ContentFields.Field('VED_FORMAPAGTO').AsString);
-    DM.TBVendasVED_FRETE.Value              :=San(Req.ContentFields.Field('VED_FRETE').AsString);
+    DM.TBVendasVED_FRETE.Value              :=Trim(Req.ContentFields.Field('VED_FRETE').AsString);
     DM.TBVendasVED_GOVERNAMENTAL.Value      :=San(Req.ContentFields.Field('VED_GOVERNAMENTAL').AsString);
     if DM.TBVendasVED_GOVERNAMENTAL.Value='' then DM.TBVendasVED_GOVERNAMENTAL.Value:='0 - NENHUM';
     DM.TBVendasVED_GOVERNAMENTALALIQRED.Value:=Req.ContentFields.Field('VED_GOVERNAMENTALALIQRED').AsFloat;
@@ -417,6 +529,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -425,6 +538,7 @@ var
   VED_CFOP, VED_CLIENTE, VED_EXPEDIDOPOR, VED_VENDEDOR: Integer;
   VED_VALOR: Extended;
 begin
+  Usuario:=nil;
   try
     VED_CFOP:=Req.ContentFields.Field('VED_CFOP').AsInteger;
     VED_CLIENTE:=Req.ContentFields.Field('VED_CLIENTE').AsInteger;
@@ -461,6 +575,7 @@ begin
     DM.TBVendasVED_CIDADE.Value             :=San(Req.ContentFields.Field('VED_CIDADE').AsString);
     DM.TBVendasVED_CIDADECODIGO.Value       :=Req.ContentFields.Field('VED_CIDADECODIGO').AsInteger;
     DM.TBVendasVED_CLIENTE.Value            :=Req.ContentFields.Field('VED_CLIENTE').AsInteger;
+    CopiarTabelaCliente(DM);
     DM.TBVendasVED_CNPJ.Value               :=FormatarCPFCNPJ(Req.ContentFields.Field('VED_CNPJ').AsString);
     //DM.TBVendasVED_CODIGO.Value             :=
     //DM.TBVendasVED_CODIMPORTACAO.Value      :=
@@ -497,7 +612,7 @@ begin
     DM.TBVendasVED_EXUFSAIDA.Value          :=San(Req.ContentFields.Field('VED_EXUFSAIDA').AsString);
     DM.TBVendasVED_FONE1.Value              :=FormatarFone(Req.ContentFields.Field('VED_FONE1').AsString);
     DM.TBVendasVED_FORMAPAGTO.Value         :=San(Req.ContentFields.Field('VED_FORMAPAGTO').AsString);
-    DM.TBVendasVED_FRETE.Value              :=San(Req.ContentFields.Field('VED_FRETE').AsString);
+    DM.TBVendasVED_FRETE.Value              :=Trim(Req.ContentFields.Field('VED_FRETE').AsString);
     DM.TBVendasVED_GOVERNAMENTAL.Value      :=San(Req.ContentFields.Field('VED_GOVERNAMENTAL').AsString);
     if DM.TBVendasVED_GOVERNAMENTAL.Value='' then DM.TBVendasVED_GOVERNAMENTAL.Value:='0 - NENHUM';
     DM.TBVendasVED_GOVERNAMENTALALIQRED.Value:=Req.ContentFields.Field('VED_GOVERNAMENTALALIQRED').AsFloat;
@@ -621,6 +736,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -707,9 +823,10 @@ begin
     DM.Query1.SQL.Clear;
     DM.Query1.SQL.Add(
       'select PAR_CONDICAOPADRAO, PAR_CFOPPADRAO, PAR_CREDITOICMSSN, PAR_COMISSAOPOR, PAR_ESPECIEPADRAO, PAR_FRETEPORCONTA, PAR_MARCAPADRAO, PAR_TABELAPRECO, '+
-      'PAR_NFETIPOATENDIMENTO, PAR_NFETIPOCONSUMIDOR, NAT_DESCRICAO, NAT_DESTACARIMPOSTOS, NAT_ENTRADASAIDA, NAT_OBSERVACOES, NAT_MOVIMENTAESTOQUE, NAT_MOVIMENTAFINANCEIRO '+
+      'PAR_NFETIPOATENDIMENTO, PAR_NFETIPOCONSUMIDOR, PAR_ALMOXARIFADOPADRAO, ALM_DESCRICAO, NAT_DESCRICAO, NAT_DESTACARIMPOSTOS, NAT_ENTRADASAIDA, NAT_OBSERVACOES, NAT_MOVIMENTAESTOQUE, NAT_MOVIMENTAFINANCEIRO '+
       'from PARAMETROS '+
       'left join NATUREZAS on PAR_CFOPPADRAO=NAT_CODIGO '+
+      'left join ALMOXARIFADOS on PAR_ALMOXARIFADOPADRAO=ALM_CODIGO '+
       'where PAR_CODIGO=1'
     );
     DM.Query1.Open;
@@ -739,6 +856,7 @@ var
   Retorno, Usuario: TJSONObject;
   VED_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
 
@@ -750,10 +868,10 @@ begin
     DM.TBVendas.ParamByName('codigo').AsInteger:=VED_CODIGO;
     DM.TBVendas.Open;
     if DM.TBVendas.IsEmpty then
-    raise Exception.Create('Registro não encontrado.');
+    raise Exception.Create('Nenhum pedido de venda selecionado.');
 
     if DM.TBVendasVED_STATUS.Value<>'A' then
-    raise Exception.Create('Somente pedidos em aberto podem ser inutilizados.');
+    raise Exception.Create('Somente pedidos de venda em ABERTO podem ser inutilizados.');
 
     DM.TBVendas.Edit;
     DM.TBVendasVED_STATUS.Value:='I';
@@ -773,6 +891,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function GerarNfe(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -781,6 +900,7 @@ var
   VED_CODIGO: Integer;
   Limite, Disponivel, Aberto: Currency;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
     Obrigatorio(VED_CODIGO.ToString,'Venda','0');
@@ -803,7 +923,7 @@ begin
     raise Exception.Create('Este pedido de venda está inutilizado.');
 
     if DM.TBVendasVED_STATUS.Value='C' then
-    raise Exception.Create('Este pedido de venda está inutilizado.');
+    raise Exception.Create('Este pedido de venda está cancelado.');
 
     if (DM.TBVendasVED_STATUS.Value='F') and ((not DM.TBVendasVED_NOTA.IsNull) or (not DM.TBVendasVED_NFE.IsNull)) then
     raise Exception.Create('Já foi gerada uma nota com esse pedido. Nota: '+DM.TBVendasVED_NFE.Value.ToString);
@@ -847,6 +967,9 @@ begin
     //deixa a nota em aberto para possíveis ajustes.
     DM.TBNfe.Edit;
     DM.TBNfeNFE_STATUS.Value:='A';
+    DM.TBNfeNFE_DTATUALIZACAO.Value:=Date;
+    DM.TBNfeNFE_HRATUALIZACAO.Value:=Time;
+    DM.TBNfeNFE_USUARIO.Value:=Usuario.GetValue<String>('USU_APELIDO');
     DM.TBNfe.Post;
 
     //finaliza o pedido e informa que foi gerado uma nota.
@@ -862,6 +985,7 @@ begin
     Retorno:=TJSONObject.Create;
     Retorno.AddPair('erro','N');
     Retorno.AddPair('msg','Nota gerada com número: '+IntToStr(DM.TBNfeNFE_CODIGO.Value)+#13#13+'Clique OK para abrir o cadastro de notas.');
+    Retorno.AddPair('NFE_CODIGO',TJSONNumber.Create(DM.TBNfeNFE_CODIGO.Value));
     Result:=Retorno;
 
   except on ex:Exception do
@@ -880,9 +1004,774 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 //###### ITENS #######
+function AlterarMovimentacao(DM: TDMFirenet; Req: THorseRequest; Estoque: Boolean): TJSONObject;
+//igual ao AlterarCampoMovimentacaoEstoque1Click/AlterarCampoMovimentacaoFinanceiro1Click do FormVendas do Firenet:
+//so pedido em aberto; alterna o VED_MOVIMENTAESTOQUE (Estoque=True) ou o VED_MOVIMENTAFINANCEIRO entre S e N.
+var
+  Retorno, Usuario: TJSONObject;
+  VED_CODIGO: Integer;
+  Campo: TStringField;
+begin
+  Usuario:=nil;
+  try
+    try
+      VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+
+      if Estoque then
+      FormMain.Logar(PrefixLog+'(movestoque) '+VED_CODIGO.ToString) else
+      FormMain.Logar(PrefixLog+'(movfinanceiro) '+VED_CODIGO.ToString);
+
+      Usuario:=GetUserFromToken(Req);
+
+      DM.TBVendas.Close;
+      DM.TBVendas.ParamByName('codigo').AsInteger:=VED_CODIGO;
+      DM.TBVendas.Open;
+      if DM.TBVendas.IsEmpty then
+      raise Exception.Create('Nenhum pedido de venda selecionado.');
+
+      if DM.TBVendasVED_STATUS.Value<>'A' then
+      raise Exception.Create('Este pedido de venda não está em aberto.');
+
+      if Estoque then
+      Campo:=DM.TBVendasVED_MOVIMENTAESTOQUE else
+      Campo:=DM.TBVendasVED_MOVIMENTAFINANCEIRO;
+
+      DM.TBVendas.Edit;
+      if Campo.Value='S' then
+      Campo.Value:='N' else
+      Campo.Value:='S';
+      DM.TBVendasVED_DTATUALIZACAO.Value:=Date;
+      DM.TBVendasVED_HRATUALIZACAO.Value:=Time;
+      DM.TBVendasVED_USUARIO.Value:=Usuario.GetValue<String>('USU_APELIDO');
+      DM.TBVendas.Post;
+
+      Result:=Visualizar(DM,Req); //req contem VED_CODIGO.
+    finally
+      if Assigned(Usuario) then FreeAndNil(Usuario);
+    end;
+
+  except on ex:exception do
+    begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+function Duplicar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//igual ao DuplicarPedido1Click do FormVendas do Firenet: copia a capa e os itens como estao (sem recalcular os itens),
+//grava o pedido novo em aberto e recalcula os totais da capa. Nao copia baixa, codigo, importacao, NFC-e, NF-e e nota.
+const
+  NaoCopiar: array[0..6] of String = ('VED_BAIXADATA','VED_BAIXAPOR','VED_CODIGO','VED_CODIMPORTACAO','VED_NFCE','VED_NFE','VED_NOTA');
+var
+  Retorno, Usuario, Registro: TJSONObject;
+  VED_CODIGO, NovoCodigo, i: Integer;
+  Mensagem: String;
+  Origem: TField;
+  VendasAfterInsert, ItensAfterInsert, ItensBeforePost: TDataSetNotifyEvent;
+
+  function Copiar(const Campo: String): Boolean;
+  var k: Integer;
+  begin
+    Result:=True;
+    for k:=Low(NaoCopiar) to High(NaoCopiar) do
+      if SameText(Campo,NaoCopiar[k]) then Exit(False);
+  end;
+
+begin
+  Usuario:=nil;
+  //sem os eventos do DM: o Firenet duplica por queries sem eventos (QYVendas/QYVendasItens) para copiar os valores como estao.
+  VendasAfterInsert:=DM.TBVendas.AfterInsert;
+  ItensAfterInsert :=DM.TBVendasItens.AfterInsert;
+  ItensBeforePost  :=DM.TBVendasItens.BeforePost;
+  try
+    try
+      VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+
+      FormMain.Logar(PrefixLog+'(duplicar) '+VED_CODIGO.ToString);
+
+      //pedido de origem.
+      DM.Query2.Close;
+      DM.Query2.SQL.Clear;
+      DM.Query2.SQL.Add('select * from VENDAS where VED_CODIGO=:codigo');
+      DM.Query2.ParamByName('codigo').AsInteger:=VED_CODIGO;
+      DM.Query2.Open;
+      if DM.Query2.IsEmpty then
+      raise Exception.Create('Nenhum pedido de venda selecionado.');
+
+      //estoque: igual ao Firenet, so quando a empresa nao vende sem estoque e o pedido e de saida.
+      DM.TBParametros.Close;
+      DM.TBParametros.ParamByName('codigo').AsInteger:=1;
+      DM.TBParametros.Open;
+      if (DM.TBParametrosPAR_VENDEESTOQUEZERO.Value='N') and (DM.Query2.FieldByName('VED_ENTRADASAIDA').AsString='S') then
+      begin
+        Mensagem:=VerificarSaldoEstoque(DM,VED_CODIGO);
+        if Mensagem<>'' then raise Exception.Create(Mensagem);
+      end;
+
+      Usuario:=GetUserFromToken(Req);
+
+      DM.TBVendas.AfterInsert:=nil;
+      DM.TBVendasItens.AfterInsert:=nil;
+      DM.TBVendasItens.BeforePost:=nil;
+
+      //CAPA.
+      DM.TBVendas.Close;
+      DM.TBVendas.ParamByName('codigo').AsInteger:=-1; //abre vazia so para inserir.
+      DM.TBVendas.Open;
+      DM.TBVendas.Insert;
+      for i:=0 to DM.TBVendas.FieldCount-1 do
+      begin
+        if DM.TBVendas.Fields[i].FieldKind<>fkData then Continue;
+        if not Copiar(DM.TBVendas.Fields[i].FieldName) then Continue;
+        Origem:=DM.Query2.FindField(DM.TBVendas.Fields[i].FieldName);
+        if Assigned(Origem) then DM.TBVendas.Fields[i].Value:=Origem.Value;
+      end;
+      DM.TBVendasVED_CONFERIDO.Value:='N';
+      DM.TBVendasVED_CONFERIDODATA.Clear;
+      DM.TBVendasVED_CONFERIDOPOR.Clear;
+      DM.TBVendasVED_DAV.Value:='N';
+      DM.TBVendasVED_DTATUALIZACAO.Value:=Date;
+      DM.TBVendasVED_DTCADASTRO.Value:=Date;
+      DM.TBVendasVED_DTEMISSAO.Value:=Date;
+      DM.TBVendasVED_DTPRESTSERVICO.Value:=Date;
+      DM.TBVendasVED_DTSAIDA.Clear;
+      DM.TBVendasVED_HRATUALIZACAO.Value:=Time;
+      DM.TBVendasVED_HRCADASTRO.Value:=Time;
+      DM.TBVendasVED_PRODUCAO.Clear;
+      DM.TBVendasVED_STATUS.Value:='A';
+      DM.TBVendasVED_USUARIO.Value:=Usuario.GetValue<String>('USU_APELIDO');
+      DM.TBVendas.Post;
+      NovoCodigo:=DM.TBVendasVED_CODIGO.Value; //gerado pelo banco (returning do InsertSQL).
+      if NovoCodigo=0 then
+      raise Exception.Create('Não foi possível obter o código do novo pedido.');
+
+      //ITENS.
+      DM.Query2.Close;
+      DM.Query2.SQL.Clear;
+      DM.Query2.SQL.Add('select * from VENDASITENS where VEI_VENDA=:venda order by VEI_CODIGO');
+      DM.Query2.ParamByName('venda').AsInteger:=VED_CODIGO;
+      DM.Query2.Open;
+      DM.TBVendasItens.Close;
+      DM.TBVendasItens.Open;
+      while not DM.Query2.Eof do
+      begin
+        DM.TBVendasItens.Insert;
+        for i:=0 to DM.TBVendasItens.FieldCount-1 do
+        begin
+          if DM.TBVendasItens.Fields[i].FieldKind<>fkData then Continue;
+          if SameText(DM.TBVendasItens.Fields[i].FieldName,'VEI_CODIGO') then Continue; //generator.
+          Origem:=DM.Query2.FindField(DM.TBVendasItens.Fields[i].FieldName);
+          if Assigned(Origem) then DM.TBVendasItens.Fields[i].Value:=Origem.Value;
+        end;
+        DM.TBVendasItensVEI_VENDA.Value:=NovoCodigo;
+        DM.TBVendasItens.Post;
+        DM.Query2.Next;
+      end;
+      DM.Query2.Close;
+      DM.TBVendasItens.Close;
+
+      //localiza a nova venda e calcula os totais.
+      DM.TBVendas.Close;
+      DM.TBVendas.ParamByName('codigo').AsInteger:=NovoCodigo;
+      DM.TBVendas.Open;
+      DM.CalcularTotaisVenda(True);
+
+      //devolve o pedido novo, como o Visualizar.
+      DM.TBVendas.Close;
+      DM.TBVendas.Open;
+      Registro:=DM.TBVendas.ToJSONObject;
+      DM.TBVendasItens.Open;
+      Registro.AddPair('ITENS',DM.TBVendasItens.ToJSONArray);
+      DM.TBVendasItens.Close;
+      DM.TBVendas.Close;
+
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','N');
+      Retorno.AddPair('msg',Registro);
+      Result:=Retorno;
+    finally
+      DM.TBVendas.AfterInsert:=VendasAfterInsert;
+      DM.TBVendasItens.AfterInsert:=ItensAfterInsert;
+      DM.TBVendasItens.BeforePost:=ItensBeforePost;
+    end;
+
+  except on ex:exception do
+    begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
+end;
+
+function MarcarEntregue(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//igual ao MarcarPedidoComoEntregue1Click do FormVendas do Firenet: marca VED_ENTREGUE='S' e, sem data de saida, grava a de hoje.
+var
+  Retorno: TJSONObject;
+  VED_CODIGO: Integer;
+begin
+  try
+    VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+
+    FormMain.Logar(PrefixLog+'(entregar) '+VED_CODIGO.ToString);
+
+    DM.TBVendas.Close;
+    DM.TBVendas.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.TBVendas.Open;
+    if DM.TBVendas.IsEmpty then
+    raise Exception.Create('Nenhum pedido de venda selecionado.');
+
+    if DM.TBVendasVED_STATUS.Value='I' then
+    raise Exception.Create('Este pedido de venda está inutilizado.');
+    if DM.TBVendasVED_STATUS.Value='C' then
+    raise Exception.Create('Este pedido de venda está cancelado.');
+    if DM.TBVendasVED_ENTREGUE.Value='S' then
+    raise Exception.Create('Este pedido de venda já está marcado como entregue.');
+
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    if DM.TBVendasVED_DTSAIDA.IsNull then
+    begin
+      DM.Query1.SQL.Add('update VENDAS set VED_ENTREGUE=''S'', VED_DTSAIDA=:datasaida where VED_CODIGO=:codigo');
+      DM.Query1.ParamByName('datasaida').AsDate:=Date;
+    end else
+    DM.Query1.SQL.Add('update VENDAS set VED_ENTREGUE=''S'' where VED_CODIGO=:codigo');
+    DM.Query1.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.Query1.ExecSQL;
+
+    DM.TBVendas.Close;
+
+    Result:=Visualizar(DM,Req); //req contem VED_CODIGO.
+
+  except on ex:exception do
+    begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+function AlterarReceita(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//igual ao AlterarTipoDeReceita1Click do FormVendas do Firenet: VED_CODIGO e REC_CODIGO. Troca a receita das contas a receber do
+//pedido: as da nota (NF-<VED_NOTA>/%), as da NF-e (NFE-<VED_NFE>/%) ou as do proprio pedido (<VED_CODIGO>/%), nessa ordem.
+//Diferenca: grava a auditoria (REE_USUARIO, REE_DTATUALIZACAO, REE_HRATUALIZACAO) e confere a receita.
+var
+  Retorno, Usuario: TJSONObject;
+  VED_CODIGO, REC_CODIGO: Integer;
+  Documento: String;
+begin
+  Usuario:=nil;
+  try
+    VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+    REC_CODIGO:=SoNumeros(Req.ContentFields.Field('REC_CODIGO').AsString);
+
+    FormMain.Logar(PrefixLog+'(alterarreceita) '+VED_CODIGO.ToString+' receita '+REC_CODIGO.ToString);
+
+    DM.TBVendas.Close;
+    DM.TBVendas.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.TBVendas.Open;
+    if DM.TBVendas.IsEmpty then
+    raise Exception.Create('Nenhum pedido de venda selecionado.');
+    if DM.TBVendasVED_STATUS.Value='I' then
+    raise Exception.Create('Este pedido de venda está inutilizado.');
+    if DM.TBVendasVED_STATUS.Value='A' then
+    raise Exception.Create('Este pedido de venda ainda está em aberto.');
+    if DM.TBVendasVED_MOVIMENTAFINANCEIRO.Value='N' then
+    raise Exception.Create('Este pedido não movimentou financeiro.');
+
+    DM.Query1.Close;
+    DM.Query1.SQL.Text:='select REC_CODIGO from RECEITAS where REC_CODIGO=:codigo';
+    DM.Query1.ParamByName('codigo').AsInteger:=REC_CODIGO;
+    DM.Query1.Open;
+    if DM.Query1.IsEmpty then
+    raise Exception.Create('Tipo de receita não encontrado.');
+    DM.Query1.Close;
+
+    if not DM.TBVendasVED_NOTA.IsNull then Documento:='NF-'+IntToStr(DM.TBVendasVED_NOTA.Value)+'/%' else
+    if not DM.TBVendasVED_NFE.IsNull then Documento:='NFE-'+IntToStr(DM.TBVendasVED_NFE.Value)+'/%' else
+    Documento:=IntToStr(VED_CODIGO)+'/%';
+
+    Usuario:=GetUserFromToken(Req);
+    DM.Query1.Close;
+    DM.Query1.SQL.Text:='update RECEBER set REE_RECEITA=:receita, REE_USUARIO=:usuario, REE_DTATUALIZACAO=:data, REE_HRATUALIZACAO=:hora '+
+                        'where REE_NUMDOCTO like :documento';
+    DM.Query1.ParamByName('receita').AsInteger:=REC_CODIGO;
+    DM.Query1.ParamByName('usuario').AsString:=Usuario.GetValue<String>('USU_APELIDO','');
+    DM.Query1.ParamByName('data').AsDate:=Date;
+    DM.Query1.ParamByName('hora').AsTime:=Time;
+    DM.Query1.ParamByName('documento').AsString:=Documento;
+    DM.Query1.ExecSQL;
+
+    DM.TBVendas.Close;
+
+    Retorno:=TJSONObject.Create;
+    Retorno.AddPair('erro','N');
+    Retorno.AddPair('msg','Tipo de receita alterado em '+DM.Query1.RowsAffected.ToString+' conta(s) a receber.');
+    Result:=Retorno;
+
+  except on ex:exception do
+    begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
+end;
+
+function Movimentos(DM: TDMFirenet; Req: THorseRequest; const Operacao: String): TJSONObject;
+//VED_CODIGO: contas a receber (receber, o LocalizarVendaNoContasAReceber1Click do FormVendas) ou movimentacoes do estoque (estoque,
+//que o FormVendas nao tinha) do pedido fora de aberto. Documento, como no Firenet: o da nota (NF-<VED_NOTA>), senao o da NF-e
+//(NFE-<VED_NFE>), senao o do proprio pedido (<VED_CODIGO>). Contas a receber: REE_NUMDOCTO '<documento>/<parcela>'; estoque:
+//EST_NUMDOCTO = documento (o que as finalizacoes gravam) ou '<documento>/...'.
+var
+  Retorno: TJSONObject;
+  VED_CODIGO: Integer;
+  Documento: String;
+begin
+  try
+    VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+    FormMain.Logar(PrefixLog+'('+Operacao+') '+VED_CODIGO.ToString);
+
+    DM.TBVendas.Close;
+    DM.TBVendas.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.TBVendas.Open;
+    if DM.TBVendas.IsEmpty then
+    raise Exception.Create('Nenhum pedido de venda selecionado.');
+    if DM.TBVendasVED_STATUS.Value='I' then
+    raise Exception.Create('Este pedido de venda está inutilizado.');
+    if DM.TBVendasVED_STATUS.Value='A' then
+    raise Exception.Create('Este pedido de venda não está finalizado ou não cancelado.');
+
+    if not DM.TBVendasVED_NOTA.IsNull then Documento:='NF-'+IntToStr(DM.TBVendasVED_NOTA.Value) else
+    if not DM.TBVendasVED_NFE.IsNull then Documento:='NFE-'+IntToStr(DM.TBVendasVED_NFE.Value) else
+    Documento:=IntToStr(VED_CODIGO);
+    DM.TBVendas.Close;
+
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    if Operacao='receber' then
+    DM.Query1.SQL.Add('select REE_CODIGO, REE_NUMDOCTO, REE_PARCELANUM, REE_PARCELAQTDE, REE_DTEMISSAO, REE_DTVENCIMENTO, '+
+                      'REE_DTPAGAMENTO, REE_VALOR, REE_VALORPAGO, REE_STATUS, REE_CLIENTE, CLI_NOME, REE_DESCRICAO from RECEBER '+
+                      'left join CLIENTES on REE_CLIENTE=CLI_CODIGO '+
+                      'where REE_NUMDOCTO like :documento order by REE_NUMDOCTO, REE_DTVENCIMENTO') else
+    DM.Query1.SQL.Add('select EST_CODIGO, EST_DATA, EST_PRODUTO, PRO_NOME, EST_TRANSACAO, EST_QUANTIDADE, EST_VALORUNIT, '+
+                      'EST_ESTOQUEANTERIOR, EST_ESTOQUEPOSTERIOR, EST_ALMOXARIFADO, EST_DESCRICAO, EST_NUMDOCTO from ESTOQUE '+
+                      'left join PRODUTOS on EST_PRODUTO=PRO_CODIGO '+
+                      'where (EST_NUMDOCTO=:numdocto or EST_NUMDOCTO like :documento) order by EST_NUMDOCTO, EST_CODIGO desc');
+    DM.Query1.ParamByName('documento').AsString:=Documento+'/%';
+    if Operacao='estoque' then
+    DM.Query1.ParamByName('numdocto').AsString:=Documento;
+    DM.Query1.Open;
+
+    Retorno:=TJSONObject.Create;
+    Retorno.AddPair('erro','N');
+    Retorno.AddPair('msg',DM.Query1.ToJSONArray);
+    Result:=Retorno;
+    DM.Query1.Close;
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'('+Operacao+') '+ex.Message);
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+function AtualizarValoresUnitarios(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//igual ao AtualizarOValorUnitarioDosItens1Click do FormVendas do Firenet: VED_CODIGO. Com o pedido em aberto, o valor unitario de
+//todos os itens volta a ser o preco do produto na tabela da capa (VED_TABELAPRECO: V = preco de venda, 1 a 6 = tabelas). Diferenca:
+//capa sem tabela usa o preco de venda (no Firenet o valor ficava como estava). Recalcula os totais e devolve a venda (Visualizar).
+var
+  Retorno: TJSONObject;
+  VED_CODIGO: Integer;
+  Tabela: String;
+begin
+  try
+    VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+    FormMain.Logar(PrefixLog+'(atualizarvalores) '+VED_CODIGO.ToString);
+
+    DM.TBVendas.Close;
+    DM.TBVendas.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.TBVendas.Open;
+    if DM.TBVendas.IsEmpty then
+    raise Exception.Create('Nenhum pedido de venda selecionado.');
+    if DM.TBVendasVED_STATUS.Value<>'A' then
+    raise Exception.Create('Este pedido de venda não está em aberto.');
+    Tabela:=Trim(DM.TBVendasVED_TABELAPRECO.Value);
+
+    DM.AbrirEmpresaParametros;
+    DM.TBVendasItens.Open;
+    DM.TBVendasItens.First;
+    while not DM.TBVendasItens.Eof do
+    begin
+      DM.TBProdutos.Close;
+      DM.TBProdutos.ParamByName('codigo').AsInteger:=DM.TBVendasItensVEI_PRODUTO.Value;
+      DM.TBProdutos.Open;
+      if not DM.TBProdutos.IsEmpty then
+      begin
+        DM.TBVendasItens.Edit;
+        if Tabela='1' then DM.TBVendasItensVEI_VALORUNIT.Value:=DM.TBProdutosPRO_PRECO1.Value else
+        if Tabela='2' then DM.TBVendasItensVEI_VALORUNIT.Value:=DM.TBProdutosPRO_PRECO2.Value else
+        if Tabela='3' then DM.TBVendasItensVEI_VALORUNIT.Value:=DM.TBProdutosPRO_PRECO3.Value else
+        if Tabela='4' then DM.TBVendasItensVEI_VALORUNIT.Value:=DM.TBProdutosPRO_PRECO4.Value else
+        if Tabela='5' then DM.TBVendasItensVEI_VALORUNIT.Value:=DM.TBProdutosPRO_PRECO5.Value else
+        if Tabela='6' then DM.TBVendasItensVEI_VALORUNIT.Value:=DM.TBProdutosPRO_PRECO6.Value else
+        DM.TBVendasItensVEI_VALORUNIT.Value:=DM.TBProdutosPRO_PRECOVENDA.Value;
+        DM.TBVendasItens.Post; //o BeforePost recalcula o item.
+      end;
+      DM.TBVendasItens.Next;
+    end;
+    DM.TBVendasItens.Close;
+    DM.TBProdutos.Close;
+
+    DM.CalcularTotaisVenda(True);
+    DM.TBVendas.Close;
+
+    Result:=Visualizar(DM,Req); //req contem VED_CODIGO.
+
+  except on ex:Exception do
+    begin
+      FormMain.Logar(PrefixLog+'(atualizarvalores) '+ex.Message);
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+function GerarDav(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//igual ao GerarDAV1Click do FormVendas do Firenet: confere o pedido, reordena os itens e marca o pedido como
+//finalizado com DAV (VED_STATUS='F', VED_DAV='S'). Como no Firenet, nao gera arquivo (o GerarDav de la nao e chamado).
+var
+  Retorno: TJSONObject;
+  VED_CODIGO: Integer;
+begin
+  try
+    VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+
+    FormMain.Logar(PrefixLog+'(gerardav) '+VED_CODIGO.ToString);
+
+    //modulo cupom fiscal (111). No Firenet e o TBModulos, que o Phill nao tem.
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add('select MOD_ACESSO from MODULOS where MOD_CODIGO=111');
+    DM.Query1.Open;
+    if DM.Query1.FieldByName('MOD_ACESSO').AsString<>'S' then
+    raise Exception.Create('Função não disponível.');
+    DM.Query1.Close;
+
+    DM.TBVendas.Close;
+    DM.TBVendas.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.TBVendas.Open;
+    if DM.TBVendas.IsEmpty then
+    raise Exception.Create('Nenhum pedido de venda selecionado.');
+
+    if DM.TBVendasVED_STATUS.Value='C' then
+    raise Exception.Create('Este pedido de venda está cancelado.');
+
+    if DM.TBVendasVED_STATUS.Value='I' then
+    raise Exception.Create('Este pedido de venda está inutilizado.');
+
+    if (DM.TBVendasVED_CEP.IsNull) or (DM.TBVendasVED_CEP.Value='') or (DM.TBVendasVED_ENDERECO.Value='') then
+    raise Exception.Create('Informe o endereço antes de gerar a DAV');
+
+    if (DM.TBVendasVED_STATUS.Value='F') and (
+         (DM.TBVendasVED_NFCE.Value > 0) or
+         (DM.TBVendasVED_NFE.Value > 0) or
+         (DM.TBVendasVED_NOTA.Value > 0)
+        ) then
+    raise Exception.Create('Este pedido de venda já está finalizado.');
+
+    DM.TBClientes.Close;
+    DM.TBClientes.ParamByName('codigo').AsInteger:=DM.TBVendasVED_CLIENTE.Value;
+    DM.TBClientes.Open;
+    if DM.TBClientesCLI_TIPOPESSOA.Value='J' then
+    raise Exception.Create('Não é possível gerar DAV para pessoa jurídica.');
+    DM.TBClientes.Close;
+
+    if Copy(IntToStr(DM.TBVendasVED_CFOP.Value),1,1)='6' then
+    raise Exception.Create('A CFOP ('+DM.TBVendasVED_CFOP.Value.ToString+') do pedido não é válida.');
+
+    //CFOP dos itens (no Firenet a mensagem mostrava a CFOP da capa; aqui mostra a do item).
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add('select VEI_SEQUENCIA, VEI_CFOP from VENDASITENS where VEI_VENDA=:venda order by VEI_SEQUENCIA, VEI_CODIGO');
+    DM.Query1.ParamByName('venda').AsInteger:=VED_CODIGO;
+    DM.Query1.Open;
+    while not DM.Query1.Eof do
+    begin
+      if Copy(DM.Query1.FieldByName('VEI_CFOP').AsString,1,1)='6' then
+      raise Exception.Create('A CFOP do item '+DM.Query1.FieldByName('VEI_SEQUENCIA').AsString+' ('+DM.Query1.FieldByName('VEI_CFOP').AsString+') não é válida.');
+      DM.Query1.Next;
+    end;
+    DM.Query1.Close;
+    DM.TBVendas.Close;
+
+    //garante a sequencia dos itens.
+    ReordenarItens(DM,VED_CODIGO);
+
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add('update VENDAS set VED_STATUS=:status, VED_DAV=:dav where VED_CODIGO=:codigo');
+    DM.Query1.ParamByName('status').AsString:='F';
+    DM.Query1.ParamByName('dav').AsString:='S';
+    DM.Query1.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.Query1.ExecSQL;
+
+    Result:=Visualizar(DM,Req); //req contem VED_CODIGO.
+
+  except on ex:exception do
+    begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+function RegraFiscalItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//campos da reforma tributaria do item pela regra fiscal. Dois modos, como no FormVendasItens do Firenet:
+//- PRO_CODIGO (produto escolhido): regra do produto (PRO_REGRAFISCAL); o IBS UF vem da tabela de aliquotas (UF da venda).
+//- RGF_CODIGO (botao "Aplicar outra regra fiscal", PngBitBtn1Click): so CBS, reducoes e classificacoes.
+//So leitura: o front aplica no item.
+var
+  Retorno, Valores: TJSONObject;
+  PRO_CODIGO, VED_CODIGO, RGF_CODIGO: Integer;
+  UF: String;
+begin
+  try
+    PRO_CODIGO:=SoNumeros(Req.ContentFields.Field('PRO_CODIGO').AsString);
+    VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+    RGF_CODIGO:=SoNumeros(Req.ContentFields.Field('RGF_CODIGO').AsString);
+
+    FormMain.Logar(PrefixLog+'(regrafiscal) Venda: '+VED_CODIGO.ToString+' Produto: '+PRO_CODIGO.ToString+' Regra: '+RGF_CODIGO.ToString);
+
+    if RGF_CODIGO<>0 then
+    begin
+      {$REGION 'outra regra fiscal (botao do Firenet)'}
+      DM.Query1.Close;
+      DM.Query1.SQL.Clear;
+      DM.Query1.SQL.Add(
+        'select RGF_ALIQCBS, RGF_CLASSTRIBIBSCBS, RGF_CLASSTRIBIS, '+
+        'IBSCBS.CLT_ALIQCBSRED as CLT_ALIQCBSRED_IC, IBSCBS.CLT_ALIQIBSRED as CLT_ALIQIBSRED_IC '+
+        'from REGRASFISCAIS '+
+        'left join CLASSTRIB IBSCBS on RGF_CLASSTRIBIBSCBS=IBSCBS.CLT_CODIGO '+
+        'where RGF_CODIGO=:regra');
+      DM.Query1.ParamByName('regra').AsInteger:=RGF_CODIGO;
+      DM.Query1.Open;
+      if DM.Query1.IsEmpty then
+      raise Exception.Create('Regra fiscal não localizada.');
+
+      Valores:=TJSONObject.Create;
+      Valores.AddPair('VEI_ALIQCBS',         TJSONNumber.Create(DM.Query1.FieldByName('RGF_ALIQCBS').AsExtended));
+      Valores.AddPair('VEI_ALIQCBSRED',      TJSONNumber.Create(DM.Query1.FieldByName('CLT_ALIQCBSRED_IC').AsExtended));
+      Valores.AddPair('VEI_ALIQIBSMUNRED',   TJSONNumber.Create(DM.Query1.FieldByName('CLT_ALIQIBSRED_IC').AsExtended));
+      Valores.AddPair('VEI_ALIQIBSUFRED',    TJSONNumber.Create(DM.Query1.FieldByName('CLT_ALIQIBSRED_IC').AsExtended));
+      Valores.AddPair('VEI_CLASSTRIBIBSCBS', DM.Query1.FieldByName('RGF_CLASSTRIBIBSCBS').AsString);
+      Valores.AddPair('VEI_CLASSTRIBIS',     DM.Query1.FieldByName('RGF_CLASSTRIBIS').AsString);
+      DM.Query1.Close;
+      {$ENDREGION}
+    end else
+    begin
+      {$REGION 'regra do produto (ao escolher o produto)'}
+      //UF da venda.
+      DM.Query1.Close;
+      DM.Query1.SQL.Clear;
+      DM.Query1.SQL.Add('select VED_ESTADO from VENDAS where VED_CODIGO=:codigo');
+      DM.Query1.ParamByName('codigo').AsInteger:=VED_CODIGO;
+      DM.Query1.Open;
+      UF:=DM.Query1.FieldByName('VED_ESTADO').AsString;
+      DM.Query1.Close;
+
+      //regra fiscal do produto, com as reducoes da classificacao tributaria (mesmo join da TBRegrasFiscais do Firenet).
+      //sem regra, os campos voltam zerados, como no Firenet.
+      DM.Query1.SQL.Clear;
+      DM.Query1.SQL.Add(
+        'select RGF_ALIQCBS, RGF_ALIQIBSMUN, RGF_ALIQIS, RGF_CLASSTRIBIBSCBS, RGF_CLASSTRIBIS, RGF_CREDITOPRES, '+
+        'IBSCBS.CLT_ALIQCBSRED as CLT_ALIQCBSRED_IC, IBSCBS.CLT_ALIQIBSRED as CLT_ALIQIBSRED_IC '+
+        'from PRODUTOS '+
+        'left join REGRASFISCAIS on PRO_REGRAFISCAL=RGF_CODIGO '+
+        'left join CLASSTRIB IBSCBS on RGF_CLASSTRIBIBSCBS=IBSCBS.CLT_CODIGO '+
+        'where PRO_CODIGO=:produto');
+      DM.Query1.ParamByName('produto').AsInteger:=PRO_CODIGO;
+      DM.Query1.Open;
+      if DM.Query1.IsEmpty then
+      raise Exception.Create('Produto não localizado.');
+
+      Valores:=TJSONObject.Create;
+      Valores.AddPair('VEI_ALIQCBS',         TJSONNumber.Create(DM.Query1.FieldByName('RGF_ALIQCBS').AsExtended));
+      Valores.AddPair('VEI_ALIQCBSRED',      TJSONNumber.Create(DM.Query1.FieldByName('CLT_ALIQCBSRED_IC').AsExtended));
+      Valores.AddPair('VEI_ALIQIBSMUN',      TJSONNumber.Create(DM.Query1.FieldByName('RGF_ALIQIBSMUN').AsExtended));
+      Valores.AddPair('VEI_ALIQIBSMUNRED',   TJSONNumber.Create(DM.Query1.FieldByName('CLT_ALIQIBSRED_IC').AsExtended));
+      Valores.AddPair('VEI_ALIQIBSUFRED',    TJSONNumber.Create(DM.Query1.FieldByName('CLT_ALIQIBSRED_IC').AsExtended));
+      Valores.AddPair('VEI_ALIQIS',          TJSONNumber.Create(DM.Query1.FieldByName('RGF_ALIQIS').AsExtended));
+      Valores.AddPair('VEI_CLASSTRIBIBSCBS', DM.Query1.FieldByName('RGF_CLASSTRIBIBSCBS').AsString);
+      Valores.AddPair('VEI_CLASSTRIBIS',     DM.Query1.FieldByName('RGF_CLASSTRIBIS').AsString);
+      Valores.AddPair('VEI_IBSCREDITOPRES',  DM.Query1.FieldByName('RGF_CREDITOPRES').AsString);
+      DM.Query1.Close;
+
+      //aliquota do IBS UF pela UF da venda (no Firenet: TBAliquotas.Locate pelo VED_ESTADO).
+      DM.Query1.SQL.Clear;
+      DM.Query1.SQL.Add('select ALI_ALIQIBSUF from ALIQUOTAS where ALI_ESTADO=:uf');
+      DM.Query1.ParamByName('uf').AsString:=UF;
+      DM.Query1.Open;
+      Valores.AddPair('VEI_ALIQIBSUF',       TJSONNumber.Create(DM.Query1.FieldByName('ALI_ALIQIBSUF').AsExtended));
+      DM.Query1.Close;
+      {$ENDREGION}
+    end;
+
+    Retorno:=TJSONObject.Create;
+    Retorno.AddPair('erro','N');
+    Retorno.AddPair('msg',Valores);
+    Result:=Retorno;
+
+  except on ex:exception do
+    begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+function RecalcularComissao(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//igual ao RecalcularComissao1Click do FormVendas do Firenet (menu Comissao): recalcula o VEI_VALORCOMISSAO de cada item
+//(total - IPI - ICMS ST, vezes o % do item, so quando a natureza do item calcula comissao) e o VED_TOTALCOMISSAO.
+//Como no Firenet, vale para qualquer status do pedido.
+var
+  Retorno: TJSONObject;
+  VED_CODIGO: Integer;
+  Valor: Extended;
+begin
+  try
+    VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+
+    FormMain.Logar(PrefixLog+'(recalcularcomissao) '+VED_CODIGO.ToString);
+
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add('select count(*) as QTDE from VENDAS where VED_CODIGO=:codigo');
+    DM.Query1.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.Query1.Open;
+    if DM.Query1.FieldByName('QTDE').AsInteger=0 then
+    raise Exception.Create('Nenhuma venda selecionada.');
+    DM.Query1.Close;
+
+    //itens com a natureza (join igual ao da TBVendasItens do Firenet).
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add(
+      'select VEI_CODIGO, VEI_VALORTOTAL, VEI_VALORIPI, VEI_VALORICMSST, VEI_COMISSAO, NAT_CALCULACOMISSAO '+
+      'from VENDASITENS left join NATUREZAS on VEI_CFOP=NAT_CODIGO where VEI_VENDA=:venda');
+    DM.Query1.ParamByName('venda').AsInteger:=VED_CODIGO;
+    DM.Query1.Open;
+
+    DM.Query2.Close;
+    DM.Query2.SQL.Clear;
+    DM.Query2.SQL.Add('update VENDASITENS set VEI_VALORCOMISSAO=:comissao where VEI_CODIGO=:codigo');
+    while not DM.Query1.Eof do
+    begin
+      if DM.Query1.FieldByName('NAT_CALCULACOMISSAO').AsString='S' then
+      Valor:=Decimais((((DM.Query1.FieldByName('VEI_VALORTOTAL').AsExtended-DM.Query1.FieldByName('VEI_VALORIPI').AsExtended-DM.Query1.FieldByName('VEI_VALORICMSST').AsExtended)/100.0)*DM.Query1.FieldByName('VEI_COMISSAO').AsExtended),2) else
+      Valor:=0;
+
+      DM.Query2.ParamByName('comissao').AsCurrency:=Valor;
+      DM.Query2.ParamByName('codigo').AsInteger:=DM.Query1.FieldByName('VEI_CODIGO').AsInteger;
+      DM.Query2.ExecSQL;
+
+      DM.Query1.Next;
+    end;
+    DM.Query1.Close;
+
+    DM.Query2.Close;
+    DM.Query2.SQL.Clear;
+    DM.Query2.SQL.Add('update VENDAS set VED_TOTALCOMISSAO=(select sum(VEI_VALORCOMISSAO) from VENDASITENS where VEI_VENDA=:codigo) where VED_CODIGO=:codigo');
+    DM.Query2.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.Query2.ExecSQL;
+
+    Result:=Visualizar(DM,Req); //req contem VED_CODIGO.
+
+  except on ex:exception do
+    begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
+function CancelarComissao(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//igual ao CancelarComissao1Click do FormVendas do Firenet (menu Comissao): zera a comissao dos itens e o VED_TOTALCOMISSAO.
+//Diferenca: zera TODOS os itens; o Firenet so zerava o item em que o cursor estava.
+var
+  Retorno: TJSONObject;
+  VED_CODIGO: Integer;
+begin
+  try
+    VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
+
+    FormMain.Logar(PrefixLog+'(cancelarcomissao) '+VED_CODIGO.ToString);
+
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add('select count(*) as QTDE from VENDAS where VED_CODIGO=:codigo');
+    DM.Query1.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.Query1.Open;
+    if DM.Query1.FieldByName('QTDE').AsInteger=0 then
+    raise Exception.Create('Nenhuma venda selecionada.');
+    DM.Query1.Close;
+
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add('update VENDASITENS set VEI_VALORCOMISSAO=0 where VEI_VENDA=:codigo');
+    DM.Query1.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.Query1.ExecSQL;
+
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add('update VENDAS set VED_TOTALCOMISSAO=0 where VED_CODIGO=:codigo');
+    DM.Query1.ParamByName('codigo').AsInteger:=VED_CODIGO;
+    DM.Query1.ExecSQL;
+
+    Result:=Visualizar(DM,Req); //req contem VED_CODIGO.
+
+  except on ex:exception do
+    begin
+      Retorno:=TJSONObject.Create;
+      Retorno.AddPair('erro','S');
+      Retorno.AddPair('token','valido');
+      Retorno.AddPair('msg',ex.Message);
+      Result:=Retorno;
+    end;
+  end;
+end;
+
 function VisualizarItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 var
   Retorno, Registro: TJSONObject;
@@ -930,6 +1819,7 @@ var
   Retorno, Usuario: TJSONObject;
   VED_CODIGO, VEI_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
     VEI_CODIGO:=SoNumeros(Req.ContentFields.Field('VEI_CODIGO').AsString);
@@ -1006,7 +1896,7 @@ begin
     DM.TBVendasItensVEI_DICNPJ.Value             :=FormatarCPFCNPJ(Req.ContentFields.Field('VEI_DICNPJ').AsString);
     DM.TBVendasItensVEI_DIDATA.Value             :=Req.ContentFields.Field('VEI_DIDATA').AsDate;
     DM.TBVendasItensVEI_DIDESEMBARACODATA.Value  :=Req.ContentFields.Field('VEI_DIDESEMBARACODATA').AsDate;
-    DM.TBVendasItensVEI_DIDESEMBARACOLOCAL.Value :=San(Req.ContentFields.Field('VEI_DIDESENBARACOLOCAL').AsString);
+    DM.TBVendasItensVEI_DIDESEMBARACOLOCAL.Value :=San(Req.ContentFields.Field('VEI_DIDESEMBARACOLOCAL').AsString);
     DM.TBVendasItensVEI_DIDESEMBARACOUF.Value    :=San(Req.ContentFields.Field('VEI_DIDESEMBARACOUF').AsString);
     DM.TBVendasItensVEI_DIEXPORTADORCOD.Value    :=San(Req.ContentFields.Field('VEI_DIEXPORTADORCOD').AsString);
     DM.TBVendasItensVEI_DIINTERMEDIO.Value       :=San(Req.ContentFields.Field('VEI_DIINTERMEDIO').AsString);
@@ -1028,8 +1918,8 @@ begin
     DM.TBVendasItensVEI_LOTE.Value               :=San(Req.ContentFields.Field('VEI_LOTE').AsString);
     DM.TBVendasItensVEI_LUCROPORC.Value          :=Req.ContentFields.Field('VEI_LUCROPORC').AsExtended;
     DM.TBVendasItensVEI_LUCROVALOR.Value         :=Req.ContentFields.Field('VEI_LUCROVALOR').AsExtended;
-    DM.TBVendasItensVEI_MODICMS.Value            :=San(Req.ContentFields.Field('VEI_MODICMS').AsString);
-    DM.TBVendasItensVEI_MODICMSST.Value          :=San(Req.ContentFields.Field('VEI_MODICMSST').AsString);
+    DM.TBVendasItensVEI_MODICMS.Value            :=Trim(Req.ContentFields.Field('VEI_MODICMS').AsString);
+    DM.TBVendasItensVEI_MODICMSST.Value          :=Trim(Req.ContentFields.Field('VEI_MODICMSST').AsString);
     DM.TBVendasItensVEI_ORIGEM.Value             :=San(Req.ContentFields.Field('VEI_ORIGEM').AsString);
     DM.TBVendasItensVEI_PAISISS.Value            :=Req.ContentFields.Field('VEI_PAISISS').AsInteger;
     DM.TBVendasItensVEI_PEDIDOCLIENTE.Value      :=San(Req.ContentFields.Field('VEI_PEDIDOCLIENTE').AsString);
@@ -1069,7 +1959,7 @@ begin
     DM.TBVendasItensVEI_VALORII.Value            :=Req.ContentFields.Field('VEI_VALORII').AsExtended;
     DM.TBVendasItensVEI_VALORIOF.Value           :=Req.ContentFields.Field('VEI_VALORIOF').AsExtended;
     DM.TBVendasItensVEI_VALORIPI.Value           :=Req.ContentFields.Field('VEI_VALORIPI').AsExtended;
-    DM.TBVendasItensVEI_VALORISS.Value           :=Req.ContentFields.Field('VEI_VALOISS').AsExtended;
+    DM.TBVendasItensVEI_VALORISS.Value           :=Req.ContentFields.Field('VEI_VALORISS').AsExtended;
     DM.TBVendasItensVEI_VALORISSDEDUCAO.Value    :=Req.ContentFields.Field('VEI_VALORISSDEDUCAO').AsExtended;
     DM.TBVendasItensVEI_VALORISSDESCCOND.Value   :=Req.ContentFields.Field('VEI_VALORISSDESCCOND').AsExtended;
     DM.TBVendasItensVEI_VALORISSDESCINCOND.Value :=Req.ContentFields.Field('VEI_VALORISSDESCINCOND').AsExtended;
@@ -1087,6 +1977,7 @@ begin
     DM.TBVendasItensVEI_VALORTRIBUTOSMUN.Value   :=Req.ContentFields.Field('VEI_VALORTRIBUTOSMUN').AsExtended;
     DM.TBVendasItensVEI_VALORUNIT.Value          :=Req.ContentFields.Field('VEI_VALORUNIT').AsExtended;
     DM.TBVendasItensVEI_VENDA.Value              :=Req.ContentFields.Field('VEI_VENDA').AsInteger;
+    GravarReformaItem(DM,Req);
     SetarComissaoItem(DM);
     DM.TBVendasItens.Post;
     DM.TBVendasItens.Close;
@@ -1106,6 +1997,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function InserirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -1114,6 +2006,7 @@ var
   VEI_PRODUTO, VED_CODIGO: Integer;
   VEI_QUANTIDADE: Extended;
 begin
+  Usuario:=nil;
   try
     VEI_PRODUTO   :=SoNumeros(Req.ContentFields.Field('VEI_PRODUTO').AsString);
     VED_CODIGO    :=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
@@ -1205,7 +2098,7 @@ begin
     DM.TBVendasItensVEI_DICNPJ.Value             :=FormatarCPFCNPJ(Req.ContentFields.Field('VEI_DICNPJ').AsString);
     DM.TBVendasItensVEI_DIDATA.Value             :=Req.ContentFields.Field('VEI_DIDATA').AsDate;
     DM.TBVendasItensVEI_DIDESEMBARACODATA.Value  :=Req.ContentFields.Field('VEI_DIDESEMBARACODATA').AsDate;
-    DM.TBVendasItensVEI_DIDESEMBARACOLOCAL.Value :=San(Req.ContentFields.Field('VEI_DIDESENBARACOLOCAL').AsString);
+    DM.TBVendasItensVEI_DIDESEMBARACOLOCAL.Value :=San(Req.ContentFields.Field('VEI_DIDESEMBARACOLOCAL').AsString);
     DM.TBVendasItensVEI_DIDESEMBARACOUF.Value    :=San(Req.ContentFields.Field('VEI_DIDESEMBARACOUF').AsString);
     DM.TBVendasItensVEI_DIEXPORTADORCOD.Value    :=San(Req.ContentFields.Field('VEI_DIEXPORTADORCOD').AsString);
     DM.TBVendasItensVEI_DIINTERMEDIO.Value       :=San(Req.ContentFields.Field('VEI_DIINTERMEDIO').AsString);
@@ -1227,8 +2120,8 @@ begin
     DM.TBVendasItensVEI_LOTE.Value               :=San(Req.ContentFields.Field('VEI_LOTE').AsString);
     DM.TBVendasItensVEI_LUCROPORC.Value          :=Req.ContentFields.Field('VEI_LUCROPORC').AsExtended;
     DM.TBVendasItensVEI_LUCROVALOR.Value         :=Req.ContentFields.Field('VEI_LUCROVALOR').AsExtended;
-    DM.TBVendasItensVEI_MODICMS.Value            :=San(Req.ContentFields.Field('VEI_MODICMS').AsString);
-    DM.TBVendasItensVEI_MODICMSST.Value          :=San(Req.ContentFields.Field('VEI_MODICMSST').AsString);
+    DM.TBVendasItensVEI_MODICMS.Value            :=Trim(Req.ContentFields.Field('VEI_MODICMS').AsString);
+    DM.TBVendasItensVEI_MODICMSST.Value          :=Trim(Req.ContentFields.Field('VEI_MODICMSST').AsString);
     DM.TBVendasItensVEI_ORIGEM.Value             :=San(Req.ContentFields.Field('VEI_ORIGEM').AsString);
     DM.TBVendasItensVEI_PAISISS.Value            :=Req.ContentFields.Field('VEI_PAISISS').AsInteger;
     DM.TBVendasItensVEI_PEDIDOCLIENTE.Value      :=San(Req.ContentFields.Field('VEI_PEDIDOCLIENTE').AsString);
@@ -1268,7 +2161,7 @@ begin
     DM.TBVendasItensVEI_VALORII.Value            :=Req.ContentFields.Field('VEI_VALORII').AsExtended;
     DM.TBVendasItensVEI_VALORIOF.Value           :=Req.ContentFields.Field('VEI_VALORIOF').AsExtended;
     DM.TBVendasItensVEI_VALORIPI.Value           :=Req.ContentFields.Field('VEI_VALORIPI').AsExtended;
-    DM.TBVendasItensVEI_VALORISS.Value           :=Req.ContentFields.Field('VEI_VALOISS').AsExtended;
+    DM.TBVendasItensVEI_VALORISS.Value           :=Req.ContentFields.Field('VEI_VALORISS').AsExtended;
     DM.TBVendasItensVEI_VALORISSDEDUCAO.Value    :=Req.ContentFields.Field('VEI_VALORISSDEDUCAO').AsExtended;
     DM.TBVendasItensVEI_VALORISSDESCCOND.Value   :=Req.ContentFields.Field('VEI_VALORISSDESCCOND').AsExtended;
     DM.TBVendasItensVEI_VALORISSDESCINCOND.Value :=Req.ContentFields.Field('VEI_VALORISSDESCINCOND').AsExtended;
@@ -1286,6 +2179,7 @@ begin
     DM.TBVendasItensVEI_VALORTRIBUTOSMUN.Value   :=Req.ContentFields.Field('VEI_VALORTRIBUTOSMUN').AsExtended;
     DM.TBVendasItensVEI_VALORUNIT.Value          :=Req.ContentFields.Field('VEI_VALORUNIT').AsExtended;
     DM.TBVendasItensVEI_VENDA.Value              :=DM.TBVendasVED_CODIGO.Value; //Req.ContentFields.Field('VEI_VENDA').AsInteger;
+    GravarReformaItem(DM,Req);
     SetarComissaoItem(DM);
     DM.TBVendasItens.Post;
     DM.TBVendasItens.Close;
@@ -1307,6 +2201,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function ExcluirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -1355,6 +2250,97 @@ begin
   end;
 end;
 
+function VerificarSaldoEstoque(DM: TDMFirenet; Venda: Integer): String;
+//igual ao VerificarSaldoEstoque('VENDAS',...) do FuncoesFirenet do Firenet: confere, produto a produto, se o estoque atual
+//cobre a quantidade do pedido. Devolve a mensagem com os produtos sem saldo, ou vazio.
+var Quantidade: Extended;
+begin
+  Result:='';
+
+  //produtos sem produto real.
+  DM.Query1.Close;
+  DM.Query1.SQL.Clear;
+  DM.Query1.SQL.Add('select sum(VEI_QUANTIDADE) as QTDE, VEI_PRODUTO as PRO_CODIGO from VENDASITENS where VEI_PRODUTOREAL=0 and VEI_VENDA=:codigo group by VEI_PRODUTO order by VEI_PRODUTO');
+  DM.Query1.ParamByName('codigo').AsInteger:=Venda;
+  DM.Query1.Open;
+  while not DM.Query1.Eof do
+  begin
+    DM.TBProdutos.Close;
+    DM.TBProdutos.ParamByName('codigo').AsInteger:=DM.Query1.FieldByName('PRO_CODIGO').AsInteger;
+    DM.TBProdutos.Open;
+    if (DM.TBProdutosPRO_ESTOQUEATUAL.AsExtended<=0) or (DM.TBProdutosPRO_ESTOQUEATUAL.AsExtended<DM.Query1.FieldByName('QTDE').AsExtended) then
+    Result:=Result+' '+IntToStr(DM.TBProdutosPRO_CODIGO.Value)+'-'+DM.TBProdutosPRO_NOME.Value+' (estoque atual: '+DM.TBProdutosPRO_ESTOQUEATUAL.AsString+').';
+    DM.Query1.Next;
+  end;
+  DM.Query1.Close;
+
+  //produtos com produto real: a quantidade vai convertida para o produto real.
+  DM.Query1.SQL.Clear;
+  DM.Query1.SQL.Add('select sum(VEI_QUANTIDADE) as QTDE, VEI_PRODUTOREAL as PRO_PRODUTOREAL, VEI_CONVERSAO as PRO_CONVERSAO from VENDASITENS where VEI_PRODUTOREAL<>0 and VEI_VENDA=:codigo group by VEI_PRODUTOREAL, VEI_CONVERSAO order by VEI_PRODUTOREAL');
+  DM.Query1.ParamByName('codigo').AsInteger:=Venda;
+  DM.Query1.Open;
+  while not DM.Query1.Eof do
+  begin
+    DM.TBProdutos.Close;
+    DM.TBProdutos.ParamByName('codigo').AsInteger:=DM.Query1.FieldByName('PRO_PRODUTOREAL').AsInteger;
+    DM.TBProdutos.Open;
+    Quantidade:=DM.Query1.FieldByName('QTDE').AsExtended * DM.Query1.FieldByName('PRO_CONVERSAO').AsExtended;
+    if (DM.TBProdutosPRO_ESTOQUEATUAL.AsExtended<=0) or (DM.TBProdutosPRO_ESTOQUEATUAL.AsExtended<Quantidade) then
+    Result:=Result+' '+IntToStr(DM.TBProdutosPRO_CODIGO.Value)+'-'+DM.TBProdutosPRO_NOME.Value+' (estoque atual: '+DM.TBProdutosPRO_ESTOQUEATUAL.AsString+').';
+    DM.Query1.Next;
+  end;
+  DM.Query1.Close;
+  DM.TBProdutos.Close;
+
+  if Result<>'' then
+  Result:='O(s) produto(s) abaixo não tem quantidade suficiente em estoque:'+Result;
+end;
+
+procedure GravarReformaItem(DM: TDMFirenet; Req: THorseRequest);
+//campos da reforma tributaria que o usuario digita no item (abas IBS/CBS e IS do FormVendasItens do Firenet).
+//Base, aliquotas efetivas e valores de IBS/CBS/IS sao calculados no BeforePost (CalcularTotaisVendaItens).
+
+  procedure Inteiro(Field: TField; const Nome: String); //vazio grava nulo.
+  begin
+    if Trim(Req.ContentFields.Field(Nome).AsString)='' then Field.Clear else
+    Field.AsInteger:=SoNumeros(Req.ContentFields.Field(Nome).AsString);
+  end;
+
+begin
+  //IBS.
+  DM.TBVendasItensVEI_ALIQIBSMUN.Value         :=Req.ContentFields.Field('VEI_ALIQIBSMUN').AsExtended;
+  DM.TBVendasItensVEI_ALIQIBSMUNDIF.Value      :=Req.ContentFields.Field('VEI_ALIQIBSMUNDIF').AsExtended;
+  DM.TBVendasItensVEI_ALIQIBSMUNRED.Value      :=Req.ContentFields.Field('VEI_ALIQIBSMUNRED').AsExtended;
+  DM.TBVendasItensVEI_ALIQIBSUF.Value          :=Req.ContentFields.Field('VEI_ALIQIBSUF').AsExtended;
+  DM.TBVendasItensVEI_ALIQIBSUFDIF.Value       :=Req.ContentFields.Field('VEI_ALIQIBSUFDIF').AsExtended;
+  DM.TBVendasItensVEI_ALIQIBSUFRED.Value       :=Req.ContentFields.Field('VEI_ALIQIBSUFRED').AsExtended;
+  DM.TBVendasItensVEI_ALIQIBSCREDPRES.Value    :=Req.ContentFields.Field('VEI_ALIQIBSCREDPRES').AsExtended;
+  DM.TBVendasItensVEI_VALORIBSMUNDEV.Value     :=Req.ContentFields.Field('VEI_VALORIBSMUNDEV').AsExtended;
+  DM.TBVendasItensVEI_VALORIBSUFDEV.Value      :=Req.ContentFields.Field('VEI_VALORIBSUFDEV').AsExtended;
+  DM.TBVendasItensVEI_VALORIBSCREDPRES.Value   :=Req.ContentFields.Field('VEI_VALORIBSCREDPRES').AsExtended;
+  DM.TBVendasItensVEI_VALORIBSCREDPRESSUS.Value:=Req.ContentFields.Field('VEI_VALORIBSCREDPRESSUS').AsExtended;
+  Inteiro(DM.TBVendasItensVEI_IBSCREDITOPRES,'VEI_IBSCREDITOPRES');
+  //CBS.
+  DM.TBVendasItensVEI_ALIQCBS.Value            :=Req.ContentFields.Field('VEI_ALIQCBS').AsExtended;
+  DM.TBVendasItensVEI_ALIQCBSDIF.Value         :=Req.ContentFields.Field('VEI_ALIQCBSDIF').AsExtended;
+  DM.TBVendasItensVEI_ALIQCBSRED.Value         :=Req.ContentFields.Field('VEI_ALIQCBSRED').AsExtended;
+  DM.TBVendasItensVEI_ALIQCBSCREDPRES.Value    :=Req.ContentFields.Field('VEI_ALIQCBSCREDPRES').AsExtended;
+  DM.TBVendasItensVEI_VALORCBSDEV.Value        :=Req.ContentFields.Field('VEI_VALORCBSDEV').AsExtended;
+  DM.TBVendasItensVEI_VALORCBSCREDPRES.Value   :=Req.ContentFields.Field('VEI_VALORCBSCREDPRES').AsExtended;
+  DM.TBVendasItensVEI_VALORCBSCREDPRESSUS.Value:=Req.ContentFields.Field('VEI_VALORCBSCREDPRESSUS').AsExtended;
+  Inteiro(DM.TBVendasItensVEI_CBSCREDITOPRES,'VEI_CBSCREDITOPRES');
+  //classificacao tributaria: o CST sao os 3 primeiros digitos, como no Firenet.
+  DM.TBVendasItensVEI_CLASSTRIBIBSCBS.Value    :=San(Req.ContentFields.Field('VEI_CLASSTRIBIBSCBS').AsString);
+  DM.TBVendasItensVEI_CSTIBSCBS.Value          :=Copy(DM.TBVendasItensVEI_CLASSTRIBIBSCBS.Value,1,3);
+  DM.TBVendasItensVEI_DFEREF.Value             :=San(Req.ContentFields.Field('VEI_DFEREF').AsString);
+  Inteiro(DM.TBVendasItensVEI_DFEREFITEM,'VEI_DFEREFITEM');
+  //IS.
+  DM.TBVendasItensVEI_ALIQIS.Value             :=Req.ContentFields.Field('VEI_ALIQIS').AsExtended;
+  DM.TBVendasItensVEI_ALIQISESP.Value          :=Req.ContentFields.Field('VEI_ALIQISESP').AsExtended;
+  DM.TBVendasItensVEI_CLASSTRIBIS.Value        :=San(Req.ContentFields.Field('VEI_CLASSTRIBIS').AsString);
+  DM.TBVendasItensVEI_CSTIS.Value              :=Copy(DM.TBVendasItensVEI_CLASSTRIBIS.Value,1,3);
+end;
+
 procedure ReordenarItens(DM: TDMFirenet; Venda: Integer);
 begin
   //atualiza a sequencia dos itens.
@@ -1374,7 +2360,7 @@ begin
   );
   DM.Query1.ParamByName('codigo').AsInteger:=Venda;
   DM.Query1.ExecSQL;
-  DM.TRQuery1.Commit;
+  if DM.TRQuery1.Active then DM.TRQuery1.Commit; //com o AutoCommit, o ExecSQL ja pode ter encerrado a transacao.
 
   //atualiza o total de itens.
   DM.Query1.Close;
@@ -1384,7 +2370,20 @@ begin
   );
   DM.Query1.ParamByName('codigo').AsInteger:=Venda;
   DM.Query1.ExecSQL;
-  DM.TRQuery1.Commit;
+  if DM.TRQuery1.Active then DM.TRQuery1.Commit; //com o AutoCommit, o ExecSQL ja pode ter encerrado a transacao.
+end;
+
+procedure CopiarTabelaCliente(DM: TDMFirenet);
+//tabela de preco do cliente (CLI_TABELAPRECO) na capa da venda (TBVendas em edicao/insercao), como ao escolher o cliente no FormVendas
+//do Firenet. Cliente sem tabela mantem a da capa.
+begin
+  DM.Query1.Close;
+  DM.Query1.SQL.Text:='select CLI_TABELAPRECO from CLIENTES where CLI_CODIGO=:cliente';
+  DM.Query1.ParamByName('cliente').AsInteger:=DM.TBVendasVED_CLIENTE.Value;
+  DM.Query1.Open;
+  if Trim(DM.Query1.FieldByName('CLI_TABELAPRECO').AsString)<>'' then
+  DM.TBVendasVED_TABELAPRECO.Value:=Trim(DM.Query1.FieldByName('CLI_TABELAPRECO').AsString);
+  DM.Query1.Close;
 end;
 
 procedure SetarComissaoItem(DM: TDMFirenet);
@@ -1464,7 +2463,7 @@ begin
   DM.TBNfeNFE_DIAPREFERENCIAL.Value:=DM.TBVendasVED_DIAPREFERENCIAL.Value;
   //DM.TBNfeNFE_DPEC
   //DM.TBNfeNFE_DPECDH
-  //DM.TBNfeNFE_DTATUALIZACAO
+  DM.TBNfeNFE_DTATUALIZACAO.Value:=Date;
   DM.TBNfeNFE_DTCADASTRO.Value:=Date; //alterado a pedido do Fábio. DM.TBVendasVED_DTCADASTRO.Value;
   DM.TBNfeNFE_DTEMISSAO.Value:=Date;
   DM.TBNfeNFE_DTPRESTSERVICO.Value:=DM.TBVendasVED_DTPRESTSERVICO.Value;
@@ -1614,6 +2613,8 @@ begin
   DM.TBNfeVEN_CODIGO.Value:=DM.TBVendasVEN_CODIGO.Value;
   DM.TBNfeVEN_NOME.Value:=DM.TBVendasVEN_NOME.Value;}
   DM.TBNfe.Post;
+  //chave de acesso com o numero que o Post gerou (GEN_NFE), como o TBNfeAfterPost do Firenet.
+  GerarChaveNovaNfe(DM);
 end;
 
 procedure CopiarItensVendaParaNfe(DM: TDMFirenet);

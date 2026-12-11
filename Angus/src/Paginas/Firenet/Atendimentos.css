@@ -4,12 +4,13 @@
    2026.12.03 - Saiu a regra do menu do Opcoes: o PettButton tem a prop side.
    2026.12.04 - Altura menor (com-aviso) quando aparece o aviso de WhatsApp desconectado.
    2026.12.04 - Alturas 36px menores por causa do rodape padrao (fixo na base).
-   2026.12.04 - Renomeado de Atendimento.css para Atendimentos.css. */
+   2026.12.04 - Renomeado de Atendimento.css para Atendimentos.css.
+   2026.12.07 - Alturas 46px maiores: o vao entre o quadro e o rodape ficou igual ao de cima. */
 
 .atendimento {
     display: grid;
     grid-template-columns: 360px 1fr;
-    height: calc(100vh - 186px);
+    height: calc(100vh - 140px);
     min-height: 420px;
     border: 1px solid var(--pett-color-border);
     border-radius: var(--pett-radius);
@@ -27,7 +28,7 @@
     border-bottom: 1px solid var(--pett-color-border);
 }
 /* com o aviso de WhatsApp desconectado acima, a tela diminui para caber sem rolar a pagina. */
-.atendimento.com-aviso { height: calc(100vh - 246px); }
+.atendimento.com-aviso { height: calc(100vh - 200px); }
 .atendimento-lista { flex: 1; min-height: 0; }
 .atendimento-principal { min-width: 0; min-height: 0; }
 .atendimento-vazio {
@@ -52,8 +53,8 @@
 .atendimento-titulo .detalhe { font-size: .8rem; color: var(--pett-color-text-muted); }
 .atendimento-voltar { display: none; }
 @media (max-width: 767.98px) {
-    .atendimento { grid-template-columns: 1fr; height: calc(100vh - 166px); }
-    .atendimento.com-aviso { height: calc(100vh - 266px); }
+    .atendimento { grid-template-columns: 1fr; height: calc(100vh - 120px); }
+    .atendimento.com-aviso { height: calc(100vh - 220px); }
     .atendimento .atendimento-principal { display: none; }
     .atendimento.com-conversa .atendimento-lateral { display: none; }
     .atendimento.com-conversa .atendimento-principal { display: block; }

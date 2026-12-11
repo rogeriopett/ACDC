@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - op=relatorio: relatorio MotivosFast (copiado do Firenet), todos os registros, em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Motivos;
 
 interface
@@ -170,6 +171,7 @@ var
   MOT_CODIGO: Integer;
   MOT_DESCRICAO, MOT_STATUS: String;
 begin
+  Usuario:=nil;
   try
     MOT_CODIGO:=SoNumeros(Req.ContentFields.Field('MOT_CODIGO').AsString);
     MOT_DESCRICAO:=San(Req.ContentFields.Field('MOT_DESCRICAO').AsString);
@@ -212,6 +214,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -219,6 +222,7 @@ var
   Retorno, Usuario: TJSONObject;
   MOT_DESCRICAO, MOT_STATUS: String;
 begin
+  Usuario:=nil;
   try
     MOT_DESCRICAO:=San(Req.ContentFields.Field('MOT_DESCRICAO').AsString);
     MOT_STATUS:=San(Req.ContentFields.Field('MOT_STATUS').AsString);
@@ -257,6 +261,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

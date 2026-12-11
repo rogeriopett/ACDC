@@ -14,9 +14,9 @@ $bloqueadas = @(
   'PAR_PROXYPASSWORD','PAR_SENHACERTIFICADO','PAR_SERIALCERTIFICADO','PAR_ZAPSENHA',
   'ZIN_CLIENTTOKEN','ZIN_INSTANCIATOKEN','ZIN_WEBHOOKTOKEN'
 )
-# Tabelas sem acesso para o usuário IA_LEITURA (sql\criar_usuario_leitura.sql).
+# Tabelas sem acesso para o usuário IASMIN (sql\criar_usuario_leitura.sql).
 # Manter igual a TABELAS_BLOQUEADAS em Firenet\Units\IasminValidadorSQL.pas.
-$tabelasExcluidas = @('PARAMETROS','EMPRESA','EMAILSCONTAS','ZAPINSTANCIAS','USUARIOS','ACESSOS','SQLS','IASMIN','IASMINLOGS')
+$tabelasExcluidas = @('PARAMETROS','EMPRESA','EMAILSCONTAS','ZAPINSTANCIAS','USUARIOS','ACESSOS','SQLS','IASMIN','IASMINLOGS','TELAS','COMPONENTES')
 
 # --- Domínios
 $dom = @{}

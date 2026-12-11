@@ -1,37 +1,41 @@
 ﻿unit NFe_Util_2G_TLB;
 
 // ************************************************************************ //
-// WARNING                                                                    
-// -------                                                                    
-// The types declared in this file were generated from data read from a       
-// Type Library. If this type library is explicitly or indirectly (via        
-// another type library referring to this type library) re-imported, or the   
-// 'Refresh' command of the Type Library Editor activated while editing the   
-// Type Library, the contents of this file will be regenerated and all        
-// manual modifications will be lost.                                         
+// WARNING
+// -------
+// The types declared in this file were generated from data read from a
+// Type Library. If this type library is explicitly or indirectly (via
+// another type library referring to this type library) re-imported, or the
+// 'Refresh' command of the Type Library Editor activated while editing the
+// Type Library, the contents of this file will be regenerated and all
+// manual modifications will be lost.
 // ************************************************************************ //
 
 // $Rev: 98336 $
-// File generated on 27/01/2025 15:06:46 from Type Library described below.
+// File generated on 26/11/2026 07:06:52 from Type Library described below.
 
 // ************************************************************************  //
-// Type Lib: C:\Runtime\Firenet\NFe_Util_2G.tlb (1)
+// Type Lib: C:\Runtime\ACDC\Firenet\NFe_Util_2G.tlb (1)
 // LIBID: {F4F37392-74D6-442E-9F97-BACD76397C8C}
 // LCID: 0
-// Helpfile: 
-// HelpString: Biblioteca de utilidades da NF-e - 2G - vers�o 4.0.13d (4.0.13.4)
-// DepndLst: 
+// Helpfile:
+// HelpString: Biblioteca de utilidades da NF-e - 2G - vers�o 5.0.5a (5.0.5.1)
+// DepndLst:
 //   (1) v2.0 stdole, (C:\Windows\SysWOW64\stdole2.tlb)
 //   (2) v2.4 mscorlib, (C:\Windows\Microsoft.NET\Framework\v4.0.30319\mscorlib.tlb)
 //   (3) v2.4 System, (C:\Windows\Microsoft.NET\Framework\v4.0.30319\System.tlb)
-//   (4) v2.4 System_Windows_Forms, (C:\Windows\Microsoft.NET\Framework\v4.0.30319\System.Windows.Forms.tlb)
 // SYS_KIND: SYS_WIN32
 // Errors:
 //   Hint: Parameter 'mod' of NFe_Util_2G_Interface.identificador300 changed to 'mod_'
 //   Hint: Parameter 'mod' of NFe_Util_2G_Interface.identificador400 changed to 'mod_'
 //   Hint: Parameter 'mod' of NFe_Util_2G_Interface.identificador202006 changed to 'mod_'
+//   Hint: Parameter 'mod' of NFe_Util_2G_Interface.identificadorRTC changed to 'mod_'
+//   Hint: Member 'IS' of 'NFe_Util_2G_Interface' changed to 'IS_'
+//   Hint: Parameter 'mod' of NFe_Util_2G_Interface.identificadorRTCVFP changed to 'mod_'
+//   Hint: Parameter 'mod' of NFe_Util_2G_Interface.identificadorRTCv130 changed to 'mod_'
+//   Hint: Parameter 'mod' of NFe_Util_2G_Interface.identificadorRTCv140 changed to 'mod_'
 // ************************************************************************ //
-{$TYPEDADDRESS OFF} // Unit must be compiled without type-checked pointers. 
+{$TYPEDADDRESS OFF} // Unit must be compiled without type-checked pointers.
 {$WARN SYMBOL_PLATFORM OFF}
 {$WRITEABLECONST ON}
 {$VARPROPSETTER ON}
@@ -39,25 +43,24 @@
 
 interface
 
-uses Winapi.Windows, mscorlib_TLB, System.Classes, System.Variants, System.Win.StdVCL, System_TLB, System_Windows_Forms_TLB, Vcl.Graphics, 
-Vcl.OleServer, Winapi.ActiveX;
-  
+uses Winapi.Windows, mscorlib_TLB, System.Classes, System.Variants, System.Win.StdVCL, System_TLB, Vcl.Graphics, Vcl.OleServer,
+Winapi.ActiveX;
+
 
 // *********************************************************************//
-// GUIDS declared in the TypeLibrary. Following prefixes are used:        
-//   Type Libraries     : LIBID_xxxx                                      
-//   CoClasses          : CLASS_xxxx                                      
-//   DISPInterfaces     : DIID_xxxx                                       
-//   Non-DISP interfaces: IID_xxxx                                        
+// GUIDS declared in the TypeLibrary. Following prefixes are used:
+//   Type Libraries     : LIBID_xxxx
+//   CoClasses          : CLASS_xxxx
+//   DISPInterfaces     : DIID_xxxx
+//   Non-DISP interfaces: IID_xxxx
 // *********************************************************************//
 const
   // TypeLibrary Major and minor versions
-  NFe_Util_2GMajorVersion = 4;
+  NFe_Util_2GMajorVersion = 5;
   NFe_Util_2GMinorVersion = 0;
 
   LIBID_NFe_Util_2G: TGUID = '{F4F37392-74D6-442E-9F97-BACD76397C8C}';
 
-  IID__NFeWebDownLoad: TGUID = '{BFD1C7D3-0B72-3F88-A966-6309386C7028}';
   IID_NFe_Util_2G_Interface: TGUID = '{99784343-9309-4F35-A1DE-03C7DA586D60}';
   DIID_NFe_Util_Events: TGUID = '{E60B694F-366A-4D55-A51A-6512D64DF3D2}';
   CLASS_Util: TGUID = '{0162CF2B-365D-4DDE-86F5-F6343110D1A6}';
@@ -193,146 +196,143 @@ const
   IID__NFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg: TGUID = '{BDEC443E-0836-30FC-BD7D-3D5A3BB6AEC0}';
   IID__consultaCadastro2CompletedEventHandler: TGUID = '{D7E897D3-EA8F-3591-BB1D-344033C8F50E}';
   IID__consultaCadastro2CompletedEventArgs: TGUID = '{1F4E2714-4671-38CC-9925-1CAA9275346C}';
-  CLASS_NFeWebDownLoad: TGUID = '{C2FC136A-3255-39F4-A2A9-48F25317F5FB}';
-  CLASS_SCERecepcaoRFB: TGUID = '{998645DE-6296-3BD3-AC7D-A72A96A54B55}';
-  CLASS_NFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg: TGUID = '{D6BF1C42-A5BF-3E59-A9B3-2F3C511A8DD8}';
-  CLASS_sceRecepcaoDPECCompletedEventHandler: TGUID = '{DCC6F5EC-DE37-3524-8957-608C94281381}';
-  CLASS_sceRecepcaoDPECCompletedEventArgs: TGUID = '{3F2133B2-F3B9-3F1A-B01D-471A227D7EA3}';
-  CLASS_SCEConsultaRFB: TGUID = '{8AF31FF0-0E44-3EDE-957A-1B37163582A6}';
-  CLASS_NFe_Util_2G_sceConsultaDPEC_sceCabecMsg: TGUID = '{E36771BF-E4DC-329F-9542-CFC21FCF1ACE}';
-  CLASS_sceConsultaDPECCompletedEventHandler: TGUID = '{CF6CD09C-9B14-31D4-AB9F-783E1EF1EA0B}';
-  CLASS_sceConsultaDPECCompletedEventArgs: TGUID = '{F0BE7BE2-DEC4-3075-ABC5-C40E21000874}';
-  CLASS_RecepcaoEvento: TGUID = '{AE45C76A-8598-32DA-B965-05AC86B77138}';
-  CLASS_NFe_Util_2G_RecepcaoEvento_nfeCabecMsg: TGUID = '{23A01B43-2088-3642-AB14-FD63C00612DB}';
-  CLASS_NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler: TGUID = '{6970151C-ADAB-37DE-8D30-1A68A5C78EAC}';
-  CLASS_NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs: TGUID = '{FC649FB6-A856-3476-B5CC-4AAE9E06EB18}';
-  CLASS_NfeAutorizacao: TGUID = '{309A37A1-5C8D-3E04-9B51-C99C88A6813F}';
-  CLASS_NFe_Util_2G_nfeAutorizacao_nfeCabecMsg: TGUID = '{8EE88741-1BF4-3D21-A66E-F96AAFC2B606}';
-  CLASS_NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler: TGUID = '{A83E8FD6-3112-3530-8E17-4971C568FFB4}';
-  CLASS_NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs: TGUID = '{F6D3E41F-7192-3F92-9629-5ABE4D1D93B3}';
-  CLASS_NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler: TGUID = '{7E1F8917-9567-3284-BA2C-0661CCD9044B}';
-  CLASS_NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs: TGUID = '{39F41852-55E4-3F0D-9421-8D7FC60CF099}';
-  CLASS_NfeStatusServico: TGUID = '{FA6AA637-276C-33F7-8B6B-71118B2DB5A0}';
-  CLASS_NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler: TGUID = '{34E69806-7D93-3A2E-A3B4-7E3634F96702}';
-  CLASS_NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs: TGUID = '{A78A6532-DE48-3225-A61D-87DB6DD1469F}';
-  CLASS_NfeStatusServico2: TGUID = '{E3DE2EED-738F-3753-9783-EB539E49C4A3}';
-  CLASS_NFe_Util_2G_NfeStatusServico2_nfeCabecMsg: TGUID = '{4C8CE0FB-1AC1-35A8-9E2A-41DE41BF6D98}';
-  CLASS_nfeStatusServicoNF2CompletedEventHandler: TGUID = '{E9508B31-2E72-3116-A99D-7743F01497E4}';
-  CLASS_nfeStatusServicoNF2CompletedEventArgs: TGUID = '{9EC59D02-C783-3830-B3EB-7DFE1A479494}';
-  CLASS_NfeRetRecepcao: TGUID = '{B0AA1F58-622B-33A5-8CF7-FD8CF81077C6}';
-  CLASS_nfeRetRecepcaoCompletedEventHandler: TGUID = '{0EAFC7E6-97A1-3F7A-9C72-6EFEE448D1A4}';
-  CLASS_nfeRetRecepcaoCompletedEventArgs: TGUID = '{05F317E3-936B-3A94-B8E1-AF1FBAEF066C}';
-  CLASS_NfeRetAutorizacao4: TGUID = '{8BA152F4-31D2-3F58-9C03-FD108286C6D6}';
-  CLASS_NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler: TGUID = '{DDA616E7-F828-3DDF-8956-858110518BD3}';
-  CLASS_NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs: TGUID = '{3F524F5E-0433-31AF-BCE8-74FFE5B587EC}';
-  CLASS_NfeRetRecepcao2: TGUID = '{EE455B8D-D360-3EB8-8B9E-1B35EAB571DA}';
-  CLASS_NFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg: TGUID = '{8A80C7A1-CDEB-3C6C-A0E3-C9CEA52D6DA5}';
-  CLASS_nfeRetRecepcao2CompletedEventHandler: TGUID = '{A742AB7F-832B-3E69-A90F-5021CE6B6E1F}';
-  CLASS_nfeRetRecepcao2CompletedEventArgs: TGUID = '{8752F14B-C935-30D1-9D0E-09B48E469222}';
-  CLASS_NfeRetAutorizacao: TGUID = '{69583357-FE19-3B51-B593-4F22ADAF6CBF}';
-  CLASS_NFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg: TGUID = '{00EBBE5B-B15F-30C0-B511-668DC896B649}';
-  CLASS_NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler: TGUID = '{B53C58AA-1465-3F5D-BE5B-54C922616774}';
-  CLASS_NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs: TGUID = '{421CDA94-D001-30E6-B2F8-65C56ED2A414}';
-  CLASS_NfeRecepcao: TGUID = '{6E63AD99-A828-31CE-A515-1F0188AA7042}';
-  CLASS_nfeRecepcaoLoteCompletedEventHandler: TGUID = '{2A3AF49D-89E3-346F-9E21-C3AB0541ACF1}';
-  CLASS_nfeRecepcaoLoteCompletedEventArgs: TGUID = '{73B118B0-836A-3E57-8497-4C8A58CB80CB}';
-  CLASS_RecepcaoEvento4: TGUID = '{130E4056-912E-394E-A22D-B14C3A3DFCBC}';
-  CLASS_NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler: TGUID = '{07E879A1-6780-3D1F-8EDB-19DE98521626}';
-  CLASS_NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs: TGUID = '{8E6C969F-30C6-3C7D-B5E6-EED94C347A08}';
-  CLASS_NfeAutorizacao4: TGUID = '{F36C31BE-381A-3587-BF85-1C5183F21621}';
-  CLASS_NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler: TGUID = '{77FAF977-96DB-3082-BC99-874E8BD06745}';
-  CLASS_NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs: TGUID = '{BC9B5646-C1A0-39C2-A192-427EAD7D155C}';
-  CLASS_NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler: TGUID = '{252386DD-3CC9-326F-87EB-ED852C583629}';
-  CLASS_NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs: TGUID = '{D630DF14-9456-38E8-B658-9C2207E3965D}';
-  CLASS_NfeRecepcao2: TGUID = '{CD484171-F4FF-37B5-8EAA-2D5ED5984B94}';
-  CLASS_NFe_Util_2G_NFeRecepcao2_nfeCabecMsg: TGUID = '{2AC49522-D849-35DE-A9A7-73E63494DB6A}';
-  CLASS_nfeRecepcaoLote2CompletedEventHandler: TGUID = '{131C35DD-9A3A-305F-90CB-0D8E76914BF0}';
-  CLASS_nfeRecepcaoLote2CompletedEventArgs: TGUID = '{2773D049-813C-329A-86FB-97F61F7D23A7}';
-  CLASS_NfeInutilizacao: TGUID = '{201FDC82-81FA-3AE8-B7E2-172273ACA9A7}';
-  CLASS_NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler: TGUID = '{99D5560D-7514-3F32-88F8-98E8753981EF}';
-  CLASS_NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs: TGUID = '{0740EF08-1F2A-3E4D-8FE8-B1653E47D4F4}';
-  CLASS_NfeInutilizacao4: TGUID = '{D0A915F9-9F83-3EEC-9EA8-62CD503C18C1}';
-  CLASS_NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler: TGUID = '{7D44E2C1-9657-36FD-BD14-3786BFBA19E9}';
-  CLASS_NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs: TGUID = '{5EEC8DAE-6653-3EAB-98CB-71DD2CBDC47F}';
-  CLASS_NfeInutilizacao2: TGUID = '{DECA6802-02D4-3708-98EA-0C79FFC97A2C}';
-  CLASS_NFe_Util_2G_nfeinutilizacao2_nfeCabecMsg: TGUID = '{DD9B97C3-41FE-3258-9051-0C562E6BB977}';
-  CLASS_nfeInutilizacaoNF2CompletedEventHandler: TGUID = '{3526AABD-D124-3DA3-AA96-3BC19735B370}';
-  CLASS_nfeInutilizacaoNF2CompletedEventArgs: TGUID = '{D6C81965-47C6-3236-937E-430D346EF93A}';
-  CLASS_NfeConsulta: TGUID = '{FA4AF902-2AF3-32A6-B037-4E674506C39E}';
-  CLASS_NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler: TGUID = '{2810D54D-2762-32A6-B912-E602F95E0362}';
-  CLASS_NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs: TGUID = '{661AEE4A-7E6E-35BB-8A4A-59B35BA8D790}';
-  CLASS_NfeConsultaDest: TGUID = '{DECA88FB-D4D5-32C3-A73F-1F303E9A62A5}';
-  CLASS_NFe_Util_2G_nfeConsultaDest_nfeCabecMsg: TGUID = '{03E8A8FE-2319-3345-96FE-61E4C76078A9}';
-  CLASS_nfeConsultaNFDestCompletedEventHandler: TGUID = '{F6509285-991B-34D7-9002-1F3C7AFD455D}';
-  CLASS_nfeConsultaNFDestCompletedEventArgs: TGUID = '{473E6BE8-DFBB-38DA-A2DF-4AE61D99D188}';
-  CLASS_NfeConsulta2: TGUID = '{8513F500-0502-3903-A676-69FC97505185}';
-  CLASS_NFe_Util_2G_NfeConsulta2_nfeCabecMsg: TGUID = '{C9F36654-4EF7-33F9-B167-182C0A03D8CB}';
-  CLASS_nfeConsultaNF2CompletedEventHandler: TGUID = '{98A699F4-61DA-3AFF-B5C7-D821C72F3C81}';
-  CLASS_nfeConsultaNF2CompletedEventArgs: TGUID = '{20B6DA7E-6114-3C46-B288-62F07E9905F2}';
-  CLASS_NfeCancelamento: TGUID = '{5DE3A7F7-06AE-3455-831D-9DE16992338E}';
-  CLASS_nfeCancelamentoNFCompletedEventHandler: TGUID = '{18E0BFD9-BF27-3140-ACB8-5E52D140F5B5}';
-  CLASS_nfeCancelamentoNFCompletedEventArgs: TGUID = '{D24E7D78-2CF5-3FB1-8F12-35F9765CE5F3}';
-  CLASS_NfeCancelamento2: TGUID = '{C16C9FDB-5382-3E80-912F-5AEEE160FA4B}';
-  CLASS_NFe_Util_2G_NfeCancelamento2_nfeCabecMsg: TGUID = '{0FCB7E0F-022B-374F-92F8-20BEAE58BB21}';
-  CLASS_nfeCancelamentoNF2CompletedEventHandler: TGUID = '{48F1CC11-6CAB-313D-BA08-043AF97B03F7}';
-  CLASS_nfeCancelamentoNF2CompletedEventArgs: TGUID = '{C62F6C4A-21FC-3CDA-B9EE-0C4D0B60B488}';
-  CLASS_NfeDownloadNF: TGUID = '{2B68513A-39D1-334F-A090-4E338A031B8E}';
-  CLASS_NFe_Util_2G_nfeDownload_nfeCabecMsg: TGUID = '{FEA44A81-C804-33E8-9C9B-90C4A5AD3133}';
-  CLASS_nfeDownloadNFCompletedEventHandler: TGUID = '{400552AD-B5F9-358A-A5D5-2C878335B7EF}';
-  CLASS_nfeDownloadNFCompletedEventArgs: TGUID = '{10FBF4DF-AB1F-3599-984E-A91B28BC1628}';
-  CLASS_NFeDistribuicaoDFe: TGUID = '{5C3DE66D-4886-3BD9-B632-E9394A62B783}';
-  CLASS_nfeDistDFeInteresseCompletedEventHandler: TGUID = '{78D59BF5-16B9-3E9B-8325-CD6B5000E680}';
-  CLASS_nfeDistDFeInteresseCompletedEventArgs: TGUID = '{E69DA047-21BF-3A54-9783-0A10D85E6700}';
-  CLASS_NfeConsulta4: TGUID = '{F7708B36-DE2F-31E6-BA3D-387E5032F131}';
-  CLASS_NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler: TGUID = '{2FAB316A-0002-3B9C-B187-7ED98E6D9A6B}';
-  CLASS_NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs: TGUID = '{5D8EB453-4F27-376E-A927-699B447E620D}';
-  CLASS_NfeStatusServico4: TGUID = '{5E69A32C-F332-37AE-8829-37D2C0C0FD73}';
-  CLASS_NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler: TGUID = '{4BEB1778-6BA4-35CD-BC11-0A9EDB1208F1}';
-  CLASS_NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs: TGUID = '{2DAE6A08-A920-3ADC-BE17-2C7F5A7CF4FC}';
-  CLASS_RegistroSaida2: TGUID = '{D3DDCE58-C500-3DD1-AACD-DC9B3E5E95AE}';
-  CLASS_NFe_Util_2G_MGregSai_nfeCabecMsg: TGUID = '{BE2A7951-5BB1-38E2-812D-F1F4A33ED682}';
-  CLASS_registrarSaidaCompletedEventHandler: TGUID = '{F6C78443-3C64-37DD-B030-0292C9A91337}';
-  CLASS_registrarSaidaCompletedEventArgs: TGUID = '{4A050CEE-0E8D-38E4-B237-73327C4D77FA}';
-  CLASS_CteConsulta: TGUID = '{A174C36B-652C-3648-9419-305641218794}';
-  CLASS_NFe_Util_2G_cteConsulta_cteCabecMsg: TGUID = '{78105434-78DD-3B08-BBEB-F7212C8CBA68}';
-  CLASS_cteConsultaCTCompletedEventHandler: TGUID = '{8D8DCC07-55BF-3AC4-8015-64679C671593}';
-  CLASS_cteConsultaCTCompletedEventArgs: TGUID = '{FEA9D2E1-1B71-38BD-9464-D36D767DFAE8}';
-  CLASS_NFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro: TGUID = '{86A5D276-A3F5-36B7-9532-D5310A536422}';
-  CLASS_NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler: TGUID = '{9E91D084-07D7-32B4-B96A-ADF8CE167060}';
-  CLASS_NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs: TGUID = '{8D5D7A71-7A33-3C3F-BD84-776E6725B77F}';
-  CLASS_CleCadastro: TGUID = '{41DD36B0-B7CA-34E9-AAAF-61A934DDF9AB}';
-  CLASS_cleCadastroLote: TGUID = '{0BBFE74C-B4C3-327B-9533-C4C215F7C947}';
-  CLASS_cleCadastroLoteResponse: TGUID = '{E6E877DE-D6D8-3576-B5FB-04A5651650E8}';
-  CLASS_cleCadastroLoteCompletedEventHandler: TGUID = '{7EF2225B-0793-36E2-A40C-7D325AD74022}';
-  CLASS_cleCadastroLoteCompletedEventArgs: TGUID = '{A97D4501-9DF3-3240-B4CE-C3A5637B1E59}';
-  CLASS_CancRegSaida2: TGUID = '{26E5ED7B-1AFD-36F2-B2EE-E4D6DE7CF03C}';
-  CLASS_NFe_Util_2G_MGcancRegSai_nfeCabecMsg: TGUID = '{7CD72BA0-837D-36C0-818F-1BE6127A8215}';
-  CLASS_cancRegSaida2CompletedEventHandler: TGUID = '{86A07CB6-8192-3E59-A97F-A4FBABD7D161}';
-  CLASS_cancRegSaida2CompletedEventArgs: TGUID = '{9B23E39F-404C-380D-B9C3-0FAF732962EE}';
-  CLASS_CteRecepcaoEvento: TGUID = '{B4FFEAE1-44A4-3027-9547-A93ABB3B2870}';
-  CLASS_NFe_Util_2G_cteRecepcaoEvento_cteCabecMsg: TGUID = '{BD343F75-E0B4-386C-B27D-F63CB390AC0F}';
-  CLASS_cteRecepcaoEventoCompletedEventHandler: TGUID = '{76CC1987-1F9E-3246-86FA-2005E26B232B}';
-  CLASS_cteRecepcaoEventoCompletedEventArgs: TGUID = '{B06D0050-A307-3059-956B-935C26974B6C}';
-  CLASS_ccgConsGTIN: TGUID = '{E9CB700F-20A1-3536-AC39-650BFECEF59E}';
-  CLASS_CallccgConsGTINCompletedEventHandler: TGUID = '{D93549D9-B700-3BA5-A41B-C06A7EFDCEFD}';
-  CLASS_CallccgConsGTINCompletedEventArgs: TGUID = '{5832425D-8B62-373D-A56D-B5BDA793C642}';
-  CLASS_NFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro: TGUID = '{96EF7C17-4EC0-3DE8-90D3-6725D5AD90DD}';
-  CLASS_NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler: TGUID = '{02BAD2F5-2D86-3E2D-A710-294F1E461A6C}';
-  CLASS_NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs: TGUID = '{8C5BAA3D-C717-3A85-9C0C-7A3C9749D5AC}';
-  CLASS_CadConsultaCadastro4: TGUID = '{E1DFCB3D-C70D-37A4-AE53-053B12C43775}';
-  CLASS_NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler: TGUID = '{9A377597-28FC-35BB-9DA9-EF98B4053ADD}';
-  CLASS_NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs: TGUID = '{9F569543-4485-34CE-842A-69E9B13D8ECE}';
-  CLASS_CadConsultaCadastro2: TGUID = '{EF8B1EAC-AF7A-3107-AEE3-3E4C7B66BB9C}';
-  CLASS_NFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg: TGUID = '{7AAA6157-9BA3-32C9-9484-BCDD868F5003}';
-  CLASS_consultaCadastro2CompletedEventHandler: TGUID = '{0F3DECD4-4CB2-34AA-8768-5492A2DE2AE4}';
-  CLASS_consultaCadastro2CompletedEventArgs: TGUID = '{3057A327-CEA2-36C9-A1F4-266B0A21E945}';
+  CLASS_SCERecepcaoRFB: TGUID = '{635DFA22-3BF1-38B6-9FB8-6B1D5C924491}';
+  CLASS_NFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg: TGUID = '{FA58093B-76DC-391D-851A-6DEE1D660F7C}';
+  CLASS_sceRecepcaoDPECCompletedEventHandler: TGUID = '{239AEF29-65A1-3858-A432-CCC9932B65D2}';
+  CLASS_sceRecepcaoDPECCompletedEventArgs: TGUID = '{B38ADF19-48A7-3AFE-8F00-5A0461D82B14}';
+  CLASS_SCEConsultaRFB: TGUID = '{8FFAEB8F-489E-3319-83C6-B12085E89A9E}';
+  CLASS_NFe_Util_2G_sceConsultaDPEC_sceCabecMsg: TGUID = '{E84C48E9-FC8F-389F-833D-20F43B94C709}';
+  CLASS_sceConsultaDPECCompletedEventHandler: TGUID = '{3E5881C0-D7FD-380C-B736-6B5221FE47A2}';
+  CLASS_sceConsultaDPECCompletedEventArgs: TGUID = '{E0856AB9-6FDD-3C21-8274-6A5A5B0C7964}';
+  CLASS_RecepcaoEvento: TGUID = '{E2BF0A1F-783E-38A9-BD8E-FA8AEF6C295B}';
+  CLASS_NFe_Util_2G_RecepcaoEvento_nfeCabecMsg: TGUID = '{E2AF451A-FD56-345C-9618-CECC7005AD8E}';
+  CLASS_NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler: TGUID = '{CD7269F2-8B6E-3141-908A-C1C957DF19AA}';
+  CLASS_NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs: TGUID = '{21333202-89B2-3FD9-80FE-75C9420DF2CD}';
+  CLASS_NfeAutorizacao: TGUID = '{D99C531E-C219-302D-B18D-204F6737AC85}';
+  CLASS_NFe_Util_2G_nfeAutorizacao_nfeCabecMsg: TGUID = '{943C78EB-1CF0-3084-8DB7-E89480434D48}';
+  CLASS_NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler: TGUID = '{06A22F23-20C4-3D7B-8D4F-767A61078436}';
+  CLASS_NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs: TGUID = '{0B98120F-07D2-3CAD-B603-C25471DFFDF9}';
+  CLASS_NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler: TGUID = '{7A93E093-9A38-3B71-8538-F2A46093D046}';
+  CLASS_NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs: TGUID = '{9486B013-E81A-3C6C-8414-B9E9723DE41C}';
+  CLASS_NfeStatusServico: TGUID = '{643A9B17-CA5A-348C-9F78-48467779F8C6}';
+  CLASS_NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler: TGUID = '{E2E7113C-AC2C-39EB-B96F-50BF7908F9CB}';
+  CLASS_NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs: TGUID = '{CBCB1D2D-72FD-347A-B4F5-C99556BD5BF4}';
+  CLASS_NfeStatusServico2: TGUID = '{4352FB5F-FC10-3ABF-AE70-16AB8298650A}';
+  CLASS_NFe_Util_2G_NfeStatusServico2_nfeCabecMsg: TGUID = '{2F3F148E-B37A-3126-9C5F-2C2179C3F839}';
+  CLASS_nfeStatusServicoNF2CompletedEventHandler: TGUID = '{C8DA54D0-E04D-3027-83D5-23BA2DAE913F}';
+  CLASS_nfeStatusServicoNF2CompletedEventArgs: TGUID = '{CE8C50D6-DCB4-37E9-94A3-099EF6E88D00}';
+  CLASS_NfeRetRecepcao: TGUID = '{32AA66DC-D2C6-3452-8285-CB2C33A124EE}';
+  CLASS_nfeRetRecepcaoCompletedEventHandler: TGUID = '{CB203084-D613-3B75-AB44-5D0E120262E5}';
+  CLASS_nfeRetRecepcaoCompletedEventArgs: TGUID = '{6BF9A445-C481-3067-B2B0-428B1F689544}';
+  CLASS_NfeRetAutorizacao4: TGUID = '{CA9CD671-CE96-3206-A12F-D2C2DF31BE99}';
+  CLASS_NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler: TGUID = '{4970E32B-99DA-310F-ABFA-119DD5D94141}';
+  CLASS_NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs: TGUID = '{5466F1B7-D277-3729-9388-9DD07EE90A43}';
+  CLASS_NfeRetRecepcao2: TGUID = '{011C601F-9D0D-3545-AD5A-6D0C9728327C}';
+  CLASS_NFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg: TGUID = '{ADC65A5D-BFE8-39DB-B2C1-58409658AF9C}';
+  CLASS_nfeRetRecepcao2CompletedEventHandler: TGUID = '{9A6440A9-2CE6-33BA-8DFE-761F7B87E120}';
+  CLASS_nfeRetRecepcao2CompletedEventArgs: TGUID = '{95E44A61-7A68-32CF-91EF-AAD96CD5A9E9}';
+  CLASS_NfeRetAutorizacao: TGUID = '{1E7CCC03-DBF6-3201-B0CD-BFC97F411119}';
+  CLASS_NFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg: TGUID = '{7826A0D9-8027-3BC1-91CE-A88C522F9631}';
+  CLASS_NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler: TGUID = '{7DB3A6B7-8998-3291-8D81-C9BD7C7349BF}';
+  CLASS_NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs: TGUID = '{72D15912-3F7E-38AA-8189-0571857D7521}';
+  CLASS_NfeRecepcao: TGUID = '{DBB55EC1-E1C8-340B-AE27-AC2F21936737}';
+  CLASS_nfeRecepcaoLoteCompletedEventHandler: TGUID = '{C3D76288-CBA1-3B69-A681-6D3CE92B3787}';
+  CLASS_nfeRecepcaoLoteCompletedEventArgs: TGUID = '{438C7F11-4E72-3B1C-82EB-E82825B0D169}';
+  CLASS_RecepcaoEvento4: TGUID = '{4E53B288-8CEF-3900-9E4E-6DF843793611}';
+  CLASS_NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler: TGUID = '{18DAFDA9-5E01-3E11-94FE-474B8F4DA624}';
+  CLASS_NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs: TGUID = '{B25DAAD6-191D-3F90-A331-9FD8608E1C07}';
+  CLASS_NfeAutorizacao4: TGUID = '{936095C7-B357-36EB-931C-4D8CB9B70EA6}';
+  CLASS_NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler: TGUID = '{525020EB-89FF-3D9B-B978-12FBA951D21D}';
+  CLASS_NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs: TGUID = '{6E1E21B1-17BD-376B-AC8A-35E0A35B3F5E}';
+  CLASS_NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler: TGUID = '{D5A6585B-C8A4-332F-85A2-652424120FF6}';
+  CLASS_NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs: TGUID = '{37C569C2-40A8-3B28-9389-DF3A80F67086}';
+  CLASS_NfeRecepcao2: TGUID = '{A9690EF2-EDB4-3474-957C-CD133F945E8D}';
+  CLASS_NFe_Util_2G_NFeRecepcao2_nfeCabecMsg: TGUID = '{A6023DA7-EF59-363C-BFE6-DDBE137DA4A8}';
+  CLASS_nfeRecepcaoLote2CompletedEventHandler: TGUID = '{B6037846-7EFF-3184-9500-17348A13A4DD}';
+  CLASS_nfeRecepcaoLote2CompletedEventArgs: TGUID = '{451C5F03-C7E4-36A2-B945-D8B34CF93429}';
+  CLASS_NfeInutilizacao: TGUID = '{DBC4611B-7F89-3A78-8D70-9933B06560AC}';
+  CLASS_NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler: TGUID = '{D2853C46-336A-326F-9FA7-4518AA3F730B}';
+  CLASS_NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs: TGUID = '{523A8B6B-3FB5-3E30-BD4A-1CACFC3990E9}';
+  CLASS_NfeInutilizacao4: TGUID = '{CF704716-8113-350D-A69F-D86DB2A5E8CE}';
+  CLASS_NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler: TGUID = '{1EEA9F1F-838C-3655-B9A1-E176833A87BA}';
+  CLASS_NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs: TGUID = '{51363BBF-38B3-3C83-906A-39DCE020371E}';
+  CLASS_NfeInutilizacao2: TGUID = '{F08F16DB-8180-3165-876D-4A8092B71821}';
+  CLASS_NFe_Util_2G_nfeinutilizacao2_nfeCabecMsg: TGUID = '{1BAFEB0D-DAB3-3AE0-8E35-A26A82E59F7E}';
+  CLASS_nfeInutilizacaoNF2CompletedEventHandler: TGUID = '{03C7A881-C19C-3A8E-B701-5548921BDB6D}';
+  CLASS_nfeInutilizacaoNF2CompletedEventArgs: TGUID = '{E34A3AFA-80D9-3325-998B-CA86FE573BE5}';
+  CLASS_NfeConsulta: TGUID = '{E5425ECA-994A-343F-9F5E-56C6E6F16651}';
+  CLASS_NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler: TGUID = '{350AF2B5-63FE-3DD6-9952-3068A7FC9AE5}';
+  CLASS_NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs: TGUID = '{E26942F0-1DDE-351C-BC5B-70AF97988FB2}';
+  CLASS_NfeConsultaDest: TGUID = '{04C40660-E91B-3282-BC80-781E4818E297}';
+  CLASS_NFe_Util_2G_nfeConsultaDest_nfeCabecMsg: TGUID = '{B63FDCD6-E560-3148-B61B-799A862ABBEC}';
+  CLASS_nfeConsultaNFDestCompletedEventHandler: TGUID = '{B01FFE95-5332-3012-A9AB-EC05076BF4E1}';
+  CLASS_nfeConsultaNFDestCompletedEventArgs: TGUID = '{B0B028D8-34EE-3381-9415-AC1FF43D37AE}';
+  CLASS_NfeConsulta2: TGUID = '{F55BE6EB-E11A-3441-9248-88D9287C35C6}';
+  CLASS_NFe_Util_2G_NfeConsulta2_nfeCabecMsg: TGUID = '{CAAF6C12-39C6-3D54-A16A-184799C6B68C}';
+  CLASS_nfeConsultaNF2CompletedEventHandler: TGUID = '{69C8C85F-BE86-331D-B455-F0F48CDCBF98}';
+  CLASS_nfeConsultaNF2CompletedEventArgs: TGUID = '{390B2B58-260C-35FB-8B96-BD1405EDE3DC}';
+  CLASS_NfeCancelamento: TGUID = '{064B5B4B-872E-375C-A89E-3E293EA24B21}';
+  CLASS_nfeCancelamentoNFCompletedEventHandler: TGUID = '{F586DAB5-9520-3E0C-9C8F-0C31CD116FE1}';
+  CLASS_nfeCancelamentoNFCompletedEventArgs: TGUID = '{01979379-3A14-3416-BFE0-843F6ECD3BEC}';
+  CLASS_NfeCancelamento2: TGUID = '{56535816-F30D-31D3-9C15-86BF4EBF18AC}';
+  CLASS_NFe_Util_2G_NfeCancelamento2_nfeCabecMsg: TGUID = '{4DBEBC3B-B8C8-3D8D-9B5F-46F581122DE2}';
+  CLASS_nfeCancelamentoNF2CompletedEventHandler: TGUID = '{88DED8DF-10DB-31DB-B06E-CB5FE4A95055}';
+  CLASS_nfeCancelamentoNF2CompletedEventArgs: TGUID = '{114C51E4-C95B-3B0E-86D7-7C5C4B0AB512}';
+  CLASS_NfeDownloadNF: TGUID = '{16FCAA83-F3B1-375E-A542-B228FD609753}';
+  CLASS_NFe_Util_2G_nfeDownload_nfeCabecMsg: TGUID = '{4F02005D-9A8D-3401-A6B5-FFC7956301B2}';
+  CLASS_nfeDownloadNFCompletedEventHandler: TGUID = '{88A642AC-F34D-3ED4-A718-ADD8B5B7C43F}';
+  CLASS_nfeDownloadNFCompletedEventArgs: TGUID = '{9F998B91-7DAF-35A9-81A0-AE357A730809}';
+  CLASS_NFeDistribuicaoDFe: TGUID = '{8BDCDFD5-8005-3E13-A19A-F2E7286F7C62}';
+  CLASS_nfeDistDFeInteresseCompletedEventHandler: TGUID = '{0A42C99C-554E-367E-88A4-D19EAB5A14B5}';
+  CLASS_nfeDistDFeInteresseCompletedEventArgs: TGUID = '{3D31C8BD-1830-3FA5-8946-5B4EBDC49827}';
+  CLASS_NfeConsulta4: TGUID = '{D05210C3-395B-3DCC-8263-2D4C9C9EC56F}';
+  CLASS_NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler: TGUID = '{D8F64E3F-79A3-3169-AF2D-2C97AC0EE5C2}';
+  CLASS_NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs: TGUID = '{98B1BE33-EBD6-3309-AB69-F7FB33907278}';
+  CLASS_NfeStatusServico4: TGUID = '{08A7B8A7-32D1-399E-BCB9-9DE203FDC4EE}';
+  CLASS_NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler: TGUID = '{648EE00F-CD97-30B1-8A9C-02512E838E72}';
+  CLASS_NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs: TGUID = '{1F8C1A6D-67BB-3425-8C7C-49F607F51935}';
+  CLASS_RegistroSaida2: TGUID = '{EBAC3B8A-C22C-3F05-BE74-8E50843E5E9F}';
+  CLASS_NFe_Util_2G_MGregSai_nfeCabecMsg: TGUID = '{9EC3AA06-FC67-30B9-8713-489B0F9224ED}';
+  CLASS_registrarSaidaCompletedEventHandler: TGUID = '{13D0DED9-0B36-3D8C-88E2-8CDD5B4B43DD}';
+  CLASS_registrarSaidaCompletedEventArgs: TGUID = '{9ED9137A-07DC-33B2-A562-C89742829051}';
+  CLASS_CteConsulta: TGUID = '{FF9341DD-C527-3BE7-B311-AB3B6E9F8708}';
+  CLASS_NFe_Util_2G_cteConsulta_cteCabecMsg: TGUID = '{D257ABCA-A21D-3060-8A5D-75CD1D0CC990}';
+  CLASS_cteConsultaCTCompletedEventHandler: TGUID = '{470E741A-B4C8-3BD3-8D01-00856F1D8745}';
+  CLASS_cteConsultaCTCompletedEventArgs: TGUID = '{805C3A6C-64F8-3DF8-BFCC-424BB1BCA7BE}';
+  CLASS_NFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro: TGUID = '{147A9A29-7383-35B6-9227-5A1A7FF0561F}';
+  CLASS_NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler: TGUID = '{3F07EE4D-C6B8-32D2-A7A7-D18D046590BA}';
+  CLASS_NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs: TGUID = '{01E06BC8-D2BB-3B06-9813-A14BC491D382}';
+  CLASS_CleCadastro: TGUID = '{3893FA10-C363-319F-8177-5229FE76A036}';
+  CLASS_cleCadastroLote: TGUID = '{D379F85C-DC03-3E0B-8CDA-31FA3894FD51}';
+  CLASS_cleCadastroLoteResponse: TGUID = '{A42811C5-5A39-3B3F-8C5B-E1720B2317EF}';
+  CLASS_cleCadastroLoteCompletedEventHandler: TGUID = '{83031C64-585E-3FE7-9161-01B6AD4D31C5}';
+  CLASS_cleCadastroLoteCompletedEventArgs: TGUID = '{E9F9AE39-5140-3773-9EA5-14C3F42FF3DE}';
+  CLASS_CancRegSaida2: TGUID = '{4F83459A-8323-3930-9D9E-EBE0430A1B7F}';
+  CLASS_NFe_Util_2G_MGcancRegSai_nfeCabecMsg: TGUID = '{62113D95-F69A-364C-B0DD-3BB4ED9AC281}';
+  CLASS_cancRegSaida2CompletedEventHandler: TGUID = '{8FA8F2D8-11D7-3FA3-B9FB-D83D9675EDC3}';
+  CLASS_cancRegSaida2CompletedEventArgs: TGUID = '{9264956E-5F13-308C-BECB-0EEDDF367F76}';
+  CLASS_CteRecepcaoEvento: TGUID = '{B7CE50CF-7439-3285-872E-C42D2D2659EA}';
+  CLASS_NFe_Util_2G_cteRecepcaoEvento_cteCabecMsg: TGUID = '{2C2CDD32-64E3-30B0-AEDE-0516FAA8556E}';
+  CLASS_cteRecepcaoEventoCompletedEventHandler: TGUID = '{2F20A0AA-2897-319F-A5CE-EBCCB7A25D14}';
+  CLASS_cteRecepcaoEventoCompletedEventArgs: TGUID = '{9B72D759-6B29-3557-A82C-08FE5A5E5B48}';
+  CLASS_ccgConsGTIN: TGUID = '{114D4C96-7AE5-3750-B396-B28849686996}';
+  CLASS_CallccgConsGTINCompletedEventHandler: TGUID = '{7B355C58-F552-38FF-AF36-428540056384}';
+  CLASS_CallccgConsGTINCompletedEventArgs: TGUID = '{940D586D-C184-3135-B149-DF18C76B23CD}';
+  CLASS_NFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro: TGUID = '{08292044-BD48-3630-94B0-7C014192FFED}';
+  CLASS_NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler: TGUID = '{64635B95-5C81-392C-945C-62A3AE5EE5E6}';
+  CLASS_NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs: TGUID = '{A2FA6F0A-1CE0-385A-A965-D0EDB1F64597}';
+  CLASS_CadConsultaCadastro4: TGUID = '{DCD115F9-7C30-3996-A714-7523A082D9D3}';
+  CLASS_NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler: TGUID = '{103A6ADB-D0E0-3BA7-96D9-01CC4B737487}';
+  CLASS_NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs: TGUID = '{F581630C-C133-3598-885B-5F33DD81D707}';
+  CLASS_CadConsultaCadastro2: TGUID = '{F81A4054-EA71-3A69-A13A-4422F18DB135}';
+  CLASS_NFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg: TGUID = '{2D51C4DB-63B4-32ED-B59D-8C93D64CD37F}';
+  CLASS_consultaCadastro2CompletedEventHandler: TGUID = '{033E1CE5-A3D4-3DF7-957A-486BDCF36347}';
+  CLASS_consultaCadastro2CompletedEventArgs: TGUID = '{3F484445-7119-39EB-BAA5-DAC9CF742C4E}';
 type
 
 // *********************************************************************//
-// Forward declaration of types defined in TypeLibrary                    
+// Forward declaration of types defined in TypeLibrary
 // *********************************************************************//
-  _NFeWebDownLoad = interface;
-  _NFeWebDownLoadDisp = dispinterface;
   NFe_Util_2G_Interface = interface;
   NFe_Util_2G_InterfaceDisp = dispinterface;
   NFe_Util_Events = dispinterface;
@@ -602,11 +602,10 @@ type
   _consultaCadastro2CompletedEventArgsDisp = dispinterface;
 
 // *********************************************************************//
-// Declaration of CoClasses defined in Type Library                       
-// (NOTE: Here we map each CoClass to its Default Interface)              
+// Declaration of CoClasses defined in Type Library
+// (NOTE: Here we map each CoClass to its Default Interface)
 // *********************************************************************//
   Util = NFe_Util_2G_Interface;
-  NFeWebDownLoad = _NFeWebDownLoad;
   SCERecepcaoRFB = _SCERecepcaoRFB;
   NFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg = _NFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg;
   sceRecepcaoDPECCompletedEventHandler = _sceRecepcaoDPECCompletedEventHandler;
@@ -742,24 +741,6 @@ type
 
 
 // *********************************************************************//
-// Interface: _NFeWebDownLoad
-// Flags:     (4432) Hidden Dual OleAutomation Dispatchable
-// GUID:      {BFD1C7D3-0B72-3F88-A966-6309386C7028}
-// *********************************************************************//
-  _NFeWebDownLoad = interface(IDispatch)
-    ['{BFD1C7D3-0B72-3F88-A966-6309386C7028}']
-  end;
-
-// *********************************************************************//
-// DispIntf:  _NFeWebDownLoadDisp
-// Flags:     (4432) Hidden Dual OleAutomation Dispatchable
-// GUID:      {BFD1C7D3-0B72-3F88-A966-6309386C7028}
-// *********************************************************************//
-  _NFeWebDownLoadDisp = dispinterface
-    ['{BFD1C7D3-0B72-3F88-A966-6309386C7028}']
-  end;
-
-// *********************************************************************//
 // Interface: NFe_Util_2G_Interface
 // Flags:     (4416) Dual OleAutomation Dispatchable
 // GUID:      {99784343-9309-4F35-A1DE-03C7DA586D60}
@@ -767,1023 +748,1633 @@ type
   NFe_Util_2G_Interface = interface(IDispatch)
     ['{99784343-9309-4F35-A1DE-03C7DA586D60}']
     function Versao: WideString; safecall;
-    function Versao2G(out DLL_nome: WideString; out DLL_versao: WideString; 
-                      out DLL_data: WideString; out DLL_dataValidade: WideString; 
+    function Versao2G(out DLL_nome: WideString; out DLL_versao: WideString;
+                      out DLL_data: WideString; out DLL_dataValidade: WideString;
                       out URL_versao: WideString; out URL_data: WideString): WideString; safecall;
-    function ConsultaStatus2G(const siglaWS: WideString; const siglaUF: WideString; 
-                              tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                              const Versao: WideString; out msgDados: WideString; 
-                              out msgRetWS: WideString; out msgResultado: WideString; 
-                              const proxy: WideString; const usuario: WideString; 
+    function ConsultaStatus2G(const siglaWS: WideString; const siglaUF: WideString;
+                              tipoAmbiente: Integer; const nomeCertificado: WideString;
+                              const Versao: WideString; out msgDados: WideString;
+                              out msgRetWS: WideString; out msgResultado: WideString;
+                              const proxy: WideString; const usuario: WideString;
                               const senha: WideString): Integer; safecall;
-    function EnviaLote2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         var msgDados: WideString; out msgRetWS: WideString; 
-                         out msgResultado: WideString; out nRec: WideString; 
-                         out dhRecbto: WideString; out tMed: WideString; const proxy: WideString; 
-                         const usuario: WideString; const senha: WideString; 
+    function EnviaLote2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         var msgDados: WideString; out msgRetWS: WideString;
+                         out msgResultado: WideString; out nRec: WideString;
+                         out dhRecbto: WideString; out tMed: WideString; const proxy: WideString;
+                         const usuario: WideString; const senha: WideString;
                          const licenca: WideString): Integer; safecall;
-    function BuscaLote2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         out msgDados: WideString; out cStat: Integer; 
-                         out msgResultado: WideString; const nroRecibo: WideString; 
-                         out cMsg: WideString; out xMsg: WideString; const proxy: WideString; 
+    function BuscaLote2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         out msgDados: WideString; out cStat: Integer;
+                         out msgResultado: WideString; const nroRecibo: WideString;
+                         out cMsg: WideString; out xMsg: WideString; const proxy: WideString;
                          const usuario: WideString; const senha: WideString): WideString; safecall;
-    function ConsultaNF2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                          const nomeCertificado: WideString; const Versao: WideString; 
-                          out msgDados: WideString; out msgRetWS: WideString; 
-                          out msgResultado: WideString; const chaveNFe: WideString; 
-                          const proxy: WideString; const usuario: WideString; 
+    function ConsultaNF2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                          const nomeCertificado: WideString; const Versao: WideString;
+                          out msgDados: WideString; out msgRetWS: WideString;
+                          out msgResultado: WideString; const chaveNFe: WideString;
+                          const proxy: WideString; const usuario: WideString;
                           const senha: WideString): Integer; safecall;
-    function CancelaNF2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                         out msgResultado: WideString; const chaveNFe: WideString; 
-                         const nProtocolo: WideString; const justificativa: WideString; 
-                         out nProtocoloCanc: WideString; out dProtocoloCanc: WideString; 
-                         const proxy: WideString; const usuario: WideString; 
+    function CancelaNF2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                         out msgResultado: WideString; const chaveNFe: WideString;
+                         const nProtocolo: WideString; const justificativa: WideString;
+                         out nProtocoloCanc: WideString; out dProtocoloCanc: WideString;
+                         const proxy: WideString; const usuario: WideString;
                          const senha: WideString; const licenca: WideString): WideString; safecall;
-    function InutilizaNroNF2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                              const nomeCertificado: WideString; const Versao: WideString; 
-                              out msgDados: WideString; out msgRetWS: WideString; 
-                              out cStat: Integer; out msgResultado: WideString; 
-                              const cUF: WideString; const ano: WideString; const CNPJ: WideString; 
-                              const modelo: WideString; const serie: WideString; 
-                              const nroNFeInicial: WideString; const nroNFeFinal: WideString; 
-                              const justificativa: WideString; out nProtocoloInut: WideString; 
-                              out dProtocoloInut: WideString; const proxy: WideString; 
-                              const usuario: WideString; const senha: WideString; 
+    function InutilizaNroNF2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                              const nomeCertificado: WideString; const Versao: WideString;
+                              out msgDados: WideString; out msgRetWS: WideString;
+                              out cStat: Integer; out msgResultado: WideString;
+                              const cUF: WideString; const ano: WideString; const CNPJ: WideString;
+                              const modelo: WideString; const serie: WideString;
+                              const nroNFeInicial: WideString; const nroNFeFinal: WideString;
+                              const justificativa: WideString; out nProtocoloInut: WideString;
+                              out dProtocoloInut: WideString; const proxy: WideString;
+                              const usuario: WideString; const senha: WideString;
                               const licenca: WideString): WideString; safecall;
-    function EnviaNFe2G(const siglaWS: WideString; var NFe: WideString; 
-                        const nomeCertificado: WideString; const Versao: WideString; 
-                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                        out msgResultado: WideString; out nroRecibo: WideString; 
-                        out dhRecbto: WideString; out tMed: WideString; const proxy: WideString; 
-                        const usuario: WideString; const senha: WideString; 
+    function EnviaNFe2G(const siglaWS: WideString; var NFe: WideString;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; out nroRecibo: WideString;
+                        out dhRecbto: WideString; out tMed: WideString; const proxy: WideString;
+                        const usuario: WideString; const senha: WideString;
                         const licenca: WideString): WideString; safecall;
-    function BuscaNFe2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                        var NFeAssinada: WideString; const nroRecibo: WideString; 
-                        const nomeCertificado: WideString; const Versao: WideString; 
-                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                        out msgResultado: WideString; out nroProtocolo: WideString; 
-                        out dhProtocolo: WideString; out cMsg: WideString; out xMsg: WideString; 
-                        const proxy: WideString; const usuario: WideString; 
+    function BuscaNFe2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                        var NFeAssinada: WideString; const nroRecibo: WideString;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; out nroProtocolo: WideString;
+                        out dhProtocolo: WideString; out cMsg: WideString; out xMsg: WideString;
+                        const proxy: WideString; const usuario: WideString;
                         const senha: WideString; const licenca: WideString): WideString; safecall;
-    function ConsultaCad2G(const siglaUF: WideString; tipoAmbiente: Integer; 
-                           const nomeCertificado: WideString; const Versao: WideString; 
-                           out msgDados: WideString; out msgRetWS: WideString; 
-                           out msgResultado: WideString; const tpArgumento: WideString; 
-                           const argumento: WideString; const proxy: WideString; 
+    function ConsultaCad2G(const siglaUF: WideString; tipoAmbiente: Integer;
+                           const nomeCertificado: WideString; const Versao: WideString;
+                           out msgDados: WideString; out msgRetWS: WideString;
+                           out msgResultado: WideString; const tpArgumento: WideString;
+                           const argumento: WideString; const proxy: WideString;
                            const usuario: WideString; const senha: WideString): Integer; safecall;
-    function EnviaDPEC(var DPEC: WideString; const nomeCertificado: WideString; 
-                       out DPECAssinado: WideString; out msgRetWS: WideString; 
-                       out msgResultado: WideString; out dhRegDPEC: WideString; 
-                       out nRegDPEC: WideString; const proxy: WideString; 
+    function EnviaDPEC(var DPEC: WideString; const nomeCertificado: WideString;
+                       out DPECAssinado: WideString; out msgRetWS: WideString;
+                       out msgResultado: WideString; out dhRegDPEC: WideString;
+                       out nRegDPEC: WideString; const proxy: WideString;
                        const usuario: WideString; const senha: WideString; const licenca: WideString): Integer; safecall;
-    function ConsultaDPEC(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                          out msgDados: WideString; out msgRetWS: WideString; 
-                          out msgResultado: WideString; const tpArgumento: WideString; 
-                          const argumento: WideString; out DPEC: WideString; 
-                          const proxy: WideString; const usuario: WideString; 
+    function ConsultaDPEC(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                          out msgDados: WideString; out msgRetWS: WideString;
+                          out msgResultado: WideString; const tpArgumento: WideString;
+                          const argumento: WideString; out DPEC: WideString;
+                          const proxy: WideString; const usuario: WideString;
                           const senha: WideString; const licenca: WideString): Integer; safecall;
-    function EnviaCCe2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                        const nomeCertificado: WideString; const Versao: WideString; 
-                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                        out msgResultado: WideString; const chaveNFe: WideString; 
-                        const textoCorrecao: WideString; textoAcentuado: Integer; nroCCe: Integer; 
-                        const dataCorrecao: WideString; out nroProtocolo: WideString; 
-                        out dhProtocolo: WideString; const proxy: WideString; 
-                        const usuario: WideString; const senha: WideString; 
+    function EnviaCCe2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; const chaveNFe: WideString;
+                        const textoCorrecao: WideString; textoAcentuado: Integer; nroCCe: Integer;
+                        const dataCorrecao: WideString; out nroProtocolo: WideString;
+                        out dhProtocolo: WideString; const proxy: WideString;
+                        const usuario: WideString; const senha: WideString;
                         const licenca: WideString): WideString; safecall;
-    function UpLoadNFe(const padrao: WideString; const login: WideString; const NFe: WideString; 
-                       out msgDados: WideString; out msgRetWS: WideString; 
-                       out msgResultado: WideString; out listaMsg: WideString; 
+    function UpLoadNFe(const padrao: WideString; const login: WideString; const NFe: WideString;
+                       out msgDados: WideString; out msgRetWS: WideString;
+                       out msgResultado: WideString; out listaMsg: WideString;
                        const proxy: WideString; const usuario: WideString; const senha: WideString): Integer; safecall;
-    function EnviaCLe(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                      out msgCabec: WideString; var msgDados: WideString; out msgRetWS: WideString; 
-                      out msgResultado: WideString; out chvCLe: WideString; 
+    function EnviaCLe(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                      out msgCabec: WideString; var msgDados: WideString; out msgRetWS: WideString;
+                      out msgResultado: WideString; out chvCLe: WideString;
                       const proxy: WideString; const usuario: WideString; const senha: WideString): Integer; safecall;
-    function Assinar(const XMLString: WideString; const RefUri: WideString; 
-                     const NomeTitular: WideString; out resultado: Integer; 
+    function Assinar(const XMLString: WideString; const RefUri: WideString;
+                     const NomeTitular: WideString; out resultado: Integer;
                      out msgResultado: WideString): WideString; safecall;
-    function ValidaAssinatura(const XML: WideString; out msgResultado: WideString; 
-                              out Titular: WideString; out CNPJ: WideString; 
-                              out NroSerie: WideString; out Emissor: WideString; 
+    function ValidaAssinatura(const XML: WideString; out msgResultado: WideString;
+                              out Titular: WideString; out CNPJ: WideString;
+                              out NroSerie: WideString; out Emissor: WideString;
                               out InicioValidade: WideString; out FimValidade: WideString): Integer; safecall;
     function PegaNomeCertificado(var nomeCertificado: WideString; out msgResultado: WideString): Integer; safecall;
-    function PegaDadosCertificado(var Nome: WideString; out msgResultado: WideString; 
-                                  out Titular: WideString; out CNPJ: WideString; 
-                                  out NroSerie: WideString; out Emissor: WideString; 
+    function PegaDadosCertificado(var Nome: WideString; out msgResultado: WideString;
+                                  out Titular: WideString; out CNPJ: WideString;
+                                  out NroSerie: WideString; out Emissor: WideString;
                                   out InicioValidade: WideString; out FimValidade: WideString): Integer; safecall;
-    function ValidaXML(const XML: WideString; tipoXML: Integer; out msgResultado: WideString; 
+    function ValidaXML(const XML: WideString; tipoXML: Integer; out msgResultado: WideString;
                        out qtdeErros: Integer; out erroXML: WideString): Integer; safecall;
-    function CriaChaveNFe(const cUF: WideString; const ano: WideString; const Mes: WideString; 
-                          const CNPJ: WideString; const modelo: WideString; 
-                          const serie: WideString; const numero: WideString; 
-                          const codigoSeguranca: WideString; out msgResultado: WideString; 
+    function CriaChaveNFe(const cUF: WideString; const ano: WideString; const Mes: WideString;
+                          const CNPJ: WideString; const modelo: WideString;
+                          const serie: WideString; const numero: WideString;
+                          const codigoSeguranca: WideString; out msgResultado: WideString;
                           out cNF: WideString; out cDV: WideString; out chaveNFe: WideString): Integer; safecall;
-    function CriaChaveNFe2G(const cUF: WideString; const ano: WideString; const Mes: WideString; 
-                            const CNPJ: WideString; const modelo: WideString; 
-                            const serie: WideString; const numero: WideString; 
-                            const tpEmis: WideString; const codigoSeguranca: WideString; 
-                            out msgResultado: WideString; out cNF: WideString; out cDV: WideString; 
+    function CriaChaveNFe2G(const cUF: WideString; const ano: WideString; const Mes: WideString;
+                            const CNPJ: WideString; const modelo: WideString;
+                            const serie: WideString; const numero: WideString;
+                            const tpEmis: WideString; const codigoSeguranca: WideString;
+                            out msgResultado: WideString; out cNF: WideString; out cDV: WideString;
                             out chaveNFe: WideString): Integer; safecall;
-    function CriaProcNFe(var NFeAssinada: WideString; out protocolo: WideString; 
-                         out resultado: Integer; const nomeCertificado: WideString; 
-                         out msgResultado: WideString; const proxy: WideString; 
+    function CriaProcNFe(var NFeAssinada: WideString; out protocolo: WideString;
+                         out resultado: Integer; const nomeCertificado: WideString;
+                         out msgResultado: WideString; const proxy: WideString;
                          const usuario: WideString; const senha: WideString): WideString; safecall;
-    function CriaProcNFe2G(const siglaWS: WideString; var NFeAssinada: WideString; 
-                           out protocolo: WideString; out retCancNFe: WideString; 
-                           out resultado: Integer; const nomeCertificado: WideString; 
-                           out msgResultado: WideString; const proxy: WideString; 
+    function CriaProcNFe2G(const siglaWS: WideString; var NFeAssinada: WideString;
+                           out protocolo: WideString; out retCancNFe: WideString;
+                           out resultado: Integer; const nomeCertificado: WideString;
+                           out msgResultado: WideString; const proxy: WideString;
                            const usuario: WideString; const senha: WideString): WideString; safecall;
-    function CriaProcCancNFe2G(const siglaWS: WideString; var cancNFe: WideString; 
-                               out protocolo: WideString; out retCancNFe: WideString; 
-                               out resultado: Integer; const nomeCertificado: WideString; 
-                               out msgResultado: WideString; const proxy: WideString; 
+    function CriaProcCancNFe2G(const siglaWS: WideString; var cancNFe: WideString;
+                               out protocolo: WideString; out retCancNFe: WideString;
+                               out resultado: Integer; const nomeCertificado: WideString;
+                               out msgResultado: WideString; const proxy: WideString;
                                const usuario: WideString; const senha: WideString): WideString; safecall;
-    function criaDPEC(const _NFeLote: WideString; out _resultado: Integer; 
+    function criaDPEC(const _NFeLote: WideString; out _resultado: Integer;
                       out _msgResultado: WideString; out _erroXML: WideString): WideString; safecall;
-    function CriaCodigoBarrasContingencia(const cUF: WideString; tipoEmissao: Integer; 
-                                          const CNPJ: WideString; valorTotalNFe: Double; 
-                                          destaqueICMSproprio: Integer; destaqueICMSST: Integer; 
-                                          dataEmissaoNFe: TDateTime; out codigoBarras: WideString; 
+    function CriaCodigoBarrasContingencia(const cUF: WideString; tipoEmissao: Integer;
+                                          const CNPJ: WideString; valorTotalNFe: Double;
+                                          destaqueICMSproprio: Integer; destaqueICMSST: Integer;
+                                          dataEmissaoNFe: TDateTime; out codigoBarras: WideString;
                                           out msgResultado: WideString): Integer; safecall;
-    function GeraStringCode128C(const codigo: WideString; out code128c: WideString; 
+    function GeraStringCode128C(const codigo: WideString; out code128c: WideString;
                                 out msgErro: WideString): Integer; safecall;
-    function EnvEmail(const emailRemetente: WideString; const nomeRemetente: WideString; 
-                      const emailDestinatario: WideString; const emailBcc: WideString; 
-                      const assunto: WideString; const mensagem: WideString; 
-                      const arquivos: WideString; const smtpCliente: WideString; 
-                      const smtpPorta: WideString; const smtpSSL: WideString; 
-                      const smtpUsuario: WideString; const smtpSenha: WideString; 
-                      const HTML: WideString; const confirmacao: WideString; 
+    function EnvEmail(const emailRemetente: WideString; const nomeRemetente: WideString;
+                      const emailDestinatario: WideString; const emailBcc: WideString;
+                      const assunto: WideString; const mensagem: WideString;
+                      const arquivos: WideString; const smtpCliente: WideString;
+                      const smtpPorta: WideString; const smtpSSL: WideString;
+                      const smtpUsuario: WideString; const smtpSenha: WideString;
+                      const HTML: WideString; const confirmacao: WideString;
                       out msgResultado: WideString): Integer; safecall;
-    function IdentaXML(const txtXML: WideString; out cResultado: Integer; 
+    function IdentaXML(const txtXML: WideString; out cResultado: Integer;
                        out msgResultado: WideString): WideString; safecall;
-    function EliminaIdentacaoXML(const txtXML: WideString; out cResultado: Integer; 
+    function EliminaIdentacaoXML(const txtXML: WideString; out cResultado: Integer;
                                  out msgResultado: WideString): WideString; safecall;
-    function LeArquivoANSI(const nomeArquivo: WideString; out cResultado: Integer; 
+    function LeArquivoANSI(const nomeArquivo: WideString; out cResultado: Integer;
                            out msgResultado: WideString): WideString; safecall;
-    function encodeBase64(const nomeArquivo: WideString; out cResultado: Integer; 
+    function encodeBase64(const nomeArquivo: WideString; out cResultado: Integer;
                           out msgResultado: WideString): WideString; safecall;
-    function decodeBase64(const txtBase64: WideString; out cResultado: Integer; 
+    function decodeBase64(const txtBase64: WideString; out cResultado: Integer;
                           out msgResultado: WideString): WideString; safecall;
-    function ConverteArquivoBase64(const nomeArquivo: WideString; out cResultado: Integer; 
+    function ConverteArquivoBase64(const nomeArquivo: WideString; out cResultado: Integer;
                                    out msgResultado: WideString): WideString; safecall;
-    function MontaLoteNFe(const Versao: WideString; const idLote: WideString; 
-                          const NFe: WideString; out quantidadeNFe: Integer; 
+    function MontaLoteNFe(const Versao: WideString; const idLote: WideString;
+                          const NFe: WideString; out quantidadeNFe: Integer;
                           out cResultado: Integer; out msgResultado: WideString): WideString; safecall;
-    function PegaProtNFe(const retConsReciNFe: WideString; out Versao: WideString; 
-                         out tpAmb: Integer; out verAplic: WideString; out nRec: WideString; 
-                         out cStat: Integer; out xMotivo: WideString; out cUF: Integer; 
-                         out cMsg: Integer; out xMsg: WideString; out qtdeProtNFe: Integer; 
+    function PegaProtNFe(const retConsReciNFe: WideString; out Versao: WideString;
+                         out tpAmb: Integer; out verAplic: WideString; out nRec: WideString;
+                         out cStat: Integer; out xMotivo: WideString; out cUF: Integer;
+                         out cMsg: Integer; out xMsg: WideString; out qtdeProtNFe: Integer;
                          out cResultado: Integer; out msgResultado: WideString): WideString; safecall;
-    function MontaProcNFe(const Versao: WideString; const enviNFe: WideString; 
-                          const retConsReciNFe: WideString; out qtdeNFe: Integer; 
-                          out qtdeProcNFe: Integer; out cResultado: Integer; 
+    function MontaProcNFe(const Versao: WideString; const enviNFe: WideString;
+                          const retConsReciNFe: WideString; out qtdeNFe: Integer;
+                          out qtdeProcNFe: Integer; out cResultado: Integer;
                           out msgResultado: WideString): WideString; safecall;
-    function geraPdfDANFE(const _NFe: WideString; const _origemDadosEmissor: WideString; 
-                          const _quadroRecibo: WideString; const _quadroFatura: WideString; 
-                          const _quadroISSQN: WideString; const _nroDPEC: WideString; 
-                          const _separadorItem: WideString; const _nomePDF: WideString; 
+    function geraPdfDANFE(const _NFe: WideString; const _origemDadosEmissor: WideString;
+                          const _quadroRecibo: WideString; const _quadroFatura: WideString;
+                          const _quadroISSQN: WideString; const _nroDPEC: WideString;
+                          const _separadorItem: WideString; const _nomePDF: WideString;
                           out msgResultado: WideString): Integer; safecall;
-    function emitente(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString; 
-                      const _xFant: WideString; const _xLgr: WideString; const _nro: WideString; 
-                      const _xCpl: WideString; const _xBairro: WideString; const _cMun: WideString; 
-                      const _xMun: WideString; const _UF: WideString; const _CEP: WideString; 
-                      const _cPais: WideString; const _xPais: WideString; const _fone: WideString; 
-                      const _IE: WideString; const _IEST: WideString; const _IM: WideString; 
+    function emitente(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString;
+                      const _xFant: WideString; const _xLgr: WideString; const _nro: WideString;
+                      const _xCpl: WideString; const _xBairro: WideString; const _cMun: WideString;
+                      const _xMun: WideString; const _UF: WideString; const _CEP: WideString;
+                      const _cPais: WideString; const _xPais: WideString; const _fone: WideString;
+                      const _IE: WideString; const _IEST: WideString; const _IM: WideString;
                       const _CNAE: WideString): WideString; safecall;
-    function localRetirada(const _CNPJ: WideString; const _xLgr: WideString; 
-                           const _nro: WideString; const _xCpl: WideString; 
-                           const _xBairro: WideString; const _cMun: WideString; 
+    function localRetirada(const _CNPJ: WideString; const _xLgr: WideString;
+                           const _nro: WideString; const _xCpl: WideString;
+                           const _xBairro: WideString; const _cMun: WideString;
                            const _xMun: WideString; const _UF: WideString): WideString; safecall;
-    function destinatario(const _CNPJ: WideString; const _CPF: WideString; 
-                          const _xNome: WideString; const _xLgr: WideString; 
-                          const _nro: WideString; const _xCpl: WideString; 
-                          const _xBairro: WideString; const _cMun: WideString; 
-                          const _xMun: WideString; const _UF: WideString; const _CEP: WideString; 
-                          const _cPais: WideString; const _xPais: WideString; 
+    function destinatario(const _CNPJ: WideString; const _CPF: WideString;
+                          const _xNome: WideString; const _xLgr: WideString;
+                          const _nro: WideString; const _xCpl: WideString;
+                          const _xBairro: WideString; const _cMun: WideString;
+                          const _xMun: WideString; const _UF: WideString; const _CEP: WideString;
+                          const _cPais: WideString; const _xPais: WideString;
                           const _fone: WideString; const _IE: WideString; const _IESUF: WideString): WideString; safecall;
-    function localEntrega(const _CNPJ: WideString; const _xLgr: WideString; const _nro: WideString; 
-                          const _xCpl: WideString; const _xBairro: WideString; 
+    function localEntrega(const _CNPJ: WideString; const _xLgr: WideString; const _nro: WideString;
+                          const _xCpl: WideString; const _xBairro: WideString;
                           const _cMun: WideString; const _xMun: WideString; const _UF: WideString): WideString; safecall;
-    function identificador(_cUF: Integer; _cNF: Integer; const _natOp: WideString; 
-                           _indPag: Integer; _mod: Integer; _serie: Integer; _nNF: Integer; 
-                           _dEmi: TDateTime; _dSaiEnt: TDateTime; _tpNF: Integer; 
-                           const _cMunFG: WideString; const _NFref: WideString; _tpImp: Integer; 
-                           _tpEmis: Integer; _cDV: Integer; _tpAmb: Integer; _finNFe: Integer; 
+    function identificador(_cUF: Integer; _cNF: Integer; const _natOp: WideString;
+                           _indPag: Integer; _mod: Integer; _serie: Integer; _nNF: Integer;
+                           _dEmi: TDateTime; _dSaiEnt: TDateTime; _tpNF: Integer;
+                           const _cMunFG: WideString; const _NFref: WideString; _tpImp: Integer;
+                           _tpEmis: Integer; _cDV: Integer; _tpAmb: Integer; _finNFe: Integer;
                            _procEmi: Integer; const _verProc: WideString): WideString; safecall;
     function NFeRef(const _NFe: WideString): WideString; safecall;
-    function NFRef(_cUF: Integer; const _AAMM: WideString; const _CNPJ: WideString; _mod: Integer; 
+    function NFRef(_cUF: Integer; const _AAMM: WideString; const _CNPJ: WideString; _mod: Integer;
                    _serie: Integer; _nNF: Integer): WideString; safecall;
-    function transportador(const _modFrete: WideString; const _transporta: WideString; 
-                           const _retTransp: WideString; const _veicTransp: WideString; 
+    function transportador(const _modFrete: WideString; const _transporta: WideString;
+                           const _retTransp: WideString; const _veicTransp: WideString;
                            const _reboque: WideString; const _vol: WideString): WideString; safecall;
-    function transporta(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString; 
-                        const _IE: WideString; const _xEnder: WideString; const _xMun: WideString; 
+    function transporta(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString;
+                        const _IE: WideString; const _xEnder: WideString; const _xMun: WideString;
                         const _UF: WideString): WideString; safecall;
-    function retTransp(_vServ: Double; _vBCRet: Double; _pICMSRet: Double; _vICMSRet: Double; 
+    function retTransp(_vServ: Double; _vBCRet: Double; _pICMSRet: Double; _vICMSRet: Double;
                        _CFOP: Integer; const _cMunFG: WideString): WideString; safecall;
     function veicTransp(const _placa: WideString; const _UF: WideString; const _RNTC: WideString): WideString; safecall;
     function reboque(const _placa: WideString; const _UF: WideString; const _RNTC: WideString): WideString; safecall;
-    function vol(_qVol: Double; const _esp: WideString; const _marca: WideString; 
+    function vol(_qVol: Double; const _esp: WideString; const _marca: WideString;
                  const _nVol: WideString; _pesoL: Double; _pesoB: Double; const _lacres: WideString): WideString; safecall;
-    function arma(_tpArma: Integer; const _nSerie: WideString; const _nCano: WideString; 
+    function arma(_tpArma: Integer; const _nSerie: WideString; const _nCano: WideString;
                   const _descr: WideString): WideString; safecall;
-    function icms(const _orig: WideString; const _CST: WideString; _modBC: Integer; 
-                  _pRedBC: Double; _vBC: Double; _pICMS: Double; _vICMS: Double; _modBCST: Integer; 
-                  _pMVAST: Double; _pRedBCST: Double; _vBCST: Double; _pICMSST: Double; 
+    function icms(const _orig: WideString; const _CST: WideString; _modBC: Integer;
+                  _pRedBC: Double; _vBC: Double; _pICMS: Double; _vICMS: Double; _modBCST: Integer;
+                  _pMVAST: Double; _pRedBCST: Double; _vBCST: Double; _pICMSST: Double;
                   _vICMSST: Double): WideString; safecall;
-    function COFINS(const _CST: WideString; _vBC: Double; _pCOFINS: Double; _vCOFINS: Double; 
+    function COFINS(const _CST: WideString; _vBC: Double; _pCOFINS: Double; _vCOFINS: Double;
                     _qBCProd: Double; _vAliqProd: Double): WideString; safecall;
-    function COFINSST(_vBC: Double; _pCOFINS: Double; _vCOFINS: Double; _qBCProd: Double; 
+    function COFINSST(_vBC: Double; _pCOFINS: Double; _vCOFINS: Double; _qBCProd: Double;
                       _vAliqProd: Double): WideString; safecall;
     function PISST(_vBC: Double; _pPIS: Double; _vPIS: Double; _qBCProd: Double; _vAliqProd: Double): WideString; safecall;
-    function PIS(const _CST: WideString; _vBC: Double; _pPIS: Double; _vPIS: Double; 
+    function PIS(const _CST: WideString; _vBC: Double; _pPIS: Double; _vPIS: Double;
                  _qBCProd: Double; _vAliqProd: Double): WideString; safecall;
     function II(_vBC: Double; _vDespAdu: Double; _vII: Double; _vIOF: Double): WideString; safecall;
-    function IPI(const _clEnq: WideString; const _CNPJProd: WideString; const _cSelo: WideString; 
-                 _qSelo: Double; const _cEnq: WideString; const _CST: WideString; _vBC: Double; 
+    function IPI(const _clEnq: WideString; const _CNPJProd: WideString; const _cSelo: WideString;
+                 _qSelo: Double; const _cEnq: WideString; const _CST: WideString; _vBC: Double;
                  _pIPI: Double; _vIPI: Double; _qUnid: Double; _vUnid: Double): WideString; safecall;
-    function ISSQN(_vBC: Double; _vAliq: Double; _vISSQN: Double; const _cMunFG: WideString; 
+    function ISSQN(_vBC: Double; _vAliq: Double; _vISSQN: Double; const _cMunFG: WideString;
                    _cListServ: Integer): WideString; safecall;
     function infAdProd(const _infAdProd: WideString): WideString; safecall;
-    function infAdic(const _infAdFisco: WideString; const _infCpl: WideString; 
-                     const _obsCont: WideString; const _obsFisco: WideString; 
+    function infAdic(const _infAdFisco: WideString; const _infCpl: WideString;
+                     const _obsCont: WideString; const _obsFisco: WideString;
                      const _procRef: WideString): WideString; safecall;
-    function produto(const _cProd: WideString; const _cEAN: WideString; const _xProd: WideString; 
-                     const _NCM: WideString; const _EXTIPI: WideString; _genero: Integer; 
-                     _CFOP: Integer; const _uCom: WideString; _qCom: Double; _vUnCom: Double; 
-                     _vProd: Double; const _cEANTrib: WideString; const _uTrib: WideString; 
-                     _qTrib: Double; _vUnTrib: Double; _vFrete: Double; _vSeg: Double; 
+    function produto(const _cProd: WideString; const _cEAN: WideString; const _xProd: WideString;
+                     const _NCM: WideString; const _EXTIPI: WideString; _genero: Integer;
+                     _CFOP: Integer; const _uCom: WideString; _qCom: Double; _vUnCom: Double;
+                     _vProd: Double; const _cEANTrib: WideString; const _uTrib: WideString;
+                     _qTrib: Double; _vUnTrib: Double; _vFrete: Double; _vSeg: Double;
                      _vDesc: Double; const _DI: WideString; const _DetEspecifico: WideString): WideString; safecall;
-    function totalICMS(_vBC: Double; _vICMS: Double; _vBCST: Double; _vST: Double; _vProd: Double; 
-                       _vFrete: Double; _vSeg: Double; _vDesc: Double; _vII: Double; _vIPI: Double; 
+    function totalICMS(_vBC: Double; _vICMS: Double; _vBCST: Double; _vST: Double; _vProd: Double;
+                       _vFrete: Double; _vSeg: Double; _vDesc: Double; _vII: Double; _vIPI: Double;
                        _vPIS: Double; _vCOFINS: Double; _vOutro: Double; _vNF: Double): WideString; safecall;
     function totalISS(_vServ: Double; _vBC: Double; _vISS: Double; _vPIS: Double; _vCOFINS: Double): WideString; safecall;
-    function tributoRetido(_vRetPIS: Double; _vRetCOFINS: Double; _vRetCSLL: Double; 
+    function tributoRetido(_vRetPIS: Double; _vRetCOFINS: Double; _vRetCSLL: Double;
                            _vBCIRRF: Double; _vIRRF: Double; _vBCRetPrev: Double; _vRetPrev: Double): WideString; safecall;
-    function total(const _ICMSTot: WideString; const _ISSQNtot: WideString; 
+    function total(const _ICMSTot: WideString; const _ISSQNtot: WideString;
                    const _retTrib: WideString): WideString; safecall;
-    function detalhe(_nItem: Integer; const _produto: WideString; const _imposto: WideString; 
+    function detalhe(_nItem: Integer; const _produto: WideString; const _imposto: WideString;
                      const _infAdProd: WideString): WideString; safecall;
-    function imposto(const _icms: WideString; const _ipi: WideString; const _ii: WideString; 
-                     const _pis: WideString; const _pisst: WideString; const _cofins: WideString; 
+    function imposto(const _icms: WideString; const _ipi: WideString; const _ii: WideString;
+                     const _pis: WideString; const _pisst: WideString; const _cofins: WideString;
                      const _cofinsst: WideString; const _issqn: WideString): WideString; safecall;
-    function med(const _nLote: WideString; _qLote: Double; _dFab: TDateTime; _dVal: TDateTime; 
+    function med(const _nLote: WideString; _qLote: Double; _dFab: TDateTime; _dVal: TDateTime;
                  _vPMC: Double): WideString; safecall;
-    function NFe(const _versao: WideString; const _Id: WideString; const _ide: WideString; 
-                 const _emit: WideString; const _avulsa: WideString; const _dest: WideString; 
-                 const _retirada: WideString; const _entrega: WideString; 
-                 const _detalhes: WideString; const _total: WideString; const _transp: WideString; 
-                 const _cobr: WideString; const _infAdic: WideString; const _exporta: WideString; 
+    function NFe(const _versao: WideString; const _Id: WideString; const _ide: WideString;
+                 const _emit: WideString; const _avulsa: WideString; const _dest: WideString;
+                 const _retirada: WideString; const _entrega: WideString;
+                 const _detalhes: WideString; const _total: WideString; const _transp: WideString;
+                 const _cobr: WideString; const _infAdic: WideString; const _exporta: WideString;
                  const _compra: WideString): WideString; safecall;
     function compra(const _xNEmp: WideString; const _xPed: WideString; const _xCont: WideString): WideString; safecall;
     function exporta(const _UFEmbarq: WideString; const _xLocEmbarq: WideString): WideString; safecall;
     function procRef(const _nProc: WideString; _indProc: Integer): WideString; safecall;
     function obsFisco(const _xCampo: WideString; const _xTexto: WideString): WideString; safecall;
     function obsCont(const _xCampo: WideString; const _xTexto: WideString): WideString; safecall;
-    function cobr(const _nfat: WideString; _vOrig: Double; _vDesc: Double; _vLiq: Double; 
+    function cobr(const _nfat: WideString; _vOrig: Double; _vDesc: Double; _vLiq: Double;
                   const _dup: WideString): WideString; safecall;
     function dup(const _nDup: WideString; _dVenc: TDateTime; _vDup: Double): WideString; safecall;
-    function veicProd(_tpOp: Integer; const _chassi: WideString; const _cCor: WideString; 
-                      const _xCor: WideString; const _pot: WideString; const _CM3: WideString; 
-                      const _peloL: WideString; const _pesoB: WideString; 
-                      const _nSerie: WideString; const _tpComb: WideString; 
-                      const _nMotor: WideString; const _CMKG: WideString; const _dist: WideString; 
-                      const _RENAVAM: WideString; const _anoMod: WideString; 
-                      const _anoFab: WideString; const _tpPint: WideString; 
-                      const _tpVeic: WideString; const _espVeic: WideString; 
+    function veicProd(_tpOp: Integer; const _chassi: WideString; const _cCor: WideString;
+                      const _xCor: WideString; const _pot: WideString; const _CM3: WideString;
+                      const _peloL: WideString; const _pesoB: WideString;
+                      const _nSerie: WideString; const _tpComb: WideString;
+                      const _nMotor: WideString; const _CMKG: WideString; const _dist: WideString;
+                      const _RENAVAM: WideString; const _anoMod: WideString;
+                      const _anoFab: WideString; const _tpPint: WideString;
+                      const _tpVeic: WideString; const _espVeic: WideString;
                       const _VIN: WideString; const _condVeic: WideString; const _cMod: WideString): WideString; safecall;
-    function adi(_nAdicao: Integer; _nSeqAdic: Integer; const _cFabricante: WideString; 
+    function adi(_nAdicao: Integer; _nSeqAdic: Integer; const _cFabricante: WideString;
                  _vDescDI: Double): WideString; safecall;
-    function DI(const _nDI: WideString; _dDi: TDateTime; const _xLocDesemb: WideString; 
-                const _UFDesemb: WideString; _dDesemb: TDateTime; const _cExportador: WideString; 
+    function DI(const _nDI: WideString; _dDi: TDateTime; const _xLocDesemb: WideString;
+                const _UFDesemb: WideString; _dDesemb: TDateTime; const _cExportador: WideString;
                 const _adi: WideString): WideString; safecall;
-    function comb(const _cProdANP: WideString; const _CODIF: WideString; _qTemp: Double; 
-                  _qBCProd: Double; _vAliqProd: Double; _vCIDE: Double; _vBCICMS: Double; 
-                  _vICMS: Double; _vBCICMSST: Double; _vICMSST: Double; _vBCICMSSTDest: Double; 
-                  _vICMSSTDest: Double; _vBCICMSSTCons: Double; _vICMSSTCons: Double; 
+    function comb(const _cProdANP: WideString; const _CODIF: WideString; _qTemp: Double;
+                  _qBCProd: Double; _vAliqProd: Double; _vCIDE: Double; _vBCICMS: Double;
+                  _vICMS: Double; _vBCICMSST: Double; _vICMSST: Double; _vBCICMSSTDest: Double;
+                  _vICMSSTDest: Double; _vBCICMSSTCons: Double; _vICMSSTCons: Double;
                   const _UFCons: WideString): WideString; safecall;
-    function avulsa(const _CNPJ: WideString; const _xOrgao: WideString; const _matr: WideString; 
-                    const _xAgente: WideString; const _fone: WideString; const _UF: WideString; 
-                    const _nDAR: WideString; _dEmi: TDateTime; _vDAR: Double; 
+    function avulsa(const _CNPJ: WideString; const _xOrgao: WideString; const _matr: WideString;
+                    const _xAgente: WideString; const _fone: WideString; const _UF: WideString;
+                    const _nDAR: WideString; _dEmi: TDateTime; _vDAR: Double;
                     const _repEmi: WideString; _dPag: TDateTime): WideString; safecall;
     function lacres(const _lacre: WideString): WideString; safecall;
-    function emitente2G(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString; 
-                        const _xFant: WideString; const _xLgr: WideString; const _nro: WideString; 
-                        const _xCpl: WideString; const _xBairro: WideString; 
-                        const _cMun: WideString; const _xMun: WideString; const _UF: WideString; 
-                        const _CEP: WideString; const _cPais: WideString; const _xPais: WideString; 
-                        const _fone: WideString; const _IE: WideString; const _IEST: WideString; 
+    function emitente2G(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString;
+                        const _xFant: WideString; const _xLgr: WideString; const _nro: WideString;
+                        const _xCpl: WideString; const _xBairro: WideString;
+                        const _cMun: WideString; const _xMun: WideString; const _UF: WideString;
+                        const _CEP: WideString; const _cPais: WideString; const _xPais: WideString;
+                        const _fone: WideString; const _IE: WideString; const _IEST: WideString;
                         const _IM: WideString; const _CNAE: WideString; const _CRT: WideString): WideString; safecall;
-    function localRetirada2G(const _CNPJ: WideString; const _CPF: WideString; 
-                             const _xLgr: WideString; const _nro: WideString; 
-                             const _xCpl: WideString; const _xBairro: WideString; 
+    function localRetirada2G(const _CNPJ: WideString; const _CPF: WideString;
+                             const _xLgr: WideString; const _nro: WideString;
+                             const _xCpl: WideString; const _xBairro: WideString;
                              const _cMun: WideString; const _xMun: WideString; const _UF: WideString): WideString; safecall;
-    function destinatario2G(const _CNPJ: WideString; const _CPF: WideString; 
-                            const _xNome: WideString; const _xLgr: WideString; 
-                            const _nro: WideString; const _xCpl: WideString; 
-                            const _xBairro: WideString; const _cMun: WideString; 
-                            const _xMun: WideString; const _UF: WideString; const _CEP: WideString; 
-                            const _cPais: WideString; const _xPais: WideString; 
-                            const _fone: WideString; const _IE: WideString; 
+    function destinatario2G(const _CNPJ: WideString; const _CPF: WideString;
+                            const _xNome: WideString; const _xLgr: WideString;
+                            const _nro: WideString; const _xCpl: WideString;
+                            const _xBairro: WideString; const _cMun: WideString;
+                            const _xMun: WideString; const _UF: WideString; const _CEP: WideString;
+                            const _cPais: WideString; const _xPais: WideString;
+                            const _fone: WideString; const _IE: WideString;
                             const _IESUF: WideString; const _email: WideString): WideString; safecall;
-    function localEntrega2G(const _CNPJ: WideString; const _CPF: WideString; 
-                            const _xLgr: WideString; const _nro: WideString; 
-                            const _xCpl: WideString; const _xBairro: WideString; 
+    function localEntrega2G(const _CNPJ: WideString; const _CPF: WideString;
+                            const _xLgr: WideString; const _nro: WideString;
+                            const _xCpl: WideString; const _xBairro: WideString;
                             const _cMun: WideString; const _xMun: WideString; const _UF: WideString): WideString; safecall;
-    function identificador2G(_cUF: Integer; _cNF: Integer; const _natOp: WideString; 
-                             _indPag: Integer; _mod: Integer; _serie: Integer; _nNF: Integer; 
-                             _dEmi: TDateTime; _dSaiEnt: TDateTime; const _hSaiEnt: WideString; 
-                             _tpNF: Integer; const _cMunFG: WideString; const _NFref: WideString; 
-                             _tpImp: Integer; _tpEmis: Integer; _cDV: Integer; _tpAmb: Integer; 
-                             _finNFe: Integer; _procEmi: Integer; const _verProc: WideString; 
+    function identificador2G(_cUF: Integer; _cNF: Integer; const _natOp: WideString;
+                             _indPag: Integer; _mod: Integer; _serie: Integer; _nNF: Integer;
+                             _dEmi: TDateTime; _dSaiEnt: TDateTime; const _hSaiEnt: WideString;
+                             _tpNF: Integer; const _cMunFG: WideString; const _NFref: WideString;
+                             _tpImp: Integer; _tpEmis: Integer; _cDV: Integer; _tpAmb: Integer;
+                             _finNFe: Integer; _procEmi: Integer; const _verProc: WideString;
                              _dhCont: TDateTime; const _xJust: WideString): WideString; safecall;
-    function transportador2G(const _modFrete: WideString; const _transporta: WideString; 
-                             const _retTransp: WideString; const _veicTransp: WideString; 
-                             const _reboque: WideString; const _vagao: WideString; 
+    function transportador2G(const _modFrete: WideString; const _transporta: WideString;
+                             const _retTransp: WideString; const _veicTransp: WideString;
+                             const _reboque: WideString; const _vagao: WideString;
                              const _balsa: WideString; const _vol: WideString): WideString; safecall;
-    function icms2G(const _orig: WideString; const _CST: WideString; _modBC: Integer; 
-                    _pRedBC: Double; _vBC: Double; _pICMS: Double; _vICMS: Double; 
-                    _modBCST: Integer; _pMVAST: Double; _pRedBCST: Double; _vBCST: Double; 
-                    _pICMSST: Double; _vICMSST: Double; _vBCSTRet: Double; _vICMSSRet: Double; 
-                    _vBCSTDest: Double; _vICMSSTDest: Double; _motDesICMS: Integer; _pBCOp: Double; 
+    function icms2G(const _orig: WideString; const _CST: WideString; _modBC: Integer;
+                    _pRedBC: Double; _vBC: Double; _pICMS: Double; _vICMS: Double;
+                    _modBCST: Integer; _pMVAST: Double; _pRedBCST: Double; _vBCST: Double;
+                    _pICMSST: Double; _vICMSST: Double; _vBCSTRet: Double; _vICMSSRet: Double;
+                    _vBCSTDest: Double; _vICMSSTDest: Double; _motDesICMS: Integer; _pBCOp: Double;
                     const _UFST: WideString; _pCredSN: Double; _vCredICMSSN: Double): WideString; safecall;
-    function ISSQN2G(_vBC: Double; _vAliq: Double; _vISSQN: Double; const _cMunFG: WideString; 
+    function ISSQN2G(_vBC: Double; _vAliq: Double; _vISSQN: Double; const _cMunFG: WideString;
                      _cListServ: Integer; const _cSitTrib: WideString): WideString; safecall;
-    function infAdic2G(const _infAdFisco: WideString; const _infCpl: WideString; 
-                       const _obsCont: WideString; const _obsFisco: WideString; 
+    function infAdic2G(const _infAdFisco: WideString; const _infCpl: WideString;
+                       const _obsCont: WideString; const _obsFisco: WideString;
                        const _procRef: WideString): WideString; safecall;
-    function produto2G(const _cProd: WideString; const _cEAN: WideString; const _xProd: WideString; 
-                       const _NCM: WideString; const _EXTIPI: WideString; _CFOP: Integer; 
-                       const _uCom: WideString; const _qCom: WideString; const _vUnCom: WideString; 
-                       _vProd: Double; const _cEANTrib: WideString; const _uTrib: WideString; 
-                       const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double; 
-                       _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer; 
-                       const _DI: WideString; const _DetEspecifico: WideString; 
+    function produto2G(const _cProd: WideString; const _cEAN: WideString; const _xProd: WideString;
+                       const _NCM: WideString; const _EXTIPI: WideString; _CFOP: Integer;
+                       const _uCom: WideString; const _qCom: WideString; const _vUnCom: WideString;
+                       _vProd: Double; const _cEANTrib: WideString; const _uTrib: WideString;
+                       const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double;
+                       _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer;
+                       const _DI: WideString; const _DetEspecifico: WideString;
                        const _xPed: WideString; _nItemPed: Integer): WideString; safecall;
-    function veicProd2G(_tpOp: Integer; const _chassi: WideString; const _cCor: WideString; 
-                        const _xCor: WideString; const _pot: WideString; const _cilin: WideString; 
-                        const _peloL: WideString; const _pesoB: WideString; 
-                        const _nSerie: WideString; const _tpComb: WideString; 
-                        const _nMotor: WideString; const _CMT: WideString; const _dist: WideString; 
-                        const _anoMod: WideString; const _anoFab: WideString; 
-                        const _tpPint: WideString; const _tpVeic: WideString; 
-                        const _espVeic: WideString; const _VIN: WideString; 
-                        const _condVeic: WideString; const _cMod: WideString; 
-                        const _cCorDENATRAN: WideString; const _lota: WideString; 
+    function veicProd2G(_tpOp: Integer; const _chassi: WideString; const _cCor: WideString;
+                        const _xCor: WideString; const _pot: WideString; const _cilin: WideString;
+                        const _peloL: WideString; const _pesoB: WideString;
+                        const _nSerie: WideString; const _tpComb: WideString;
+                        const _nMotor: WideString; const _CMT: WideString; const _dist: WideString;
+                        const _anoMod: WideString; const _anoFab: WideString;
+                        const _tpPint: WideString; const _tpVeic: WideString;
+                        const _espVeic: WideString; const _VIN: WideString;
+                        const _condVeic: WideString; const _cMod: WideString;
+                        const _cCorDENATRAN: WideString; const _lota: WideString;
                         const _tpRest: WideString): WideString; safecall;
-    function comb2G(const _cProdANP: WideString; const _CODIF: WideString; _qTemp: Double; 
+    function comb2G(const _cProdANP: WideString; const _CODIF: WideString; _qTemp: Double;
                     const _UFCons: WideString; _qBCProd: Double; _vAliqProd: Double; _vCIDE: Double): WideString; safecall;
-    function NFRefP(_cUF: Integer; const _AAMM: WideString; const _CNPJ: WideString; 
-                    const _CPF: WideString; const _IE: WideString; _mod: Integer; _serie: Integer; 
+    function NFRefP(_cUF: Integer; const _AAMM: WideString; const _CNPJ: WideString;
+                    const _CPF: WideString; const _IE: WideString; _mod: Integer; _serie: Integer;
                     _nNF: Integer): WideString; safecall;
     function CTeRef(const _CTe: WideString): WideString; safecall;
     function ECFRef(const _mod: WideString; _nECF: Integer; _nCOO: Integer): WideString; safecall;
     function forDia(_dia: Integer; const _qtde: WideString): WideString; safecall;
     function deduc(const _xDed: WideString; _vDed: Double): WideString; safecall;
-    function cana(const _safra: WideString; const _ref: WideString; const _forDias: WideString; 
-                  const _qTotMes: WideString; const _qTotAnt: WideString; 
-                  const _qTotGer: WideString; const _deducs: WideString; _vFor: Double; 
+    function cana(const _safra: WideString; const _ref: WideString; const _forDias: WideString;
+                  const _qTotMes: WideString; const _qTotAnt: WideString;
+                  const _qTotGer: WideString; const _deducs: WideString; _vFor: Double;
                   _vTotDed: Double; _vLiqFor: Double): WideString; safecall;
-    function NFe2G(const _versao: WideString; const _Id: WideString; const _ide: WideString; 
-                   const _emit: WideString; const _avulsa: WideString; const _dest: WideString; 
-                   const _retirada: WideString; const _entrega: WideString; 
-                   const _detalhes: WideString; const _total: WideString; 
-                   const _transp: WideString; const _cobr: WideString; const _infAdic: WideString; 
+    function NFe2G(const _versao: WideString; const _Id: WideString; const _ide: WideString;
+                   const _emit: WideString; const _avulsa: WideString; const _dest: WideString;
+                   const _retirada: WideString; const _entrega: WideString;
+                   const _detalhes: WideString; const _total: WideString;
+                   const _transp: WideString; const _cobr: WideString; const _infAdic: WideString;
                    const _exporta: WideString; const _compra: WideString; const _cana: WideString): WideString; safecall;
-    function imposto2G(const _icms: WideString; const _ipi: WideString; const _ii: WideString; 
-                       const _pis: WideString; const _pisst: WideString; const _cofins: WideString; 
+    function imposto2G(const _icms: WideString; const _ipi: WideString; const _ii: WideString;
+                       const _pis: WideString; const _pisst: WideString; const _cofins: WideString;
                        const _cofinsst: WideString; const _issqn: WideString): WideString; safecall;
-    function Txt2XML(const txt: WideString; geraChaveNFe: Integer; 
-                     const codigoSeguranca: WideString; out txtNumerado: WideString; 
-                     out resultado: Integer; out erros: WideString; out qtErros: Integer; 
+    function Txt2XML(const txt: WideString; geraChaveNFe: Integer;
+                     const codigoSeguranca: WideString; out txtNumerado: WideString;
+                     out resultado: Integer; out erros: WideString; out qtErros: Integer;
                      out msgResultado: WideString): WideString; safecall;
-    function Txt2XML2G(const txt: WideString; geraChaveNFe: Integer; 
-                       const codigoSeguranca: WideString; out txtNumerado: WideString; 
-                       out resultado: Integer; out erros: WideString; out qtErros: Integer; 
+    function Txt2XML2G(const txt: WideString; geraChaveNFe: Integer;
+                       const codigoSeguranca: WideString; out txtNumerado: WideString;
+                       out resultado: Integer; out erros: WideString; out qtErros: Integer;
                        out msgResultado: WideString): WideString; safecall;
-    function XML2Txt(const XML: WideString; out erros: WideString; out qtErros: Integer; 
+    function XML2Txt(const XML: WideString; out erros: WideString; out qtErros: Integer;
                      out resultado: Integer; out msgResultado: WideString): WideString; safecall;
     function versaoLicenca(const CNPJ: WideString; const licenca: WideString): WideString; safecall;
-    function ftpUpload(const servidorFTP: WideString; const nomeArquivoRemoto: WideString; 
-                       const nomeArquivoLocal: WideString; const usuario: WideString; 
+    function ftpUpload(const servidorFTP: WideString; const nomeArquivoRemoto: WideString;
+                       const nomeArquivoLocal: WideString; const usuario: WideString;
                        const senha: WideString; out msgResultado: WideString): Integer; safecall;
-    function ftpDownload(const servidorFTP: WideString; const nomeArquivoRemoto: WideString; 
-                         const nomeArquivoLocal: WideString; const usuario: WideString; 
+    function ftpDownload(const servidorFTP: WideString; const nomeArquivoRemoto: WideString;
+                         const nomeArquivoLocal: WideString; const usuario: WideString;
                          const senha: WideString; out msgResultado: WideString): Integer; safecall;
-    function EnviaManDest(const siglaWS: WideString; tipoAmbiente: Integer; 
-                          const nomeCertificado: WideString; const Versao: WideString; 
-                          out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                          out msgResultado: WideString; const chaveNFe: WideString; 
-                          const CNPJAutor: WideString; const dhEvento: WideString; 
-                          tpEvento: Integer; const xJust: WideString; out nroProtocolo: WideString; 
-                          out dhProtocolo: WideString; const proxy: WideString; 
-                          const usuario: WideString; const senha: WideString; 
+    function EnviaManDest(const siglaWS: WideString; tipoAmbiente: Integer;
+                          const nomeCertificado: WideString; const Versao: WideString;
+                          out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                          out msgResultado: WideString; const chaveNFe: WideString;
+                          const CNPJAutor: WideString; const dhEvento: WideString;
+                          tpEvento: Integer; const xJust: WideString; out nroProtocolo: WideString;
+                          out dhProtocolo: WideString; const proxy: WideString;
+                          const usuario: WideString; const senha: WideString;
                           const licenca: WideString): WideString; safecall;
-    function ConsultaNFDest(const siglaWS: WideString; const siglaUF: WideString; 
-                            tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                            const Versao: WideString; out msgDados: WideString; 
-                            out msgRetWS: WideString; out cStat: Integer; 
-                            out msgResultado: WideString; const CNPJ: WideString; indNFe: Integer; 
-                            indEmi: Integer; const ultNSU: WideString; out dhResp: WideString; 
-                            out indCont: Integer; out ultNSUConsultado: WideString; 
-                            const proxy: WideString; const usuario: WideString; 
+    function ConsultaNFDest(const siglaWS: WideString; const siglaUF: WideString;
+                            tipoAmbiente: Integer; const nomeCertificado: WideString;
+                            const Versao: WideString; out msgDados: WideString;
+                            out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const CNPJ: WideString; indNFe: Integer;
+                            indEmi: Integer; const ultNSU: WideString; out dhResp: WideString;
+                            out indCont: Integer; out ultNSUConsultado: WideString;
+                            const proxy: WideString; const usuario: WideString;
                             const senha: WideString; const licenca: WideString): WideString; safecall;
-    function DownloadNFWS(const siglaWS: WideString; const siglaUF: WideString; 
-                          tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                          const Versao: WideString; out msgDados: WideString; 
-                          out msgRetWS: WideString; out cStat: Integer; 
-                          out msgResultado: WideString; const CNPJDest: WideString; 
-                          const chaveNFe: WideString; const proxy: WideString; 
-                          const usuario: WideString; const senha: WideString; 
+    function DownloadNFWS(const siglaWS: WideString; const siglaUF: WideString;
+                          tipoAmbiente: Integer; const nomeCertificado: WideString;
+                          const Versao: WideString; out msgDados: WideString;
+                          out msgRetWS: WideString; out cStat: Integer;
+                          out msgResultado: WideString; const CNPJDest: WideString;
+                          const chaveNFe: WideString; const proxy: WideString;
+                          const usuario: WideString; const senha: WideString;
                           const licenca: WideString): WideString; safecall;
-    function DownloadNFWeb(const nomeCertificado: WideString; const chaveNFe: WideString; 
-                           const CNPJ: WideString; out resultado: Integer; 
+    function DownloadNFWeb(const nomeCertificado: WideString; const chaveNFe: WideString;
+                           const CNPJ: WideString; out resultado: Integer;
                            out msgResultado: WideString; const licenca: WideString): WideString; safecall;
-    function InutilizaNroNF2G_xBase(const siglaWS: WideString; tipoAmbiente: Integer; 
-                                    const nomeCertificado: WideString; const Versao: WideString; 
-                                    out msgDados: WideString; out msgRetWS: WideString; 
-                                    out cStat: Integer; out msgResultado: WideString; 
-                                    const cUF: WideString; const ano: WideString; 
-                                    const CNPJ: WideString; const modelo: WideString; 
-                                    const serie: WideString; const nroNFeInicial: WideString; 
-                                    const nroNFeFinal: WideString; const justificativa: WideString; 
-                                    out nProtocoloInut: WideString; out dProtocoloInut: WideString; 
+    function InutilizaNroNF2G_xBase(const siglaWS: WideString; tipoAmbiente: Integer;
+                                    const nomeCertificado: WideString; const Versao: WideString;
+                                    out msgDados: WideString; out msgRetWS: WideString;
+                                    out cStat: Integer; out msgResultado: WideString;
+                                    const cUF: WideString; const ano: WideString;
+                                    const CNPJ: WideString; const modelo: WideString;
+                                    const serie: WideString; const nroNFeInicial: WideString;
+                                    const nroNFeFinal: WideString; const justificativa: WideString;
+                                    out nProtocoloInut: WideString; out dProtocoloInut: WideString;
                                     const proxy: WideString; const licenca: WideString): WideString; safecall;
-    function EnviaGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                       const Versao: WideString; var msgDados: WideString; 
-                       out msgRetWS: WideString; out msgResultado: WideString; 
-                       out nroRecibo: WideString; out dhRecibo: WideString; 
-                       out tEstProc: WideString; const proxy: WideString; 
+    function EnviaGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                       const Versao: WideString; var msgDados: WideString;
+                       out msgRetWS: WideString; out msgResultado: WideString;
+                       out nroRecibo: WideString; out dhRecibo: WideString;
+                       out tEstProc: WideString; const proxy: WideString;
                        const usuario: WideString; const senha: WideString): Integer; safecall;
-    function BuscaGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                       const Versao: WideString; out msgDados: WideString; 
-                       out msgRetWS: WideString; const nroRecibo: WideString; out cStat: Integer; 
-                       out msgResultado: WideString; const proxy: WideString; 
+    function BuscaGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                       const Versao: WideString; out msgDados: WideString;
+                       out msgRetWS: WideString; const nroRecibo: WideString; out cStat: Integer;
+                       out msgResultado: WideString; const proxy: WideString;
                        const usuario: WideString; const senha: WideString): WideString; safecall;
-    function ConsultaConfigGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                                const Versao: WideString; out msgDados: WideString; 
-                                const UF: WideString; const receita: WideString; 
-                                out cStat: Integer; out msgResultado: WideString; 
-                                const proxy: WideString; const usuario: WideString; 
+    function ConsultaConfigGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                                const Versao: WideString; out msgDados: WideString;
+                                const UF: WideString; const receita: WideString;
+                                out cStat: Integer; out msgResultado: WideString;
+                                const proxy: WideString; const usuario: WideString;
                                 const senha: WideString): WideString; safecall;
-    function CancelaNFEvento(const siglaWS: WideString; tipoAmbiente: Integer; 
-                             const nomeCertificado: WideString; const Versao: WideString; 
-                             out msgDados: WideString; out msgRetWS: WideString; 
-                             out cStat: Integer; out msgResultado: WideString; 
-                             const chaveNFe: WideString; const nProtocolo: WideString; 
-                             const justificativa: WideString; const dhEvento: WideString; 
-                             out nProtocoloCanc: WideString; out dProtocoloCanc: WideString; 
-                             const proxy: WideString; const usuario: WideString; 
+    function CancelaNFEvento(const siglaWS: WideString; tipoAmbiente: Integer;
+                             const nomeCertificado: WideString; const Versao: WideString;
+                             out msgDados: WideString; out msgRetWS: WideString;
+                             out cStat: Integer; out msgResultado: WideString;
+                             const chaveNFe: WideString; const nProtocolo: WideString;
+                             const justificativa: WideString; const dhEvento: WideString;
+                             out nProtocoloCanc: WideString; out dProtocoloCanc: WideString;
+                             const proxy: WideString; const usuario: WideString;
                              const senha: WideString; const licenca: WideString): WideString; safecall;
-    function ConsultaNFEvento(const siglaWS: WideString; tipoAmbiente: Integer; 
-                              const nomeCertificado: WideString; const Versao: WideString; 
-                              out msgDados: WideString; out msgRetWS: WideString; 
-                              out cStat: Integer; out msgResultado: WideString; 
-                              const chaveNFe: WideString; out protNFe: WideString; 
-                              out eventoCanc: WideString; out eventoCCe: WideString; 
-                              const proxy: WideString; const usuario: WideString; 
+    function ConsultaNFEvento(const siglaWS: WideString; tipoAmbiente: Integer;
+                              const nomeCertificado: WideString; const Versao: WideString;
+                              out msgDados: WideString; out msgRetWS: WideString;
+                              out cStat: Integer; out msgResultado: WideString;
+                              const chaveNFe: WideString; out protNFe: WideString;
+                              out eventoCanc: WideString; out eventoCCe: WideString;
+                              const proxy: WideString; const usuario: WideString;
                               const senha: WideString): WideString; safecall;
-    function produto2GItem(const _cProd: WideString; const _cEAN: WideString; 
-                           const _xProd: WideString; const _NCM: WideString; 
-                           const _EXTIPI: WideString; _CFOP: Integer; const _uCom: WideString; 
-                           const _qCom: WideString; const _vUnCom: WideString; _vProd: Double; 
-                           const _cEANTrib: WideString; const _uTrib: WideString; 
-                           const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double; 
-                           _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer; 
-                           const _DI: WideString; const _DetEspecifico: WideString; 
+    function produto2GItem(const _cProd: WideString; const _cEAN: WideString;
+                           const _xProd: WideString; const _NCM: WideString;
+                           const _EXTIPI: WideString; _CFOP: Integer; const _uCom: WideString;
+                           const _qCom: WideString; const _vUnCom: WideString; _vProd: Double;
+                           const _cEANTrib: WideString; const _uTrib: WideString;
+                           const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double;
+                           _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer;
+                           const _DI: WideString; const _DetEspecifico: WideString;
                            const _xPed: WideString; const _nItemPed: WideString): WideString; safecall;
-    function imposto2GNovo(_vTotTrib: Double; const _icms: WideString; const _ipi: WideString; 
-                           const _ii: WideString; const _pis: WideString; const _pisst: WideString; 
-                           const _cofins: WideString; const _cofinsst: WideString; 
+    function imposto2GNovo(_vTotTrib: Double; const _icms: WideString; const _ipi: WideString;
+                           const _ii: WideString; const _pis: WideString; const _pisst: WideString;
+                           const _cofins: WideString; const _cofinsst: WideString;
                            const _issqn: WideString): WideString; safecall;
-    function totalICMSNovo(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double; 
-                           vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double; 
-                           vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double; 
+    function totalICMSNovo(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double;
+                           vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double;
+                           vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double;
                            vTotTrib: Double): WideString; safecall;
-    function produto2GFCI(const _cProd: WideString; const _cEAN: WideString; 
-                          const _xProd: WideString; const _NCM: WideString; 
-                          const _EXTIPI: WideString; _CFOP: Integer; const _uCom: WideString; 
-                          const _qCom: WideString; const _vUnCom: WideString; _vProd: Double; 
-                          const _cEANTrib: WideString; const _uTrib: WideString; 
-                          const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double; 
-                          _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer; 
-                          const _DI: WideString; const _DetEspecifico: WideString; 
-                          const _xPed: WideString; const _nItemPed: WideString; 
+    function produto2GFCI(const _cProd: WideString; const _cEAN: WideString;
+                          const _xProd: WideString; const _NCM: WideString;
+                          const _EXTIPI: WideString; _CFOP: Integer; const _uCom: WideString;
+                          const _qCom: WideString; const _vUnCom: WideString; _vProd: Double;
+                          const _cEANTrib: WideString; const _uTrib: WideString;
+                          const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double;
+                          _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer;
+                          const _DI: WideString; const _DetEspecifico: WideString;
+                          const _xPed: WideString; const _nItemPed: WideString;
                           const _nFCI: WideString): WideString; safecall;
-    function EnvEmail2(const emailRemetente: WideString; const nomeRemetente: WideString; 
-                       const emailDestinatario: WideString; const emailBcc: WideString; 
-                       const assunto: WideString; const mensagem: WideString; 
-                       const arquivos: WideString; const smtpCliente: WideString; 
-                       const smtpPorta: WideString; const smtpSSL: WideString; 
-                       const smtpUsuario: WideString; const smtpSenha: WideString; 
-                       const HTML: WideString; const confirmacao: WideString; 
+    function EnvEmail2(const emailRemetente: WideString; const nomeRemetente: WideString;
+                       const emailDestinatario: WideString; const emailBcc: WideString;
+                       const assunto: WideString; const mensagem: WideString;
+                       const arquivos: WideString; const smtpCliente: WideString;
+                       const smtpPorta: WideString; const smtpSSL: WideString;
+                       const smtpUsuario: WideString; const smtpSenha: WideString;
+                       const HTML: WideString; const confirmacao: WideString;
                        out msgResultado: WideString; const timeout: WideString): Integer; safecall;
-    function EnviaNFSincrono(const siglaWS: WideString; const NFe: WideString; 
-                             const nomeCertificado: WideString; const Versao: WideString; 
-                             out msgDados: WideString; out msgRetWS: WideString; 
-                             out cStat: Integer; out msgResultado: WideString; 
-                             out nroProtocolo: WideString; out dhProtocolo: WideString; 
-                             out NFAssinada: WideString; const proxy: WideString; 
-                             const usuario: WideString; const senha: WideString; 
+    function EnviaNFSincrono(const siglaWS: WideString; const NFe: WideString;
+                             const nomeCertificado: WideString; const Versao: WideString;
+                             out msgDados: WideString; out msgRetWS: WideString;
+                             out cStat: Integer; out msgResultado: WideString;
+                             out nroProtocolo: WideString; out dhProtocolo: WideString;
+                             out NFAssinada: WideString; const proxy: WideString;
+                             const usuario: WideString; const senha: WideString;
                              const licenca: WideString): WideString; safecall;
-    function EnviaLoteV3(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         const msgDados: WideString; GZip: Integer; out msgRetWS: WideString; 
-                         out msgResultado: WideString; out nRec: WideString; 
-                         out dhRecbto: WideString; out tMed: WideString; const proxy: WideString; 
-                         const usuario: WideString; const senha: WideString; 
+    function EnviaLoteV3(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         const msgDados: WideString; GZip: Integer; out msgRetWS: WideString;
+                         out msgResultado: WideString; out nRec: WideString;
+                         out dhRecbto: WideString; out tMed: WideString; const proxy: WideString;
+                         const usuario: WideString; const senha: WideString;
                          const licenca: WideString): Integer; safecall;
-    function BuscaLoteV3(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         out msgDados: WideString; out cStat: Integer; 
-                         out msgResultado: WideString; const nroRecibo: WideString; 
-                         out cMsg: WideString; out xMsg: WideString; const proxy: WideString; 
+    function BuscaLoteV3(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         out msgDados: WideString; out cStat: Integer;
+                         out msgResultado: WideString; const nroRecibo: WideString;
+                         out cMsg: WideString; out xMsg: WideString; const proxy: WideString;
                          const usuario: WideString; const senha: WideString): WideString; safecall;
-    function identificador300(cUF: Integer; cNF: Integer; const natOp: WideString; indPag: Integer; 
-                              mod_: Integer; serie: Integer; nNF: Integer; const dhEmi: WideString; 
-                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer; 
-                              const cMunFG: WideString; const NFref_Opc: WideString; 
-                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer; 
-                              finNFe: Integer; indFinal: Integer; indPres: Integer; 
-                              procEmi: Integer; const verProc: WideString; 
+    function identificador300(cUF: Integer; cNF: Integer; const natOp: WideString; indPag: Integer;
+                              mod_: Integer; serie: Integer; nNF: Integer; const dhEmi: WideString;
+                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer;
+                              const cMunFG: WideString; const NFref_Opc: WideString;
+                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer;
+                              finNFe: Integer; indFinal: Integer; indPres: Integer;
+                              procEmi: Integer; const verProc: WideString;
                               const dhCont_Opc: WideString; const xJust_Opc: WideString): WideString; safecall;
-    function destinatario300(const CNPJ: WideString; const CPF: WideString; 
-                             const idEstrangeiro: WideString; const xNome: WideString; 
-                             const xLgr: WideString; const nro: WideString; const xCpl: WideString; 
-                             const xBairro: WideString; const cMun: WideString; 
-                             const xMun: WideString; const UF: WideString; const CEP: WideString; 
-                             const cPais: WideString; const xPais: WideString; 
-                             const fone: WideString; const IE: WideString; const IESUF: WideString; 
+    function destinatario300(const CNPJ: WideString; const CPF: WideString;
+                             const idEstrangeiro: WideString; const xNome: WideString;
+                             const xLgr: WideString; const nro: WideString; const xCpl: WideString;
+                             const xBairro: WideString; const cMun: WideString;
+                             const xMun: WideString; const UF: WideString; const CEP: WideString;
+                             const cPais: WideString; const xPais: WideString;
+                             const fone: WideString; const IE: WideString; const IESUF: WideString;
                              const eMail: WideString): WideString; safecall;
-    function pagamento(const tPag: WideString; vPag: Double; const CNPJ_Opc: WideString; 
+    function pagamento(const tPag: WideString; vPag: Double; const CNPJ_Opc: WideString;
                        const tBand_Opc: WideString; const cAut_Opc: WideString): WideString; safecall;
-    function NFe300(const Versao: WideString; const Id: WideString; const ide: WideString; 
-                    const emit: WideString; const avulsa_Opc: WideString; const dest: WideString; 
-                    const retirada_Opc: WideString; const entrega_Opc: WideString; 
-                    const detalhes: WideString; const total: WideString; const transp: WideString; 
-                    const cobr_Opc: WideString; const pag_Opc: WideString; 
-                    const infAdic_Opc: WideString; const exporta_Opc: WideString; 
+    function NFe300(const Versao: WideString; const Id: WideString; const ide: WideString;
+                    const emit: WideString; const avulsa_Opc: WideString; const dest: WideString;
+                    const retirada_Opc: WideString; const entrega_Opc: WideString;
+                    const detalhes: WideString; const total: WideString; const transp: WideString;
+                    const cobr_Opc: WideString; const pag_Opc: WideString;
+                    const infAdic_Opc: WideString; const exporta_Opc: WideString;
                     const compra_Opc: WideString; const cana_Opc: WideString): WideString; safecall;
-    function geraUrlNFCe(const idToken: WideString; const Token: WideString; 
-                         const versaoQRCode: WideString; const NFCe: WideString; 
+    function geraUrlNFCe(const idToken: WideString; const Token: WideString;
+                         const versaoQRCode: WideString; const NFCe: WideString;
                          var url: WideString; out msgResultado: WideString): Integer; safecall;
-    function destinatario310(const CNPJ: WideString; const CPF: WideString; 
-                             const idEstrangeiro: WideString; const xNome: WideString; 
-                             const xLgr: WideString; const nro: WideString; 
-                             const xCpl_Opc: WideString; const xBairro: WideString; 
-                             const cMun: WideString; const xMun: WideString; const UF: WideString; 
-                             const CEP_Opc: WideString; const cPais_Opc: WideString; 
-                             const xPais_Opc: WideString; const fone_Opc: WideString; 
-                             const indIEDest: WideString; const IE_Opc: WideString; 
-                             const IESUF_Opc: WideString; const IM_Opc: WideString; 
+    function destinatario310(const CNPJ: WideString; const CPF: WideString;
+                             const idEstrangeiro: WideString; const xNome: WideString;
+                             const xLgr: WideString; const nro: WideString;
+                             const xCpl_Opc: WideString; const xBairro: WideString;
+                             const cMun: WideString; const xMun: WideString; const UF: WideString;
+                             const CEP_Opc: WideString; const cPais_Opc: WideString;
+                             const xPais_Opc: WideString; const fone_Opc: WideString;
+                             const indIEDest: WideString; const IE_Opc: WideString;
+                             const IESUF_Opc: WideString; const IM_Opc: WideString;
                              const eMail_Opc: WideString): WideString; safecall;
-    function NFe310(const Versao: WideString; const Id: WideString; const ide: WideString; 
-                    const emit: WideString; const avulsa_Opc: WideString; 
-                    const dest_Opc: WideString; const retirada_Opc: WideString; 
-                    const entrega_Opc: WideString; const detalhes: WideString; 
-                    const total: WideString; const transp: WideString; const cobr_Opc: WideString; 
-                    const pag_Opc: WideString; const infAdic_Opc: WideString; 
-                    const exporta_Opc: WideString; const compra_Opc: WideString; 
+    function NFe310(const Versao: WideString; const Id: WideString; const ide: WideString;
+                    const emit: WideString; const avulsa_Opc: WideString;
+                    const dest_Opc: WideString; const retirada_Opc: WideString;
+                    const entrega_Opc: WideString; const detalhes: WideString;
+                    const total: WideString; const transp: WideString; const cobr_Opc: WideString;
+                    const pag_Opc: WideString; const infAdic_Opc: WideString;
+                    const exporta_Opc: WideString; const compra_Opc: WideString;
                     const cana_Opc: WideString; const autXML_Opc: WideString): WideString; safecall;
-    function produto310(const cProd: WideString; const cEAN: WideString; const xProd: WideString; 
-                        const NCM: WideString; const NVE_Opc: WideString; 
-                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString; 
-                        const qCom: WideString; const vUnCom: WideString; vProd: Double; 
-                        const cEANTrib: WideString; const uTrib: WideString; 
-                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double; 
-                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer; 
-                        const DI_Opc: WideString; const detExport_Opc: WideString; 
-                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString; 
+    function produto310(const cProd: WideString; const cEAN: WideString; const xProd: WideString;
+                        const NCM: WideString; const NVE_Opc: WideString;
+                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                        const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                        const cEANTrib: WideString; const uTrib: WideString;
+                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                        const DI_Opc: WideString; const detExport_Opc: WideString;
+                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
                         const nItemPed_Opc: WideString; const nFCI_Opc: WideString): WideString; safecall;
-    function adi310(nAdicao: Integer; nSeqAdic: Integer; const cFabricante: WideString; 
+    function adi310(nAdicao: Integer; nSeqAdic: Integer; const cFabricante: WideString;
                     vDescDI_Opc: Double; const nDraw_Opc: WideString): WideString; safecall;
-    function DI310(const nDI: WideString; const dDi: WideString; const xLocDesemb: WideString; 
-                   const UFDesemb: WideString; const dDesemb: WideString; tpViaTransp: Integer; 
-                   vAFRMM_Opc: Double; tpIntermedio: Integer; const CNPJ_Opc: WideString; 
-                   const UFTerceiro_Opc: WideString; const cExportador: WideString; 
+    function DI310(const nDI: WideString; const dDi: WideString; const xLocDesemb: WideString;
+                   const UFDesemb: WideString; const dDesemb: WideString; tpViaTransp: Integer;
+                   vAFRMM_Opc: Double; tpIntermedio: Integer; const CNPJ_Opc: WideString;
+                   const UFTerceiro_Opc: WideString; const cExportador: WideString;
                    const adi: WideString): WideString; safecall;
-    function detExport(const nDraw_Opc: WideString; const nRE: WideString; const chNFe: WideString; 
+    function detExport(const nDraw_Opc: WideString; const nRE: WideString; const chNFe: WideString;
                        const qExport: WideString): WideString; safecall;
     function nRECOPI(const nRECOPI: WideString): WideString; safecall;
-    function icms310(const orig: WideString; const CST: WideString; modBC: Integer; pRedBC: Double; 
-                     vBC: Double; pICMS: Double; vICMS: Double; modBCST: Integer; pMVAST: Double; 
-                     pRedBCST: Double; vBCST: Double; pICMSST: Double; vICMSST: Double; 
-                     vBCSTRet: Double; vICMSSTRet: Double; vBCICMSSTDest: Double; 
-                     vICMSSTDest: Double; motDesICMS: Integer; pBCOp: Double; 
-                     const UFST: WideString; pCredSN: Double; vCredICMSSN: Double; 
+    function icms310(const orig: WideString; const CST: WideString; modBC: Integer; pRedBC: Double;
+                     vBC: Double; pICMS: Double; vICMS: Double; modBCST: Integer; pMVAST: Double;
+                     pRedBCST: Double; vBCST: Double; pICMSST: Double; vICMSST: Double;
+                     vBCSTRet: Double; vICMSSTRet: Double; vBCICMSSTDest: Double;
+                     vICMSSTDest: Double; motDesICMS: Integer; pBCOp: Double;
+                     const UFST: WideString; pCredSN: Double; vCredICMSSN: Double;
                      vICMSDeson: Double; vICMSOp: Double; pDif: Double; vICMSDif: Double): WideString; safecall;
-    function totalICMS310(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double; 
-                          vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double; 
-                          vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double; 
+    function totalICMS310(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double;
+                          vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double;
+                          vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double;
                           vTotTrib: Double; vICMSDeson: Double): WideString; safecall;
-    function detalhe310(nItem: Integer; const produto: WideString; const imposto: WideString; 
+    function detalhe310(nItem: Integer; const produto: WideString; const imposto: WideString;
                         const infAdProd_Opc: WideString; pDevol_Opc: Double; vIPIDevol_Opc: Double): WideString; safecall;
-    function ISSQN310(vBC: Double; vAliq: Double; vISSQN: Double; const cMunFG: WideString; 
-                      const cListServ: WideString; vDeducao_Opc: Double; vOutro_Opc: Double; 
-                      vDescIncond_Opc: Double; vDescCond_Opc: Double; vISSRet_Opc: Double; 
-                      const indISS: WideString; const cServico_Opc: WideString; 
-                      const cMun_Opc: WideString; const cPais_Opc: WideString; 
+    function ISSQN310(vBC: Double; vAliq: Double; vISSQN: Double; const cMunFG: WideString;
+                      const cListServ: WideString; vDeducao_Opc: Double; vOutro_Opc: Double;
+                      vDescIncond_Opc: Double; vDescCond_Opc: Double; vISSRet_Opc: Double;
+                      const indISS: WideString; const cServico_Opc: WideString;
+                      const cMun_Opc: WideString; const cPais_Opc: WideString;
                       const nProcesso_Opc: WideString; const indIncentivo: WideString): WideString; safecall;
-    function totalISS310(vServ_Opc: Double; vBC_Opc: Double; vISS_Opc: Double; vPIS_Opc: Double; 
-                         vCOFINS_Opc: Double; const dCompet: WideString; vDeducao_Opc: Double; 
-                         vOutro_Opc: Double; vDescIncond_Opc: Double; vDescCond_Opc: Double; 
+    function totalISS310(vServ_Opc: Double; vBC_Opc: Double; vISS_Opc: Double; vPIS_Opc: Double;
+                         vCOFINS_Opc: Double; const dCompet: WideString; vDeducao_Opc: Double;
+                         vOutro_Opc: Double; vDescIncond_Opc: Double; vDescCond_Opc: Double;
                          vISSRet_Opc: Double; const cRegTrib_Opc: WideString): WideString; safecall;
-    function exporta310(const UFSaidaPais: WideString; const xLocEmbarq: WideString; 
+    function exporta310(const UFSaidaPais: WideString; const xLocEmbarq: WideString;
                         const xLocDespacho_Opc: WideString): WideString; safecall;
-    function comb310(const cProdANP: WideString; pMixGN_Opc: Double; const CODIF_Opc: WideString; 
-                     qTemp_Opc: Double; const UFCons: WideString; qBCProd_Opc: Double; 
+    function comb310(const cProdANP: WideString; pMixGN_Opc: Double; const CODIF_Opc: WideString;
+                     qTemp_Opc: Double; const UFCons: WideString; qBCProd_Opc: Double;
                      vAliqProd_Opc: Double; vCIDE_Opc: Double): WideString; safecall;
-    function imposto310(vTotTrib: Double; const Grupo_Icms: WideString; 
-                        const Grupo_Ipi: WideString; const Grupo_Ii: WideString; 
-                        const Grupo_Pis: WideString; const Grupo_Pisst: WideString; 
-                        const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString; 
+    function imposto310(vTotTrib: Double; const Grupo_Icms: WideString;
+                        const Grupo_Ipi: WideString; const Grupo_Ii: WideString;
+                        const Grupo_Pis: WideString; const Grupo_Pisst: WideString;
+                        const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString;
                         const Grupo_Issqn: WideString): WideString; safecall;
     function autXML(const CNPJ: WideString; const CPF: WideString): WideString; safecall;
-    function ValidaProcNFe(const nomeArquivo: WideString; out resultado: Integer; 
-                           const nomeCertificado: WideString; out msgResultado: WideString; 
-                           const proxy_Opc: WideString; const usuario_Opc: WideString; 
+    function ValidaProcNFe(const nomeArquivo: WideString; out resultado: Integer;
+                           const nomeCertificado: WideString; out msgResultado: WideString;
+                           const proxy_Opc: WideString; const usuario_Opc: WideString;
                            const senha_Opc: WideString): WideString; safecall;
-    function XML2Txt310(const XML: WideString; out erros: WideString; out qtErros: Integer; 
+    function XML2Txt310(const XML: WideString; out erros: WideString; out qtErros: Integer;
                         out resultado: Integer; out msgResultado: WideString): WideString; safecall;
-    function ValidaSchemaXML(const XML: WideString; const NomeArquivoSchemaXML: WideString; 
-                             out msgResultado: WideString; out qtdeErros: Integer; 
+    function ValidaSchemaXML(const XML: WideString; const NomeArquivoSchemaXML: WideString;
+                             out msgResultado: WideString; out qtdeErros: Integer;
                              out erroXML: WideString): Integer; safecall;
-    function geraQRCode(const url: WideString; escala: Integer; const nomeArquivo: WideString; 
+    function geraQRCode(const url: WideString; escala: Integer; const nomeArquivo: WideString;
                         out msgResultado: WideString): Integer; safecall;
     function NVE(const NVE: WideString): WideString; safecall;
-    function ConsultaCT(const siglaWS: WideString; const siglaUF: WideString; 
-                        tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                        const Versao: WideString; out msgDados: WideString; 
-                        out msgRetWS: WideString; out msgResultado: WideString; 
-                        const chaveCTe: WideString; const proxy: WideString; 
+    function ConsultaCT(const siglaWS: WideString; const siglaUF: WideString;
+                        tipoAmbiente: Integer; const nomeCertificado: WideString;
+                        const Versao: WideString; out msgDados: WideString;
+                        out msgRetWS: WideString; out msgResultado: WideString;
+                        const chaveCTe: WideString; const proxy: WideString;
                         const usuario: WideString; const senha: WideString): Integer; safecall;
-    function EnviaEPEC(const siglaWS: WideString; tipoAmbiente: Integer; 
-                       const nomeCertificado: WideString; const Versao: WideString; 
-                       out msgDados: WideString; out msgRetWS: WideString; out resultado: Integer; 
-                       out msgResultado: WideString; const XMLNFe: WideString; 
-                       const dhEvento: WideString; out nProtocoloEPEC: WideString; 
-                       out dProtocoloEPEC: WideString; out listaChNFe: WideString; 
-                       const proxy: WideString; const usuario: WideString; const senha: WideString; 
+    function EnviaEPEC(const siglaWS: WideString; tipoAmbiente: Integer;
+                       const nomeCertificado: WideString; const Versao: WideString;
+                       out msgDados: WideString; out msgRetWS: WideString; out resultado: Integer;
+                       out msgResultado: WideString; const XMLNFe: WideString;
+                       const dhEvento: WideString; out nProtocoloEPEC: WideString;
+                       out dProtocoloEPEC: WideString; out listaChNFe: WideString;
+                       const proxy: WideString; const usuario: WideString; const senha: WideString;
                        const licenca: WideString): WideString; safecall;
-    function geraPdfDACTE(const XML: WideString; const logo: WideString; 
-                          const quadroRecibo: WideString; const visualizar: WideString; 
+    function geraPdfDACTE(const XML: WideString; const logo: WideString;
+                          const quadroRecibo: WideString; const visualizar: WideString;
                           const parametros: WideString; out msgResultado: WideString): Integer; safecall;
-    function Txt2XML310(const txt: WideString; geraChaveNFe: Integer; 
-                        const codigoSeguranca: WideString; out txtNumerado: WideString; 
-                        out resultado: Integer; out erros: WideString; out qtErros: Integer; 
+    function Txt2XML310(const txt: WideString; geraChaveNFe: Integer;
+                        const codigoSeguranca: WideString; out txtNumerado: WideString;
+                        out resultado: Integer; out erros: WideString; out qtErros: Integer;
                         out msgResultado: WideString): WideString; safecall;
-    function consNSU(const siglaWS: WideString; tipoAmbiente: Integer; 
-                     const nomeCertificado: WideString; const Versao: WideString; 
-                     out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                     out msgResultado: WideString; const CNPJ: WideString; const cUF: WideString; 
-                     const NSU: WideString; out verAplic: WideString; out dhResp: WideString; 
-                     out ultNSU: WideString; out maxNSU: WideString; out NSUXML: WideString; 
-                     out schemaXML: WideString; const proxy: WideString; const usuario: WideString; 
+    function consNSU(const siglaWS: WideString; tipoAmbiente: Integer;
+                     const nomeCertificado: WideString; const Versao: WideString;
+                     out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                     out msgResultado: WideString; const CNPJ: WideString; const cUF: WideString;
+                     const NSU: WideString; out verAplic: WideString; out dhResp: WideString;
+                     out ultNSU: WideString; out maxNSU: WideString; out NSUXML: WideString;
+                     out schemaXML: WideString; const proxy: WideString; const usuario: WideString;
                      const senha: WideString; const licenca: WideString): WideString; safecall;
-    function distNSU(const siglaWS: WideString; tipoAmbiente: Integer; 
-                     const nomeCertificado: WideString; const Versao: WideString; 
-                     out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                     out msgResultado: WideString; const CNPJ: WideString; const cUF: WideString; 
-                     const ultNSURecebido: WideString; out verAplic: WideString; 
-                     out dhResp: WideString; out ultNSU: WideString; out maxNSU: WideString; 
-                     out qtdeDocto: Integer; const proxy: WideString; const usuario: WideString; 
+    function distNSU(const siglaWS: WideString; tipoAmbiente: Integer;
+                     const nomeCertificado: WideString; const Versao: WideString;
+                     out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                     out msgResultado: WideString; const CNPJ: WideString; const cUF: WideString;
+                     const ultNSURecebido: WideString; out verAplic: WideString;
+                     out dhResp: WideString; out ultNSU: WideString; out maxNSU: WideString;
+                     out qtdeDocto: Integer; const proxy: WideString; const usuario: WideString;
                      const senha: WideString; const licenca: WideString): WideString; safecall;
-    function EnviaPedProrrog(const siglaWS: WideString; tipoAmbiente: Integer; 
-                             const nomeCertificado: WideString; const Versao: WideString; 
-                             out msgDados: WideString; out msgRetWS: WideString; 
-                             out cStat: Integer; out msgResultado: WideString; 
-                             const chaveNFe: WideString; const nProt: WideString; 
-                             const itensPedido: WideString; const tpEvento: WideString; 
-                             textoAcentuado: Integer; nroSeq: Integer; 
-                             const dataEvento: WideString; out nroProtocolo: WideString; 
-                             out dhProtocolo: WideString; const proxy: WideString; 
-                             const usuario: WideString; const senha: WideString; 
+    function EnviaPedProrrog(const siglaWS: WideString; tipoAmbiente: Integer;
+                             const nomeCertificado: WideString; const Versao: WideString;
+                             out msgDados: WideString; out msgRetWS: WideString;
+                             out cStat: Integer; out msgResultado: WideString;
+                             const chaveNFe: WideString; const nProt: WideString;
+                             const itensPedido: WideString; const tpEvento: WideString;
+                             textoAcentuado: Integer; nroSeq: Integer;
+                             const dataEvento: WideString; out nroProtocolo: WideString;
+                             out dhProtocolo: WideString; const proxy: WideString;
+                             const usuario: WideString; const senha: WideString;
                              const licenca: WideString): WideString; safecall;
     function itemPedido(const numItem: WideString; const qtdeItem: WideString): WideString; safecall;
-    function EnviaCancPedProrrog(const siglaWS: WideString; tipoAmbiente: Integer; 
-                                 const nomeCertificado: WideString; const Versao: WideString; 
-                                 out msgDados: WideString; out msgRetWS: WideString; 
-                                 out cStat: Integer; out msgResultado: WideString; 
-                                 const chaveNFe: WideString; const tpEvento: WideString; 
-                                 const idPedidoCancelado: WideString; const nProt: WideString; 
-                                 textoAcentuado: Integer; nroSeq: Integer; 
-                                 const dataEvento: WideString; out nroProtocolo: WideString; 
-                                 out dhProtocolo: WideString; const proxy: WideString; 
-                                 const usuario: WideString; const senha: WideString; 
+    function EnviaCancPedProrrog(const siglaWS: WideString; tipoAmbiente: Integer;
+                                 const nomeCertificado: WideString; const Versao: WideString;
+                                 out msgDados: WideString; out msgRetWS: WideString;
+                                 out cStat: Integer; out msgResultado: WideString;
+                                 const chaveNFe: WideString; const tpEvento: WideString;
+                                 const idPedidoCancelado: WideString; const nProt: WideString;
+                                 textoAcentuado: Integer; nroSeq: Integer;
+                                 const dataEvento: WideString; out nroProtocolo: WideString;
+                                 out dhProtocolo: WideString; const proxy: WideString;
+                                 const usuario: WideString; const senha: WideString;
                                  const licenca: WideString): WideString; safecall;
-    function encerrante(const nBico: WideString; const nBomba_Opc: WideString; 
-                        const nTanque: WideString; const vEncIni: WideString; 
+    function encerrante(const nBico: WideString; const nBomba_Opc: WideString;
+                        const nTanque: WideString; const vEncIni: WideString;
                         const vEncFin: WideString): WideString; safecall;
-    function combNT2015002(const cProdANP: WideString; pMixGN_Opc: Double; 
-                           const CODIF_Opc: WideString; qTemp_Opc: Double; 
-                           const UFCons: WideString; qBCProd_Opc: Double; vAliqProd_Opc: Double; 
+    function combNT2015002(const cProdANP: WideString; pMixGN_Opc: Double;
+                           const CODIF_Opc: WideString; qTemp_Opc: Double;
+                           const UFCons: WideString; qBCProd_Opc: Double; vAliqProd_Opc: Double;
                            vCIDE_Opc: Double; const encerrante_Opc: WideString): WideString; safecall;
-    function pagamentoNT2015002(const tPag: WideString; vPag: Double; const CNPJ_Opc: WideString; 
-                                const tBand_Opc: WideString; const cAut_Opc: WideString; 
+    function pagamentoNT2015002(const tPag: WideString; vPag: Double; const CNPJ_Opc: WideString;
+                                const tBand_Opc: WideString; const cAut_Opc: WideString;
                                 const tpIntegra_Opc: WideString): WideString; safecall;
-    function AssinarNFCe(const NFe: WideString; const nomeCertificado: WideString; 
-                         const idToken: WideString; const Token: WideString; 
-                         const versaoQRCode: WideString; const URLConsulta: WideString; 
-                         const indSinc: WideString; out cStat: Integer; 
+    function AssinarNFCe(const NFe: WideString; const nomeCertificado: WideString;
+                         const idToken: WideString; const Token: WideString;
+                         const versaoQRCode: WideString; const URLConsulta: WideString;
+                         const indSinc: WideString; out cStat: Integer;
                          out msgResultado: WideString; out lote: WideString; out urlNFCe: WideString): WideString; safecall;
-    function produtoNT2015003(const cProd: WideString; const cEAN: WideString; 
-                              const xProd: WideString; const NCM: WideString; 
-                              const NVE_Opc: WideString; const CEST_Opc: WideString; 
-                              const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString; 
-                              const qCom: WideString; const vUnCom: WideString; vProd: Double; 
-                              const cEANTrib: WideString; const uTrib: WideString; 
-                              const qTrib: WideString; const vUnTrib: WideString; vFrete: Double; 
-                              vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer; 
-                              const DI_Opc: WideString; const detExport_Opc: WideString; 
-                              const DetEspecifico_Opc: WideString; const xPed_Opc: WideString; 
+    function produtoNT2015003(const cProd: WideString; const cEAN: WideString;
+                              const xProd: WideString; const NCM: WideString;
+                              const NVE_Opc: WideString; const CEST_Opc: WideString;
+                              const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                              const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                              const cEANTrib: WideString; const uTrib: WideString;
+                              const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                              vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                              const DI_Opc: WideString; const detExport_Opc: WideString;
+                              const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
                               const nItemPed_Opc: WideString; const nFCI_Opc: WideString): WideString; safecall;
-    function ICMSUFDest(vBCUFDest: Double; pFCPUFDest: Double; pICMSUFDest: Double; 
-                        pICMSInter: Double; pICMSInterPart: Double; vFCPUFDest: Double; 
+    function ICMSUFDest(vBCUFDest: Double; pFCPUFDest: Double; pICMSUFDest: Double;
+                        pICMSInter: Double; pICMSInterPart: Double; vFCPUFDest: Double;
                         vICMSUFDest: Double; vICMSUFRemet: Double): WideString; safecall;
-    function totalICMSNT2015003(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; 
-                                vProd: Double; vFrete: Double; vSeg: Double; vDesc: Double; 
-                                vII: Double; vIPI: Double; vPIS: Double; vCOFINS: Double; 
-                                vOutro: Double; vNF: Double; vTotTrib: Double; vICMSDeson: Double; 
-                                vICMSUFDest_Opc: Double; vICMSUFRemet_Opc: Double; 
+    function totalICMSNT2015003(vBC: Double; vICMS: Double; vBCST: Double; vST: Double;
+                                vProd: Double; vFrete: Double; vSeg: Double; vDesc: Double;
+                                vII: Double; vIPI: Double; vPIS: Double; vCOFINS: Double;
+                                vOutro: Double; vNF: Double; vTotTrib: Double; vICMSDeson: Double;
+                                vICMSUFDest_Opc: Double; vICMSUFRemet_Opc: Double;
                                 vFCPUFDest_Opc: Double): WideString; safecall;
-    function impostoNT2015003(vTotTrib: Double; const Grupo_Icms: WideString; 
-                              const Grupo_Ipi: WideString; const Grupo_Ii: WideString; 
-                              const Grupo_Pis: WideString; const Grupo_Pisst: WideString; 
-                              const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString; 
+    function impostoNT2015003(vTotTrib: Double; const Grupo_Icms: WideString;
+                              const Grupo_Ipi: WideString; const Grupo_Ii: WideString;
+                              const Grupo_Pis: WideString; const Grupo_Pisst: WideString;
+                              const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString;
                               const Grupo_Issqn: WideString; const Grupo_ICMSUFDest: WideString): WideString; safecall;
-    function calcICMSUFDest(formaCalculo: Integer; valorBase: Double; aliqDestino: Double; 
-                            aliqInterestadual: Double; aliqFCP: Double; anoOperacao: Integer; 
-                            out vBCUFDest: Double; out pFCPUFDest: Double; out pICMSUFDest: Double; 
-                            out pICMSInter: Double; out pICMSInterPart: Double; 
-                            out vFCPUFDest: Double; out vICMSUFDest: Double; 
-                            out vICMSUFRemet: Double; out vBCOpeInter: Double; 
-                            out vICMSOpeInter: Double; out cResultado: Integer; 
+    function calcICMSUFDest(formaCalculo: Integer; valorBase: Double; aliqDestino: Double;
+                            aliqInterestadual: Double; aliqFCP: Double; anoOperacao: Integer;
+                            out vBCUFDest: Double; out pFCPUFDest: Double; out pICMSUFDest: Double;
+                            out pICMSInter: Double; out pICMSInterPart: Double;
+                            out vFCPUFDest: Double; out vICMSUFDest: Double;
+                            out vICMSUFRemet: Double; out vBCOpeInter: Double;
+                            out vICMSOpeInter: Double; out cResultado: Integer;
                             out msgResultado: WideString): WideString; safecall;
-    function Txt2XML2015003(const txt: WideString; geraChaveNFe: Integer; 
-                            const codigoSeguranca: WideString; out txtNumerado: WideString; 
-                            out resultado: Integer; out erros: WideString; out qtErros: Integer; 
+    function Txt2XML2015003(const txt: WideString; geraChaveNFe: Integer;
+                            const codigoSeguranca: WideString; out txtNumerado: WideString;
+                            out resultado: Integer; out erros: WideString; out qtErros: Integer;
                             out msgResultado: WideString): WideString; safecall;
-    function consChNFe(const siglaWS: WideString; tipoAmbiente: Integer; 
-                       const nomeCertificado: WideString; const Versao: WideString; 
-                       out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                       out msgResultado: WideString; const CNPJ: WideString; 
-                       const chaveNFe: WideString; out verAplic: WideString; 
-                       out NSUXML: WideString; out schemaXML: WideString; const proxy: WideString; 
+    function consChNFe(const siglaWS: WideString; tipoAmbiente: Integer;
+                       const nomeCertificado: WideString; const Versao: WideString;
+                       out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                       out msgResultado: WideString; const CNPJ: WideString;
+                       const chaveNFe: WideString; out verAplic: WideString;
+                       out NSUXML: WideString; out schemaXML: WideString; const proxy: WideString;
                        const usuario: WideString; const senha: WideString; const licenca: WideString): WideString; safecall;
-    function identificador400(cUF: Integer; cNF: Integer; const natOp: WideString; mod_: Integer; 
-                              serie: Integer; nNF: Integer; const dhEmi: WideString; 
-                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer; 
-                              const cMunFG: WideString; const NFref_Opc: WideString; 
-                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer; 
-                              finNFe: Integer; indFinal: Integer; indPres: Integer; 
-                              procEmi: Integer; const verProc: WideString; 
+    function identificador400(cUF: Integer; cNF: Integer; const natOp: WideString; mod_: Integer;
+                              serie: Integer; nNF: Integer; const dhEmi: WideString;
+                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer;
+                              const cMunFG: WideString; const NFref_Opc: WideString;
+                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer;
+                              finNFe: Integer; indFinal: Integer; indPres: Integer;
+                              procEmi: Integer; const verProc: WideString;
                               const dhCont_Opc: WideString; const xJust_Opc: WideString): WideString; safecall;
-    function produto400(const cProd: WideString; const cEAN: WideString; const xProd: WideString; 
-                        const NCM: WideString; const NVE_Opc: WideString; 
-                        const CEST_Opc: WideString; const indEscala_Opc: WideString; 
-                        const CNPJFab_Opc: WideString; const cBenef_Opc: WideString; 
-                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString; 
-                        const qCom: WideString; const vUnCom: WideString; vProd: Double; 
-                        const cEANTrib: WideString; const uTrib: WideString; 
-                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double; 
-                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer; 
-                        const DI_Opc: WideString; const detExport_Opc: WideString; 
-                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString; 
-                        const nItemPed_Opc: WideString; const nFCI_Opc: WideString; 
+    function produto400(const cProd: WideString; const cEAN: WideString; const xProd: WideString;
+                        const NCM: WideString; const NVE_Opc: WideString;
+                        const CEST_Opc: WideString; const indEscala_Opc: WideString;
+                        const CNPJFab_Opc: WideString; const cBenef_Opc: WideString;
+                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                        const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                        const cEANTrib: WideString; const uTrib: WideString;
+                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                        const DI_Opc: WideString; const detExport_Opc: WideString;
+                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                        const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
                         const rastro_Opc: WideString): WideString; safecall;
-    function rastro(const nLote: WideString; qLote: Double; dFab: TDateTime; dVal: TDateTime; 
+    function rastro(const nLote: WideString; qLote: Double; dFab: TDateTime; dVal: TDateTime;
                     const cAgreg_Opc: WideString): WideString; safecall;
     function med400(const cProdANVISA: WideString; vPMC: Double): WideString; safecall;
-    function comb400(const cProdANP: WideString; const descANP: WideString; pGLP_Opc: Double; 
-                     pGNn_Opc: Double; pGNi_Opc: Double; vPart_Opc: Double; 
-                     const CODIF_Opc: WideString; qTemp_Opc: Double; const UFCons: WideString; 
-                     qBCProd_Opc: Double; vAliqProd_Opc: Double; vCIDE_Opc: Double; 
+    function comb400(const cProdANP: WideString; const descANP: WideString; pGLP_Opc: Double;
+                     pGNn_Opc: Double; pGNi_Opc: Double; vPart_Opc: Double;
+                     const CODIF_Opc: WideString; qTemp_Opc: Double; const UFCons: WideString;
+                     qBCProd_Opc: Double; vAliqProd_Opc: Double; vCIDE_Opc: Double;
                      const encerrante_Opc: WideString): WideString; safecall;
-    function icms400(const orig: WideString; const CST: WideString; modBC: Integer; pRedBC: Double; 
-                     vBC: Double; pICMS: Double; vICMS: Double; modBCST: Integer; pMVAST: Double; 
-                     pRedBCST: Double; vBCST: Double; pICMSST: Double; vICMSST: Double; 
-                     vBCSTRet: Double; vICMSSRet: Double; vBCSTDest: Double; vICMSSTDest: Double; 
-                     motDesICMS: Integer; pBCOp: Double; const UFST: WideString; pCredSN: Double; 
-                     vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double; 
-                     vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double; 
-                     vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double; 
+    function icms400(const orig: WideString; const CST: WideString; modBC: Integer; pRedBC: Double;
+                     vBC: Double; pICMS: Double; vICMS: Double; modBCST: Integer; pMVAST: Double;
+                     pRedBCST: Double; vBCST: Double; pICMSST: Double; vICMSST: Double;
+                     vBCSTRet: Double; vICMSSRet: Double; vBCSTDest: Double; vICMSSTDest: Double;
+                     motDesICMS: Integer; pBCOp: Double; const UFST: WideString; pCredSN: Double;
+                     vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double;
+                     vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double;
+                     vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double;
                      pFCPSTRet: Double; vFCPSTRet: Double; pST: Double): WideString; safecall;
-    function ICMSUFDest400(vBCUFDest: Double; vBCFCPUFDest_Opc: Double; pFCPUFDest_Opc: Double; 
-                           pICMSUFDest: Double; pICMSInter: Double; pICMSInterPart: Double; 
+    function ICMSUFDest400(vBCUFDest: Double; vBCFCPUFDest_Opc: Double; pFCPUFDest_Opc: Double;
+                           pICMSUFDest: Double; pICMSInter: Double; pICMSInterPart: Double;
                            vFCPUFDest_Opc: Double; vICMSUFDest: Double; vICMSUFRemet: Double): WideString; safecall;
-    function totalICMS400(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double; 
-                          vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double; 
-                          vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double; 
-                          vTotTrib: Double; vICMSDeson: Double; vICMSUFDest_Opc: Double; 
-                          vICMSUFRemet_Opc: Double; vFCPUFDest_Opc: Double; vFCP: Double; 
+    function totalICMS400(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double;
+                          vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double;
+                          vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double;
+                          vTotTrib: Double; vICMSDeson: Double; vICMSUFDest_Opc: Double;
+                          vICMSUFRemet_Opc: Double; vFCPUFDest_Opc: Double; vFCP: Double;
                           vFCPST: Double; vFCPSTRet: Double; vIPIDevol: Double): WideString; safecall;
-    function AssinarNFCe400(const NFe: WideString; const nomeCertificado: WideString; 
-                            const idToken: WideString; const Token: WideString; 
-                            const versaoQRCode: WideString; const URLConsulta: WideString; 
-                            const urlChave: WideString; const indSinc: WideString; 
-                            out cStat: Integer; out msgResultado: WideString; out lote: WideString; 
+    function AssinarNFCe400(const NFe: WideString; const nomeCertificado: WideString;
+                            const idToken: WideString; const Token: WideString;
+                            const versaoQRCode: WideString; const URLConsulta: WideString;
+                            const urlChave: WideString; const indSinc: WideString;
+                            out cStat: Integer; out msgResultado: WideString; out lote: WideString;
                             out urlNFCe: WideString): WideString; safecall;
     function pagamento400(const detPag: WideString; vTroco_Opc: Double): WideString; safecall;
-    function detPag(const indPag_Opc: WideString; const tPag: WideString; vPag: Double; 
-                    const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString; 
+    function detPag(const indPag_Opc: WideString; const tPag: WideString; vPag: Double;
+                    const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString;
                     const tBand_Opc: WideString; const cAut_Opc: WideString): WideString; safecall;
-    function IPI400(const CNPJProd: WideString; const cSelo: WideString; qSelo: Double; 
-                    const cEnq: WideString; const CST: WideString; vBC: Double; pIPI: Double; 
+    function IPI400(const CNPJProd: WideString; const cSelo: WideString; qSelo: Double;
+                    const cEnq: WideString; const CST: WideString; vBC: Double; pIPI: Double;
                     vIPI: Double; qUnid: Double; vUnid: Double): WideString; safecall;
-    function produto400VFP(const cProd: WideString; const cEAN: WideString; 
-                           const xProd: WideString; const NCM: WideString; 
-                           const NVE_Opc: WideString; const CEST_Opc: WideString; 
-                           const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString; 
-                           const qCom: WideString; const vUnCom: WideString; vProd: Double; 
-                           const cEANTrib: WideString; const uTrib: WideString; 
-                           const qTrib: WideString; const vUnTrib: WideString; vFrete: Double; 
-                           vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer; 
-                           const DI_Opc: WideString; const detExport_Opc: WideString; 
-                           const DetEspecifico_Opc: WideString; const xPed_Opc: WideString; 
+    function produto400VFP(const cProd: WideString; const cEAN: WideString;
+                           const xProd: WideString; const NCM: WideString;
+                           const NVE_Opc: WideString; const CEST_Opc: WideString;
+                           const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                           const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                           const cEANTrib: WideString; const uTrib: WideString;
+                           const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                           vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                           const DI_Opc: WideString; const detExport_Opc: WideString;
+                           const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
                            const nItemPed_Opc: WideString; const camposV400: WideString): WideString; safecall;
-    function icms400VFP(const orig: WideString; const CST: WideString; modBC: Integer; 
-                        pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double; 
-                        modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double; 
-                        pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSTRet: Double; 
-                        vBCICMSSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer; 
-                        pBCOp: Double; const UFST: WideString; pCredSN: Double; 
-                        vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double; 
+    function icms400VFP(const orig: WideString; const CST: WideString; modBC: Integer;
+                        pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double;
+                        modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double;
+                        pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSTRet: Double;
+                        vBCICMSSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer;
+                        pBCOp: Double; const UFST: WideString; pCredSN: Double;
+                        vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double;
                         vICMSDif: Double; const camposV400: WideString): WideString; safecall;
-    function calcICMSUFDest400(formaCalculo: Integer; valorBase: Double; aliqDestino: Double; 
-                               aliqInterestadual: Double; valorBaseFCP: Double; aliqFCP: Double; 
-                               anoOperacao: Integer; out vBCUFDest: Double; out pFCPUFDest: Double; 
-                               out pICMSUFDest: Double; out pICMSInter: Double; 
-                               out pICMSInterPart: Double; out vFCPUFDest: Double; 
-                               out vICMSUFDest: Double; out vICMSUFRemet: Double; 
-                               out vBCOpeInter: Double; out vICMSOpeInter: Double; 
-                               out cResultado: Integer; out msgResultado: WideString; 
+    function calcICMSUFDest400(formaCalculo: Integer; valorBase: Double; aliqDestino: Double;
+                               aliqInterestadual: Double; valorBaseFCP: Double; aliqFCP: Double;
+                               anoOperacao: Integer; out vBCUFDest: Double; out pFCPUFDest: Double;
+                               out pICMSUFDest: Double; out pICMSInter: Double;
+                               out pICMSInterPart: Double; out vFCPUFDest: Double;
+                               out vICMSUFDest: Double; out vICMSUFRemet: Double;
+                               out vBCOpeInter: Double; out vICMSOpeInter: Double;
+                               out cResultado: Integer; out msgResultado: WideString;
                                out vBCFCPUFDest: Double): WideString; safecall;
-    function envRegSaida(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         out msgDados: WideString; out msgRetWS: WideString; 
-                         out msgResultado: WideString; const chaveNFe: WideString; 
-                         const nSeqRegSaida: WideString; const dtHrRegSaida: WideString; 
-                         const placaVeiculo_Opc: WideString; const UFVeiculo_Opc: WideString; 
-                         const placaCarreta_Opc: WideString; const UFCarreta_Opc: WideString; 
-                         const placaCarreta2_Opc: WideString; const UFCarreta2_Opc: WideString; 
-                         const qtdVias_Opc: WideString; const formSeg_Opc: WideString; 
-                         out dhRecbto: WideString; out nProt: WideString; const proxy: WideString; 
-                         const usuario: WideString; const senha: WideString; 
+    function envRegSaida(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         out msgDados: WideString; out msgRetWS: WideString;
+                         out msgResultado: WideString; const chaveNFe: WideString;
+                         const nSeqRegSaida: WideString; const dtHrRegSaida: WideString;
+                         const placaVeiculo_Opc: WideString; const UFVeiculo_Opc: WideString;
+                         const placaCarreta_Opc: WideString; const UFCarreta_Opc: WideString;
+                         const placaCarreta2_Opc: WideString; const UFCarreta2_Opc: WideString;
+                         const qtdVias_Opc: WideString; const formSeg_Opc: WideString;
+                         out dhRecbto: WideString; out nProt: WideString; const proxy: WideString;
+                         const usuario: WideString; const senha: WideString;
                          const licenca: WideString): Integer; safecall;
-    function cancRegSaida(const siglaWS: WideString; tipoAmbiente: Integer; 
-                          const nomeCertificado: WideString; const Versao: WideString; 
-                          out msgDados: WideString; out msgRetWS: WideString; 
-                          out msgResultado: WideString; const chaveNFe: WideString; 
-                          const nProt: WideString; const xJust: WideString; 
-                          out dhRecbto: WideString; out nProtocolo: WideString; 
-                          const proxy: WideString; const usuario: WideString; 
+    function cancRegSaida(const siglaWS: WideString; tipoAmbiente: Integer;
+                          const nomeCertificado: WideString; const Versao: WideString;
+                          out msgDados: WideString; out msgRetWS: WideString;
+                          out msgResultado: WideString; const chaveNFe: WideString;
+                          const nProt: WideString; const xJust: WideString;
+                          out dhRecbto: WideString; out nProtocolo: WideString;
+                          const proxy: WideString; const usuario: WideString;
                           const senha: WideString; const licenca: WideString): Integer; safecall;
-    function icmsEfet(const orig: WideString; const CST: WideString; vBCSTRet_Opc: Double; 
-                      pST_Opc: Double; vICMSSTRet_Opc: Double; vBCFCPSTRet_Opc: Double; 
-                      pFCPSTRet_Opc: Double; vFCPSTRet_Opc: Double; pRedBCEfet_Opc: Double; 
+    function icmsEfet(const orig: WideString; const CST: WideString; vBCSTRet_Opc: Double;
+                      pST_Opc: Double; vICMSSTRet_Opc: Double; vBCFCPSTRet_Opc: Double;
+                      pFCPSTRet_Opc: Double; vFCPSTRet_Opc: Double; pRedBCEfet_Opc: Double;
                       vBCEfet_Opc: Double; pICMSEfet_Opc: Double; vICMSEfet_Opc: Double): WideString; safecall;
-    function EnviaPrestDesacordo(const siglaWS: WideString; tipoAmbiente: Integer; 
-                                 const nomeCertificado: WideString; const Versao: WideString; 
-                                 out msgDados: WideString; out msgRetWS: WideString; 
-                                 out cStat: Integer; out msgResultado: WideString; 
-                                 const chaveCTe: WideString; const CNPJTomador: WideString; 
-                                 const xObs: WideString; const dhEvento: WideString; 
-                                 out nProtocolo: WideString; out dProtocolo: WideString; 
-                                 const proxy: WideString; const usuario: WideString; 
+    function EnviaPrestDesacordo(const siglaWS: WideString; tipoAmbiente: Integer;
+                                 const nomeCertificado: WideString; const Versao: WideString;
+                                 out msgDados: WideString; out msgRetWS: WideString;
+                                 out cStat: Integer; out msgResultado: WideString;
+                                 const chaveCTe: WideString; const CNPJTomador: WideString;
+                                 const xObs: WideString; const dhEvento: WideString;
+                                 out nProtocolo: WideString; out dProtocolo: WideString;
+                                 const proxy: WideString; const usuario: WideString;
                                  const senha: WideString; const licenca: WideString): WideString; safecall;
-    function CancelaNFSubst(const siglaWS: WideString; tipoAmbiente: Integer; 
-                            const nomeCertificado: WideString; const Versao: WideString; 
-                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                            out msgResultado: WideString; const chaveNFe: WideString; 
-                            const nProtocolo: WideString; const justificativa: WideString; 
-                            const dhEvento: WideString; const verAplic: WideString; 
-                            const chaveNFeSubst: WideString; out nProtocoloCanc: WideString; 
-                            out dProtocoloCanc: WideString; const proxy: WideString; 
-                            const usuario: WideString; const senha: WideString; 
+    function CancelaNFSubst(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const chaveNFe: WideString;
+                            const nProtocolo: WideString; const justificativa: WideString;
+                            const dhEvento: WideString; const verAplic: WideString;
+                            const chaveNFeSubst: WideString; out nProtocoloCanc: WideString;
+                            out dProtocoloCanc: WideString; const proxy: WideString;
+                            const usuario: WideString; const senha: WideString;
                             const licenca: WideString): WideString; safecall;
-    function infRespTec(const CNPJ: WideString; const xContato: WideString; 
-                        const eMail: WideString; const fone: WideString; const idCSRT: WideString; 
+    function infRespTec(const CNPJ: WideString; const xContato: WideString;
+                        const eMail: WideString; const fone: WideString; const idCSRT: WideString;
                         const CSRT_Opc: WideString; const chaveNFe_Opc: WideString): WideString; safecall;
-    function localEntregaNT201805(const CNPJ: WideString; const CPF: WideString; 
-                                  const xNome_Opc: WideString; const xLgr: WideString; 
-                                  const nro: WideString; const xCpl_Opc: WideString; 
-                                  const xBairro: WideString; const cMun: WideString; 
-                                  const xMun: WideString; const UF: WideString; 
-                                  const CEP_Opc: WideString; const cPais_Opc: WideString; 
-                                  const xPais_Opc: WideString; const fone_Opc: WideString; 
+    function localEntregaNT201805(const CNPJ: WideString; const CPF: WideString;
+                                  const xNome_Opc: WideString; const xLgr: WideString;
+                                  const nro: WideString; const xCpl_Opc: WideString;
+                                  const xBairro: WideString; const cMun: WideString;
+                                  const xMun: WideString; const UF: WideString;
+                                  const CEP_Opc: WideString; const cPais_Opc: WideString;
+                                  const xPais_Opc: WideString; const fone_Opc: WideString;
                                   const eMail_Opc: WideString; const IE_Opc: WideString): WideString; safecall;
-    function localRetiradaNT201805(const CNPJ: WideString; const CPF: WideString; 
-                                   const xNome_Opc: WideString; const xLgr: WideString; 
-                                   const nro: WideString; const xCpl_Opc: WideString; 
-                                   const xBairro: WideString; const cMun: WideString; 
-                                   const xMun: WideString; const UF: WideString; 
-                                   const CEP_Opc: WideString; const cPais_Opc: WideString; 
-                                   const xPais_Opc: WideString; const fone_Opc: WideString; 
+    function localRetiradaNT201805(const CNPJ: WideString; const CPF: WideString;
+                                   const xNome_Opc: WideString; const xLgr: WideString;
+                                   const nro: WideString; const xCpl_Opc: WideString;
+                                   const xBairro: WideString; const cMun: WideString;
+                                   const xMun: WideString; const UF: WideString;
+                                   const CEP_Opc: WideString; const cPais_Opc: WideString;
+                                   const xPais_Opc: WideString; const fone_Opc: WideString;
                                    const eMail_Opc: WideString; const IE_Opc: WideString): WideString; safecall;
-    function medNT201805(const cProdANVISA: WideString; const xMotivoIsencao_Opc: WideString; 
+    function medNT201805(const cProdANVISA: WideString; const xMotivoIsencao_Opc: WideString;
                          vPMC: Double): WideString; safecall;
-    function icmsEfetNT201805(const orig: WideString; const CST: WideString; vBCSTRet: Double; 
-                              pST: Double; vICMSSubstituto: Double; vICMSSTRet: Double; 
-                              vBCFCPSTRet: Double; pFCPSTRet: Double; vFCPSTRet: Double; 
-                              pRedBCEfet: Double; vBCEfet: Double; pICMSEfet: Double; 
+    function icmsEfetNT201805(const orig: WideString; const CST: WideString; vBCSTRet: Double;
+                              pST: Double; vICMSSubstituto: Double; vICMSSTRet: Double;
+                              vBCFCPSTRet: Double; pFCPSTRet: Double; vFCPSTRet: Double;
+                              pRedBCEfet: Double; vBCEfet: Double; pICMSEfet: Double;
                               vICMSEfet: Double; vBCSTDest: Double; vICMSSTDest: Double): WideString; safecall;
-    function NFe201805(const Versao: WideString; const Id: WideString; const ide: WideString; 
-                       const emit: WideString; const avulsa_Opc: WideString; 
-                       const dest_Opc: WideString; const retirada_Opc: WideString; 
-                       const entrega_Opc: WideString; const detalhes: WideString; 
-                       const total: WideString; const transp: WideString; 
-                       const cobr_Opc: WideString; const pag_Opc: WideString; 
-                       const infAdic_Opc: WideString; const exporta_Opc: WideString; 
-                       const compra_Opc: WideString; const cana_Opc: WideString; 
+    function NFe201805(const Versao: WideString; const Id: WideString; const ide: WideString;
+                       const emit: WideString; const avulsa_Opc: WideString;
+                       const dest_Opc: WideString; const retirada_Opc: WideString;
+                       const entrega_Opc: WideString; const detalhes: WideString;
+                       const total: WideString; const transp: WideString;
+                       const cobr_Opc: WideString; const pag_Opc: WideString;
+                       const infAdic_Opc: WideString; const exporta_Opc: WideString;
+                       const compra_Opc: WideString; const cana_Opc: WideString;
                        const autXML_Opc: WideString; const infRespTec_Opc: WideString): WideString; safecall;
-    function identificador202006(cUF: Integer; cNF: Integer; const natOp: WideString; 
-                                 mod_: Integer; serie: Integer; nNF: Integer; 
-                                 const dhEmi: WideString; const dhSaiEnt: WideString; 
-                                 tpNF: Integer; idDest: Integer; const cMunFG: WideString; 
-                                 const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer; 
-                                 cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer; 
-                                 indPres: Integer; procEmi: Integer; const verProc: WideString; 
-                                 const dhCont_Opc: WideString; const xJust_Opc: WideString; 
+    function identificador202006(cUF: Integer; cNF: Integer; const natOp: WideString;
+                                 mod_: Integer; serie: Integer; nNF: Integer;
+                                 const dhEmi: WideString; const dhSaiEnt: WideString;
+                                 tpNF: Integer; idDest: Integer; const cMunFG: WideString;
+                                 const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer;
+                                 cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer;
+                                 indPres: Integer; procEmi: Integer; const verProc: WideString;
+                                 const dhCont_Opc: WideString; const xJust_Opc: WideString;
                                  indIntermed_Opc: Integer): WideString; safecall;
     function infIntermed(const CNPJ: WideString; const idCadIntTran: WideString): WideString; safecall;
-    function NFe202006(const Versao: WideString; const Id: WideString; const ide: WideString; 
-                       const emit: WideString; const avulsa_Opc: WideString; 
-                       const dest_Opc: WideString; const retirada_Opc: WideString; 
-                       const entrega_Opc: WideString; const detalhes: WideString; 
-                       const total: WideString; const transp: WideString; 
-                       const cobr_Opc: WideString; const pag_Opc: WideString; 
-                       const infAdic_Opc: WideString; const exporta_Opc: WideString; 
-                       const compra_Opc: WideString; const cana_Opc: WideString; 
-                       const autXML_Opc: WideString; const infRespTec_Opc: WideString; 
+    function NFe202006(const Versao: WideString; const Id: WideString; const ide: WideString;
+                       const emit: WideString; const avulsa_Opc: WideString;
+                       const dest_Opc: WideString; const retirada_Opc: WideString;
+                       const entrega_Opc: WideString; const detalhes: WideString;
+                       const total: WideString; const transp: WideString;
+                       const cobr_Opc: WideString; const pag_Opc: WideString;
+                       const infAdic_Opc: WideString; const exporta_Opc: WideString;
+                       const compra_Opc: WideString; const cana_Opc: WideString;
+                       const autXML_Opc: WideString; const infRespTec_Opc: WideString;
                        const infIntermed_Opc: WideString): WideString; safecall;
-    function EnviaAtorInter(const siglaWS: WideString; tipoAmbiente: Integer; 
-                            const nomeCertificado: WideString; const Versao: WideString; 
-                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                            out msgResultado: WideString; const chaveNFe: WideString; 
-                            const CNPJAutor: WideString; const dhEvento: WideString; 
-                            const cOrgaoAutor: WideString; tpAutor: Integer; 
-                            const verAplic: WideString; const CNPJCPFAutorizado: WideString; 
-                            tpAutorizacao: Integer; nroSeqEvento: Integer; 
-                            out nroProtocolo: WideString; out dhProtocolo: WideString; 
-                            const proxy: WideString; const usuario: WideString; 
+    function EnviaAtorInter(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const chaveNFe: WideString;
+                            const CNPJAutor: WideString; const dhEvento: WideString;
+                            const cOrgaoAutor: WideString; tpAutor: Integer;
+                            const verAplic: WideString; const CNPJCPFAutorizado: WideString;
+                            tpAutorizacao: Integer; nroSeqEvento: Integer;
+                            out nroProtocolo: WideString; out dhProtocolo: WideString;
+                            const proxy: WideString; const usuario: WideString;
                             const senha: WideString; const licenca: WideString): WideString; safecall;
-    function detPag202006(const indPag_Opc: WideString; const tPag: WideString; 
-                          const xPag_Opc: WideString; vPag: Double; 
-                          const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString; 
+    function detPag202006(const indPag_Opc: WideString; const tPag: WideString;
+                          const xPag_Opc: WideString; vPag: Double;
+                          const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString;
                           const tBand_Opc: WideString; const cAut_Opc: WideString): WideString; safecall;
-    function EnviaCENFE(const siglaWS: WideString; tipoAmbiente: Integer; 
-                        const nomeCertificado: WideString; const Versao: WideString; 
-                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                        out msgResultado: WideString; const chaveNFe: WideString; 
-                        const dhEvento: WideString; nroCENFe: Integer; const verAplic: WideString; 
-                        const dhEntrega: WideString; const nDoc: WideString; 
-                        const xNome: WideString; latGPS: Double; longGPS: Double; 
-                        const hashComprovante: WideString; const dhHashComprovante: WideString; 
-                        out nProtocolo: WideString; out dProtocolo: WideString; 
-                        const proxy: WideString; const usuario: WideString; 
+    function EnviaCENFE(const siglaWS: WideString; tipoAmbiente: Integer;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; const chaveNFe: WideString;
+                        const dhEvento: WideString; nroCENFe: Integer; const verAplic: WideString;
+                        const dhEntrega: WideString; const nDoc: WideString;
+                        const xNome: WideString; latGPS: Double; longGPS: Double;
+                        const hashComprovante: WideString; const dhHashComprovante: WideString;
+                        out nProtocolo: WideString; out dProtocolo: WideString;
+                        const proxy: WideString; const usuario: WideString;
                         const senha: WideString; const licenca: WideString): WideString; safecall;
     function calcSha1(const texto: WideString): WideString; safecall;
-    function EnviaCancCENFe(const siglaWS: WideString; tipoAmbiente: Integer; 
-                            const nomeCertificado: WideString; const Versao: WideString; 
-                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                            out msgResultado: WideString; const chaveNFe: WideString; 
-                            const dhEvento: WideString; nroCancCE: Integer; 
-                            const verAplic: WideString; const nProtEvento: WideString; 
-                            out nProtocolo: WideString; out dProtocolo: WideString; 
-                            const proxy: WideString; const usuario: WideString; 
+    function EnviaCancCENFe(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const chaveNFe: WideString;
+                            const dhEvento: WideString; nroCancCE: Integer;
+                            const verAplic: WideString; const nProtEvento: WideString;
+                            out nProtocolo: WideString; out dProtocolo: WideString;
+                            const proxy: WideString; const usuario: WideString;
                             const senha: WideString; const licenca: WideString): WideString; safecall;
-    function icmsNT2020005(const orig: WideString; const CST: WideString; modBC: Integer; 
-                           pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double; 
-                           modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double; 
-                           pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSRet: Double; 
-                           vBCSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer; 
-                           pBCOp: Double; const UFST: WideString; pCredSN: Double; 
-                           vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double; 
-                           vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double; 
-                           vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double; 
-                           pFCPSTRet: Double; vFCPSTRet: Double; pST: Double; pFCPDif: Double; 
-                           vFCPDif: Double; vFCPEfet: Double; vICMSSTDeson: Double; 
+    function icmsNT2020005(const orig: WideString; const CST: WideString; modBC: Integer;
+                           pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double;
+                           modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double;
+                           pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSRet: Double;
+                           vBCSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer;
+                           pBCOp: Double; const UFST: WideString; pCredSN: Double;
+                           vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double;
+                           vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double;
+                           vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double;
+                           pFCPSTRet: Double; vFCPSTRet: Double; pST: Double; pFCPDif: Double;
+                           vFCPDif: Double; vFCPEfet: Double; vICMSSTDeson: Double;
                            motDesICMSST: Integer): WideString; safecall;
-    function PISSTNT2020005(vBC: Double; pPIS: Double; vPIS: Double; qBCProd: Double; 
+    function PISSTNT2020005(vBC: Double; pPIS: Double; vPIS: Double; qBCProd: Double;
                             vAliqProd: Double; indSomaPISST: Integer): WideString; safecall;
-    function COFINSSTNT2020005(vBC: Double; pCOFINS: Double; vCOFINS: Double; qBCProd: Double; 
+    function COFINSSTNT2020005(vBC: Double; pCOFINS: Double; vCOFINS: Double; qBCProd: Double;
                                vAliqProd: Double; indSomaCOFINSST: Integer): WideString; safecall;
-    function detalheNT2021004(nItem: Integer; const produto: WideString; const imposto: WideString; 
-                              const infAdProd_Opc: WideString; pDevol_Opc: Double; 
-                              vIPIDevol_Opc: Double; const obsContItem_Opc: WideString; 
+    function detalheNT2021004(nItem: Integer; const produto: WideString; const imposto: WideString;
+                              const infAdProd_Opc: WideString; pDevol_Opc: Double;
+                              vIPIDevol_Opc: Double; const obsContItem_Opc: WideString;
                               const obsFiscoItem_Opc: WideString): WideString; safecall;
     function procRefNT2021004(const nProc: WideString; indProc: Integer; const tpAto_Opc: WideString): WideString; safecall;
-    function ConsGTIN(const nomeCertificado: WideString; const Versao: WideString; 
-                      out msgDados: WideString; out msgRetWS: WideString; 
-                      out msgResultado: WideString; const GTIN: WideString; out dhResp: WideString; 
-                      out tpGTIN: WideString; out xProd: WideString; out NCM: WideString; 
-                      out CEST1: WideString; out CEST2: WideString; out CEST3: WideString; 
+    function ConsGTIN(const nomeCertificado: WideString; const Versao: WideString;
+                      out msgDados: WideString; out msgRetWS: WideString;
+                      out msgResultado: WideString; const GTIN: WideString; out dhResp: WideString;
+                      out tpGTIN: WideString; out xProd: WideString; out NCM: WideString;
+                      out CEST1: WideString; out CEST2: WideString; out CEST3: WideString;
                       const proxy: WideString; const usuario: WideString; const senha: WideString): Integer; safecall;
+    function NFeSigRef(const NFe: WideString): WideString; safecall;
+    function combNT2023001(const cProdANP: WideString; const descANP: WideString; pGLP_Opc: Double;
+                           pGNn_Opc: Double; pGNi_Opc: Double; vPart_Opc: Double;
+                           const CODIF_Opc: WideString; qTemp_Opc: Double;
+                           const UFCons: WideString; qBCProd_Opc: Double; vAliqProd_Opc: Double;
+                           vCIDE_Opc: Double; const encerrante_Opc: WideString; pBio_Opc: Double;
+                           const origComb_Opc: WideString): WideString; safecall;
+    function origComb(indImport: Integer; cUFOrig: Integer; pOrig: Double): WideString; safecall;
+    function icms02(const orig: WideString; qBCMono_Opc: Double; adRemICMS: Double;
+                    vICMSMono: Double): WideString; safecall;
+    function icms15(const orig: WideString; qBCMono_Opc: Double; adRemICMS: Double;
+                    vICMSMono: Double; qBCMonoReten_Opc: Double; adRemICMSReten: Double;
+                    vICMSMonoReten: Double; pRedAdRem_Opc: Double; motRedAdRem_Opc: Integer): WideString; safecall;
+    function icms53(const orig: WideString; qBCMono_Opc: Double; adRemICMS_Opc: Double;
+                    vICMSMonoOp_Opc: Double; pDif_Opc: Double; vICMSMonoDif_Opc: Double;
+                    vICMSMono_Opc: Double): WideString; safecall;
+    function icms61(const orig: WideString; qBCMonoRet_Opc: Double; adRemICMSRet: Double;
+                    vICMSMonoRet: Double): WideString; safecall;
+    function totalICMSNT2023001(vBC: Double; vICMS: Double; vBCST: Double; vST: Double;
+                                vProd: Double; vFrete: Double; vSeg: Double; vDesc: Double;
+                                vII: Double; vIPI: Double; vPIS: Double; vCOFINS: Double;
+                                vOutro: Double; vNF: Double; vTotTrib: Double; vICMSDeson: Double;
+                                vICMSUFDest_Opc: Double; vICMSUFRemet_Opc: Double;
+                                vFCPUFDest_Opc: Double; vFCP: Double; vFCPST: Double;
+                                vFCPSTRet: Double; vIPIDevol: Double; qBCMono_Opc: Double;
+                                vICMSMono_Opc: Double; qBCMonoReten_Opc: Double;
+                                vICMSMonoReten_Opc: Double; qBCMonoRet_Opc: Double;
+                                vICMSMonoRet_Opc: Double): WideString; safecall;
+    function totalICMSNT2023001VFP(vBC: Double; vICMS: Double; vBCST: Double; vST: Double;
+                                   vProd: Double; vFrete: Double; vSeg: Double; vDesc: Double;
+                                   vII: Double; vIPI: Double; vPIS: Double; vCOFINS: Double;
+                                   vOutro: Double; vNF: Double; vTotTrib: Double;
+                                   vICMSDeson: Double; vICMSUFDest_Opc: Double;
+                                   vICMSUFRemet_Opc: Double; vFCPUFDest_Opc: Double; vFCP: Double;
+                                   vFCPST: Double; vFCPSTRet: Double; vIPIDevol: Double;
+                                   const camposNT2023001: WideString): WideString; safecall;
+    function detPag2023004(const indPag_Opc: WideString; const tPag: WideString;
+                           const xPag_Opc: WideString; vPag: Double;
+                           const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString;
+                           const tBand_Opc: WideString; const cAut_Opc: WideString;
+                           const dPag_Opc: WideString; const CNPJPag_Opc: WideString;
+                           const UFPag_Opc: WideString; const CNPJReceb_Opc: WideString;
+                           const idTermPag_Opc: WideString): WideString; safecall;
+    function icmsNT2023004(const orig: WideString; const CST: WideString; modBC: Integer;
+                           pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double;
+                           modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double;
+                           pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSRet: Double;
+                           vBCSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer;
+                           pBCOp: Double; const UFST: WideString; pCredSN: Double;
+                           vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double;
+                           vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double;
+                           vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double;
+                           pFCPSTRet: Double; vFCPSTRet: Double; pST: Double; pFCPDif: Double;
+                           vFCPDif: Double; vFCPEfet: Double; vICMSSTDeson: Double;
+                           motDesICMSST: Integer; indDeduzDeson: Integer;
+                           const cBenefRBC: WideString): WideString; safecall;
+    function CredPresumido(const cCredPresumido: WideString; pCredPresumido: Double;
+                           vCredPresumido: Double): WideString; safecall;
+    function produtoNT2019001(const cProd: WideString; const cEAN: WideString;
+                              const xProd: WideString; const NCM: WideString;
+                              const NVE_Opc: WideString; const CEST_Opc: WideString;
+                              const indEscala_Opc: WideString; const CNPJFab_Opc: WideString;
+                              const cBenef_Opc: WideString; const EXTIPI_Opc: WideString;
+                              CFOP: Integer; const uCom: WideString; const qCom: WideString;
+                              const vUnCom: WideString; vProd: Double; const cEANTrib: WideString;
+                              const uTrib: WideString; const qTrib: WideString;
+                              const vUnTrib: WideString; vFrete: Double; vSeg: Double;
+                              vDesc: Double; vOutro: Double; indTot: Integer;
+                              const DI_Opc: WideString; const detExport_Opc: WideString;
+                              const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                              const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
+                              const rastro_Opc: WideString; const credPresumido_Opc: WideString): WideString; safecall;
+    function EnviaIENFe(const siglaWS: WideString; tipoAmbiente: Integer;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; const CNPJAutor: WideString;
+                        const chaveNFe: WideString; const dhEvento: WideString; nSeqIENFe: Integer;
+                        const verAplic: WideString; const dhTentativaEntrega: WideString;
+                        nTentativa: Integer; tpMotivo: Integer; const xJustMotivo: WideString;
+                        latGPS: Double; longGPS: Double; const hashTentativaEntrega: WideString;
+                        const dhHashTentativaEntrega: WideString; out nProtocolo: WideString;
+                        out dProtocolo: WideString; const proxy: WideString;
+                        const usuario: WideString; const senha: WideString;
+                        const licenca: WideString): WideString; safecall;
+    function EnviaCancIENFe(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const CNPJAutor: WideString;
+                            const chaveNFe: WideString; const dhEvento: WideString;
+                            nSeqCancIENFe: Integer; const verAplic: WideString;
+                            const nProtEvento: WideString; out nProtocolo: WideString;
+                            out dProtocolo: WideString; const proxy: WideString;
+                            const usuario: WideString; const senha: WideString;
+                            const licenca: WideString): WideString; safecall;
+    function EnviaManDest2(const siglaWS: WideString; tipoAmbiente: Integer;
+                           const nomeCertificado: WideString; const Versao: WideString;
+                           out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                           out msgResultado: WideString; const chaveNFe: WideString;
+                           const CNPJAutor: WideString; const dhEvento: WideString;
+                           tpEvento: Integer; nSeqEvento: Integer; const xJust: WideString;
+                           out nroProtocolo: WideString; out dhProtocolo: WideString;
+                           const proxy: WideString; const usuario: WideString;
+                           const senha: WideString; const licenca: WideString): WideString; safecall;
+    function EnviaECONF(const siglaWS: WideString; tipoAmbiente: Integer;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; const chaveNFe: WideString;
+                        const detPag: WideString; const dhEvento: WideString; nSeqEvento: Integer;
+                        const verAplic: WideString; out nProtocolo: WideString;
+                        out dProtocolo: WideString; const proxy: WideString;
+                        const usuario: WideString; const senha: WideString;
+                        const licenca: WideString): WideString; safecall;
+    function EnviaCancECONF(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const chaveNFe: WideString;
+                            const nProtEvento: WideString; const dhEvento: WideString;
+                            nSeqEvento: Integer; const verAplic: WideString;
+                            out nProtocolo: WideString; out dProtocolo: WideString;
+                            const proxy: WideString; const usuario: WideString;
+                            const senha: WideString; const licenca: WideString): WideString; safecall;
+    function detPagECONF(const indPag_Opc: WideString; const tPag: WideString;
+                         const xPag_Opc: WideString; vPag: Double; const dPag: WideString;
+                         const CNPJPag_Opc: WideString; const UFPag_Opc: WideString;
+                         const CNPJIF_Opc: WideString; const tBand_Opc: WideString;
+                         const cAut_Opc: WideString; const CNPJReceb_Opc: WideString;
+                         const UFReceb_Opc: WideString): WideString; safecall;
+    function defensivo(const nReceituario: WideString; const CPFRespTec: WideString): WideString; safecall;
+    function guiaTransito(tpGuia: Integer; const UFGuia_Opc: WideString;
+                          const serieGuia_Opc: WideString; const nGuia: WideString): WideString; safecall;
+    function NFe2024003(const Versao: WideString; const Id: WideString; const ide: WideString;
+                        const emit: WideString; const avulsa_Opc: WideString;
+                        const dest_Opc: WideString; const retirada_Opc: WideString;
+                        const entrega_Opc: WideString; const detalhes: WideString;
+                        const total: WideString; const transp: WideString;
+                        const cobr_Opc: WideString; const pag_Opc: WideString;
+                        const infAdic_Opc: WideString; const exporta_Opc: WideString;
+                        const compra_Opc: WideString; const cana_Opc: WideString;
+                        const autXML_Opc: WideString; const infRespTec_Opc: WideString;
+                        const infIntermed_Opc: WideString; const agropecuario_Opc: WideString): WideString; safecall;
+    function identificadorRTC(cUF: Integer; cNF: Integer; const natOp: WideString; mod_: Integer;
+                              serie: Integer; nNF: Integer; const dhEmi: WideString;
+                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer;
+                              const cMunFG: WideString; const NFref_Opc: WideString;
+                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer;
+                              finNFe: Integer; indFinal: Integer; indPres: Integer;
+                              procEmi: Integer; const verProc: WideString;
+                              const dhCont: WideString; const xJust: WideString;
+                              indIntermed_Opc: Integer; const cMunFGIBS_Opc: WideString;
+                              const tpNFDebito_Opc: WideString; const tpNFCredito_Opc: WideString;
+                              const gCompraGov_Opc: WideString;
+                              const NFePagAntecipado_Opc: WideString): WideString; safecall;
+    function gCompraGov(tpEnteGov: Integer; pRedutor: Double; tpOperGov: Integer): WideString; safecall;
+    function IS_(const CSTIS: WideString; const cClassTribIS: WideString; vBCIS: Double;
+                 PIS: Double; adRemIS_Opc: Double; const uTrib_Opc: WideString; qTrib_Opc: Double;
+                 vIS: Double): WideString; safecall;
+    function IBSCBS(const CST: WideString; const cClassTrib: WideString;
+                    const gTributo: WideString; const gCredPresIBSZFM_Opc: WideString): WideString; safecall;
+    function gIBSUF(pIBSUF: Double; pDif_Opc: Double; vDif_Opc: Double; vDevTrib_Opc: Double;
+                    pRedAliq_Opc: Double; pAliqEfet_Opc: Double; vIBSUF: Double): WideString; safecall;
+    function gIBSMun(pIBSMun: Double; pDif_Opc: Double; vDif_Opc: Double; vDevTrib_Opc: Double;
+                     pRedAliq_Opc: Double; pAliqEfet_Opc: Double; vIBSMun: Double): WideString; safecall;
+    function gCBS(pCBS: Double; pDif_Opc: Double; vDif_Opc: Double; vDevTrib_Opc: Double;
+                  pRedAliq_Opc: Double; pAliqEfet_Opc: Double; vCBS: Double): WideString; safecall;
+    function gTribRegular(const CSTReg: WideString; const cClassTribReg: WideString;
+                          pAliqEfetRegIBSUF: Double; vTribRegIBSUF: Double;
+                          pAliqEfetRegIBSMun: Double; vTribRegIBSMun: Double;
+                          pAliqEfetRegCBS: Double; vTribRegCBS: Double): WideString; safecall;
+    function gIBSCredPres(const cCredPres: WideString; pCredPres: Double; vCredPres_Alt: Double;
+                          vCredPresCondSus_Alt: Double): WideString; safecall;
+    function gCBSCredPres(const cCredPres: WideString; pCredPres: Double; vCredPres_Alt: Double;
+                          vCredPresCondSus_Alt: Double): WideString; safecall;
+    function gIBSCBSMono(qBCMono: Double; adRemIBS: Double; adRemCBS: Double; vIBSMono: Double;
+                         vCBSMono: Double; qBCMonoReten_Opc: Double; adRemIBSReten_Opc: Double;
+                         vIBSMonoReten_Opc: Double; adRemCBSReten_Opc: Double;
+                         vCBSMonoReten_Opc: Double; qBCMonoRet_Opc: Double;
+                         adRemIBSRet_Opc: Double; vIBSMonoRet_Opc: Double; adRemCBSRet_Opc: Double;
+                         vCBSMonoRet_Opc: Double; pDifIBS_Opc: Double; vIBSMonoDif_Opc: Double;
+                         pDifCBS_Opc: Double; vCBSMonoDif_Opc: Double; vTotIBSMonoItem: Double;
+                         vTotCBSMonoItem: Double): WideString; safecall;
+    function DFeReferenciado(const chaveAcesso: WideString; nItem: Integer): WideString; safecall;
+    function gIBSCBS(vBC: Double; const gIBSUF: WideString; const gIBSMun: WideString;
+                     vIBS: Double; const gCBS: WideString; const gTribRegular_Opc: WideString;
+                     const gIBSCredPres_Opc: WideString; const gCBSCredPres_Opc: WideString;
+                     const gTribCompraGov_Opc: WideString): WideString; safecall;
+    function impostoRTC(vTotTrib: Double; const Grupo_Icms: WideString;
+                        const Grupo_Ipi: WideString; const Grupo_Ii: WideString;
+                        const Grupo_Pis: WideString; const Grupo_Pisst: WideString;
+                        const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString;
+                        const Grupo_Issqn: WideString; const Grupo_ICMSUFDest: WideString;
+                        const Grupo_IS: WideString; const Grupo_IBSCBS: WideString): WideString; safecall;
+    function gIBSTot(vDif_UF: Double; vDevTrib_UF: Double; vIBSUF: Double; vDif_Mun: Double;
+                     vDevTrib_Mun: Double; vIBSMun: Double; vIBS: Double; vCredPres: Double;
+                     vCredPresCondSus: Double): WideString; safecall;
+    function gCBSTot(vDif: Double; vDevTrib: Double; vCBS: Double; vCredPres: Double;
+                     vCredPresCondSus: Double): WideString; safecall;
+    function gMonoTot(vIBSMono: Double; vCBSMono: Double; vIBSMonoReten: Double;
+                      vCBSMonoReten: Double; vIBSMonoRet: Double; vCBSMonoRet: Double): WideString; safecall;
+    function IBSCBSTot(vBCIBSCBS: Double; const gIBS_Opc: WideString; const gCBS_Opc: WideString;
+                       const gMono_Opc: WideString): WideString; safecall;
+    function totalRTC(const ICMSTot: WideString; const ISSQNtot: WideString;
+                      const retTrib: WideString; vIS: Double; const IBSCBSTot: WideString;
+                      vNFTot: Double): WideString; safecall;
+    function detalheRTC(nItem: Integer; const produto: WideString; const imposto: WideString;
+                        const infAdProd_Opc: WideString; pDevol_Opc: Double; vIPIDevol_Opc: Double;
+                        const obsContItem_Opc: WideString; const obsFiscoItem_Opc: WideString;
+                        vItem_Opc: Double; const DFeReferenciado_Opc: WideString): WideString; safecall;
+    function ev112110_informaPagto(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; out nProtocolo: WideString;
+                                   out dProtocolo: WideString; out msgDados: WideString;
+                                   out msgRetWS: WideString; out cStat: Integer;
+                                   out msgResultado: WideString; const proxy: WideString;
+                                   const usuario: WideString; const senha: WideString;
+                                   const licenca: WideString): WideString; safecall;
+    function ev211110_credPresumido(const siglaWS: WideString; tipoAmbiente: Integer;
+                                    const nomeCertificado: WideString; const Versao: WideString;
+                                    tpAutor: Integer; const CNPJAutor: WideString;
+                                    const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                    const dhEvento: WideString; nSeqEvento: Integer;
+                                    const verAplic: WideString; const gCredPres: WideString;
+                                    out nProtocolo: WideString; out dProtocolo: WideString;
+                                    out msgDados: WideString; out msgRetWS: WideString;
+                                    out cStat: Integer; out msgResultado: WideString;
+                                    const proxy: WideString; const usuario: WideString;
+                                    const senha: WideString; const licenca: WideString): WideString; safecall;
+    function gCredPres(nItem: Integer; vBC: Double; const cCredPresIBS_Opc: WideString;
+                       pCredPresIBS_Opc: Double; vCredPresIBS_Opc: Double;
+                       const cCredPresCBS_Opc: WideString; pCredPresCBS_Opc: Double;
+                       vCredPresCBS_Opc: Double): WideString; safecall;
+    function ev211120_destConsumo(const siglaWS: WideString; tipoAmbiente: Integer;
+                                  const nomeCertificado: WideString; const Versao: WideString;
+                                  tpAutor: Integer; const CNPJAutor: WideString;
+                                  const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                  const dhEvento: WideString; nSeqEvento: Integer;
+                                  const verAplic: WideString; const gConsumo: WideString;
+                                  out nProtocolo: WideString; out dProtocolo: WideString;
+                                  out msgDados: WideString; out msgRetWS: WideString;
+                                  out cStat: Integer; out msgResultado: WideString;
+                                  const proxy: WideString; const usuario: WideString;
+                                  const senha: WideString; const licenca: WideString): WideString; safecall;
+    function gConsumo(nItem: Integer; vIBS: Double; vCBS: Double; qConsumo: Double;
+                      const uConsumo: WideString; const DFeRef: WideString; nItemDFeRef: Integer): WideString; safecall;
+    function ev211124_perdaFOB(const siglaWS: WideString; tipoAmbiente: Integer;
+                               const nomeCertificado: WideString; const Versao: WideString;
+                               tpAutor: Integer; const CNPJAutor: WideString;
+                               const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                               const dhEvento: WideString; nSeqEvento: Integer;
+                               const verAplic: WideString; const gPerecimento: WideString;
+                               out nProtocolo: WideString; out dProtocolo: WideString;
+                               out msgDados: WideString; out msgRetWS: WideString;
+                               out cStat: Integer; out msgResultado: WideString;
+                               const proxy: WideString; const usuario: WideString;
+                               const senha: WideString; const licenca: WideString): WideString; safecall;
+    function gPerecimento(nItem: Integer; vIBS: Double; vCBS: Double; qPerecimento: Double;
+                          const uPerecimento: WideString): WideString; safecall;
+    function ev211128_aceiteDebito(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; const indAceitacao: WideString;
+                                   out nProtocolo: WideString; out dProtocolo: WideString;
+                                   out msgDados: WideString; out msgRetWS: WideString;
+                                   out cStat: Integer; out msgResultado: WideString;
+                                   const proxy: WideString; const usuario: WideString;
+                                   const senha: WideString; const licenca: WideString): WideString; safecall;
+    function ev211130_imobilizaItem(const siglaWS: WideString; tipoAmbiente: Integer;
+                                    const nomeCertificado: WideString; const Versao: WideString;
+                                    tpAutor: Integer; const CNPJAutor: WideString;
+                                    const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                    const dhEvento: WideString; nSeqEvento: Integer;
+                                    const verAplic: WideString; const gImobilizacao: WideString;
+                                    out nProtocolo: WideString; out dProtocolo: WideString;
+                                    out msgDados: WideString; out msgRetWS: WideString;
+                                    out cStat: Integer; out msgResultado: WideString;
+                                    const proxy: WideString; const usuario: WideString;
+                                    const senha: WideString; const licenca: WideString): WideString; safecall;
+    function gImobilizacao(nItem: Integer; vIBS: Double; vCBS: Double; qImobilizado: Double;
+                           const uImobilizado: WideString): WideString; safecall;
+    function ev211140_credCombustivel(const siglaWS: WideString; tipoAmbiente: Integer;
+                                      const nomeCertificado: WideString; const Versao: WideString;
+                                      tpAutor: Integer; const CNPJAutor: WideString;
+                                      const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                      const dhEvento: WideString; nSeqEvento: Integer;
+                                      const verAplic: WideString; const gConsumoComb: WideString;
+                                      out nProtocolo: WideString; out dProtocolo: WideString;
+                                      out msgDados: WideString; out msgRetWS: WideString;
+                                      out cStat: Integer; out msgResultado: WideString;
+                                      const proxy: WideString; const usuario: WideString;
+                                      const senha: WideString; const licenca: WideString): WideString; safecall;
+    function gConsumoComb(nItem: Integer; vIBS: Double; vCBS: Double; qComb: Double;
+                          const uComb: WideString): WideString; safecall;
+    function ev211150_credBensServicos(const siglaWS: WideString; tipoAmbiente: Integer;
+                                       const nomeCertificado: WideString; const Versao: WideString;
+                                       tpAutor: Integer; const CNPJAutor: WideString;
+                                       const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                       const dhEvento: WideString; nSeqEvento: Integer;
+                                       const verAplic: WideString; const gCredito: WideString;
+                                       out nProtocolo: WideString; out dProtocolo: WideString;
+                                       out msgDados: WideString; out msgRetWS: WideString;
+                                       out cStat: Integer; out msgResultado: WideString;
+                                       const proxy: WideString; const usuario: WideString;
+                                       const senha: WideString; const licenca: WideString): WideString; safecall;
+    function gCredito(nItem: Integer; vCredIBS: Double; vCredCBS: Double): WideString; safecall;
+    function ev212110_transCredIBS(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; const indAceitacao: WideString;
+                                   out nProtocolo: WideString; out dProtocolo: WideString;
+                                   out msgDados: WideString; out msgRetWS: WideString;
+                                   out cStat: Integer; out msgResultado: WideString;
+                                   const proxy: WideString; const usuario: WideString;
+                                   const senha: WideString; const licenca: WideString): WideString; safecall;
+    function ev212120_transCredCBS(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; const indAceitacao: WideString;
+                                   out nProtocolo: WideString; out dProtocolo: WideString;
+                                   out msgDados: WideString; out msgRetWS: WideString;
+                                   out cStat: Integer; out msgResultado: WideString;
+                                   const proxy: WideString; const usuario: WideString;
+                                   const senha: WideString; const licenca: WideString): WideString; safecall;
+    function ev110001_cancEvento(const siglaWS: WideString; tipoAmbiente: Integer;
+                                 const nomeCertificado: WideString; const Versao: WideString;
+                                 tpAutor: Integer; const CNPJAutor: WideString;
+                                 const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                 const dhEvento: WideString; nSeqEvento: Integer;
+                                 const verAplic: WideString; const tpEventoAut: WideString;
+                                 const nProtEvento: WideString; out nProtocolo: WideString;
+                                 out dProtocolo: WideString; out msgDados: WideString;
+                                 out msgRetWS: WideString; out cStat: Integer;
+                                 out msgResultado: WideString; const proxy: WideString;
+                                 const usuario: WideString; const senha: WideString;
+                                 const licenca: WideString): WideString; safecall;
+    function refNFe(const chaveNFe: WideString): WideString; safecall;
+    function gTransfCred(vIBS: Double; vCBS: Double): WideString; safecall;
+    function gTribCompraGov(pAliqIBSUF: Double; vTribIBSUF: Double; pAliqIBSMun: Double;
+                            vTribIBSMun: Double; pAliqCBS: Double; vTribCBS: Double): WideString; safecall;
+    function gCredPresIBSZFM(tpCredPresIBSZFM: Integer; vCredPresIBSZFM: Double): WideString; safecall;
+    function ev112130_perdaCIF(const siglaWS: WideString; tipoAmbiente: Integer;
+                               const nomeCertificado: WideString; const Versao: WideString;
+                               tpAutor: Integer; const CNPJAutor: WideString;
+                               const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                               const dhEvento: WideString; nSeqEvento: Integer;
+                               const verAplic: WideString; const gPerecimento: WideString;
+                               out nProtocolo: WideString; out dProtocolo: WideString;
+                               out msgDados: WideString; out msgRetWS: WideString;
+                               out cStat: Integer; out msgResultado: WideString;
+                               const proxy: WideString; const usuario: WideString;
+                               const senha: WideString; const licenca: WideString): WideString; safecall;
+    function ev112120_ImpALCZFM(const siglaWS: WideString; tipoAmbiente: Integer;
+                                const nomeCertificado: WideString; const Versao: WideString;
+                                tpAutor: Integer; const CNPJAutor: WideString;
+                                const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                const dhEvento: WideString; nSeqEvento: Integer;
+                                const verAplic: WideString; const gPerecimento: WideString;
+                                out nProtocolo: WideString; out dProtocolo: WideString;
+                                out msgDados: WideString; out msgRetWS: WideString;
+                                out cStat: Integer; out msgResultado: WideString;
+                                const proxy: WideString; const usuario: WideString;
+                                const senha: WideString; const licenca: WideString): WideString; safecall;
+    function ev112140_naoOcFornPagAnt(const siglaWS: WideString; tipoAmbiente: Integer;
+                                      const nomeCertificado: WideString; const Versao: WideString;
+                                      tpAutor: Integer; const CNPJAutor: WideString;
+                                      const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                      const dhEvento: WideString; nSeqEvento: Integer;
+                                      const verAplic: WideString; const gPerecimento: WideString;
+                                      out nProtocolo: WideString; out dProtocolo: WideString;
+                                      out msgDados: WideString; out msgRetWS: WideString;
+                                      out cStat: Integer; out msgResultado: WideString;
+                                      const proxy: WideString; const usuario: WideString;
+                                      const senha: WideString; const licenca: WideString): WideString; safecall;
+    function gItemNaoFornecido(nItem: Integer; vIBS: Double; vCBS: Double; qNaoFornecida: Double;
+                               const uNaoFornecida: WideString): WideString; safecall;
+    function gConsumoZFM(nItem: Integer; vIBS: Double; vCBS: Double; qtde: Double;
+                         const unidade: WideString): WideString; safecall;
+    function produtoRTC(const cProd: WideString; const cEAN: WideString; const xProd: WideString;
+                        const NCM: WideString; const NVE_Opc: WideString;
+                        const CEST_Opc: WideString; const indEscala_Opc: WideString;
+                        const CNPJFab_Opc: WideString; const cBenef_Opc: WideString;
+                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                        const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                        const cEANTrib: WideString; const uTrib: WideString;
+                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                        const DI_Opc: WideString; const detExport_Opc: WideString;
+                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                        const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
+                        const rastro_Opc: WideString; const credPresumido_Opc: WideString;
+                        indBemMovelUsado_Opc: Integer): WideString; safecall;
+    function identificadorRTCVFP(cUF: Integer; cNF: Integer; const natOp: WideString;
+                                 mod_: Integer; serie: Integer; nNF: Integer;
+                                 const dhEmi: WideString; const dhSaiEnt: WideString;
+                                 tpNF: Integer; idDest: Integer; const cMunFG: WideString;
+                                 const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer;
+                                 cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer;
+                                 indPres: Integer; procEmi: Integer; const verProc: WideString;
+                                 const dhCont_Opc: WideString; const xJust_Opc: WideString;
+                                 indIntermed_Opc: Integer; const camposRTC_Opc: WideString): WideString; safecall;
+    function gPerecimentoCIF(nItem: Integer; vIBS: Double; vCBS: Double; qPerecimento: Double;
+                             const uPerecimento: WideString; vEstornoIBS: Double;
+                             vEstornoCBS: Double): WideString; safecall;
+    function identificadorRTCv130(cUF: Integer; cNF: Integer; const natOp: WideString;
+                                  mod_: Integer; serie: Integer; nNF: Integer;
+                                  const dhEmi: WideString; const dhSaiEnt: WideString;
+                                  tpNF: Integer; idDest: Integer; const cMunFG: WideString;
+                                  const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer;
+                                  cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer;
+                                  indPres: Integer; procEmi: Integer; const verProc: WideString;
+                                  const dhCont: WideString; const xJust: WideString;
+                                  indIntermed_Opc: Integer; const cMunFGIBS_Opc: WideString;
+                                  const tpNFDebito_Opc: WideString;
+                                  const tpNFCredito_Opc: WideString;
+                                  const gCompraGov_Opc: WideString;
+                                  const NFePagAntecipado_Opc: WideString;
+                                  const dPrevEntrega_Opc: WideString): WideString; safecall;
+    function produtoRTCv130(const cProd: WideString; const cEAN: WideString;
+                            const xProd: WideString; const NCM: WideString;
+                            const NVE_Opc: WideString; const CEST_Opc: WideString;
+                            const indEscala_Opc: WideString; const CNPJFab_Opc: WideString;
+                            const cBenef_Opc: WideString; const EXTIPI_Opc: WideString;
+                            CFOP: Integer; const uCom: WideString; const qCom: WideString;
+                            const vUnCom: WideString; vProd: Double; const cEANTrib: WideString;
+                            const uTrib: WideString; const qTrib: WideString;
+                            const vUnTrib: WideString; vFrete: Double; vSeg: Double; vDesc: Double;
+                            vOutro: Double; indTot: Integer; const DI_Opc: WideString;
+                            const detExport_Opc: WideString; const DetEspecifico_Opc: WideString;
+                            const xPed_Opc: WideString; const nItemPed_Opc: WideString;
+                            const nFCI_Opc: WideString; const rastro_Opc: WideString;
+                            const credPresumido_Opc: WideString; indBemMovelUsado_Opc: Integer;
+                            const tpCredPresIBSZFM_Opc: WideString): WideString; safecall;
+    function IBSCBSv130(const CST: WideString; const cClassTrib: WideString;
+                        const indDoacao_Opc: WideString; const gTributo: WideString;
+                        const gEstornoCred_Opc: WideString; const gCredPresumido_Opc: WideString): WideString; safecall;
+    function gAjusteCompet(const competApur: WideString; vIBS: Double; vCBS: Double): WideString; safecall;
+    function gEstornoCred(vIBSEstCred: Double; vCBSEstCred: Double): WideString; safecall;
+    function gCredPresOper(vBCCredPres: Double; const cCredPres: WideString;
+                           pIBSCredPres_Opc: Double; vIBSCredPres_Opc: Double;
+                           vIBSCredPresCondSus_Opc: Double; pCBSCredPres_Opc: Double;
+                           vCBSCredPres_Opc: Double; vCBSCredPresCondSus_Opc: Double): WideString; safecall;
+    function gCredPresIBSZFMv130(const competApur: WideString; tpCredPresIBSZFM: Integer;
+                                 vCredPresIBSZFM: Double): WideString; safecall;
+    function IBSCBSTotv130(vBCIBSCBS: Double; const gIBS_Opc: WideString;
+                           const gCBS_Opc: WideString; const gMono_Opc: WideString;
+                           const gEstornoCred_Opc: WideString): WideString; safecall;
+    function ev112150_atualizaDataPrevEntrega(const siglaWS: WideString; tipoAmbiente: Integer;
+                                              const nomeCertificado: WideString;
+                                              const Versao: WideString; tpAutor: Integer;
+                                              const CNPJAutor: WideString;
+                                              const cOrgaoAutor: WideString;
+                                              const chaveNFe: WideString;
+                                              const dhEvento: WideString; nSeqEvento: Integer;
+                                              const verAplic: WideString;
+                                              const dPrevEntrega: WideString;
+                                              out nProtocolo: WideString;
+                                              out dProtocolo: WideString; out msgDados: WideString;
+                                              out msgRetWS: WideString; out cStat: Integer;
+                                              out msgResultado: WideString;
+                                              const proxy: WideString; const usuario: WideString;
+                                              const senha: WideString; const licenca: WideString): WideString; safecall;
+    function gIBSCBSv130(vBC: Double; const gIBSUF: WideString; const gIBSMun: WideString;
+                         vIBS: Double; const gCBS: WideString; const gTribRegular_Opc: WideString;
+                         const gTribCompraGov_Opc: WideString): WideString; safecall;
+    function identificadorRTCv140(cUF: Integer; cNF: Integer; const natOp: WideString;
+                                  mod_: Integer; serie: Integer; nNF: Integer;
+                                  const dhEmi: WideString; const dhSaiEnt: WideString;
+                                  tpNF: Integer; idDest: Integer; const cMunFG: WideString;
+                                  const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer;
+                                  cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer;
+                                  indPres: Integer; procEmi: Integer; const verProc: WideString;
+                                  const dhCont: WideString; const xJust: WideString;
+                                  indIntermed_Opc: Integer; const cMunFGIBS_Opc: WideString;
+                                  const tpNFDebito_Opc: WideString;
+                                  const tpNFCredito_Opc: WideString;
+                                  const gCompraGov_Opc: WideString;
+                                  const NFePagAntecipado_Opc: WideString;
+                                  const dPrevEntrega_Opc: WideString; const cIndOp_Opc: WideString): WideString; safecall;
+    function gCompraGovv140(tpEnteGov: Integer; pRedutor: Double; tpOperGov: Integer;
+                            const refDFeAnt_Opc: WideString): WideString; safecall;
+    function refDFeAnt(const chaveDFe: WideString): WideString; safecall;
+    function emitenteRTC(const CNPJ: WideString; const CPF: WideString; const xNome: WideString;
+                         const xFant: WideString; const xLgr: WideString; const nro: WideString;
+                         const xCpl: WideString; const xBairro: WideString; const cMun: WideString;
+                         const xMun: WideString; const UF: WideString; const CEP: WideString;
+                         const cPais: WideString; const xPais: WideString; const fone: WideString;
+                         const IE: WideString; const IEST: WideString; const IM: WideString;
+                         const CNAE: WideString; const CRT: WideString; const ISUFEmit: WideString): WideString; safecall;
+    function gIBSUFv140(pIBSUF: Double; pDif_Opc: Double; vDif_Opc: Double; pDevTrib_Opc: Double;
+                        vDevTrib_Opc: Double; pRedAliq_Opc: Double; pAliqEfet_Opc: Double;
+                        vIBSUF: Double): WideString; safecall;
+    function gIBSMunv140(pIBSMun: Double; pDif_Opc: Double; vDif_Opc: Double; pDevTrib_Opc: Double;
+                         vDevTrib_Opc: Double; pRedAliq_Opc: Double; pAliqEfet_Opc: Double;
+                         vIBSMun: Double): WideString; safecall;
+    function gCBSv140(pCBS: Double; pDif_Opc: Double; vDif_Opc: Double; pDevTrib_Opc: Double;
+                      vDevTrib_Opc: Double; pRedAliq_Opc: Double; pAliqEfet_Opc: Double;
+                      const gALCZFMCBS_Opc: WideString; vCBS: Double): WideString; safecall;
+    function gALCZFMCBS(tpALCZFMCBS: Integer; const nProcSuframa_Opc: WideString;
+                        pAliqEfetRegCBS: Double; vTribRegCBS: Double): WideString; safecall;
+    function gCredPresOperv140(nItem: Integer; vBCCredPres: Double; const cCredPres: WideString;
+                               pIBSCredPres_Opc: Double; vIBSCredPres_Opc: Double;
+                               pCBSCredPres_Opc: Double; vCBSCredPres_Opc: Double): WideString; safecall;
+    function gIBSCBSMonov150(const gIBSMonoAdRem_Opc: WideString;
+                             const gIBSMonoAdValorem_Opc: WideString;
+                             const gCBSMonoAdRem_Opc: WideString;
+                             const gCBSMonoAdValorem_Opc: WideString; vTotIBSMonoItem: Double;
+                             vTotCBSMonoItem: Double): WideString; safecall;
+    function gIBSMonoAdRem(qBCMono_Opc: Double; adRemIBS_Opc: Double; vIBSMono_Opc: Double;
+                           qBCMonoReten_Opc: Double; adRemIBSReten_Opc: Double;
+                           vIBSMonoReten_Opc: Double; vIBSMonoRet_Opc: Double;
+                           qBCBioComb_Opc: Double; vIBSDiferenca_Opc: Double): WideString; safecall;
+    function gIBSMonoAdValorem(vBCMono_Opc: Double; pAliqMonoUF_Opc: Double;
+                               vIBSMonoUF_Opc: Double; pAliqMonoMun_Opc: Double;
+                               vIBSMonoMun_Opc: Double; vIBSMono_Opc: Double;
+                               vBCMonoReten_Opc: Double; pAliqMonoReten_Opc: Double;
+                               vIBSMonoReten_Opc: Double; vIBSMonoRet_Opc: Double;
+                               qBCBioComb_Opc: Double; vIBSDiferenca_Opc: Double): WideString; safecall;
+    function gCBSMonoAdRem(qBCMono_Opc: Double; adRemCBS_Opc: Double; vCBSMono_Opc: Double;
+                           qBCMonoReten_Opc: Double; adRemCBSReten_Opc: Double;
+                           vCBSMonoReten_Opc: Double; vCBSMonoRet_Opc: Double;
+                           qBCBioComb_Opc: Double; vCBSDiferenca_Opc: Double): WideString; safecall;
+    function gCBSMonoAdValorem(vBCMono_Opc: Double; pAliqMonoCBS_Opc: Double; vCBSMono_Opc: Double;
+                               vBCMonoReten_Opc: Double; pAliqMonoReten_Opc: Double;
+                               vCBSMonoReten_Opc: Double; vCBSMonoRet_Opc: Double;
+                               qBCBioComb_Opc: Double; vCBSDiferenca_Opc: Double): WideString; safecall;
+    function produtoRTCvProdLiq(const cProd: WideString; const cEAN: WideString;
+                                const xProd: WideString; const NCM: WideString;
+                                const NVE_Opc: WideString; const CEST_Opc: WideString;
+                                const indEscala_Opc: WideString; const CNPJFab_Opc: WideString;
+                                const cBenef_Opc: WideString; const EXTIPI_Opc: WideString;
+                                CFOP: Integer; const uCom: WideString; const qCom: WideString;
+                                const vUnCom: WideString; vProd: Double;
+                                const cEANTrib: WideString; const uTrib: WideString;
+                                const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                                vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                                const DI_Opc: WideString; const detExport_Opc: WideString;
+                                const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                                const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
+                                const rastro_Opc: WideString; const credPresumido_Opc: WideString;
+                                indBemMovelUsado_Opc: Integer;
+                                const tpCredPresIBSZFM_Opc: WideString;
+                                const vUnComLiq: WideString; vProdLiq: Double): WideString; safecall;
+    function ICMSPrevistoPagAnt(vICMSPrevisto: Double): WideString; safecall;
+    function totalRTCvProdLiqTot(const ICMSTot: WideString; const ISSQNtot: WideString;
+                                 const retTrib: WideString; vIS: Double;
+                                 const IBSCBSTot: WideString; vNFTot: Double; vProdLiqTot: Double): WideString; safecall;
+    function gPgto(nPag: Integer; const idTransacao: WideString; const tpMeioPgto: WideString;
+                   const CNPJReceb: WideString; const CNPJBasePSP: WideString): WideString; safecall;
+    function NFeRTC(const Versao: WideString; const Id: WideString; const ide: WideString;
+                    const emit: WideString; const avulsa_Opc: WideString;
+                    const dest_Opc: WideString; const retirada_Opc: WideString;
+                    const entrega_Opc: WideString; const detalhes: WideString;
+                    const total: WideString; const transp: WideString; const cobr_Opc: WideString;
+                    const pag_Opc: WideString; const infAdic_Opc: WideString;
+                    const exporta_Opc: WideString; const compra_Opc: WideString;
+                    const cana_Opc: WideString; const autXML_Opc: WideString;
+                    const infRespTec_Opc: WideString; const infIntermed_Opc: WideString;
+                    const agropecuario_Opc: WideString; const gPgtoVinc_Opc: WideString): WideString; safecall;
+    function ev110300_vinculaPagto(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; const nProt: WideString;
+                                   const idTransacao: WideString; const tpMeioPgto: WideString;
+                                   const CNPJReceb: WideString; const CNPJBasePSP: WideString;
+                                   out nProtocolo: WideString; out dProtocolo: WideString;
+                                   out msgDados: WideString; out msgRetWS: WideString;
+                                   out cStat: Integer; out msgResultado: WideString;
+                                   const proxy: WideString; const usuario: WideString;
+                                   const senha: WideString; const licenca: WideString): WideString; safecall;
+    function emitenteSN(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString;
+                        const _xFant: WideString; const _xLgr: WideString; const _nro: WideString;
+                        const _xCpl: WideString; const _xBairro: WideString;
+                        const _cMun: WideString; const _xMun: WideString; const _UF: WideString;
+                        const _CEP: WideString; const _cPais: WideString; const _xPais: WideString;
+                        const _fone: WideString; const _IE: WideString; const _IEST: WideString;
+                        const _IM: WideString; const _CNAE: WideString; const _CRT: WideString;
+                        const _ISUFEmit: WideString; const tpRegimeIBSCBS: WideString): WideString; safecall;
+    function produtoSN(const cProd: WideString; const cEAN: WideString; const xProd: WideString;
+                       const NCM: WideString; const NVE_Opc: WideString;
+                       const CEST_Opc: WideString; const indEscala_Opc: WideString;
+                       const CNPJFab_Opc: WideString; const cBenef_Opc: WideString;
+                       const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                       const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                       const cEANTrib: WideString; const uTrib: WideString;
+                       const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                       vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                       const DI_Opc: WideString; const detExport_Opc: WideString;
+                       const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                       const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
+                       const rastro_Opc: WideString; const credPresumido_Opc: WideString;
+                       indBemMovelUsado_Opc: Integer; const tpCredPresIBSZFM_Opc: WideString;
+                       const vUnComLiq: WideString; vProdLiq: Double; const cAtivSN_Opc: WideString): WideString; safecall;
+    function gTribSN(pIBSSN_Opc: Double; vIBSSN_Opc: Double; pCBSSN_Opc: Double; vCBSSN_Opc: Double): WideString; safecall;
+    function IBSCBSSN(const CST: WideString; const cClassTrib: WideString;
+                      const indDoacao_Opc: WideString; const gTributo: WideString;
+                      const gEstornoCred_Opc: WideString; const gCredPresumido_Opc: WideString;
+                      const gTribSN_Opc: WideString): WideString; safecall;
+    function gTribSNTot(vIBSSN: Double; vCBSSN: Double): WideString; safecall;
+    function IBSCBSTotSN(vBCIBSCBS: Double; const gIBS_Opc: WideString; const gCBS_Opc: WideString;
+                         const gMono_Opc: WideString; const gEstornoCred_Opc: WideString;
+                         const gTribSN_Opc: WideString): WideString; safecall;
   end;
 
 // *********************************************************************//
@@ -1794,1023 +2385,1633 @@ type
   NFe_Util_2G_InterfaceDisp = dispinterface
     ['{99784343-9309-4F35-A1DE-03C7DA586D60}']
     function Versao: WideString; dispid 1;
-    function Versao2G(out DLL_nome: WideString; out DLL_versao: WideString; 
-                      out DLL_data: WideString; out DLL_dataValidade: WideString; 
+    function Versao2G(out DLL_nome: WideString; out DLL_versao: WideString;
+                      out DLL_data: WideString; out DLL_dataValidade: WideString;
                       out URL_versao: WideString; out URL_data: WideString): WideString; dispid 2;
-    function ConsultaStatus2G(const siglaWS: WideString; const siglaUF: WideString; 
-                              tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                              const Versao: WideString; out msgDados: WideString; 
-                              out msgRetWS: WideString; out msgResultado: WideString; 
-                              const proxy: WideString; const usuario: WideString; 
+    function ConsultaStatus2G(const siglaWS: WideString; const siglaUF: WideString;
+                              tipoAmbiente: Integer; const nomeCertificado: WideString;
+                              const Versao: WideString; out msgDados: WideString;
+                              out msgRetWS: WideString; out msgResultado: WideString;
+                              const proxy: WideString; const usuario: WideString;
                               const senha: WideString): Integer; dispid 10;
-    function EnviaLote2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         var msgDados: WideString; out msgRetWS: WideString; 
-                         out msgResultado: WideString; out nRec: WideString; 
-                         out dhRecbto: WideString; out tMed: WideString; const proxy: WideString; 
-                         const usuario: WideString; const senha: WideString; 
+    function EnviaLote2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         var msgDados: WideString; out msgRetWS: WideString;
+                         out msgResultado: WideString; out nRec: WideString;
+                         out dhRecbto: WideString; out tMed: WideString; const proxy: WideString;
+                         const usuario: WideString; const senha: WideString;
                          const licenca: WideString): Integer; dispid 11;
-    function BuscaLote2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         out msgDados: WideString; out cStat: Integer; 
-                         out msgResultado: WideString; const nroRecibo: WideString; 
-                         out cMsg: WideString; out xMsg: WideString; const proxy: WideString; 
+    function BuscaLote2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         out msgDados: WideString; out cStat: Integer;
+                         out msgResultado: WideString; const nroRecibo: WideString;
+                         out cMsg: WideString; out xMsg: WideString; const proxy: WideString;
                          const usuario: WideString; const senha: WideString): WideString; dispid 12;
-    function ConsultaNF2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                          const nomeCertificado: WideString; const Versao: WideString; 
-                          out msgDados: WideString; out msgRetWS: WideString; 
-                          out msgResultado: WideString; const chaveNFe: WideString; 
-                          const proxy: WideString; const usuario: WideString; 
+    function ConsultaNF2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                          const nomeCertificado: WideString; const Versao: WideString;
+                          out msgDados: WideString; out msgRetWS: WideString;
+                          out msgResultado: WideString; const chaveNFe: WideString;
+                          const proxy: WideString; const usuario: WideString;
                           const senha: WideString): Integer; dispid 13;
-    function CancelaNF2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                         out msgResultado: WideString; const chaveNFe: WideString; 
-                         const nProtocolo: WideString; const justificativa: WideString; 
-                         out nProtocoloCanc: WideString; out dProtocoloCanc: WideString; 
-                         const proxy: WideString; const usuario: WideString; 
+    function CancelaNF2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                         out msgResultado: WideString; const chaveNFe: WideString;
+                         const nProtocolo: WideString; const justificativa: WideString;
+                         out nProtocoloCanc: WideString; out dProtocoloCanc: WideString;
+                         const proxy: WideString; const usuario: WideString;
                          const senha: WideString; const licenca: WideString): WideString; dispid 14;
-    function InutilizaNroNF2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                              const nomeCertificado: WideString; const Versao: WideString; 
-                              out msgDados: WideString; out msgRetWS: WideString; 
-                              out cStat: Integer; out msgResultado: WideString; 
-                              const cUF: WideString; const ano: WideString; const CNPJ: WideString; 
-                              const modelo: WideString; const serie: WideString; 
-                              const nroNFeInicial: WideString; const nroNFeFinal: WideString; 
-                              const justificativa: WideString; out nProtocoloInut: WideString; 
-                              out dProtocoloInut: WideString; const proxy: WideString; 
-                              const usuario: WideString; const senha: WideString; 
+    function InutilizaNroNF2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                              const nomeCertificado: WideString; const Versao: WideString;
+                              out msgDados: WideString; out msgRetWS: WideString;
+                              out cStat: Integer; out msgResultado: WideString;
+                              const cUF: WideString; const ano: WideString; const CNPJ: WideString;
+                              const modelo: WideString; const serie: WideString;
+                              const nroNFeInicial: WideString; const nroNFeFinal: WideString;
+                              const justificativa: WideString; out nProtocoloInut: WideString;
+                              out dProtocoloInut: WideString; const proxy: WideString;
+                              const usuario: WideString; const senha: WideString;
                               const licenca: WideString): WideString; dispid 15;
-    function EnviaNFe2G(const siglaWS: WideString; var NFe: WideString; 
-                        const nomeCertificado: WideString; const Versao: WideString; 
-                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                        out msgResultado: WideString; out nroRecibo: WideString; 
-                        out dhRecbto: WideString; out tMed: WideString; const proxy: WideString; 
-                        const usuario: WideString; const senha: WideString; 
+    function EnviaNFe2G(const siglaWS: WideString; var NFe: WideString;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; out nroRecibo: WideString;
+                        out dhRecbto: WideString; out tMed: WideString; const proxy: WideString;
+                        const usuario: WideString; const senha: WideString;
                         const licenca: WideString): WideString; dispid 16;
-    function BuscaNFe2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                        var NFeAssinada: WideString; const nroRecibo: WideString; 
-                        const nomeCertificado: WideString; const Versao: WideString; 
-                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                        out msgResultado: WideString; out nroProtocolo: WideString; 
-                        out dhProtocolo: WideString; out cMsg: WideString; out xMsg: WideString; 
-                        const proxy: WideString; const usuario: WideString; 
+    function BuscaNFe2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                        var NFeAssinada: WideString; const nroRecibo: WideString;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; out nroProtocolo: WideString;
+                        out dhProtocolo: WideString; out cMsg: WideString; out xMsg: WideString;
+                        const proxy: WideString; const usuario: WideString;
                         const senha: WideString; const licenca: WideString): WideString; dispid 17;
-    function ConsultaCad2G(const siglaUF: WideString; tipoAmbiente: Integer; 
-                           const nomeCertificado: WideString; const Versao: WideString; 
-                           out msgDados: WideString; out msgRetWS: WideString; 
-                           out msgResultado: WideString; const tpArgumento: WideString; 
-                           const argumento: WideString; const proxy: WideString; 
+    function ConsultaCad2G(const siglaUF: WideString; tipoAmbiente: Integer;
+                           const nomeCertificado: WideString; const Versao: WideString;
+                           out msgDados: WideString; out msgRetWS: WideString;
+                           out msgResultado: WideString; const tpArgumento: WideString;
+                           const argumento: WideString; const proxy: WideString;
                            const usuario: WideString; const senha: WideString): Integer; dispid 18;
-    function EnviaDPEC(var DPEC: WideString; const nomeCertificado: WideString; 
-                       out DPECAssinado: WideString; out msgRetWS: WideString; 
-                       out msgResultado: WideString; out dhRegDPEC: WideString; 
-                       out nRegDPEC: WideString; const proxy: WideString; 
+    function EnviaDPEC(var DPEC: WideString; const nomeCertificado: WideString;
+                       out DPECAssinado: WideString; out msgRetWS: WideString;
+                       out msgResultado: WideString; out dhRegDPEC: WideString;
+                       out nRegDPEC: WideString; const proxy: WideString;
                        const usuario: WideString; const senha: WideString; const licenca: WideString): Integer; dispid 19;
-    function ConsultaDPEC(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                          out msgDados: WideString; out msgRetWS: WideString; 
-                          out msgResultado: WideString; const tpArgumento: WideString; 
-                          const argumento: WideString; out DPEC: WideString; 
-                          const proxy: WideString; const usuario: WideString; 
+    function ConsultaDPEC(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                          out msgDados: WideString; out msgRetWS: WideString;
+                          out msgResultado: WideString; const tpArgumento: WideString;
+                          const argumento: WideString; out DPEC: WideString;
+                          const proxy: WideString; const usuario: WideString;
                           const senha: WideString; const licenca: WideString): Integer; dispid 20;
-    function EnviaCCe2G(const siglaWS: WideString; tipoAmbiente: Integer; 
-                        const nomeCertificado: WideString; const Versao: WideString; 
-                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                        out msgResultado: WideString; const chaveNFe: WideString; 
-                        const textoCorrecao: WideString; textoAcentuado: Integer; nroCCe: Integer; 
-                        const dataCorrecao: WideString; out nroProtocolo: WideString; 
-                        out dhProtocolo: WideString; const proxy: WideString; 
-                        const usuario: WideString; const senha: WideString; 
+    function EnviaCCe2G(const siglaWS: WideString; tipoAmbiente: Integer;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; const chaveNFe: WideString;
+                        const textoCorrecao: WideString; textoAcentuado: Integer; nroCCe: Integer;
+                        const dataCorrecao: WideString; out nroProtocolo: WideString;
+                        out dhProtocolo: WideString; const proxy: WideString;
+                        const usuario: WideString; const senha: WideString;
                         const licenca: WideString): WideString; dispid 21;
-    function UpLoadNFe(const padrao: WideString; const login: WideString; const NFe: WideString; 
-                       out msgDados: WideString; out msgRetWS: WideString; 
-                       out msgResultado: WideString; out listaMsg: WideString; 
+    function UpLoadNFe(const padrao: WideString; const login: WideString; const NFe: WideString;
+                       out msgDados: WideString; out msgRetWS: WideString;
+                       out msgResultado: WideString; out listaMsg: WideString;
                        const proxy: WideString; const usuario: WideString; const senha: WideString): Integer; dispid 50;
-    function EnviaCLe(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                      out msgCabec: WideString; var msgDados: WideString; out msgRetWS: WideString; 
-                      out msgResultado: WideString; out chvCLe: WideString; 
+    function EnviaCLe(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                      out msgCabec: WideString; var msgDados: WideString; out msgRetWS: WideString;
+                      out msgResultado: WideString; out chvCLe: WideString;
                       const proxy: WideString; const usuario: WideString; const senha: WideString): Integer; dispid 51;
-    function Assinar(const XMLString: WideString; const RefUri: WideString; 
-                     const NomeTitular: WideString; out resultado: Integer; 
+    function Assinar(const XMLString: WideString; const RefUri: WideString;
+                     const NomeTitular: WideString; out resultado: Integer;
                      out msgResultado: WideString): WideString; dispid 100;
-    function ValidaAssinatura(const XML: WideString; out msgResultado: WideString; 
-                              out Titular: WideString; out CNPJ: WideString; 
-                              out NroSerie: WideString; out Emissor: WideString; 
+    function ValidaAssinatura(const XML: WideString; out msgResultado: WideString;
+                              out Titular: WideString; out CNPJ: WideString;
+                              out NroSerie: WideString; out Emissor: WideString;
                               out InicioValidade: WideString; out FimValidade: WideString): Integer; dispid 101;
     function PegaNomeCertificado(var nomeCertificado: WideString; out msgResultado: WideString): Integer; dispid 102;
-    function PegaDadosCertificado(var Nome: WideString; out msgResultado: WideString; 
-                                  out Titular: WideString; out CNPJ: WideString; 
-                                  out NroSerie: WideString; out Emissor: WideString; 
+    function PegaDadosCertificado(var Nome: WideString; out msgResultado: WideString;
+                                  out Titular: WideString; out CNPJ: WideString;
+                                  out NroSerie: WideString; out Emissor: WideString;
                                   out InicioValidade: WideString; out FimValidade: WideString): Integer; dispid 103;
-    function ValidaXML(const XML: WideString; tipoXML: Integer; out msgResultado: WideString; 
+    function ValidaXML(const XML: WideString; tipoXML: Integer; out msgResultado: WideString;
                        out qtdeErros: Integer; out erroXML: WideString): Integer; dispid 104;
-    function CriaChaveNFe(const cUF: WideString; const ano: WideString; const Mes: WideString; 
-                          const CNPJ: WideString; const modelo: WideString; 
-                          const serie: WideString; const numero: WideString; 
-                          const codigoSeguranca: WideString; out msgResultado: WideString; 
+    function CriaChaveNFe(const cUF: WideString; const ano: WideString; const Mes: WideString;
+                          const CNPJ: WideString; const modelo: WideString;
+                          const serie: WideString; const numero: WideString;
+                          const codigoSeguranca: WideString; out msgResultado: WideString;
                           out cNF: WideString; out cDV: WideString; out chaveNFe: WideString): Integer; dispid 200;
-    function CriaChaveNFe2G(const cUF: WideString; const ano: WideString; const Mes: WideString; 
-                            const CNPJ: WideString; const modelo: WideString; 
-                            const serie: WideString; const numero: WideString; 
-                            const tpEmis: WideString; const codigoSeguranca: WideString; 
-                            out msgResultado: WideString; out cNF: WideString; out cDV: WideString; 
+    function CriaChaveNFe2G(const cUF: WideString; const ano: WideString; const Mes: WideString;
+                            const CNPJ: WideString; const modelo: WideString;
+                            const serie: WideString; const numero: WideString;
+                            const tpEmis: WideString; const codigoSeguranca: WideString;
+                            out msgResultado: WideString; out cNF: WideString; out cDV: WideString;
                             out chaveNFe: WideString): Integer; dispid 201;
-    function CriaProcNFe(var NFeAssinada: WideString; out protocolo: WideString; 
-                         out resultado: Integer; const nomeCertificado: WideString; 
-                         out msgResultado: WideString; const proxy: WideString; 
+    function CriaProcNFe(var NFeAssinada: WideString; out protocolo: WideString;
+                         out resultado: Integer; const nomeCertificado: WideString;
+                         out msgResultado: WideString; const proxy: WideString;
                          const usuario: WideString; const senha: WideString): WideString; dispid 202;
-    function CriaProcNFe2G(const siglaWS: WideString; var NFeAssinada: WideString; 
-                           out protocolo: WideString; out retCancNFe: WideString; 
-                           out resultado: Integer; const nomeCertificado: WideString; 
-                           out msgResultado: WideString; const proxy: WideString; 
+    function CriaProcNFe2G(const siglaWS: WideString; var NFeAssinada: WideString;
+                           out protocolo: WideString; out retCancNFe: WideString;
+                           out resultado: Integer; const nomeCertificado: WideString;
+                           out msgResultado: WideString; const proxy: WideString;
                            const usuario: WideString; const senha: WideString): WideString; dispid 203;
-    function CriaProcCancNFe2G(const siglaWS: WideString; var cancNFe: WideString; 
-                               out protocolo: WideString; out retCancNFe: WideString; 
-                               out resultado: Integer; const nomeCertificado: WideString; 
-                               out msgResultado: WideString; const proxy: WideString; 
+    function CriaProcCancNFe2G(const siglaWS: WideString; var cancNFe: WideString;
+                               out protocolo: WideString; out retCancNFe: WideString;
+                               out resultado: Integer; const nomeCertificado: WideString;
+                               out msgResultado: WideString; const proxy: WideString;
                                const usuario: WideString; const senha: WideString): WideString; dispid 204;
-    function criaDPEC(const _NFeLote: WideString; out _resultado: Integer; 
+    function criaDPEC(const _NFeLote: WideString; out _resultado: Integer;
                       out _msgResultado: WideString; out _erroXML: WideString): WideString; dispid 205;
-    function CriaCodigoBarrasContingencia(const cUF: WideString; tipoEmissao: Integer; 
-                                          const CNPJ: WideString; valorTotalNFe: Double; 
-                                          destaqueICMSproprio: Integer; destaqueICMSST: Integer; 
-                                          dataEmissaoNFe: TDateTime; out codigoBarras: WideString; 
+    function CriaCodigoBarrasContingencia(const cUF: WideString; tipoEmissao: Integer;
+                                          const CNPJ: WideString; valorTotalNFe: Double;
+                                          destaqueICMSproprio: Integer; destaqueICMSST: Integer;
+                                          dataEmissaoNFe: TDateTime; out codigoBarras: WideString;
                                           out msgResultado: WideString): Integer; dispid 206;
-    function GeraStringCode128C(const codigo: WideString; out code128c: WideString; 
+    function GeraStringCode128C(const codigo: WideString; out code128c: WideString;
                                 out msgErro: WideString): Integer; dispid 207;
-    function EnvEmail(const emailRemetente: WideString; const nomeRemetente: WideString; 
-                      const emailDestinatario: WideString; const emailBcc: WideString; 
-                      const assunto: WideString; const mensagem: WideString; 
-                      const arquivos: WideString; const smtpCliente: WideString; 
-                      const smtpPorta: WideString; const smtpSSL: WideString; 
-                      const smtpUsuario: WideString; const smtpSenha: WideString; 
-                      const HTML: WideString; const confirmacao: WideString; 
+    function EnvEmail(const emailRemetente: WideString; const nomeRemetente: WideString;
+                      const emailDestinatario: WideString; const emailBcc: WideString;
+                      const assunto: WideString; const mensagem: WideString;
+                      const arquivos: WideString; const smtpCliente: WideString;
+                      const smtpPorta: WideString; const smtpSSL: WideString;
+                      const smtpUsuario: WideString; const smtpSenha: WideString;
+                      const HTML: WideString; const confirmacao: WideString;
                       out msgResultado: WideString): Integer; dispid 208;
-    function IdentaXML(const txtXML: WideString; out cResultado: Integer; 
+    function IdentaXML(const txtXML: WideString; out cResultado: Integer;
                        out msgResultado: WideString): WideString; dispid 209;
-    function EliminaIdentacaoXML(const txtXML: WideString; out cResultado: Integer; 
+    function EliminaIdentacaoXML(const txtXML: WideString; out cResultado: Integer;
                                  out msgResultado: WideString): WideString; dispid 210;
-    function LeArquivoANSI(const nomeArquivo: WideString; out cResultado: Integer; 
+    function LeArquivoANSI(const nomeArquivo: WideString; out cResultado: Integer;
                            out msgResultado: WideString): WideString; dispid 211;
-    function encodeBase64(const nomeArquivo: WideString; out cResultado: Integer; 
+    function encodeBase64(const nomeArquivo: WideString; out cResultado: Integer;
                           out msgResultado: WideString): WideString; dispid 212;
-    function decodeBase64(const txtBase64: WideString; out cResultado: Integer; 
+    function decodeBase64(const txtBase64: WideString; out cResultado: Integer;
                           out msgResultado: WideString): WideString; dispid 213;
-    function ConverteArquivoBase64(const nomeArquivo: WideString; out cResultado: Integer; 
+    function ConverteArquivoBase64(const nomeArquivo: WideString; out cResultado: Integer;
                                    out msgResultado: WideString): WideString; dispid 214;
-    function MontaLoteNFe(const Versao: WideString; const idLote: WideString; 
-                          const NFe: WideString; out quantidadeNFe: Integer; 
+    function MontaLoteNFe(const Versao: WideString; const idLote: WideString;
+                          const NFe: WideString; out quantidadeNFe: Integer;
                           out cResultado: Integer; out msgResultado: WideString): WideString; dispid 215;
-    function PegaProtNFe(const retConsReciNFe: WideString; out Versao: WideString; 
-                         out tpAmb: Integer; out verAplic: WideString; out nRec: WideString; 
-                         out cStat: Integer; out xMotivo: WideString; out cUF: Integer; 
-                         out cMsg: Integer; out xMsg: WideString; out qtdeProtNFe: Integer; 
+    function PegaProtNFe(const retConsReciNFe: WideString; out Versao: WideString;
+                         out tpAmb: Integer; out verAplic: WideString; out nRec: WideString;
+                         out cStat: Integer; out xMotivo: WideString; out cUF: Integer;
+                         out cMsg: Integer; out xMsg: WideString; out qtdeProtNFe: Integer;
                          out cResultado: Integer; out msgResultado: WideString): WideString; dispid 216;
-    function MontaProcNFe(const Versao: WideString; const enviNFe: WideString; 
-                          const retConsReciNFe: WideString; out qtdeNFe: Integer; 
-                          out qtdeProcNFe: Integer; out cResultado: Integer; 
+    function MontaProcNFe(const Versao: WideString; const enviNFe: WideString;
+                          const retConsReciNFe: WideString; out qtdeNFe: Integer;
+                          out qtdeProcNFe: Integer; out cResultado: Integer;
                           out msgResultado: WideString): WideString; dispid 217;
-    function geraPdfDANFE(const _NFe: WideString; const _origemDadosEmissor: WideString; 
-                          const _quadroRecibo: WideString; const _quadroFatura: WideString; 
-                          const _quadroISSQN: WideString; const _nroDPEC: WideString; 
-                          const _separadorItem: WideString; const _nomePDF: WideString; 
+    function geraPdfDANFE(const _NFe: WideString; const _origemDadosEmissor: WideString;
+                          const _quadroRecibo: WideString; const _quadroFatura: WideString;
+                          const _quadroISSQN: WideString; const _nroDPEC: WideString;
+                          const _separadorItem: WideString; const _nomePDF: WideString;
                           out msgResultado: WideString): Integer; dispid 218;
-    function emitente(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString; 
-                      const _xFant: WideString; const _xLgr: WideString; const _nro: WideString; 
-                      const _xCpl: WideString; const _xBairro: WideString; const _cMun: WideString; 
-                      const _xMun: WideString; const _UF: WideString; const _CEP: WideString; 
-                      const _cPais: WideString; const _xPais: WideString; const _fone: WideString; 
-                      const _IE: WideString; const _IEST: WideString; const _IM: WideString; 
+    function emitente(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString;
+                      const _xFant: WideString; const _xLgr: WideString; const _nro: WideString;
+                      const _xCpl: WideString; const _xBairro: WideString; const _cMun: WideString;
+                      const _xMun: WideString; const _UF: WideString; const _CEP: WideString;
+                      const _cPais: WideString; const _xPais: WideString; const _fone: WideString;
+                      const _IE: WideString; const _IEST: WideString; const _IM: WideString;
                       const _CNAE: WideString): WideString; dispid 300;
-    function localRetirada(const _CNPJ: WideString; const _xLgr: WideString; 
-                           const _nro: WideString; const _xCpl: WideString; 
-                           const _xBairro: WideString; const _cMun: WideString; 
+    function localRetirada(const _CNPJ: WideString; const _xLgr: WideString;
+                           const _nro: WideString; const _xCpl: WideString;
+                           const _xBairro: WideString; const _cMun: WideString;
                            const _xMun: WideString; const _UF: WideString): WideString; dispid 301;
-    function destinatario(const _CNPJ: WideString; const _CPF: WideString; 
-                          const _xNome: WideString; const _xLgr: WideString; 
-                          const _nro: WideString; const _xCpl: WideString; 
-                          const _xBairro: WideString; const _cMun: WideString; 
-                          const _xMun: WideString; const _UF: WideString; const _CEP: WideString; 
-                          const _cPais: WideString; const _xPais: WideString; 
+    function destinatario(const _CNPJ: WideString; const _CPF: WideString;
+                          const _xNome: WideString; const _xLgr: WideString;
+                          const _nro: WideString; const _xCpl: WideString;
+                          const _xBairro: WideString; const _cMun: WideString;
+                          const _xMun: WideString; const _UF: WideString; const _CEP: WideString;
+                          const _cPais: WideString; const _xPais: WideString;
                           const _fone: WideString; const _IE: WideString; const _IESUF: WideString): WideString; dispid 302;
-    function localEntrega(const _CNPJ: WideString; const _xLgr: WideString; const _nro: WideString; 
-                          const _xCpl: WideString; const _xBairro: WideString; 
+    function localEntrega(const _CNPJ: WideString; const _xLgr: WideString; const _nro: WideString;
+                          const _xCpl: WideString; const _xBairro: WideString;
                           const _cMun: WideString; const _xMun: WideString; const _UF: WideString): WideString; dispid 303;
-    function identificador(_cUF: Integer; _cNF: Integer; const _natOp: WideString; 
-                           _indPag: Integer; _mod: Integer; _serie: Integer; _nNF: Integer; 
-                           _dEmi: TDateTime; _dSaiEnt: TDateTime; _tpNF: Integer; 
-                           const _cMunFG: WideString; const _NFref: WideString; _tpImp: Integer; 
-                           _tpEmis: Integer; _cDV: Integer; _tpAmb: Integer; _finNFe: Integer; 
+    function identificador(_cUF: Integer; _cNF: Integer; const _natOp: WideString;
+                           _indPag: Integer; _mod: Integer; _serie: Integer; _nNF: Integer;
+                           _dEmi: TDateTime; _dSaiEnt: TDateTime; _tpNF: Integer;
+                           const _cMunFG: WideString; const _NFref: WideString; _tpImp: Integer;
+                           _tpEmis: Integer; _cDV: Integer; _tpAmb: Integer; _finNFe: Integer;
                            _procEmi: Integer; const _verProc: WideString): WideString; dispid 304;
     function NFeRef(const _NFe: WideString): WideString; dispid 305;
-    function NFRef(_cUF: Integer; const _AAMM: WideString; const _CNPJ: WideString; _mod: Integer; 
+    function NFRef(_cUF: Integer; const _AAMM: WideString; const _CNPJ: WideString; _mod: Integer;
                    _serie: Integer; _nNF: Integer): WideString; dispid 306;
-    function transportador(const _modFrete: WideString; const _transporta: WideString; 
-                           const _retTransp: WideString; const _veicTransp: WideString; 
+    function transportador(const _modFrete: WideString; const _transporta: WideString;
+                           const _retTransp: WideString; const _veicTransp: WideString;
                            const _reboque: WideString; const _vol: WideString): WideString; dispid 307;
-    function transporta(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString; 
-                        const _IE: WideString; const _xEnder: WideString; const _xMun: WideString; 
+    function transporta(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString;
+                        const _IE: WideString; const _xEnder: WideString; const _xMun: WideString;
                         const _UF: WideString): WideString; dispid 308;
-    function retTransp(_vServ: Double; _vBCRet: Double; _pICMSRet: Double; _vICMSRet: Double; 
+    function retTransp(_vServ: Double; _vBCRet: Double; _pICMSRet: Double; _vICMSRet: Double;
                        _CFOP: Integer; const _cMunFG: WideString): WideString; dispid 309;
     function veicTransp(const _placa: WideString; const _UF: WideString; const _RNTC: WideString): WideString; dispid 310;
     function reboque(const _placa: WideString; const _UF: WideString; const _RNTC: WideString): WideString; dispid 311;
-    function vol(_qVol: Double; const _esp: WideString; const _marca: WideString; 
+    function vol(_qVol: Double; const _esp: WideString; const _marca: WideString;
                  const _nVol: WideString; _pesoL: Double; _pesoB: Double; const _lacres: WideString): WideString; dispid 312;
-    function arma(_tpArma: Integer; const _nSerie: WideString; const _nCano: WideString; 
+    function arma(_tpArma: Integer; const _nSerie: WideString; const _nCano: WideString;
                   const _descr: WideString): WideString; dispid 313;
-    function icms(const _orig: WideString; const _CST: WideString; _modBC: Integer; 
-                  _pRedBC: Double; _vBC: Double; _pICMS: Double; _vICMS: Double; _modBCST: Integer; 
-                  _pMVAST: Double; _pRedBCST: Double; _vBCST: Double; _pICMSST: Double; 
+    function icms(const _orig: WideString; const _CST: WideString; _modBC: Integer;
+                  _pRedBC: Double; _vBC: Double; _pICMS: Double; _vICMS: Double; _modBCST: Integer;
+                  _pMVAST: Double; _pRedBCST: Double; _vBCST: Double; _pICMSST: Double;
                   _vICMSST: Double): WideString; dispid 314;
-    function COFINS(const _CST: WideString; _vBC: Double; _pCOFINS: Double; _vCOFINS: Double; 
+    function COFINS(const _CST: WideString; _vBC: Double; _pCOFINS: Double; _vCOFINS: Double;
                     _qBCProd: Double; _vAliqProd: Double): WideString; dispid 315;
-    function COFINSST(_vBC: Double; _pCOFINS: Double; _vCOFINS: Double; _qBCProd: Double; 
+    function COFINSST(_vBC: Double; _pCOFINS: Double; _vCOFINS: Double; _qBCProd: Double;
                       _vAliqProd: Double): WideString; dispid 316;
     function PISST(_vBC: Double; _pPIS: Double; _vPIS: Double; _qBCProd: Double; _vAliqProd: Double): WideString; dispid 317;
-    function PIS(const _CST: WideString; _vBC: Double; _pPIS: Double; _vPIS: Double; 
+    function PIS(const _CST: WideString; _vBC: Double; _pPIS: Double; _vPIS: Double;
                  _qBCProd: Double; _vAliqProd: Double): WideString; dispid 318;
     function II(_vBC: Double; _vDespAdu: Double; _vII: Double; _vIOF: Double): WideString; dispid 319;
-    function IPI(const _clEnq: WideString; const _CNPJProd: WideString; const _cSelo: WideString; 
-                 _qSelo: Double; const _cEnq: WideString; const _CST: WideString; _vBC: Double; 
+    function IPI(const _clEnq: WideString; const _CNPJProd: WideString; const _cSelo: WideString;
+                 _qSelo: Double; const _cEnq: WideString; const _CST: WideString; _vBC: Double;
                  _pIPI: Double; _vIPI: Double; _qUnid: Double; _vUnid: Double): WideString; dispid 320;
-    function ISSQN(_vBC: Double; _vAliq: Double; _vISSQN: Double; const _cMunFG: WideString; 
+    function ISSQN(_vBC: Double; _vAliq: Double; _vISSQN: Double; const _cMunFG: WideString;
                    _cListServ: Integer): WideString; dispid 321;
     function infAdProd(const _infAdProd: WideString): WideString; dispid 322;
-    function infAdic(const _infAdFisco: WideString; const _infCpl: WideString; 
-                     const _obsCont: WideString; const _obsFisco: WideString; 
+    function infAdic(const _infAdFisco: WideString; const _infCpl: WideString;
+                     const _obsCont: WideString; const _obsFisco: WideString;
                      const _procRef: WideString): WideString; dispid 323;
-    function produto(const _cProd: WideString; const _cEAN: WideString; const _xProd: WideString; 
-                     const _NCM: WideString; const _EXTIPI: WideString; _genero: Integer; 
-                     _CFOP: Integer; const _uCom: WideString; _qCom: Double; _vUnCom: Double; 
-                     _vProd: Double; const _cEANTrib: WideString; const _uTrib: WideString; 
-                     _qTrib: Double; _vUnTrib: Double; _vFrete: Double; _vSeg: Double; 
+    function produto(const _cProd: WideString; const _cEAN: WideString; const _xProd: WideString;
+                     const _NCM: WideString; const _EXTIPI: WideString; _genero: Integer;
+                     _CFOP: Integer; const _uCom: WideString; _qCom: Double; _vUnCom: Double;
+                     _vProd: Double; const _cEANTrib: WideString; const _uTrib: WideString;
+                     _qTrib: Double; _vUnTrib: Double; _vFrete: Double; _vSeg: Double;
                      _vDesc: Double; const _DI: WideString; const _DetEspecifico: WideString): WideString; dispid 324;
-    function totalICMS(_vBC: Double; _vICMS: Double; _vBCST: Double; _vST: Double; _vProd: Double; 
-                       _vFrete: Double; _vSeg: Double; _vDesc: Double; _vII: Double; _vIPI: Double; 
+    function totalICMS(_vBC: Double; _vICMS: Double; _vBCST: Double; _vST: Double; _vProd: Double;
+                       _vFrete: Double; _vSeg: Double; _vDesc: Double; _vII: Double; _vIPI: Double;
                        _vPIS: Double; _vCOFINS: Double; _vOutro: Double; _vNF: Double): WideString; dispid 325;
     function totalISS(_vServ: Double; _vBC: Double; _vISS: Double; _vPIS: Double; _vCOFINS: Double): WideString; dispid 326;
-    function tributoRetido(_vRetPIS: Double; _vRetCOFINS: Double; _vRetCSLL: Double; 
+    function tributoRetido(_vRetPIS: Double; _vRetCOFINS: Double; _vRetCSLL: Double;
                            _vBCIRRF: Double; _vIRRF: Double; _vBCRetPrev: Double; _vRetPrev: Double): WideString; dispid 327;
-    function total(const _ICMSTot: WideString; const _ISSQNtot: WideString; 
+    function total(const _ICMSTot: WideString; const _ISSQNtot: WideString;
                    const _retTrib: WideString): WideString; dispid 328;
-    function detalhe(_nItem: Integer; const _produto: WideString; const _imposto: WideString; 
+    function detalhe(_nItem: Integer; const _produto: WideString; const _imposto: WideString;
                      const _infAdProd: WideString): WideString; dispid 329;
-    function imposto(const _icms: WideString; const _ipi: WideString; const _ii: WideString; 
-                     const _pis: WideString; const _pisst: WideString; const _cofins: WideString; 
+    function imposto(const _icms: WideString; const _ipi: WideString; const _ii: WideString;
+                     const _pis: WideString; const _pisst: WideString; const _cofins: WideString;
                      const _cofinsst: WideString; const _issqn: WideString): WideString; dispid 330;
-    function med(const _nLote: WideString; _qLote: Double; _dFab: TDateTime; _dVal: TDateTime; 
+    function med(const _nLote: WideString; _qLote: Double; _dFab: TDateTime; _dVal: TDateTime;
                  _vPMC: Double): WideString; dispid 331;
-    function NFe(const _versao: WideString; const _Id: WideString; const _ide: WideString; 
-                 const _emit: WideString; const _avulsa: WideString; const _dest: WideString; 
-                 const _retirada: WideString; const _entrega: WideString; 
-                 const _detalhes: WideString; const _total: WideString; const _transp: WideString; 
-                 const _cobr: WideString; const _infAdic: WideString; const _exporta: WideString; 
+    function NFe(const _versao: WideString; const _Id: WideString; const _ide: WideString;
+                 const _emit: WideString; const _avulsa: WideString; const _dest: WideString;
+                 const _retirada: WideString; const _entrega: WideString;
+                 const _detalhes: WideString; const _total: WideString; const _transp: WideString;
+                 const _cobr: WideString; const _infAdic: WideString; const _exporta: WideString;
                  const _compra: WideString): WideString; dispid 332;
     function compra(const _xNEmp: WideString; const _xPed: WideString; const _xCont: WideString): WideString; dispid 333;
     function exporta(const _UFEmbarq: WideString; const _xLocEmbarq: WideString): WideString; dispid 334;
     function procRef(const _nProc: WideString; _indProc: Integer): WideString; dispid 335;
     function obsFisco(const _xCampo: WideString; const _xTexto: WideString): WideString; dispid 336;
     function obsCont(const _xCampo: WideString; const _xTexto: WideString): WideString; dispid 337;
-    function cobr(const _nfat: WideString; _vOrig: Double; _vDesc: Double; _vLiq: Double; 
+    function cobr(const _nfat: WideString; _vOrig: Double; _vDesc: Double; _vLiq: Double;
                   const _dup: WideString): WideString; dispid 338;
     function dup(const _nDup: WideString; _dVenc: TDateTime; _vDup: Double): WideString; dispid 339;
-    function veicProd(_tpOp: Integer; const _chassi: WideString; const _cCor: WideString; 
-                      const _xCor: WideString; const _pot: WideString; const _CM3: WideString; 
-                      const _peloL: WideString; const _pesoB: WideString; 
-                      const _nSerie: WideString; const _tpComb: WideString; 
-                      const _nMotor: WideString; const _CMKG: WideString; const _dist: WideString; 
-                      const _RENAVAM: WideString; const _anoMod: WideString; 
-                      const _anoFab: WideString; const _tpPint: WideString; 
-                      const _tpVeic: WideString; const _espVeic: WideString; 
+    function veicProd(_tpOp: Integer; const _chassi: WideString; const _cCor: WideString;
+                      const _xCor: WideString; const _pot: WideString; const _CM3: WideString;
+                      const _peloL: WideString; const _pesoB: WideString;
+                      const _nSerie: WideString; const _tpComb: WideString;
+                      const _nMotor: WideString; const _CMKG: WideString; const _dist: WideString;
+                      const _RENAVAM: WideString; const _anoMod: WideString;
+                      const _anoFab: WideString; const _tpPint: WideString;
+                      const _tpVeic: WideString; const _espVeic: WideString;
                       const _VIN: WideString; const _condVeic: WideString; const _cMod: WideString): WideString; dispid 340;
-    function adi(_nAdicao: Integer; _nSeqAdic: Integer; const _cFabricante: WideString; 
+    function adi(_nAdicao: Integer; _nSeqAdic: Integer; const _cFabricante: WideString;
                  _vDescDI: Double): WideString; dispid 341;
-    function DI(const _nDI: WideString; _dDi: TDateTime; const _xLocDesemb: WideString; 
-                const _UFDesemb: WideString; _dDesemb: TDateTime; const _cExportador: WideString; 
+    function DI(const _nDI: WideString; _dDi: TDateTime; const _xLocDesemb: WideString;
+                const _UFDesemb: WideString; _dDesemb: TDateTime; const _cExportador: WideString;
                 const _adi: WideString): WideString; dispid 342;
-    function comb(const _cProdANP: WideString; const _CODIF: WideString; _qTemp: Double; 
-                  _qBCProd: Double; _vAliqProd: Double; _vCIDE: Double; _vBCICMS: Double; 
-                  _vICMS: Double; _vBCICMSST: Double; _vICMSST: Double; _vBCICMSSTDest: Double; 
-                  _vICMSSTDest: Double; _vBCICMSSTCons: Double; _vICMSSTCons: Double; 
+    function comb(const _cProdANP: WideString; const _CODIF: WideString; _qTemp: Double;
+                  _qBCProd: Double; _vAliqProd: Double; _vCIDE: Double; _vBCICMS: Double;
+                  _vICMS: Double; _vBCICMSST: Double; _vICMSST: Double; _vBCICMSSTDest: Double;
+                  _vICMSSTDest: Double; _vBCICMSSTCons: Double; _vICMSSTCons: Double;
                   const _UFCons: WideString): WideString; dispid 343;
-    function avulsa(const _CNPJ: WideString; const _xOrgao: WideString; const _matr: WideString; 
-                    const _xAgente: WideString; const _fone: WideString; const _UF: WideString; 
-                    const _nDAR: WideString; _dEmi: TDateTime; _vDAR: Double; 
+    function avulsa(const _CNPJ: WideString; const _xOrgao: WideString; const _matr: WideString;
+                    const _xAgente: WideString; const _fone: WideString; const _UF: WideString;
+                    const _nDAR: WideString; _dEmi: TDateTime; _vDAR: Double;
                     const _repEmi: WideString; _dPag: TDateTime): WideString; dispid 344;
     function lacres(const _lacre: WideString): WideString; dispid 345;
-    function emitente2G(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString; 
-                        const _xFant: WideString; const _xLgr: WideString; const _nro: WideString; 
-                        const _xCpl: WideString; const _xBairro: WideString; 
-                        const _cMun: WideString; const _xMun: WideString; const _UF: WideString; 
-                        const _CEP: WideString; const _cPais: WideString; const _xPais: WideString; 
-                        const _fone: WideString; const _IE: WideString; const _IEST: WideString; 
+    function emitente2G(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString;
+                        const _xFant: WideString; const _xLgr: WideString; const _nro: WideString;
+                        const _xCpl: WideString; const _xBairro: WideString;
+                        const _cMun: WideString; const _xMun: WideString; const _UF: WideString;
+                        const _CEP: WideString; const _cPais: WideString; const _xPais: WideString;
+                        const _fone: WideString; const _IE: WideString; const _IEST: WideString;
                         const _IM: WideString; const _CNAE: WideString; const _CRT: WideString): WideString; dispid 346;
-    function localRetirada2G(const _CNPJ: WideString; const _CPF: WideString; 
-                             const _xLgr: WideString; const _nro: WideString; 
-                             const _xCpl: WideString; const _xBairro: WideString; 
+    function localRetirada2G(const _CNPJ: WideString; const _CPF: WideString;
+                             const _xLgr: WideString; const _nro: WideString;
+                             const _xCpl: WideString; const _xBairro: WideString;
                              const _cMun: WideString; const _xMun: WideString; const _UF: WideString): WideString; dispid 347;
-    function destinatario2G(const _CNPJ: WideString; const _CPF: WideString; 
-                            const _xNome: WideString; const _xLgr: WideString; 
-                            const _nro: WideString; const _xCpl: WideString; 
-                            const _xBairro: WideString; const _cMun: WideString; 
-                            const _xMun: WideString; const _UF: WideString; const _CEP: WideString; 
-                            const _cPais: WideString; const _xPais: WideString; 
-                            const _fone: WideString; const _IE: WideString; 
+    function destinatario2G(const _CNPJ: WideString; const _CPF: WideString;
+                            const _xNome: WideString; const _xLgr: WideString;
+                            const _nro: WideString; const _xCpl: WideString;
+                            const _xBairro: WideString; const _cMun: WideString;
+                            const _xMun: WideString; const _UF: WideString; const _CEP: WideString;
+                            const _cPais: WideString; const _xPais: WideString;
+                            const _fone: WideString; const _IE: WideString;
                             const _IESUF: WideString; const _email: WideString): WideString; dispid 348;
-    function localEntrega2G(const _CNPJ: WideString; const _CPF: WideString; 
-                            const _xLgr: WideString; const _nro: WideString; 
-                            const _xCpl: WideString; const _xBairro: WideString; 
+    function localEntrega2G(const _CNPJ: WideString; const _CPF: WideString;
+                            const _xLgr: WideString; const _nro: WideString;
+                            const _xCpl: WideString; const _xBairro: WideString;
                             const _cMun: WideString; const _xMun: WideString; const _UF: WideString): WideString; dispid 349;
-    function identificador2G(_cUF: Integer; _cNF: Integer; const _natOp: WideString; 
-                             _indPag: Integer; _mod: Integer; _serie: Integer; _nNF: Integer; 
-                             _dEmi: TDateTime; _dSaiEnt: TDateTime; const _hSaiEnt: WideString; 
-                             _tpNF: Integer; const _cMunFG: WideString; const _NFref: WideString; 
-                             _tpImp: Integer; _tpEmis: Integer; _cDV: Integer; _tpAmb: Integer; 
-                             _finNFe: Integer; _procEmi: Integer; const _verProc: WideString; 
+    function identificador2G(_cUF: Integer; _cNF: Integer; const _natOp: WideString;
+                             _indPag: Integer; _mod: Integer; _serie: Integer; _nNF: Integer;
+                             _dEmi: TDateTime; _dSaiEnt: TDateTime; const _hSaiEnt: WideString;
+                             _tpNF: Integer; const _cMunFG: WideString; const _NFref: WideString;
+                             _tpImp: Integer; _tpEmis: Integer; _cDV: Integer; _tpAmb: Integer;
+                             _finNFe: Integer; _procEmi: Integer; const _verProc: WideString;
                              _dhCont: TDateTime; const _xJust: WideString): WideString; dispid 350;
-    function transportador2G(const _modFrete: WideString; const _transporta: WideString; 
-                             const _retTransp: WideString; const _veicTransp: WideString; 
-                             const _reboque: WideString; const _vagao: WideString; 
+    function transportador2G(const _modFrete: WideString; const _transporta: WideString;
+                             const _retTransp: WideString; const _veicTransp: WideString;
+                             const _reboque: WideString; const _vagao: WideString;
                              const _balsa: WideString; const _vol: WideString): WideString; dispid 351;
-    function icms2G(const _orig: WideString; const _CST: WideString; _modBC: Integer; 
-                    _pRedBC: Double; _vBC: Double; _pICMS: Double; _vICMS: Double; 
-                    _modBCST: Integer; _pMVAST: Double; _pRedBCST: Double; _vBCST: Double; 
-                    _pICMSST: Double; _vICMSST: Double; _vBCSTRet: Double; _vICMSSRet: Double; 
-                    _vBCSTDest: Double; _vICMSSTDest: Double; _motDesICMS: Integer; _pBCOp: Double; 
+    function icms2G(const _orig: WideString; const _CST: WideString; _modBC: Integer;
+                    _pRedBC: Double; _vBC: Double; _pICMS: Double; _vICMS: Double;
+                    _modBCST: Integer; _pMVAST: Double; _pRedBCST: Double; _vBCST: Double;
+                    _pICMSST: Double; _vICMSST: Double; _vBCSTRet: Double; _vICMSSRet: Double;
+                    _vBCSTDest: Double; _vICMSSTDest: Double; _motDesICMS: Integer; _pBCOp: Double;
                     const _UFST: WideString; _pCredSN: Double; _vCredICMSSN: Double): WideString; dispid 352;
-    function ISSQN2G(_vBC: Double; _vAliq: Double; _vISSQN: Double; const _cMunFG: WideString; 
+    function ISSQN2G(_vBC: Double; _vAliq: Double; _vISSQN: Double; const _cMunFG: WideString;
                      _cListServ: Integer; const _cSitTrib: WideString): WideString; dispid 353;
-    function infAdic2G(const _infAdFisco: WideString; const _infCpl: WideString; 
-                       const _obsCont: WideString; const _obsFisco: WideString; 
+    function infAdic2G(const _infAdFisco: WideString; const _infCpl: WideString;
+                       const _obsCont: WideString; const _obsFisco: WideString;
                        const _procRef: WideString): WideString; dispid 354;
-    function produto2G(const _cProd: WideString; const _cEAN: WideString; const _xProd: WideString; 
-                       const _NCM: WideString; const _EXTIPI: WideString; _CFOP: Integer; 
-                       const _uCom: WideString; const _qCom: WideString; const _vUnCom: WideString; 
-                       _vProd: Double; const _cEANTrib: WideString; const _uTrib: WideString; 
-                       const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double; 
-                       _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer; 
-                       const _DI: WideString; const _DetEspecifico: WideString; 
+    function produto2G(const _cProd: WideString; const _cEAN: WideString; const _xProd: WideString;
+                       const _NCM: WideString; const _EXTIPI: WideString; _CFOP: Integer;
+                       const _uCom: WideString; const _qCom: WideString; const _vUnCom: WideString;
+                       _vProd: Double; const _cEANTrib: WideString; const _uTrib: WideString;
+                       const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double;
+                       _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer;
+                       const _DI: WideString; const _DetEspecifico: WideString;
                        const _xPed: WideString; _nItemPed: Integer): WideString; dispid 355;
-    function veicProd2G(_tpOp: Integer; const _chassi: WideString; const _cCor: WideString; 
-                        const _xCor: WideString; const _pot: WideString; const _cilin: WideString; 
-                        const _peloL: WideString; const _pesoB: WideString; 
-                        const _nSerie: WideString; const _tpComb: WideString; 
-                        const _nMotor: WideString; const _CMT: WideString; const _dist: WideString; 
-                        const _anoMod: WideString; const _anoFab: WideString; 
-                        const _tpPint: WideString; const _tpVeic: WideString; 
-                        const _espVeic: WideString; const _VIN: WideString; 
-                        const _condVeic: WideString; const _cMod: WideString; 
-                        const _cCorDENATRAN: WideString; const _lota: WideString; 
+    function veicProd2G(_tpOp: Integer; const _chassi: WideString; const _cCor: WideString;
+                        const _xCor: WideString; const _pot: WideString; const _cilin: WideString;
+                        const _peloL: WideString; const _pesoB: WideString;
+                        const _nSerie: WideString; const _tpComb: WideString;
+                        const _nMotor: WideString; const _CMT: WideString; const _dist: WideString;
+                        const _anoMod: WideString; const _anoFab: WideString;
+                        const _tpPint: WideString; const _tpVeic: WideString;
+                        const _espVeic: WideString; const _VIN: WideString;
+                        const _condVeic: WideString; const _cMod: WideString;
+                        const _cCorDENATRAN: WideString; const _lota: WideString;
                         const _tpRest: WideString): WideString; dispid 356;
-    function comb2G(const _cProdANP: WideString; const _CODIF: WideString; _qTemp: Double; 
+    function comb2G(const _cProdANP: WideString; const _CODIF: WideString; _qTemp: Double;
                     const _UFCons: WideString; _qBCProd: Double; _vAliqProd: Double; _vCIDE: Double): WideString; dispid 357;
-    function NFRefP(_cUF: Integer; const _AAMM: WideString; const _CNPJ: WideString; 
-                    const _CPF: WideString; const _IE: WideString; _mod: Integer; _serie: Integer; 
+    function NFRefP(_cUF: Integer; const _AAMM: WideString; const _CNPJ: WideString;
+                    const _CPF: WideString; const _IE: WideString; _mod: Integer; _serie: Integer;
                     _nNF: Integer): WideString; dispid 358;
     function CTeRef(const _CTe: WideString): WideString; dispid 359;
     function ECFRef(const _mod: WideString; _nECF: Integer; _nCOO: Integer): WideString; dispid 360;
     function forDia(_dia: Integer; const _qtde: WideString): WideString; dispid 361;
     function deduc(const _xDed: WideString; _vDed: Double): WideString; dispid 362;
-    function cana(const _safra: WideString; const _ref: WideString; const _forDias: WideString; 
-                  const _qTotMes: WideString; const _qTotAnt: WideString; 
-                  const _qTotGer: WideString; const _deducs: WideString; _vFor: Double; 
+    function cana(const _safra: WideString; const _ref: WideString; const _forDias: WideString;
+                  const _qTotMes: WideString; const _qTotAnt: WideString;
+                  const _qTotGer: WideString; const _deducs: WideString; _vFor: Double;
                   _vTotDed: Double; _vLiqFor: Double): WideString; dispid 363;
-    function NFe2G(const _versao: WideString; const _Id: WideString; const _ide: WideString; 
-                   const _emit: WideString; const _avulsa: WideString; const _dest: WideString; 
-                   const _retirada: WideString; const _entrega: WideString; 
-                   const _detalhes: WideString; const _total: WideString; 
-                   const _transp: WideString; const _cobr: WideString; const _infAdic: WideString; 
+    function NFe2G(const _versao: WideString; const _Id: WideString; const _ide: WideString;
+                   const _emit: WideString; const _avulsa: WideString; const _dest: WideString;
+                   const _retirada: WideString; const _entrega: WideString;
+                   const _detalhes: WideString; const _total: WideString;
+                   const _transp: WideString; const _cobr: WideString; const _infAdic: WideString;
                    const _exporta: WideString; const _compra: WideString; const _cana: WideString): WideString; dispid 364;
-    function imposto2G(const _icms: WideString; const _ipi: WideString; const _ii: WideString; 
-                       const _pis: WideString; const _pisst: WideString; const _cofins: WideString; 
+    function imposto2G(const _icms: WideString; const _ipi: WideString; const _ii: WideString;
+                       const _pis: WideString; const _pisst: WideString; const _cofins: WideString;
                        const _cofinsst: WideString; const _issqn: WideString): WideString; dispid 365;
-    function Txt2XML(const txt: WideString; geraChaveNFe: Integer; 
-                     const codigoSeguranca: WideString; out txtNumerado: WideString; 
-                     out resultado: Integer; out erros: WideString; out qtErros: Integer; 
+    function Txt2XML(const txt: WideString; geraChaveNFe: Integer;
+                     const codigoSeguranca: WideString; out txtNumerado: WideString;
+                     out resultado: Integer; out erros: WideString; out qtErros: Integer;
                      out msgResultado: WideString): WideString; dispid 400;
-    function Txt2XML2G(const txt: WideString; geraChaveNFe: Integer; 
-                       const codigoSeguranca: WideString; out txtNumerado: WideString; 
-                       out resultado: Integer; out erros: WideString; out qtErros: Integer; 
+    function Txt2XML2G(const txt: WideString; geraChaveNFe: Integer;
+                       const codigoSeguranca: WideString; out txtNumerado: WideString;
+                       out resultado: Integer; out erros: WideString; out qtErros: Integer;
                        out msgResultado: WideString): WideString; dispid 401;
-    function XML2Txt(const XML: WideString; out erros: WideString; out qtErros: Integer; 
+    function XML2Txt(const XML: WideString; out erros: WideString; out qtErros: Integer;
                      out resultado: Integer; out msgResultado: WideString): WideString; dispid 402;
     function versaoLicenca(const CNPJ: WideString; const licenca: WideString): WideString; dispid 500;
-    function ftpUpload(const servidorFTP: WideString; const nomeArquivoRemoto: WideString; 
-                       const nomeArquivoLocal: WideString; const usuario: WideString; 
+    function ftpUpload(const servidorFTP: WideString; const nomeArquivoRemoto: WideString;
+                       const nomeArquivoLocal: WideString; const usuario: WideString;
                        const senha: WideString; out msgResultado: WideString): Integer; dispid 501;
-    function ftpDownload(const servidorFTP: WideString; const nomeArquivoRemoto: WideString; 
-                         const nomeArquivoLocal: WideString; const usuario: WideString; 
+    function ftpDownload(const servidorFTP: WideString; const nomeArquivoRemoto: WideString;
+                         const nomeArquivoLocal: WideString; const usuario: WideString;
                          const senha: WideString; out msgResultado: WideString): Integer; dispid 502;
-    function EnviaManDest(const siglaWS: WideString; tipoAmbiente: Integer; 
-                          const nomeCertificado: WideString; const Versao: WideString; 
-                          out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                          out msgResultado: WideString; const chaveNFe: WideString; 
-                          const CNPJAutor: WideString; const dhEvento: WideString; 
-                          tpEvento: Integer; const xJust: WideString; out nroProtocolo: WideString; 
-                          out dhProtocolo: WideString; const proxy: WideString; 
-                          const usuario: WideString; const senha: WideString; 
+    function EnviaManDest(const siglaWS: WideString; tipoAmbiente: Integer;
+                          const nomeCertificado: WideString; const Versao: WideString;
+                          out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                          out msgResultado: WideString; const chaveNFe: WideString;
+                          const CNPJAutor: WideString; const dhEvento: WideString;
+                          tpEvento: Integer; const xJust: WideString; out nroProtocolo: WideString;
+                          out dhProtocolo: WideString; const proxy: WideString;
+                          const usuario: WideString; const senha: WideString;
                           const licenca: WideString): WideString; dispid 503;
-    function ConsultaNFDest(const siglaWS: WideString; const siglaUF: WideString; 
-                            tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                            const Versao: WideString; out msgDados: WideString; 
-                            out msgRetWS: WideString; out cStat: Integer; 
-                            out msgResultado: WideString; const CNPJ: WideString; indNFe: Integer; 
-                            indEmi: Integer; const ultNSU: WideString; out dhResp: WideString; 
-                            out indCont: Integer; out ultNSUConsultado: WideString; 
-                            const proxy: WideString; const usuario: WideString; 
+    function ConsultaNFDest(const siglaWS: WideString; const siglaUF: WideString;
+                            tipoAmbiente: Integer; const nomeCertificado: WideString;
+                            const Versao: WideString; out msgDados: WideString;
+                            out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const CNPJ: WideString; indNFe: Integer;
+                            indEmi: Integer; const ultNSU: WideString; out dhResp: WideString;
+                            out indCont: Integer; out ultNSUConsultado: WideString;
+                            const proxy: WideString; const usuario: WideString;
                             const senha: WideString; const licenca: WideString): WideString; dispid 504;
-    function DownloadNFWS(const siglaWS: WideString; const siglaUF: WideString; 
-                          tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                          const Versao: WideString; out msgDados: WideString; 
-                          out msgRetWS: WideString; out cStat: Integer; 
-                          out msgResultado: WideString; const CNPJDest: WideString; 
-                          const chaveNFe: WideString; const proxy: WideString; 
-                          const usuario: WideString; const senha: WideString; 
+    function DownloadNFWS(const siglaWS: WideString; const siglaUF: WideString;
+                          tipoAmbiente: Integer; const nomeCertificado: WideString;
+                          const Versao: WideString; out msgDados: WideString;
+                          out msgRetWS: WideString; out cStat: Integer;
+                          out msgResultado: WideString; const CNPJDest: WideString;
+                          const chaveNFe: WideString; const proxy: WideString;
+                          const usuario: WideString; const senha: WideString;
                           const licenca: WideString): WideString; dispid 505;
-    function DownloadNFWeb(const nomeCertificado: WideString; const chaveNFe: WideString; 
-                           const CNPJ: WideString; out resultado: Integer; 
+    function DownloadNFWeb(const nomeCertificado: WideString; const chaveNFe: WideString;
+                           const CNPJ: WideString; out resultado: Integer;
                            out msgResultado: WideString; const licenca: WideString): WideString; dispid 506;
-    function InutilizaNroNF2G_xBase(const siglaWS: WideString; tipoAmbiente: Integer; 
-                                    const nomeCertificado: WideString; const Versao: WideString; 
-                                    out msgDados: WideString; out msgRetWS: WideString; 
-                                    out cStat: Integer; out msgResultado: WideString; 
-                                    const cUF: WideString; const ano: WideString; 
-                                    const CNPJ: WideString; const modelo: WideString; 
-                                    const serie: WideString; const nroNFeInicial: WideString; 
-                                    const nroNFeFinal: WideString; const justificativa: WideString; 
-                                    out nProtocoloInut: WideString; out dProtocoloInut: WideString; 
+    function InutilizaNroNF2G_xBase(const siglaWS: WideString; tipoAmbiente: Integer;
+                                    const nomeCertificado: WideString; const Versao: WideString;
+                                    out msgDados: WideString; out msgRetWS: WideString;
+                                    out cStat: Integer; out msgResultado: WideString;
+                                    const cUF: WideString; const ano: WideString;
+                                    const CNPJ: WideString; const modelo: WideString;
+                                    const serie: WideString; const nroNFeInicial: WideString;
+                                    const nroNFeFinal: WideString; const justificativa: WideString;
+                                    out nProtocoloInut: WideString; out dProtocoloInut: WideString;
                                     const proxy: WideString; const licenca: WideString): WideString; dispid 507;
-    function EnviaGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                       const Versao: WideString; var msgDados: WideString; 
-                       out msgRetWS: WideString; out msgResultado: WideString; 
-                       out nroRecibo: WideString; out dhRecibo: WideString; 
-                       out tEstProc: WideString; const proxy: WideString; 
+    function EnviaGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                       const Versao: WideString; var msgDados: WideString;
+                       out msgRetWS: WideString; out msgResultado: WideString;
+                       out nroRecibo: WideString; out dhRecibo: WideString;
+                       out tEstProc: WideString; const proxy: WideString;
                        const usuario: WideString; const senha: WideString): Integer; dispid 508;
-    function BuscaGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                       const Versao: WideString; out msgDados: WideString; 
-                       out msgRetWS: WideString; const nroRecibo: WideString; out cStat: Integer; 
-                       out msgResultado: WideString; const proxy: WideString; 
+    function BuscaGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                       const Versao: WideString; out msgDados: WideString;
+                       out msgRetWS: WideString; const nroRecibo: WideString; out cStat: Integer;
+                       out msgResultado: WideString; const proxy: WideString;
                        const usuario: WideString; const senha: WideString): WideString; dispid 509;
-    function ConsultaConfigGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                                const Versao: WideString; out msgDados: WideString; 
-                                const UF: WideString; const receita: WideString; 
-                                out cStat: Integer; out msgResultado: WideString; 
-                                const proxy: WideString; const usuario: WideString; 
+    function ConsultaConfigGNRE(tipoAmbiente: Integer; const nomeCertificado: WideString;
+                                const Versao: WideString; out msgDados: WideString;
+                                const UF: WideString; const receita: WideString;
+                                out cStat: Integer; out msgResultado: WideString;
+                                const proxy: WideString; const usuario: WideString;
                                 const senha: WideString): WideString; dispid 510;
-    function CancelaNFEvento(const siglaWS: WideString; tipoAmbiente: Integer; 
-                             const nomeCertificado: WideString; const Versao: WideString; 
-                             out msgDados: WideString; out msgRetWS: WideString; 
-                             out cStat: Integer; out msgResultado: WideString; 
-                             const chaveNFe: WideString; const nProtocolo: WideString; 
-                             const justificativa: WideString; const dhEvento: WideString; 
-                             out nProtocoloCanc: WideString; out dProtocoloCanc: WideString; 
-                             const proxy: WideString; const usuario: WideString; 
+    function CancelaNFEvento(const siglaWS: WideString; tipoAmbiente: Integer;
+                             const nomeCertificado: WideString; const Versao: WideString;
+                             out msgDados: WideString; out msgRetWS: WideString;
+                             out cStat: Integer; out msgResultado: WideString;
+                             const chaveNFe: WideString; const nProtocolo: WideString;
+                             const justificativa: WideString; const dhEvento: WideString;
+                             out nProtocoloCanc: WideString; out dProtocoloCanc: WideString;
+                             const proxy: WideString; const usuario: WideString;
                              const senha: WideString; const licenca: WideString): WideString; dispid 511;
-    function ConsultaNFEvento(const siglaWS: WideString; tipoAmbiente: Integer; 
-                              const nomeCertificado: WideString; const Versao: WideString; 
-                              out msgDados: WideString; out msgRetWS: WideString; 
-                              out cStat: Integer; out msgResultado: WideString; 
-                              const chaveNFe: WideString; out protNFe: WideString; 
-                              out eventoCanc: WideString; out eventoCCe: WideString; 
-                              const proxy: WideString; const usuario: WideString; 
+    function ConsultaNFEvento(const siglaWS: WideString; tipoAmbiente: Integer;
+                              const nomeCertificado: WideString; const Versao: WideString;
+                              out msgDados: WideString; out msgRetWS: WideString;
+                              out cStat: Integer; out msgResultado: WideString;
+                              const chaveNFe: WideString; out protNFe: WideString;
+                              out eventoCanc: WideString; out eventoCCe: WideString;
+                              const proxy: WideString; const usuario: WideString;
                               const senha: WideString): WideString; dispid 512;
-    function produto2GItem(const _cProd: WideString; const _cEAN: WideString; 
-                           const _xProd: WideString; const _NCM: WideString; 
-                           const _EXTIPI: WideString; _CFOP: Integer; const _uCom: WideString; 
-                           const _qCom: WideString; const _vUnCom: WideString; _vProd: Double; 
-                           const _cEANTrib: WideString; const _uTrib: WideString; 
-                           const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double; 
-                           _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer; 
-                           const _DI: WideString; const _DetEspecifico: WideString; 
+    function produto2GItem(const _cProd: WideString; const _cEAN: WideString;
+                           const _xProd: WideString; const _NCM: WideString;
+                           const _EXTIPI: WideString; _CFOP: Integer; const _uCom: WideString;
+                           const _qCom: WideString; const _vUnCom: WideString; _vProd: Double;
+                           const _cEANTrib: WideString; const _uTrib: WideString;
+                           const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double;
+                           _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer;
+                           const _DI: WideString; const _DetEspecifico: WideString;
                            const _xPed: WideString; const _nItemPed: WideString): WideString; dispid 513;
-    function imposto2GNovo(_vTotTrib: Double; const _icms: WideString; const _ipi: WideString; 
-                           const _ii: WideString; const _pis: WideString; const _pisst: WideString; 
-                           const _cofins: WideString; const _cofinsst: WideString; 
+    function imposto2GNovo(_vTotTrib: Double; const _icms: WideString; const _ipi: WideString;
+                           const _ii: WideString; const _pis: WideString; const _pisst: WideString;
+                           const _cofins: WideString; const _cofinsst: WideString;
                            const _issqn: WideString): WideString; dispid 520;
-    function totalICMSNovo(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double; 
-                           vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double; 
-                           vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double; 
+    function totalICMSNovo(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double;
+                           vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double;
+                           vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double;
                            vTotTrib: Double): WideString; dispid 521;
-    function produto2GFCI(const _cProd: WideString; const _cEAN: WideString; 
-                          const _xProd: WideString; const _NCM: WideString; 
-                          const _EXTIPI: WideString; _CFOP: Integer; const _uCom: WideString; 
-                          const _qCom: WideString; const _vUnCom: WideString; _vProd: Double; 
-                          const _cEANTrib: WideString; const _uTrib: WideString; 
-                          const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double; 
-                          _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer; 
-                          const _DI: WideString; const _DetEspecifico: WideString; 
-                          const _xPed: WideString; const _nItemPed: WideString; 
+    function produto2GFCI(const _cProd: WideString; const _cEAN: WideString;
+                          const _xProd: WideString; const _NCM: WideString;
+                          const _EXTIPI: WideString; _CFOP: Integer; const _uCom: WideString;
+                          const _qCom: WideString; const _vUnCom: WideString; _vProd: Double;
+                          const _cEANTrib: WideString; const _uTrib: WideString;
+                          const _qTrib: WideString; const _vUnTrib: WideString; _vFrete: Double;
+                          _vSeg: Double; _vDesc: Double; _vOutro: Double; _indTot: Integer;
+                          const _DI: WideString; const _DetEspecifico: WideString;
+                          const _xPed: WideString; const _nItemPed: WideString;
                           const _nFCI: WideString): WideString; dispid 522;
-    function EnvEmail2(const emailRemetente: WideString; const nomeRemetente: WideString; 
-                       const emailDestinatario: WideString; const emailBcc: WideString; 
-                       const assunto: WideString; const mensagem: WideString; 
-                       const arquivos: WideString; const smtpCliente: WideString; 
-                       const smtpPorta: WideString; const smtpSSL: WideString; 
-                       const smtpUsuario: WideString; const smtpSenha: WideString; 
-                       const HTML: WideString; const confirmacao: WideString; 
+    function EnvEmail2(const emailRemetente: WideString; const nomeRemetente: WideString;
+                       const emailDestinatario: WideString; const emailBcc: WideString;
+                       const assunto: WideString; const mensagem: WideString;
+                       const arquivos: WideString; const smtpCliente: WideString;
+                       const smtpPorta: WideString; const smtpSSL: WideString;
+                       const smtpUsuario: WideString; const smtpSenha: WideString;
+                       const HTML: WideString; const confirmacao: WideString;
                        out msgResultado: WideString; const timeout: WideString): Integer; dispid 523;
-    function EnviaNFSincrono(const siglaWS: WideString; const NFe: WideString; 
-                             const nomeCertificado: WideString; const Versao: WideString; 
-                             out msgDados: WideString; out msgRetWS: WideString; 
-                             out cStat: Integer; out msgResultado: WideString; 
-                             out nroProtocolo: WideString; out dhProtocolo: WideString; 
-                             out NFAssinada: WideString; const proxy: WideString; 
-                             const usuario: WideString; const senha: WideString; 
+    function EnviaNFSincrono(const siglaWS: WideString; const NFe: WideString;
+                             const nomeCertificado: WideString; const Versao: WideString;
+                             out msgDados: WideString; out msgRetWS: WideString;
+                             out cStat: Integer; out msgResultado: WideString;
+                             out nroProtocolo: WideString; out dhProtocolo: WideString;
+                             out NFAssinada: WideString; const proxy: WideString;
+                             const usuario: WideString; const senha: WideString;
                              const licenca: WideString): WideString; dispid 524;
-    function EnviaLoteV3(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         const msgDados: WideString; GZip: Integer; out msgRetWS: WideString; 
-                         out msgResultado: WideString; out nRec: WideString; 
-                         out dhRecbto: WideString; out tMed: WideString; const proxy: WideString; 
-                         const usuario: WideString; const senha: WideString; 
+    function EnviaLoteV3(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         const msgDados: WideString; GZip: Integer; out msgRetWS: WideString;
+                         out msgResultado: WideString; out nRec: WideString;
+                         out dhRecbto: WideString; out tMed: WideString; const proxy: WideString;
+                         const usuario: WideString; const senha: WideString;
                          const licenca: WideString): Integer; dispid 525;
-    function BuscaLoteV3(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         out msgDados: WideString; out cStat: Integer; 
-                         out msgResultado: WideString; const nroRecibo: WideString; 
-                         out cMsg: WideString; out xMsg: WideString; const proxy: WideString; 
+    function BuscaLoteV3(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         out msgDados: WideString; out cStat: Integer;
+                         out msgResultado: WideString; const nroRecibo: WideString;
+                         out cMsg: WideString; out xMsg: WideString; const proxy: WideString;
                          const usuario: WideString; const senha: WideString): WideString; dispid 526;
-    function identificador300(cUF: Integer; cNF: Integer; const natOp: WideString; indPag: Integer; 
-                              mod_: Integer; serie: Integer; nNF: Integer; const dhEmi: WideString; 
-                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer; 
-                              const cMunFG: WideString; const NFref_Opc: WideString; 
-                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer; 
-                              finNFe: Integer; indFinal: Integer; indPres: Integer; 
-                              procEmi: Integer; const verProc: WideString; 
+    function identificador300(cUF: Integer; cNF: Integer; const natOp: WideString; indPag: Integer;
+                              mod_: Integer; serie: Integer; nNF: Integer; const dhEmi: WideString;
+                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer;
+                              const cMunFG: WideString; const NFref_Opc: WideString;
+                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer;
+                              finNFe: Integer; indFinal: Integer; indPres: Integer;
+                              procEmi: Integer; const verProc: WideString;
                               const dhCont_Opc: WideString; const xJust_Opc: WideString): WideString; dispid 527;
-    function destinatario300(const CNPJ: WideString; const CPF: WideString; 
-                             const idEstrangeiro: WideString; const xNome: WideString; 
-                             const xLgr: WideString; const nro: WideString; const xCpl: WideString; 
-                             const xBairro: WideString; const cMun: WideString; 
-                             const xMun: WideString; const UF: WideString; const CEP: WideString; 
-                             const cPais: WideString; const xPais: WideString; 
-                             const fone: WideString; const IE: WideString; const IESUF: WideString; 
+    function destinatario300(const CNPJ: WideString; const CPF: WideString;
+                             const idEstrangeiro: WideString; const xNome: WideString;
+                             const xLgr: WideString; const nro: WideString; const xCpl: WideString;
+                             const xBairro: WideString; const cMun: WideString;
+                             const xMun: WideString; const UF: WideString; const CEP: WideString;
+                             const cPais: WideString; const xPais: WideString;
+                             const fone: WideString; const IE: WideString; const IESUF: WideString;
                              const eMail: WideString): WideString; dispid 528;
-    function pagamento(const tPag: WideString; vPag: Double; const CNPJ_Opc: WideString; 
+    function pagamento(const tPag: WideString; vPag: Double; const CNPJ_Opc: WideString;
                        const tBand_Opc: WideString; const cAut_Opc: WideString): WideString; dispid 529;
-    function NFe300(const Versao: WideString; const Id: WideString; const ide: WideString; 
-                    const emit: WideString; const avulsa_Opc: WideString; const dest: WideString; 
-                    const retirada_Opc: WideString; const entrega_Opc: WideString; 
-                    const detalhes: WideString; const total: WideString; const transp: WideString; 
-                    const cobr_Opc: WideString; const pag_Opc: WideString; 
-                    const infAdic_Opc: WideString; const exporta_Opc: WideString; 
+    function NFe300(const Versao: WideString; const Id: WideString; const ide: WideString;
+                    const emit: WideString; const avulsa_Opc: WideString; const dest: WideString;
+                    const retirada_Opc: WideString; const entrega_Opc: WideString;
+                    const detalhes: WideString; const total: WideString; const transp: WideString;
+                    const cobr_Opc: WideString; const pag_Opc: WideString;
+                    const infAdic_Opc: WideString; const exporta_Opc: WideString;
                     const compra_Opc: WideString; const cana_Opc: WideString): WideString; dispid 530;
-    function geraUrlNFCe(const idToken: WideString; const Token: WideString; 
-                         const versaoQRCode: WideString; const NFCe: WideString; 
+    function geraUrlNFCe(const idToken: WideString; const Token: WideString;
+                         const versaoQRCode: WideString; const NFCe: WideString;
                          var url: WideString; out msgResultado: WideString): Integer; dispid 531;
-    function destinatario310(const CNPJ: WideString; const CPF: WideString; 
-                             const idEstrangeiro: WideString; const xNome: WideString; 
-                             const xLgr: WideString; const nro: WideString; 
-                             const xCpl_Opc: WideString; const xBairro: WideString; 
-                             const cMun: WideString; const xMun: WideString; const UF: WideString; 
-                             const CEP_Opc: WideString; const cPais_Opc: WideString; 
-                             const xPais_Opc: WideString; const fone_Opc: WideString; 
-                             const indIEDest: WideString; const IE_Opc: WideString; 
-                             const IESUF_Opc: WideString; const IM_Opc: WideString; 
+    function destinatario310(const CNPJ: WideString; const CPF: WideString;
+                             const idEstrangeiro: WideString; const xNome: WideString;
+                             const xLgr: WideString; const nro: WideString;
+                             const xCpl_Opc: WideString; const xBairro: WideString;
+                             const cMun: WideString; const xMun: WideString; const UF: WideString;
+                             const CEP_Opc: WideString; const cPais_Opc: WideString;
+                             const xPais_Opc: WideString; const fone_Opc: WideString;
+                             const indIEDest: WideString; const IE_Opc: WideString;
+                             const IESUF_Opc: WideString; const IM_Opc: WideString;
                              const eMail_Opc: WideString): WideString; dispid 532;
-    function NFe310(const Versao: WideString; const Id: WideString; const ide: WideString; 
-                    const emit: WideString; const avulsa_Opc: WideString; 
-                    const dest_Opc: WideString; const retirada_Opc: WideString; 
-                    const entrega_Opc: WideString; const detalhes: WideString; 
-                    const total: WideString; const transp: WideString; const cobr_Opc: WideString; 
-                    const pag_Opc: WideString; const infAdic_Opc: WideString; 
-                    const exporta_Opc: WideString; const compra_Opc: WideString; 
+    function NFe310(const Versao: WideString; const Id: WideString; const ide: WideString;
+                    const emit: WideString; const avulsa_Opc: WideString;
+                    const dest_Opc: WideString; const retirada_Opc: WideString;
+                    const entrega_Opc: WideString; const detalhes: WideString;
+                    const total: WideString; const transp: WideString; const cobr_Opc: WideString;
+                    const pag_Opc: WideString; const infAdic_Opc: WideString;
+                    const exporta_Opc: WideString; const compra_Opc: WideString;
                     const cana_Opc: WideString; const autXML_Opc: WideString): WideString; dispid 533;
-    function produto310(const cProd: WideString; const cEAN: WideString; const xProd: WideString; 
-                        const NCM: WideString; const NVE_Opc: WideString; 
-                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString; 
-                        const qCom: WideString; const vUnCom: WideString; vProd: Double; 
-                        const cEANTrib: WideString; const uTrib: WideString; 
-                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double; 
-                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer; 
-                        const DI_Opc: WideString; const detExport_Opc: WideString; 
-                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString; 
+    function produto310(const cProd: WideString; const cEAN: WideString; const xProd: WideString;
+                        const NCM: WideString; const NVE_Opc: WideString;
+                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                        const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                        const cEANTrib: WideString; const uTrib: WideString;
+                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                        const DI_Opc: WideString; const detExport_Opc: WideString;
+                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
                         const nItemPed_Opc: WideString; const nFCI_Opc: WideString): WideString; dispid 534;
-    function adi310(nAdicao: Integer; nSeqAdic: Integer; const cFabricante: WideString; 
+    function adi310(nAdicao: Integer; nSeqAdic: Integer; const cFabricante: WideString;
                     vDescDI_Opc: Double; const nDraw_Opc: WideString): WideString; dispid 535;
-    function DI310(const nDI: WideString; const dDi: WideString; const xLocDesemb: WideString; 
-                   const UFDesemb: WideString; const dDesemb: WideString; tpViaTransp: Integer; 
-                   vAFRMM_Opc: Double; tpIntermedio: Integer; const CNPJ_Opc: WideString; 
-                   const UFTerceiro_Opc: WideString; const cExportador: WideString; 
+    function DI310(const nDI: WideString; const dDi: WideString; const xLocDesemb: WideString;
+                   const UFDesemb: WideString; const dDesemb: WideString; tpViaTransp: Integer;
+                   vAFRMM_Opc: Double; tpIntermedio: Integer; const CNPJ_Opc: WideString;
+                   const UFTerceiro_Opc: WideString; const cExportador: WideString;
                    const adi: WideString): WideString; dispid 536;
-    function detExport(const nDraw_Opc: WideString; const nRE: WideString; const chNFe: WideString; 
+    function detExport(const nDraw_Opc: WideString; const nRE: WideString; const chNFe: WideString;
                        const qExport: WideString): WideString; dispid 537;
     function nRECOPI(const nRECOPI: WideString): WideString; dispid 538;
-    function icms310(const orig: WideString; const CST: WideString; modBC: Integer; pRedBC: Double; 
-                     vBC: Double; pICMS: Double; vICMS: Double; modBCST: Integer; pMVAST: Double; 
-                     pRedBCST: Double; vBCST: Double; pICMSST: Double; vICMSST: Double; 
-                     vBCSTRet: Double; vICMSSTRet: Double; vBCICMSSTDest: Double; 
-                     vICMSSTDest: Double; motDesICMS: Integer; pBCOp: Double; 
-                     const UFST: WideString; pCredSN: Double; vCredICMSSN: Double; 
+    function icms310(const orig: WideString; const CST: WideString; modBC: Integer; pRedBC: Double;
+                     vBC: Double; pICMS: Double; vICMS: Double; modBCST: Integer; pMVAST: Double;
+                     pRedBCST: Double; vBCST: Double; pICMSST: Double; vICMSST: Double;
+                     vBCSTRet: Double; vICMSSTRet: Double; vBCICMSSTDest: Double;
+                     vICMSSTDest: Double; motDesICMS: Integer; pBCOp: Double;
+                     const UFST: WideString; pCredSN: Double; vCredICMSSN: Double;
                      vICMSDeson: Double; vICMSOp: Double; pDif: Double; vICMSDif: Double): WideString; dispid 539;
-    function totalICMS310(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double; 
-                          vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double; 
-                          vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double; 
+    function totalICMS310(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double;
+                          vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double;
+                          vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double;
                           vTotTrib: Double; vICMSDeson: Double): WideString; dispid 540;
-    function detalhe310(nItem: Integer; const produto: WideString; const imposto: WideString; 
+    function detalhe310(nItem: Integer; const produto: WideString; const imposto: WideString;
                         const infAdProd_Opc: WideString; pDevol_Opc: Double; vIPIDevol_Opc: Double): WideString; dispid 541;
-    function ISSQN310(vBC: Double; vAliq: Double; vISSQN: Double; const cMunFG: WideString; 
-                      const cListServ: WideString; vDeducao_Opc: Double; vOutro_Opc: Double; 
-                      vDescIncond_Opc: Double; vDescCond_Opc: Double; vISSRet_Opc: Double; 
-                      const indISS: WideString; const cServico_Opc: WideString; 
-                      const cMun_Opc: WideString; const cPais_Opc: WideString; 
+    function ISSQN310(vBC: Double; vAliq: Double; vISSQN: Double; const cMunFG: WideString;
+                      const cListServ: WideString; vDeducao_Opc: Double; vOutro_Opc: Double;
+                      vDescIncond_Opc: Double; vDescCond_Opc: Double; vISSRet_Opc: Double;
+                      const indISS: WideString; const cServico_Opc: WideString;
+                      const cMun_Opc: WideString; const cPais_Opc: WideString;
                       const nProcesso_Opc: WideString; const indIncentivo: WideString): WideString; dispid 542;
-    function totalISS310(vServ_Opc: Double; vBC_Opc: Double; vISS_Opc: Double; vPIS_Opc: Double; 
-                         vCOFINS_Opc: Double; const dCompet: WideString; vDeducao_Opc: Double; 
-                         vOutro_Opc: Double; vDescIncond_Opc: Double; vDescCond_Opc: Double; 
+    function totalISS310(vServ_Opc: Double; vBC_Opc: Double; vISS_Opc: Double; vPIS_Opc: Double;
+                         vCOFINS_Opc: Double; const dCompet: WideString; vDeducao_Opc: Double;
+                         vOutro_Opc: Double; vDescIncond_Opc: Double; vDescCond_Opc: Double;
                          vISSRet_Opc: Double; const cRegTrib_Opc: WideString): WideString; dispid 543;
-    function exporta310(const UFSaidaPais: WideString; const xLocEmbarq: WideString; 
+    function exporta310(const UFSaidaPais: WideString; const xLocEmbarq: WideString;
                         const xLocDespacho_Opc: WideString): WideString; dispid 544;
-    function comb310(const cProdANP: WideString; pMixGN_Opc: Double; const CODIF_Opc: WideString; 
-                     qTemp_Opc: Double; const UFCons: WideString; qBCProd_Opc: Double; 
+    function comb310(const cProdANP: WideString; pMixGN_Opc: Double; const CODIF_Opc: WideString;
+                     qTemp_Opc: Double; const UFCons: WideString; qBCProd_Opc: Double;
                      vAliqProd_Opc: Double; vCIDE_Opc: Double): WideString; dispid 545;
-    function imposto310(vTotTrib: Double; const Grupo_Icms: WideString; 
-                        const Grupo_Ipi: WideString; const Grupo_Ii: WideString; 
-                        const Grupo_Pis: WideString; const Grupo_Pisst: WideString; 
-                        const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString; 
+    function imposto310(vTotTrib: Double; const Grupo_Icms: WideString;
+                        const Grupo_Ipi: WideString; const Grupo_Ii: WideString;
+                        const Grupo_Pis: WideString; const Grupo_Pisst: WideString;
+                        const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString;
                         const Grupo_Issqn: WideString): WideString; dispid 546;
     function autXML(const CNPJ: WideString; const CPF: WideString): WideString; dispid 556;
-    function ValidaProcNFe(const nomeArquivo: WideString; out resultado: Integer; 
-                           const nomeCertificado: WideString; out msgResultado: WideString; 
-                           const proxy_Opc: WideString; const usuario_Opc: WideString; 
+    function ValidaProcNFe(const nomeArquivo: WideString; out resultado: Integer;
+                           const nomeCertificado: WideString; out msgResultado: WideString;
+                           const proxy_Opc: WideString; const usuario_Opc: WideString;
                            const senha_Opc: WideString): WideString; dispid 557;
-    function XML2Txt310(const XML: WideString; out erros: WideString; out qtErros: Integer; 
+    function XML2Txt310(const XML: WideString; out erros: WideString; out qtErros: Integer;
                         out resultado: Integer; out msgResultado: WideString): WideString; dispid 558;
-    function ValidaSchemaXML(const XML: WideString; const NomeArquivoSchemaXML: WideString; 
-                             out msgResultado: WideString; out qtdeErros: Integer; 
+    function ValidaSchemaXML(const XML: WideString; const NomeArquivoSchemaXML: WideString;
+                             out msgResultado: WideString; out qtdeErros: Integer;
                              out erroXML: WideString): Integer; dispid 559;
-    function geraQRCode(const url: WideString; escala: Integer; const nomeArquivo: WideString; 
+    function geraQRCode(const url: WideString; escala: Integer; const nomeArquivo: WideString;
                         out msgResultado: WideString): Integer; dispid 560;
     function NVE(const NVE: WideString): WideString; dispid 561;
-    function ConsultaCT(const siglaWS: WideString; const siglaUF: WideString; 
-                        tipoAmbiente: Integer; const nomeCertificado: WideString; 
-                        const Versao: WideString; out msgDados: WideString; 
-                        out msgRetWS: WideString; out msgResultado: WideString; 
-                        const chaveCTe: WideString; const proxy: WideString; 
+    function ConsultaCT(const siglaWS: WideString; const siglaUF: WideString;
+                        tipoAmbiente: Integer; const nomeCertificado: WideString;
+                        const Versao: WideString; out msgDados: WideString;
+                        out msgRetWS: WideString; out msgResultado: WideString;
+                        const chaveCTe: WideString; const proxy: WideString;
                         const usuario: WideString; const senha: WideString): Integer; dispid 562;
-    function EnviaEPEC(const siglaWS: WideString; tipoAmbiente: Integer; 
-                       const nomeCertificado: WideString; const Versao: WideString; 
-                       out msgDados: WideString; out msgRetWS: WideString; out resultado: Integer; 
-                       out msgResultado: WideString; const XMLNFe: WideString; 
-                       const dhEvento: WideString; out nProtocoloEPEC: WideString; 
-                       out dProtocoloEPEC: WideString; out listaChNFe: WideString; 
-                       const proxy: WideString; const usuario: WideString; const senha: WideString; 
+    function EnviaEPEC(const siglaWS: WideString; tipoAmbiente: Integer;
+                       const nomeCertificado: WideString; const Versao: WideString;
+                       out msgDados: WideString; out msgRetWS: WideString; out resultado: Integer;
+                       out msgResultado: WideString; const XMLNFe: WideString;
+                       const dhEvento: WideString; out nProtocoloEPEC: WideString;
+                       out dProtocoloEPEC: WideString; out listaChNFe: WideString;
+                       const proxy: WideString; const usuario: WideString; const senha: WideString;
                        const licenca: WideString): WideString; dispid 563;
-    function geraPdfDACTE(const XML: WideString; const logo: WideString; 
-                          const quadroRecibo: WideString; const visualizar: WideString; 
+    function geraPdfDACTE(const XML: WideString; const logo: WideString;
+                          const quadroRecibo: WideString; const visualizar: WideString;
                           const parametros: WideString; out msgResultado: WideString): Integer; dispid 564;
-    function Txt2XML310(const txt: WideString; geraChaveNFe: Integer; 
-                        const codigoSeguranca: WideString; out txtNumerado: WideString; 
-                        out resultado: Integer; out erros: WideString; out qtErros: Integer; 
+    function Txt2XML310(const txt: WideString; geraChaveNFe: Integer;
+                        const codigoSeguranca: WideString; out txtNumerado: WideString;
+                        out resultado: Integer; out erros: WideString; out qtErros: Integer;
                         out msgResultado: WideString): WideString; dispid 565;
-    function consNSU(const siglaWS: WideString; tipoAmbiente: Integer; 
-                     const nomeCertificado: WideString; const Versao: WideString; 
-                     out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                     out msgResultado: WideString; const CNPJ: WideString; const cUF: WideString; 
-                     const NSU: WideString; out verAplic: WideString; out dhResp: WideString; 
-                     out ultNSU: WideString; out maxNSU: WideString; out NSUXML: WideString; 
-                     out schemaXML: WideString; const proxy: WideString; const usuario: WideString; 
+    function consNSU(const siglaWS: WideString; tipoAmbiente: Integer;
+                     const nomeCertificado: WideString; const Versao: WideString;
+                     out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                     out msgResultado: WideString; const CNPJ: WideString; const cUF: WideString;
+                     const NSU: WideString; out verAplic: WideString; out dhResp: WideString;
+                     out ultNSU: WideString; out maxNSU: WideString; out NSUXML: WideString;
+                     out schemaXML: WideString; const proxy: WideString; const usuario: WideString;
                      const senha: WideString; const licenca: WideString): WideString; dispid 566;
-    function distNSU(const siglaWS: WideString; tipoAmbiente: Integer; 
-                     const nomeCertificado: WideString; const Versao: WideString; 
-                     out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                     out msgResultado: WideString; const CNPJ: WideString; const cUF: WideString; 
-                     const ultNSURecebido: WideString; out verAplic: WideString; 
-                     out dhResp: WideString; out ultNSU: WideString; out maxNSU: WideString; 
-                     out qtdeDocto: Integer; const proxy: WideString; const usuario: WideString; 
+    function distNSU(const siglaWS: WideString; tipoAmbiente: Integer;
+                     const nomeCertificado: WideString; const Versao: WideString;
+                     out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                     out msgResultado: WideString; const CNPJ: WideString; const cUF: WideString;
+                     const ultNSURecebido: WideString; out verAplic: WideString;
+                     out dhResp: WideString; out ultNSU: WideString; out maxNSU: WideString;
+                     out qtdeDocto: Integer; const proxy: WideString; const usuario: WideString;
                      const senha: WideString; const licenca: WideString): WideString; dispid 567;
-    function EnviaPedProrrog(const siglaWS: WideString; tipoAmbiente: Integer; 
-                             const nomeCertificado: WideString; const Versao: WideString; 
-                             out msgDados: WideString; out msgRetWS: WideString; 
-                             out cStat: Integer; out msgResultado: WideString; 
-                             const chaveNFe: WideString; const nProt: WideString; 
-                             const itensPedido: WideString; const tpEvento: WideString; 
-                             textoAcentuado: Integer; nroSeq: Integer; 
-                             const dataEvento: WideString; out nroProtocolo: WideString; 
-                             out dhProtocolo: WideString; const proxy: WideString; 
-                             const usuario: WideString; const senha: WideString; 
+    function EnviaPedProrrog(const siglaWS: WideString; tipoAmbiente: Integer;
+                             const nomeCertificado: WideString; const Versao: WideString;
+                             out msgDados: WideString; out msgRetWS: WideString;
+                             out cStat: Integer; out msgResultado: WideString;
+                             const chaveNFe: WideString; const nProt: WideString;
+                             const itensPedido: WideString; const tpEvento: WideString;
+                             textoAcentuado: Integer; nroSeq: Integer;
+                             const dataEvento: WideString; out nroProtocolo: WideString;
+                             out dhProtocolo: WideString; const proxy: WideString;
+                             const usuario: WideString; const senha: WideString;
                              const licenca: WideString): WideString; dispid 568;
     function itemPedido(const numItem: WideString; const qtdeItem: WideString): WideString; dispid 569;
-    function EnviaCancPedProrrog(const siglaWS: WideString; tipoAmbiente: Integer; 
-                                 const nomeCertificado: WideString; const Versao: WideString; 
-                                 out msgDados: WideString; out msgRetWS: WideString; 
-                                 out cStat: Integer; out msgResultado: WideString; 
-                                 const chaveNFe: WideString; const tpEvento: WideString; 
-                                 const idPedidoCancelado: WideString; const nProt: WideString; 
-                                 textoAcentuado: Integer; nroSeq: Integer; 
-                                 const dataEvento: WideString; out nroProtocolo: WideString; 
-                                 out dhProtocolo: WideString; const proxy: WideString; 
-                                 const usuario: WideString; const senha: WideString; 
+    function EnviaCancPedProrrog(const siglaWS: WideString; tipoAmbiente: Integer;
+                                 const nomeCertificado: WideString; const Versao: WideString;
+                                 out msgDados: WideString; out msgRetWS: WideString;
+                                 out cStat: Integer; out msgResultado: WideString;
+                                 const chaveNFe: WideString; const tpEvento: WideString;
+                                 const idPedidoCancelado: WideString; const nProt: WideString;
+                                 textoAcentuado: Integer; nroSeq: Integer;
+                                 const dataEvento: WideString; out nroProtocolo: WideString;
+                                 out dhProtocolo: WideString; const proxy: WideString;
+                                 const usuario: WideString; const senha: WideString;
                                  const licenca: WideString): WideString; dispid 570;
-    function encerrante(const nBico: WideString; const nBomba_Opc: WideString; 
-                        const nTanque: WideString; const vEncIni: WideString; 
+    function encerrante(const nBico: WideString; const nBomba_Opc: WideString;
+                        const nTanque: WideString; const vEncIni: WideString;
                         const vEncFin: WideString): WideString; dispid 571;
-    function combNT2015002(const cProdANP: WideString; pMixGN_Opc: Double; 
-                           const CODIF_Opc: WideString; qTemp_Opc: Double; 
-                           const UFCons: WideString; qBCProd_Opc: Double; vAliqProd_Opc: Double; 
+    function combNT2015002(const cProdANP: WideString; pMixGN_Opc: Double;
+                           const CODIF_Opc: WideString; qTemp_Opc: Double;
+                           const UFCons: WideString; qBCProd_Opc: Double; vAliqProd_Opc: Double;
                            vCIDE_Opc: Double; const encerrante_Opc: WideString): WideString; dispid 572;
-    function pagamentoNT2015002(const tPag: WideString; vPag: Double; const CNPJ_Opc: WideString; 
-                                const tBand_Opc: WideString; const cAut_Opc: WideString; 
+    function pagamentoNT2015002(const tPag: WideString; vPag: Double; const CNPJ_Opc: WideString;
+                                const tBand_Opc: WideString; const cAut_Opc: WideString;
                                 const tpIntegra_Opc: WideString): WideString; dispid 573;
-    function AssinarNFCe(const NFe: WideString; const nomeCertificado: WideString; 
-                         const idToken: WideString; const Token: WideString; 
-                         const versaoQRCode: WideString; const URLConsulta: WideString; 
-                         const indSinc: WideString; out cStat: Integer; 
+    function AssinarNFCe(const NFe: WideString; const nomeCertificado: WideString;
+                         const idToken: WideString; const Token: WideString;
+                         const versaoQRCode: WideString; const URLConsulta: WideString;
+                         const indSinc: WideString; out cStat: Integer;
                          out msgResultado: WideString; out lote: WideString; out urlNFCe: WideString): WideString; dispid 574;
-    function produtoNT2015003(const cProd: WideString; const cEAN: WideString; 
-                              const xProd: WideString; const NCM: WideString; 
-                              const NVE_Opc: WideString; const CEST_Opc: WideString; 
-                              const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString; 
-                              const qCom: WideString; const vUnCom: WideString; vProd: Double; 
-                              const cEANTrib: WideString; const uTrib: WideString; 
-                              const qTrib: WideString; const vUnTrib: WideString; vFrete: Double; 
-                              vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer; 
-                              const DI_Opc: WideString; const detExport_Opc: WideString; 
-                              const DetEspecifico_Opc: WideString; const xPed_Opc: WideString; 
+    function produtoNT2015003(const cProd: WideString; const cEAN: WideString;
+                              const xProd: WideString; const NCM: WideString;
+                              const NVE_Opc: WideString; const CEST_Opc: WideString;
+                              const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                              const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                              const cEANTrib: WideString; const uTrib: WideString;
+                              const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                              vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                              const DI_Opc: WideString; const detExport_Opc: WideString;
+                              const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
                               const nItemPed_Opc: WideString; const nFCI_Opc: WideString): WideString; dispid 575;
-    function ICMSUFDest(vBCUFDest: Double; pFCPUFDest: Double; pICMSUFDest: Double; 
-                        pICMSInter: Double; pICMSInterPart: Double; vFCPUFDest: Double; 
+    function ICMSUFDest(vBCUFDest: Double; pFCPUFDest: Double; pICMSUFDest: Double;
+                        pICMSInter: Double; pICMSInterPart: Double; vFCPUFDest: Double;
                         vICMSUFDest: Double; vICMSUFRemet: Double): WideString; dispid 576;
-    function totalICMSNT2015003(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; 
-                                vProd: Double; vFrete: Double; vSeg: Double; vDesc: Double; 
-                                vII: Double; vIPI: Double; vPIS: Double; vCOFINS: Double; 
-                                vOutro: Double; vNF: Double; vTotTrib: Double; vICMSDeson: Double; 
-                                vICMSUFDest_Opc: Double; vICMSUFRemet_Opc: Double; 
+    function totalICMSNT2015003(vBC: Double; vICMS: Double; vBCST: Double; vST: Double;
+                                vProd: Double; vFrete: Double; vSeg: Double; vDesc: Double;
+                                vII: Double; vIPI: Double; vPIS: Double; vCOFINS: Double;
+                                vOutro: Double; vNF: Double; vTotTrib: Double; vICMSDeson: Double;
+                                vICMSUFDest_Opc: Double; vICMSUFRemet_Opc: Double;
                                 vFCPUFDest_Opc: Double): WideString; dispid 577;
-    function impostoNT2015003(vTotTrib: Double; const Grupo_Icms: WideString; 
-                              const Grupo_Ipi: WideString; const Grupo_Ii: WideString; 
-                              const Grupo_Pis: WideString; const Grupo_Pisst: WideString; 
-                              const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString; 
+    function impostoNT2015003(vTotTrib: Double; const Grupo_Icms: WideString;
+                              const Grupo_Ipi: WideString; const Grupo_Ii: WideString;
+                              const Grupo_Pis: WideString; const Grupo_Pisst: WideString;
+                              const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString;
                               const Grupo_Issqn: WideString; const Grupo_ICMSUFDest: WideString): WideString; dispid 578;
-    function calcICMSUFDest(formaCalculo: Integer; valorBase: Double; aliqDestino: Double; 
-                            aliqInterestadual: Double; aliqFCP: Double; anoOperacao: Integer; 
-                            out vBCUFDest: Double; out pFCPUFDest: Double; out pICMSUFDest: Double; 
-                            out pICMSInter: Double; out pICMSInterPart: Double; 
-                            out vFCPUFDest: Double; out vICMSUFDest: Double; 
-                            out vICMSUFRemet: Double; out vBCOpeInter: Double; 
-                            out vICMSOpeInter: Double; out cResultado: Integer; 
+    function calcICMSUFDest(formaCalculo: Integer; valorBase: Double; aliqDestino: Double;
+                            aliqInterestadual: Double; aliqFCP: Double; anoOperacao: Integer;
+                            out vBCUFDest: Double; out pFCPUFDest: Double; out pICMSUFDest: Double;
+                            out pICMSInter: Double; out pICMSInterPart: Double;
+                            out vFCPUFDest: Double; out vICMSUFDest: Double;
+                            out vICMSUFRemet: Double; out vBCOpeInter: Double;
+                            out vICMSOpeInter: Double; out cResultado: Integer;
                             out msgResultado: WideString): WideString; dispid 579;
-    function Txt2XML2015003(const txt: WideString; geraChaveNFe: Integer; 
-                            const codigoSeguranca: WideString; out txtNumerado: WideString; 
-                            out resultado: Integer; out erros: WideString; out qtErros: Integer; 
+    function Txt2XML2015003(const txt: WideString; geraChaveNFe: Integer;
+                            const codigoSeguranca: WideString; out txtNumerado: WideString;
+                            out resultado: Integer; out erros: WideString; out qtErros: Integer;
                             out msgResultado: WideString): WideString; dispid 580;
-    function consChNFe(const siglaWS: WideString; tipoAmbiente: Integer; 
-                       const nomeCertificado: WideString; const Versao: WideString; 
-                       out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                       out msgResultado: WideString; const CNPJ: WideString; 
-                       const chaveNFe: WideString; out verAplic: WideString; 
-                       out NSUXML: WideString; out schemaXML: WideString; const proxy: WideString; 
+    function consChNFe(const siglaWS: WideString; tipoAmbiente: Integer;
+                       const nomeCertificado: WideString; const Versao: WideString;
+                       out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                       out msgResultado: WideString; const CNPJ: WideString;
+                       const chaveNFe: WideString; out verAplic: WideString;
+                       out NSUXML: WideString; out schemaXML: WideString; const proxy: WideString;
                        const usuario: WideString; const senha: WideString; const licenca: WideString): WideString; dispid 581;
-    function identificador400(cUF: Integer; cNF: Integer; const natOp: WideString; mod_: Integer; 
-                              serie: Integer; nNF: Integer; const dhEmi: WideString; 
-                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer; 
-                              const cMunFG: WideString; const NFref_Opc: WideString; 
-                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer; 
-                              finNFe: Integer; indFinal: Integer; indPres: Integer; 
-                              procEmi: Integer; const verProc: WideString; 
+    function identificador400(cUF: Integer; cNF: Integer; const natOp: WideString; mod_: Integer;
+                              serie: Integer; nNF: Integer; const dhEmi: WideString;
+                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer;
+                              const cMunFG: WideString; const NFref_Opc: WideString;
+                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer;
+                              finNFe: Integer; indFinal: Integer; indPres: Integer;
+                              procEmi: Integer; const verProc: WideString;
                               const dhCont_Opc: WideString; const xJust_Opc: WideString): WideString; dispid 582;
-    function produto400(const cProd: WideString; const cEAN: WideString; const xProd: WideString; 
-                        const NCM: WideString; const NVE_Opc: WideString; 
-                        const CEST_Opc: WideString; const indEscala_Opc: WideString; 
-                        const CNPJFab_Opc: WideString; const cBenef_Opc: WideString; 
-                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString; 
-                        const qCom: WideString; const vUnCom: WideString; vProd: Double; 
-                        const cEANTrib: WideString; const uTrib: WideString; 
-                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double; 
-                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer; 
-                        const DI_Opc: WideString; const detExport_Opc: WideString; 
-                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString; 
-                        const nItemPed_Opc: WideString; const nFCI_Opc: WideString; 
+    function produto400(const cProd: WideString; const cEAN: WideString; const xProd: WideString;
+                        const NCM: WideString; const NVE_Opc: WideString;
+                        const CEST_Opc: WideString; const indEscala_Opc: WideString;
+                        const CNPJFab_Opc: WideString; const cBenef_Opc: WideString;
+                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                        const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                        const cEANTrib: WideString; const uTrib: WideString;
+                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                        const DI_Opc: WideString; const detExport_Opc: WideString;
+                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                        const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
                         const rastro_Opc: WideString): WideString; dispid 583;
-    function rastro(const nLote: WideString; qLote: Double; dFab: TDateTime; dVal: TDateTime; 
+    function rastro(const nLote: WideString; qLote: Double; dFab: TDateTime; dVal: TDateTime;
                     const cAgreg_Opc: WideString): WideString; dispid 584;
     function med400(const cProdANVISA: WideString; vPMC: Double): WideString; dispid 585;
-    function comb400(const cProdANP: WideString; const descANP: WideString; pGLP_Opc: Double; 
-                     pGNn_Opc: Double; pGNi_Opc: Double; vPart_Opc: Double; 
-                     const CODIF_Opc: WideString; qTemp_Opc: Double; const UFCons: WideString; 
-                     qBCProd_Opc: Double; vAliqProd_Opc: Double; vCIDE_Opc: Double; 
+    function comb400(const cProdANP: WideString; const descANP: WideString; pGLP_Opc: Double;
+                     pGNn_Opc: Double; pGNi_Opc: Double; vPart_Opc: Double;
+                     const CODIF_Opc: WideString; qTemp_Opc: Double; const UFCons: WideString;
+                     qBCProd_Opc: Double; vAliqProd_Opc: Double; vCIDE_Opc: Double;
                      const encerrante_Opc: WideString): WideString; dispid 586;
-    function icms400(const orig: WideString; const CST: WideString; modBC: Integer; pRedBC: Double; 
-                     vBC: Double; pICMS: Double; vICMS: Double; modBCST: Integer; pMVAST: Double; 
-                     pRedBCST: Double; vBCST: Double; pICMSST: Double; vICMSST: Double; 
-                     vBCSTRet: Double; vICMSSRet: Double; vBCSTDest: Double; vICMSSTDest: Double; 
-                     motDesICMS: Integer; pBCOp: Double; const UFST: WideString; pCredSN: Double; 
-                     vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double; 
-                     vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double; 
-                     vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double; 
+    function icms400(const orig: WideString; const CST: WideString; modBC: Integer; pRedBC: Double;
+                     vBC: Double; pICMS: Double; vICMS: Double; modBCST: Integer; pMVAST: Double;
+                     pRedBCST: Double; vBCST: Double; pICMSST: Double; vICMSST: Double;
+                     vBCSTRet: Double; vICMSSRet: Double; vBCSTDest: Double; vICMSSTDest: Double;
+                     motDesICMS: Integer; pBCOp: Double; const UFST: WideString; pCredSN: Double;
+                     vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double;
+                     vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double;
+                     vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double;
                      pFCPSTRet: Double; vFCPSTRet: Double; pST: Double): WideString; dispid 587;
-    function ICMSUFDest400(vBCUFDest: Double; vBCFCPUFDest_Opc: Double; pFCPUFDest_Opc: Double; 
-                           pICMSUFDest: Double; pICMSInter: Double; pICMSInterPart: Double; 
+    function ICMSUFDest400(vBCUFDest: Double; vBCFCPUFDest_Opc: Double; pFCPUFDest_Opc: Double;
+                           pICMSUFDest: Double; pICMSInter: Double; pICMSInterPart: Double;
                            vFCPUFDest_Opc: Double; vICMSUFDest: Double; vICMSUFRemet: Double): WideString; dispid 588;
-    function totalICMS400(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double; 
-                          vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double; 
-                          vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double; 
-                          vTotTrib: Double; vICMSDeson: Double; vICMSUFDest_Opc: Double; 
-                          vICMSUFRemet_Opc: Double; vFCPUFDest_Opc: Double; vFCP: Double; 
+    function totalICMS400(vBC: Double; vICMS: Double; vBCST: Double; vST: Double; vProd: Double;
+                          vFrete: Double; vSeg: Double; vDesc: Double; vII: Double; vIPI: Double;
+                          vPIS: Double; vCOFINS: Double; vOutro: Double; vNF: Double;
+                          vTotTrib: Double; vICMSDeson: Double; vICMSUFDest_Opc: Double;
+                          vICMSUFRemet_Opc: Double; vFCPUFDest_Opc: Double; vFCP: Double;
                           vFCPST: Double; vFCPSTRet: Double; vIPIDevol: Double): WideString; dispid 589;
-    function AssinarNFCe400(const NFe: WideString; const nomeCertificado: WideString; 
-                            const idToken: WideString; const Token: WideString; 
-                            const versaoQRCode: WideString; const URLConsulta: WideString; 
-                            const urlChave: WideString; const indSinc: WideString; 
-                            out cStat: Integer; out msgResultado: WideString; out lote: WideString; 
+    function AssinarNFCe400(const NFe: WideString; const nomeCertificado: WideString;
+                            const idToken: WideString; const Token: WideString;
+                            const versaoQRCode: WideString; const URLConsulta: WideString;
+                            const urlChave: WideString; const indSinc: WideString;
+                            out cStat: Integer; out msgResultado: WideString; out lote: WideString;
                             out urlNFCe: WideString): WideString; dispid 590;
     function pagamento400(const detPag: WideString; vTroco_Opc: Double): WideString; dispid 591;
-    function detPag(const indPag_Opc: WideString; const tPag: WideString; vPag: Double; 
-                    const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString; 
+    function detPag(const indPag_Opc: WideString; const tPag: WideString; vPag: Double;
+                    const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString;
                     const tBand_Opc: WideString; const cAut_Opc: WideString): WideString; dispid 592;
-    function IPI400(const CNPJProd: WideString; const cSelo: WideString; qSelo: Double; 
-                    const cEnq: WideString; const CST: WideString; vBC: Double; pIPI: Double; 
+    function IPI400(const CNPJProd: WideString; const cSelo: WideString; qSelo: Double;
+                    const cEnq: WideString; const CST: WideString; vBC: Double; pIPI: Double;
                     vIPI: Double; qUnid: Double; vUnid: Double): WideString; dispid 593;
-    function produto400VFP(const cProd: WideString; const cEAN: WideString; 
-                           const xProd: WideString; const NCM: WideString; 
-                           const NVE_Opc: WideString; const CEST_Opc: WideString; 
-                           const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString; 
-                           const qCom: WideString; const vUnCom: WideString; vProd: Double; 
-                           const cEANTrib: WideString; const uTrib: WideString; 
-                           const qTrib: WideString; const vUnTrib: WideString; vFrete: Double; 
-                           vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer; 
-                           const DI_Opc: WideString; const detExport_Opc: WideString; 
-                           const DetEspecifico_Opc: WideString; const xPed_Opc: WideString; 
+    function produto400VFP(const cProd: WideString; const cEAN: WideString;
+                           const xProd: WideString; const NCM: WideString;
+                           const NVE_Opc: WideString; const CEST_Opc: WideString;
+                           const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                           const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                           const cEANTrib: WideString; const uTrib: WideString;
+                           const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                           vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                           const DI_Opc: WideString; const detExport_Opc: WideString;
+                           const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
                            const nItemPed_Opc: WideString; const camposV400: WideString): WideString; dispid 594;
-    function icms400VFP(const orig: WideString; const CST: WideString; modBC: Integer; 
-                        pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double; 
-                        modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double; 
-                        pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSTRet: Double; 
-                        vBCICMSSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer; 
-                        pBCOp: Double; const UFST: WideString; pCredSN: Double; 
-                        vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double; 
+    function icms400VFP(const orig: WideString; const CST: WideString; modBC: Integer;
+                        pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double;
+                        modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double;
+                        pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSTRet: Double;
+                        vBCICMSSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer;
+                        pBCOp: Double; const UFST: WideString; pCredSN: Double;
+                        vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double;
                         vICMSDif: Double; const camposV400: WideString): WideString; dispid 595;
-    function calcICMSUFDest400(formaCalculo: Integer; valorBase: Double; aliqDestino: Double; 
-                               aliqInterestadual: Double; valorBaseFCP: Double; aliqFCP: Double; 
-                               anoOperacao: Integer; out vBCUFDest: Double; out pFCPUFDest: Double; 
-                               out pICMSUFDest: Double; out pICMSInter: Double; 
-                               out pICMSInterPart: Double; out vFCPUFDest: Double; 
-                               out vICMSUFDest: Double; out vICMSUFRemet: Double; 
-                               out vBCOpeInter: Double; out vICMSOpeInter: Double; 
-                               out cResultado: Integer; out msgResultado: WideString; 
+    function calcICMSUFDest400(formaCalculo: Integer; valorBase: Double; aliqDestino: Double;
+                               aliqInterestadual: Double; valorBaseFCP: Double; aliqFCP: Double;
+                               anoOperacao: Integer; out vBCUFDest: Double; out pFCPUFDest: Double;
+                               out pICMSUFDest: Double; out pICMSInter: Double;
+                               out pICMSInterPart: Double; out vFCPUFDest: Double;
+                               out vICMSUFDest: Double; out vICMSUFRemet: Double;
+                               out vBCOpeInter: Double; out vICMSOpeInter: Double;
+                               out cResultado: Integer; out msgResultado: WideString;
                                out vBCFCPUFDest: Double): WideString; dispid 596;
-    function envRegSaida(const siglaWS: WideString; tipoAmbiente: Integer; 
-                         const nomeCertificado: WideString; const Versao: WideString; 
-                         out msgDados: WideString; out msgRetWS: WideString; 
-                         out msgResultado: WideString; const chaveNFe: WideString; 
-                         const nSeqRegSaida: WideString; const dtHrRegSaida: WideString; 
-                         const placaVeiculo_Opc: WideString; const UFVeiculo_Opc: WideString; 
-                         const placaCarreta_Opc: WideString; const UFCarreta_Opc: WideString; 
-                         const placaCarreta2_Opc: WideString; const UFCarreta2_Opc: WideString; 
-                         const qtdVias_Opc: WideString; const formSeg_Opc: WideString; 
-                         out dhRecbto: WideString; out nProt: WideString; const proxy: WideString; 
-                         const usuario: WideString; const senha: WideString; 
+    function envRegSaida(const siglaWS: WideString; tipoAmbiente: Integer;
+                         const nomeCertificado: WideString; const Versao: WideString;
+                         out msgDados: WideString; out msgRetWS: WideString;
+                         out msgResultado: WideString; const chaveNFe: WideString;
+                         const nSeqRegSaida: WideString; const dtHrRegSaida: WideString;
+                         const placaVeiculo_Opc: WideString; const UFVeiculo_Opc: WideString;
+                         const placaCarreta_Opc: WideString; const UFCarreta_Opc: WideString;
+                         const placaCarreta2_Opc: WideString; const UFCarreta2_Opc: WideString;
+                         const qtdVias_Opc: WideString; const formSeg_Opc: WideString;
+                         out dhRecbto: WideString; out nProt: WideString; const proxy: WideString;
+                         const usuario: WideString; const senha: WideString;
                          const licenca: WideString): Integer; dispid 597;
-    function cancRegSaida(const siglaWS: WideString; tipoAmbiente: Integer; 
-                          const nomeCertificado: WideString; const Versao: WideString; 
-                          out msgDados: WideString; out msgRetWS: WideString; 
-                          out msgResultado: WideString; const chaveNFe: WideString; 
-                          const nProt: WideString; const xJust: WideString; 
-                          out dhRecbto: WideString; out nProtocolo: WideString; 
-                          const proxy: WideString; const usuario: WideString; 
+    function cancRegSaida(const siglaWS: WideString; tipoAmbiente: Integer;
+                          const nomeCertificado: WideString; const Versao: WideString;
+                          out msgDados: WideString; out msgRetWS: WideString;
+                          out msgResultado: WideString; const chaveNFe: WideString;
+                          const nProt: WideString; const xJust: WideString;
+                          out dhRecbto: WideString; out nProtocolo: WideString;
+                          const proxy: WideString; const usuario: WideString;
                           const senha: WideString; const licenca: WideString): Integer; dispid 598;
-    function icmsEfet(const orig: WideString; const CST: WideString; vBCSTRet_Opc: Double; 
-                      pST_Opc: Double; vICMSSTRet_Opc: Double; vBCFCPSTRet_Opc: Double; 
-                      pFCPSTRet_Opc: Double; vFCPSTRet_Opc: Double; pRedBCEfet_Opc: Double; 
+    function icmsEfet(const orig: WideString; const CST: WideString; vBCSTRet_Opc: Double;
+                      pST_Opc: Double; vICMSSTRet_Opc: Double; vBCFCPSTRet_Opc: Double;
+                      pFCPSTRet_Opc: Double; vFCPSTRet_Opc: Double; pRedBCEfet_Opc: Double;
                       vBCEfet_Opc: Double; pICMSEfet_Opc: Double; vICMSEfet_Opc: Double): WideString; dispid 599;
-    function EnviaPrestDesacordo(const siglaWS: WideString; tipoAmbiente: Integer; 
-                                 const nomeCertificado: WideString; const Versao: WideString; 
-                                 out msgDados: WideString; out msgRetWS: WideString; 
-                                 out cStat: Integer; out msgResultado: WideString; 
-                                 const chaveCTe: WideString; const CNPJTomador: WideString; 
-                                 const xObs: WideString; const dhEvento: WideString; 
-                                 out nProtocolo: WideString; out dProtocolo: WideString; 
-                                 const proxy: WideString; const usuario: WideString; 
+    function EnviaPrestDesacordo(const siglaWS: WideString; tipoAmbiente: Integer;
+                                 const nomeCertificado: WideString; const Versao: WideString;
+                                 out msgDados: WideString; out msgRetWS: WideString;
+                                 out cStat: Integer; out msgResultado: WideString;
+                                 const chaveCTe: WideString; const CNPJTomador: WideString;
+                                 const xObs: WideString; const dhEvento: WideString;
+                                 out nProtocolo: WideString; out dProtocolo: WideString;
+                                 const proxy: WideString; const usuario: WideString;
                                  const senha: WideString; const licenca: WideString): WideString; dispid 600;
-    function CancelaNFSubst(const siglaWS: WideString; tipoAmbiente: Integer; 
-                            const nomeCertificado: WideString; const Versao: WideString; 
-                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                            out msgResultado: WideString; const chaveNFe: WideString; 
-                            const nProtocolo: WideString; const justificativa: WideString; 
-                            const dhEvento: WideString; const verAplic: WideString; 
-                            const chaveNFeSubst: WideString; out nProtocoloCanc: WideString; 
-                            out dProtocoloCanc: WideString; const proxy: WideString; 
-                            const usuario: WideString; const senha: WideString; 
+    function CancelaNFSubst(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const chaveNFe: WideString;
+                            const nProtocolo: WideString; const justificativa: WideString;
+                            const dhEvento: WideString; const verAplic: WideString;
+                            const chaveNFeSubst: WideString; out nProtocoloCanc: WideString;
+                            out dProtocoloCanc: WideString; const proxy: WideString;
+                            const usuario: WideString; const senha: WideString;
                             const licenca: WideString): WideString; dispid 601;
-    function infRespTec(const CNPJ: WideString; const xContato: WideString; 
-                        const eMail: WideString; const fone: WideString; const idCSRT: WideString; 
+    function infRespTec(const CNPJ: WideString; const xContato: WideString;
+                        const eMail: WideString; const fone: WideString; const idCSRT: WideString;
                         const CSRT_Opc: WideString; const chaveNFe_Opc: WideString): WideString; dispid 602;
-    function localEntregaNT201805(const CNPJ: WideString; const CPF: WideString; 
-                                  const xNome_Opc: WideString; const xLgr: WideString; 
-                                  const nro: WideString; const xCpl_Opc: WideString; 
-                                  const xBairro: WideString; const cMun: WideString; 
-                                  const xMun: WideString; const UF: WideString; 
-                                  const CEP_Opc: WideString; const cPais_Opc: WideString; 
-                                  const xPais_Opc: WideString; const fone_Opc: WideString; 
+    function localEntregaNT201805(const CNPJ: WideString; const CPF: WideString;
+                                  const xNome_Opc: WideString; const xLgr: WideString;
+                                  const nro: WideString; const xCpl_Opc: WideString;
+                                  const xBairro: WideString; const cMun: WideString;
+                                  const xMun: WideString; const UF: WideString;
+                                  const CEP_Opc: WideString; const cPais_Opc: WideString;
+                                  const xPais_Opc: WideString; const fone_Opc: WideString;
                                   const eMail_Opc: WideString; const IE_Opc: WideString): WideString; dispid 603;
-    function localRetiradaNT201805(const CNPJ: WideString; const CPF: WideString; 
-                                   const xNome_Opc: WideString; const xLgr: WideString; 
-                                   const nro: WideString; const xCpl_Opc: WideString; 
-                                   const xBairro: WideString; const cMun: WideString; 
-                                   const xMun: WideString; const UF: WideString; 
-                                   const CEP_Opc: WideString; const cPais_Opc: WideString; 
-                                   const xPais_Opc: WideString; const fone_Opc: WideString; 
+    function localRetiradaNT201805(const CNPJ: WideString; const CPF: WideString;
+                                   const xNome_Opc: WideString; const xLgr: WideString;
+                                   const nro: WideString; const xCpl_Opc: WideString;
+                                   const xBairro: WideString; const cMun: WideString;
+                                   const xMun: WideString; const UF: WideString;
+                                   const CEP_Opc: WideString; const cPais_Opc: WideString;
+                                   const xPais_Opc: WideString; const fone_Opc: WideString;
                                    const eMail_Opc: WideString; const IE_Opc: WideString): WideString; dispid 604;
-    function medNT201805(const cProdANVISA: WideString; const xMotivoIsencao_Opc: WideString; 
+    function medNT201805(const cProdANVISA: WideString; const xMotivoIsencao_Opc: WideString;
                          vPMC: Double): WideString; dispid 605;
-    function icmsEfetNT201805(const orig: WideString; const CST: WideString; vBCSTRet: Double; 
-                              pST: Double; vICMSSubstituto: Double; vICMSSTRet: Double; 
-                              vBCFCPSTRet: Double; pFCPSTRet: Double; vFCPSTRet: Double; 
-                              pRedBCEfet: Double; vBCEfet: Double; pICMSEfet: Double; 
+    function icmsEfetNT201805(const orig: WideString; const CST: WideString; vBCSTRet: Double;
+                              pST: Double; vICMSSubstituto: Double; vICMSSTRet: Double;
+                              vBCFCPSTRet: Double; pFCPSTRet: Double; vFCPSTRet: Double;
+                              pRedBCEfet: Double; vBCEfet: Double; pICMSEfet: Double;
                               vICMSEfet: Double; vBCSTDest: Double; vICMSSTDest: Double): WideString; dispid 606;
-    function NFe201805(const Versao: WideString; const Id: WideString; const ide: WideString; 
-                       const emit: WideString; const avulsa_Opc: WideString; 
-                       const dest_Opc: WideString; const retirada_Opc: WideString; 
-                       const entrega_Opc: WideString; const detalhes: WideString; 
-                       const total: WideString; const transp: WideString; 
-                       const cobr_Opc: WideString; const pag_Opc: WideString; 
-                       const infAdic_Opc: WideString; const exporta_Opc: WideString; 
-                       const compra_Opc: WideString; const cana_Opc: WideString; 
+    function NFe201805(const Versao: WideString; const Id: WideString; const ide: WideString;
+                       const emit: WideString; const avulsa_Opc: WideString;
+                       const dest_Opc: WideString; const retirada_Opc: WideString;
+                       const entrega_Opc: WideString; const detalhes: WideString;
+                       const total: WideString; const transp: WideString;
+                       const cobr_Opc: WideString; const pag_Opc: WideString;
+                       const infAdic_Opc: WideString; const exporta_Opc: WideString;
+                       const compra_Opc: WideString; const cana_Opc: WideString;
                        const autXML_Opc: WideString; const infRespTec_Opc: WideString): WideString; dispid 607;
-    function identificador202006(cUF: Integer; cNF: Integer; const natOp: WideString; 
-                                 mod_: Integer; serie: Integer; nNF: Integer; 
-                                 const dhEmi: WideString; const dhSaiEnt: WideString; 
-                                 tpNF: Integer; idDest: Integer; const cMunFG: WideString; 
-                                 const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer; 
-                                 cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer; 
-                                 indPres: Integer; procEmi: Integer; const verProc: WideString; 
-                                 const dhCont_Opc: WideString; const xJust_Opc: WideString; 
+    function identificador202006(cUF: Integer; cNF: Integer; const natOp: WideString;
+                                 mod_: Integer; serie: Integer; nNF: Integer;
+                                 const dhEmi: WideString; const dhSaiEnt: WideString;
+                                 tpNF: Integer; idDest: Integer; const cMunFG: WideString;
+                                 const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer;
+                                 cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer;
+                                 indPres: Integer; procEmi: Integer; const verProc: WideString;
+                                 const dhCont_Opc: WideString; const xJust_Opc: WideString;
                                  indIntermed_Opc: Integer): WideString; dispid 608;
     function infIntermed(const CNPJ: WideString; const idCadIntTran: WideString): WideString; dispid 609;
-    function NFe202006(const Versao: WideString; const Id: WideString; const ide: WideString; 
-                       const emit: WideString; const avulsa_Opc: WideString; 
-                       const dest_Opc: WideString; const retirada_Opc: WideString; 
-                       const entrega_Opc: WideString; const detalhes: WideString; 
-                       const total: WideString; const transp: WideString; 
-                       const cobr_Opc: WideString; const pag_Opc: WideString; 
-                       const infAdic_Opc: WideString; const exporta_Opc: WideString; 
-                       const compra_Opc: WideString; const cana_Opc: WideString; 
-                       const autXML_Opc: WideString; const infRespTec_Opc: WideString; 
+    function NFe202006(const Versao: WideString; const Id: WideString; const ide: WideString;
+                       const emit: WideString; const avulsa_Opc: WideString;
+                       const dest_Opc: WideString; const retirada_Opc: WideString;
+                       const entrega_Opc: WideString; const detalhes: WideString;
+                       const total: WideString; const transp: WideString;
+                       const cobr_Opc: WideString; const pag_Opc: WideString;
+                       const infAdic_Opc: WideString; const exporta_Opc: WideString;
+                       const compra_Opc: WideString; const cana_Opc: WideString;
+                       const autXML_Opc: WideString; const infRespTec_Opc: WideString;
                        const infIntermed_Opc: WideString): WideString; dispid 610;
-    function EnviaAtorInter(const siglaWS: WideString; tipoAmbiente: Integer; 
-                            const nomeCertificado: WideString; const Versao: WideString; 
-                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                            out msgResultado: WideString; const chaveNFe: WideString; 
-                            const CNPJAutor: WideString; const dhEvento: WideString; 
-                            const cOrgaoAutor: WideString; tpAutor: Integer; 
-                            const verAplic: WideString; const CNPJCPFAutorizado: WideString; 
-                            tpAutorizacao: Integer; nroSeqEvento: Integer; 
-                            out nroProtocolo: WideString; out dhProtocolo: WideString; 
-                            const proxy: WideString; const usuario: WideString; 
+    function EnviaAtorInter(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const chaveNFe: WideString;
+                            const CNPJAutor: WideString; const dhEvento: WideString;
+                            const cOrgaoAutor: WideString; tpAutor: Integer;
+                            const verAplic: WideString; const CNPJCPFAutorizado: WideString;
+                            tpAutorizacao: Integer; nroSeqEvento: Integer;
+                            out nroProtocolo: WideString; out dhProtocolo: WideString;
+                            const proxy: WideString; const usuario: WideString;
                             const senha: WideString; const licenca: WideString): WideString; dispid 611;
-    function detPag202006(const indPag_Opc: WideString; const tPag: WideString; 
-                          const xPag_Opc: WideString; vPag: Double; 
-                          const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString; 
+    function detPag202006(const indPag_Opc: WideString; const tPag: WideString;
+                          const xPag_Opc: WideString; vPag: Double;
+                          const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString;
                           const tBand_Opc: WideString; const cAut_Opc: WideString): WideString; dispid 612;
-    function EnviaCENFE(const siglaWS: WideString; tipoAmbiente: Integer; 
-                        const nomeCertificado: WideString; const Versao: WideString; 
-                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                        out msgResultado: WideString; const chaveNFe: WideString; 
-                        const dhEvento: WideString; nroCENFe: Integer; const verAplic: WideString; 
-                        const dhEntrega: WideString; const nDoc: WideString; 
-                        const xNome: WideString; latGPS: Double; longGPS: Double; 
-                        const hashComprovante: WideString; const dhHashComprovante: WideString; 
-                        out nProtocolo: WideString; out dProtocolo: WideString; 
-                        const proxy: WideString; const usuario: WideString; 
+    function EnviaCENFE(const siglaWS: WideString; tipoAmbiente: Integer;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; const chaveNFe: WideString;
+                        const dhEvento: WideString; nroCENFe: Integer; const verAplic: WideString;
+                        const dhEntrega: WideString; const nDoc: WideString;
+                        const xNome: WideString; latGPS: Double; longGPS: Double;
+                        const hashComprovante: WideString; const dhHashComprovante: WideString;
+                        out nProtocolo: WideString; out dProtocolo: WideString;
+                        const proxy: WideString; const usuario: WideString;
                         const senha: WideString; const licenca: WideString): WideString; dispid 613;
     function calcSha1(const texto: WideString): WideString; dispid 614;
-    function EnviaCancCENFe(const siglaWS: WideString; tipoAmbiente: Integer; 
-                            const nomeCertificado: WideString; const Versao: WideString; 
-                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer; 
-                            out msgResultado: WideString; const chaveNFe: WideString; 
-                            const dhEvento: WideString; nroCancCE: Integer; 
-                            const verAplic: WideString; const nProtEvento: WideString; 
-                            out nProtocolo: WideString; out dProtocolo: WideString; 
-                            const proxy: WideString; const usuario: WideString; 
+    function EnviaCancCENFe(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const chaveNFe: WideString;
+                            const dhEvento: WideString; nroCancCE: Integer;
+                            const verAplic: WideString; const nProtEvento: WideString;
+                            out nProtocolo: WideString; out dProtocolo: WideString;
+                            const proxy: WideString; const usuario: WideString;
                             const senha: WideString; const licenca: WideString): WideString; dispid 615;
-    function icmsNT2020005(const orig: WideString; const CST: WideString; modBC: Integer; 
-                           pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double; 
-                           modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double; 
-                           pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSRet: Double; 
-                           vBCSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer; 
-                           pBCOp: Double; const UFST: WideString; pCredSN: Double; 
-                           vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double; 
-                           vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double; 
-                           vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double; 
-                           pFCPSTRet: Double; vFCPSTRet: Double; pST: Double; pFCPDif: Double; 
-                           vFCPDif: Double; vFCPEfet: Double; vICMSSTDeson: Double; 
+    function icmsNT2020005(const orig: WideString; const CST: WideString; modBC: Integer;
+                           pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double;
+                           modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double;
+                           pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSRet: Double;
+                           vBCSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer;
+                           pBCOp: Double; const UFST: WideString; pCredSN: Double;
+                           vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double;
+                           vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double;
+                           vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double;
+                           pFCPSTRet: Double; vFCPSTRet: Double; pST: Double; pFCPDif: Double;
+                           vFCPDif: Double; vFCPEfet: Double; vICMSSTDeson: Double;
                            motDesICMSST: Integer): WideString; dispid 616;
-    function PISSTNT2020005(vBC: Double; pPIS: Double; vPIS: Double; qBCProd: Double; 
+    function PISSTNT2020005(vBC: Double; pPIS: Double; vPIS: Double; qBCProd: Double;
                             vAliqProd: Double; indSomaPISST: Integer): WideString; dispid 617;
-    function COFINSSTNT2020005(vBC: Double; pCOFINS: Double; vCOFINS: Double; qBCProd: Double; 
+    function COFINSSTNT2020005(vBC: Double; pCOFINS: Double; vCOFINS: Double; qBCProd: Double;
                                vAliqProd: Double; indSomaCOFINSST: Integer): WideString; dispid 618;
-    function detalheNT2021004(nItem: Integer; const produto: WideString; const imposto: WideString; 
-                              const infAdProd_Opc: WideString; pDevol_Opc: Double; 
-                              vIPIDevol_Opc: Double; const obsContItem_Opc: WideString; 
+    function detalheNT2021004(nItem: Integer; const produto: WideString; const imposto: WideString;
+                              const infAdProd_Opc: WideString; pDevol_Opc: Double;
+                              vIPIDevol_Opc: Double; const obsContItem_Opc: WideString;
                               const obsFiscoItem_Opc: WideString): WideString; dispid 619;
     function procRefNT2021004(const nProc: WideString; indProc: Integer; const tpAto_Opc: WideString): WideString; dispid 620;
-    function ConsGTIN(const nomeCertificado: WideString; const Versao: WideString; 
-                      out msgDados: WideString; out msgRetWS: WideString; 
-                      out msgResultado: WideString; const GTIN: WideString; out dhResp: WideString; 
-                      out tpGTIN: WideString; out xProd: WideString; out NCM: WideString; 
-                      out CEST1: WideString; out CEST2: WideString; out CEST3: WideString; 
+    function ConsGTIN(const nomeCertificado: WideString; const Versao: WideString;
+                      out msgDados: WideString; out msgRetWS: WideString;
+                      out msgResultado: WideString; const GTIN: WideString; out dhResp: WideString;
+                      out tpGTIN: WideString; out xProd: WideString; out NCM: WideString;
+                      out CEST1: WideString; out CEST2: WideString; out CEST3: WideString;
                       const proxy: WideString; const usuario: WideString; const senha: WideString): Integer; dispid 621;
+    function NFeSigRef(const NFe: WideString): WideString; dispid 622;
+    function combNT2023001(const cProdANP: WideString; const descANP: WideString; pGLP_Opc: Double;
+                           pGNn_Opc: Double; pGNi_Opc: Double; vPart_Opc: Double;
+                           const CODIF_Opc: WideString; qTemp_Opc: Double;
+                           const UFCons: WideString; qBCProd_Opc: Double; vAliqProd_Opc: Double;
+                           vCIDE_Opc: Double; const encerrante_Opc: WideString; pBio_Opc: Double;
+                           const origComb_Opc: WideString): WideString; dispid 623;
+    function origComb(indImport: Integer; cUFOrig: Integer; pOrig: Double): WideString; dispid 624;
+    function icms02(const orig: WideString; qBCMono_Opc: Double; adRemICMS: Double;
+                    vICMSMono: Double): WideString; dispid 625;
+    function icms15(const orig: WideString; qBCMono_Opc: Double; adRemICMS: Double;
+                    vICMSMono: Double; qBCMonoReten_Opc: Double; adRemICMSReten: Double;
+                    vICMSMonoReten: Double; pRedAdRem_Opc: Double; motRedAdRem_Opc: Integer): WideString; dispid 626;
+    function icms53(const orig: WideString; qBCMono_Opc: Double; adRemICMS_Opc: Double;
+                    vICMSMonoOp_Opc: Double; pDif_Opc: Double; vICMSMonoDif_Opc: Double;
+                    vICMSMono_Opc: Double): WideString; dispid 627;
+    function icms61(const orig: WideString; qBCMonoRet_Opc: Double; adRemICMSRet: Double;
+                    vICMSMonoRet: Double): WideString; dispid 628;
+    function totalICMSNT2023001(vBC: Double; vICMS: Double; vBCST: Double; vST: Double;
+                                vProd: Double; vFrete: Double; vSeg: Double; vDesc: Double;
+                                vII: Double; vIPI: Double; vPIS: Double; vCOFINS: Double;
+                                vOutro: Double; vNF: Double; vTotTrib: Double; vICMSDeson: Double;
+                                vICMSUFDest_Opc: Double; vICMSUFRemet_Opc: Double;
+                                vFCPUFDest_Opc: Double; vFCP: Double; vFCPST: Double;
+                                vFCPSTRet: Double; vIPIDevol: Double; qBCMono_Opc: Double;
+                                vICMSMono_Opc: Double; qBCMonoReten_Opc: Double;
+                                vICMSMonoReten_Opc: Double; qBCMonoRet_Opc: Double;
+                                vICMSMonoRet_Opc: Double): WideString; dispid 629;
+    function totalICMSNT2023001VFP(vBC: Double; vICMS: Double; vBCST: Double; vST: Double;
+                                   vProd: Double; vFrete: Double; vSeg: Double; vDesc: Double;
+                                   vII: Double; vIPI: Double; vPIS: Double; vCOFINS: Double;
+                                   vOutro: Double; vNF: Double; vTotTrib: Double;
+                                   vICMSDeson: Double; vICMSUFDest_Opc: Double;
+                                   vICMSUFRemet_Opc: Double; vFCPUFDest_Opc: Double; vFCP: Double;
+                                   vFCPST: Double; vFCPSTRet: Double; vIPIDevol: Double;
+                                   const camposNT2023001: WideString): WideString; dispid 630;
+    function detPag2023004(const indPag_Opc: WideString; const tPag: WideString;
+                           const xPag_Opc: WideString; vPag: Double;
+                           const tpIntegra_Opc: WideString; const CNPJ_Opc: WideString;
+                           const tBand_Opc: WideString; const cAut_Opc: WideString;
+                           const dPag_Opc: WideString; const CNPJPag_Opc: WideString;
+                           const UFPag_Opc: WideString; const CNPJReceb_Opc: WideString;
+                           const idTermPag_Opc: WideString): WideString; dispid 631;
+    function icmsNT2023004(const orig: WideString; const CST: WideString; modBC: Integer;
+                           pRedBC: Double; vBC: Double; pICMS: Double; vICMS: Double;
+                           modBCST: Integer; pMVAST: Double; pRedBCST: Double; vBCST: Double;
+                           pICMSST: Double; vICMSST: Double; vBCSTRet: Double; vICMSSRet: Double;
+                           vBCSTDest: Double; vICMSSTDest: Double; motDesICMS: Integer;
+                           pBCOp: Double; const UFST: WideString; pCredSN: Double;
+                           vCredICMSSN: Double; vICMSDeson: Double; vICMSOp: Double; pDif: Double;
+                           vICMSDif: Double; vBCFCP: Double; pFCP: Double; vFCP: Double;
+                           vBCFCPST: Double; pFCPST: Double; vFCPST: Double; vBCFCPSTRet: Double;
+                           pFCPSTRet: Double; vFCPSTRet: Double; pST: Double; pFCPDif: Double;
+                           vFCPDif: Double; vFCPEfet: Double; vICMSSTDeson: Double;
+                           motDesICMSST: Integer; indDeduzDeson: Integer;
+                           const cBenefRBC: WideString): WideString; dispid 632;
+    function CredPresumido(const cCredPresumido: WideString; pCredPresumido: Double;
+                           vCredPresumido: Double): WideString; dispid 633;
+    function produtoNT2019001(const cProd: WideString; const cEAN: WideString;
+                              const xProd: WideString; const NCM: WideString;
+                              const NVE_Opc: WideString; const CEST_Opc: WideString;
+                              const indEscala_Opc: WideString; const CNPJFab_Opc: WideString;
+                              const cBenef_Opc: WideString; const EXTIPI_Opc: WideString;
+                              CFOP: Integer; const uCom: WideString; const qCom: WideString;
+                              const vUnCom: WideString; vProd: Double; const cEANTrib: WideString;
+                              const uTrib: WideString; const qTrib: WideString;
+                              const vUnTrib: WideString; vFrete: Double; vSeg: Double;
+                              vDesc: Double; vOutro: Double; indTot: Integer;
+                              const DI_Opc: WideString; const detExport_Opc: WideString;
+                              const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                              const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
+                              const rastro_Opc: WideString; const credPresumido_Opc: WideString): WideString; dispid 634;
+    function EnviaIENFe(const siglaWS: WideString; tipoAmbiente: Integer;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; const CNPJAutor: WideString;
+                        const chaveNFe: WideString; const dhEvento: WideString; nSeqIENFe: Integer;
+                        const verAplic: WideString; const dhTentativaEntrega: WideString;
+                        nTentativa: Integer; tpMotivo: Integer; const xJustMotivo: WideString;
+                        latGPS: Double; longGPS: Double; const hashTentativaEntrega: WideString;
+                        const dhHashTentativaEntrega: WideString; out nProtocolo: WideString;
+                        out dProtocolo: WideString; const proxy: WideString;
+                        const usuario: WideString; const senha: WideString;
+                        const licenca: WideString): WideString; dispid 635;
+    function EnviaCancIENFe(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const CNPJAutor: WideString;
+                            const chaveNFe: WideString; const dhEvento: WideString;
+                            nSeqCancIENFe: Integer; const verAplic: WideString;
+                            const nProtEvento: WideString; out nProtocolo: WideString;
+                            out dProtocolo: WideString; const proxy: WideString;
+                            const usuario: WideString; const senha: WideString;
+                            const licenca: WideString): WideString; dispid 636;
+    function EnviaManDest2(const siglaWS: WideString; tipoAmbiente: Integer;
+                           const nomeCertificado: WideString; const Versao: WideString;
+                           out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                           out msgResultado: WideString; const chaveNFe: WideString;
+                           const CNPJAutor: WideString; const dhEvento: WideString;
+                           tpEvento: Integer; nSeqEvento: Integer; const xJust: WideString;
+                           out nroProtocolo: WideString; out dhProtocolo: WideString;
+                           const proxy: WideString; const usuario: WideString;
+                           const senha: WideString; const licenca: WideString): WideString; dispid 637;
+    function EnviaECONF(const siglaWS: WideString; tipoAmbiente: Integer;
+                        const nomeCertificado: WideString; const Versao: WideString;
+                        out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                        out msgResultado: WideString; const chaveNFe: WideString;
+                        const detPag: WideString; const dhEvento: WideString; nSeqEvento: Integer;
+                        const verAplic: WideString; out nProtocolo: WideString;
+                        out dProtocolo: WideString; const proxy: WideString;
+                        const usuario: WideString; const senha: WideString;
+                        const licenca: WideString): WideString; dispid 638;
+    function EnviaCancECONF(const siglaWS: WideString; tipoAmbiente: Integer;
+                            const nomeCertificado: WideString; const Versao: WideString;
+                            out msgDados: WideString; out msgRetWS: WideString; out cStat: Integer;
+                            out msgResultado: WideString; const chaveNFe: WideString;
+                            const nProtEvento: WideString; const dhEvento: WideString;
+                            nSeqEvento: Integer; const verAplic: WideString;
+                            out nProtocolo: WideString; out dProtocolo: WideString;
+                            const proxy: WideString; const usuario: WideString;
+                            const senha: WideString; const licenca: WideString): WideString; dispid 639;
+    function detPagECONF(const indPag_Opc: WideString; const tPag: WideString;
+                         const xPag_Opc: WideString; vPag: Double; const dPag: WideString;
+                         const CNPJPag_Opc: WideString; const UFPag_Opc: WideString;
+                         const CNPJIF_Opc: WideString; const tBand_Opc: WideString;
+                         const cAut_Opc: WideString; const CNPJReceb_Opc: WideString;
+                         const UFReceb_Opc: WideString): WideString; dispid 640;
+    function defensivo(const nReceituario: WideString; const CPFRespTec: WideString): WideString; dispid 641;
+    function guiaTransito(tpGuia: Integer; const UFGuia_Opc: WideString;
+                          const serieGuia_Opc: WideString; const nGuia: WideString): WideString; dispid 642;
+    function NFe2024003(const Versao: WideString; const Id: WideString; const ide: WideString;
+                        const emit: WideString; const avulsa_Opc: WideString;
+                        const dest_Opc: WideString; const retirada_Opc: WideString;
+                        const entrega_Opc: WideString; const detalhes: WideString;
+                        const total: WideString; const transp: WideString;
+                        const cobr_Opc: WideString; const pag_Opc: WideString;
+                        const infAdic_Opc: WideString; const exporta_Opc: WideString;
+                        const compra_Opc: WideString; const cana_Opc: WideString;
+                        const autXML_Opc: WideString; const infRespTec_Opc: WideString;
+                        const infIntermed_Opc: WideString; const agropecuario_Opc: WideString): WideString; dispid 643;
+    function identificadorRTC(cUF: Integer; cNF: Integer; const natOp: WideString; mod_: Integer;
+                              serie: Integer; nNF: Integer; const dhEmi: WideString;
+                              const dhSaiEnt: WideString; tpNF: Integer; idDest: Integer;
+                              const cMunFG: WideString; const NFref_Opc: WideString;
+                              tpImp: Integer; tpEmis: Integer; cDV: Integer; tpAmb: Integer;
+                              finNFe: Integer; indFinal: Integer; indPres: Integer;
+                              procEmi: Integer; const verProc: WideString;
+                              const dhCont: WideString; const xJust: WideString;
+                              indIntermed_Opc: Integer; const cMunFGIBS_Opc: WideString;
+                              const tpNFDebito_Opc: WideString; const tpNFCredito_Opc: WideString;
+                              const gCompraGov_Opc: WideString;
+                              const NFePagAntecipado_Opc: WideString): WideString; dispid 644;
+    function gCompraGov(tpEnteGov: Integer; pRedutor: Double; tpOperGov: Integer): WideString; dispid 645;
+    function IS_(const CSTIS: WideString; const cClassTribIS: WideString; vBCIS: Double;
+                 PIS: Double; adRemIS_Opc: Double; const uTrib_Opc: WideString; qTrib_Opc: Double;
+                 vIS: Double): WideString; dispid 646;
+    function IBSCBS(const CST: WideString; const cClassTrib: WideString;
+                    const gTributo: WideString; const gCredPresIBSZFM_Opc: WideString): WideString; dispid 647;
+    function gIBSUF(pIBSUF: Double; pDif_Opc: Double; vDif_Opc: Double; vDevTrib_Opc: Double;
+                    pRedAliq_Opc: Double; pAliqEfet_Opc: Double; vIBSUF: Double): WideString; dispid 648;
+    function gIBSMun(pIBSMun: Double; pDif_Opc: Double; vDif_Opc: Double; vDevTrib_Opc: Double;
+                     pRedAliq_Opc: Double; pAliqEfet_Opc: Double; vIBSMun: Double): WideString; dispid 649;
+    function gCBS(pCBS: Double; pDif_Opc: Double; vDif_Opc: Double; vDevTrib_Opc: Double;
+                  pRedAliq_Opc: Double; pAliqEfet_Opc: Double; vCBS: Double): WideString; dispid 650;
+    function gTribRegular(const CSTReg: WideString; const cClassTribReg: WideString;
+                          pAliqEfetRegIBSUF: Double; vTribRegIBSUF: Double;
+                          pAliqEfetRegIBSMun: Double; vTribRegIBSMun: Double;
+                          pAliqEfetRegCBS: Double; vTribRegCBS: Double): WideString; dispid 651;
+    function gIBSCredPres(const cCredPres: WideString; pCredPres: Double; vCredPres_Alt: Double;
+                          vCredPresCondSus_Alt: Double): WideString; dispid 652;
+    function gCBSCredPres(const cCredPres: WideString; pCredPres: Double; vCredPres_Alt: Double;
+                          vCredPresCondSus_Alt: Double): WideString; dispid 653;
+    function gIBSCBSMono(qBCMono: Double; adRemIBS: Double; adRemCBS: Double; vIBSMono: Double;
+                         vCBSMono: Double; qBCMonoReten_Opc: Double; adRemIBSReten_Opc: Double;
+                         vIBSMonoReten_Opc: Double; adRemCBSReten_Opc: Double;
+                         vCBSMonoReten_Opc: Double; qBCMonoRet_Opc: Double;
+                         adRemIBSRet_Opc: Double; vIBSMonoRet_Opc: Double; adRemCBSRet_Opc: Double;
+                         vCBSMonoRet_Opc: Double; pDifIBS_Opc: Double; vIBSMonoDif_Opc: Double;
+                         pDifCBS_Opc: Double; vCBSMonoDif_Opc: Double; vTotIBSMonoItem: Double;
+                         vTotCBSMonoItem: Double): WideString; dispid 654;
+    function DFeReferenciado(const chaveAcesso: WideString; nItem: Integer): WideString; dispid 655;
+    function gIBSCBS(vBC: Double; const gIBSUF: WideString; const gIBSMun: WideString;
+                     vIBS: Double; const gCBS: WideString; const gTribRegular_Opc: WideString;
+                     const gIBSCredPres_Opc: WideString; const gCBSCredPres_Opc: WideString;
+                     const gTribCompraGov_Opc: WideString): WideString; dispid 656;
+    function impostoRTC(vTotTrib: Double; const Grupo_Icms: WideString;
+                        const Grupo_Ipi: WideString; const Grupo_Ii: WideString;
+                        const Grupo_Pis: WideString; const Grupo_Pisst: WideString;
+                        const Grupo_Cofins: WideString; const Grupo_Cofinsst: WideString;
+                        const Grupo_Issqn: WideString; const Grupo_ICMSUFDest: WideString;
+                        const Grupo_IS: WideString; const Grupo_IBSCBS: WideString): WideString; dispid 657;
+    function gIBSTot(vDif_UF: Double; vDevTrib_UF: Double; vIBSUF: Double; vDif_Mun: Double;
+                     vDevTrib_Mun: Double; vIBSMun: Double; vIBS: Double; vCredPres: Double;
+                     vCredPresCondSus: Double): WideString; dispid 658;
+    function gCBSTot(vDif: Double; vDevTrib: Double; vCBS: Double; vCredPres: Double;
+                     vCredPresCondSus: Double): WideString; dispid 659;
+    function gMonoTot(vIBSMono: Double; vCBSMono: Double; vIBSMonoReten: Double;
+                      vCBSMonoReten: Double; vIBSMonoRet: Double; vCBSMonoRet: Double): WideString; dispid 660;
+    function IBSCBSTot(vBCIBSCBS: Double; const gIBS_Opc: WideString; const gCBS_Opc: WideString;
+                       const gMono_Opc: WideString): WideString; dispid 661;
+    function totalRTC(const ICMSTot: WideString; const ISSQNtot: WideString;
+                      const retTrib: WideString; vIS: Double; const IBSCBSTot: WideString;
+                      vNFTot: Double): WideString; dispid 662;
+    function detalheRTC(nItem: Integer; const produto: WideString; const imposto: WideString;
+                        const infAdProd_Opc: WideString; pDevol_Opc: Double; vIPIDevol_Opc: Double;
+                        const obsContItem_Opc: WideString; const obsFiscoItem_Opc: WideString;
+                        vItem_Opc: Double; const DFeReferenciado_Opc: WideString): WideString; dispid 663;
+    function ev112110_informaPagto(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; out nProtocolo: WideString;
+                                   out dProtocolo: WideString; out msgDados: WideString;
+                                   out msgRetWS: WideString; out cStat: Integer;
+                                   out msgResultado: WideString; const proxy: WideString;
+                                   const usuario: WideString; const senha: WideString;
+                                   const licenca: WideString): WideString; dispid 664;
+    function ev211110_credPresumido(const siglaWS: WideString; tipoAmbiente: Integer;
+                                    const nomeCertificado: WideString; const Versao: WideString;
+                                    tpAutor: Integer; const CNPJAutor: WideString;
+                                    const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                    const dhEvento: WideString; nSeqEvento: Integer;
+                                    const verAplic: WideString; const gCredPres: WideString;
+                                    out nProtocolo: WideString; out dProtocolo: WideString;
+                                    out msgDados: WideString; out msgRetWS: WideString;
+                                    out cStat: Integer; out msgResultado: WideString;
+                                    const proxy: WideString; const usuario: WideString;
+                                    const senha: WideString; const licenca: WideString): WideString; dispid 665;
+    function gCredPres(nItem: Integer; vBC: Double; const cCredPresIBS_Opc: WideString;
+                       pCredPresIBS_Opc: Double; vCredPresIBS_Opc: Double;
+                       const cCredPresCBS_Opc: WideString; pCredPresCBS_Opc: Double;
+                       vCredPresCBS_Opc: Double): WideString; dispid 666;
+    function ev211120_destConsumo(const siglaWS: WideString; tipoAmbiente: Integer;
+                                  const nomeCertificado: WideString; const Versao: WideString;
+                                  tpAutor: Integer; const CNPJAutor: WideString;
+                                  const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                  const dhEvento: WideString; nSeqEvento: Integer;
+                                  const verAplic: WideString; const gConsumo: WideString;
+                                  out nProtocolo: WideString; out dProtocolo: WideString;
+                                  out msgDados: WideString; out msgRetWS: WideString;
+                                  out cStat: Integer; out msgResultado: WideString;
+                                  const proxy: WideString; const usuario: WideString;
+                                  const senha: WideString; const licenca: WideString): WideString; dispid 667;
+    function gConsumo(nItem: Integer; vIBS: Double; vCBS: Double; qConsumo: Double;
+                      const uConsumo: WideString; const DFeRef: WideString; nItemDFeRef: Integer): WideString; dispid 668;
+    function ev211124_perdaFOB(const siglaWS: WideString; tipoAmbiente: Integer;
+                               const nomeCertificado: WideString; const Versao: WideString;
+                               tpAutor: Integer; const CNPJAutor: WideString;
+                               const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                               const dhEvento: WideString; nSeqEvento: Integer;
+                               const verAplic: WideString; const gPerecimento: WideString;
+                               out nProtocolo: WideString; out dProtocolo: WideString;
+                               out msgDados: WideString; out msgRetWS: WideString;
+                               out cStat: Integer; out msgResultado: WideString;
+                               const proxy: WideString; const usuario: WideString;
+                               const senha: WideString; const licenca: WideString): WideString; dispid 669;
+    function gPerecimento(nItem: Integer; vIBS: Double; vCBS: Double; qPerecimento: Double;
+                          const uPerecimento: WideString): WideString; dispid 670;
+    function ev211128_aceiteDebito(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; const indAceitacao: WideString;
+                                   out nProtocolo: WideString; out dProtocolo: WideString;
+                                   out msgDados: WideString; out msgRetWS: WideString;
+                                   out cStat: Integer; out msgResultado: WideString;
+                                   const proxy: WideString; const usuario: WideString;
+                                   const senha: WideString; const licenca: WideString): WideString; dispid 671;
+    function ev211130_imobilizaItem(const siglaWS: WideString; tipoAmbiente: Integer;
+                                    const nomeCertificado: WideString; const Versao: WideString;
+                                    tpAutor: Integer; const CNPJAutor: WideString;
+                                    const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                    const dhEvento: WideString; nSeqEvento: Integer;
+                                    const verAplic: WideString; const gImobilizacao: WideString;
+                                    out nProtocolo: WideString; out dProtocolo: WideString;
+                                    out msgDados: WideString; out msgRetWS: WideString;
+                                    out cStat: Integer; out msgResultado: WideString;
+                                    const proxy: WideString; const usuario: WideString;
+                                    const senha: WideString; const licenca: WideString): WideString; dispid 672;
+    function gImobilizacao(nItem: Integer; vIBS: Double; vCBS: Double; qImobilizado: Double;
+                           const uImobilizado: WideString): WideString; dispid 673;
+    function ev211140_credCombustivel(const siglaWS: WideString; tipoAmbiente: Integer;
+                                      const nomeCertificado: WideString; const Versao: WideString;
+                                      tpAutor: Integer; const CNPJAutor: WideString;
+                                      const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                      const dhEvento: WideString; nSeqEvento: Integer;
+                                      const verAplic: WideString; const gConsumoComb: WideString;
+                                      out nProtocolo: WideString; out dProtocolo: WideString;
+                                      out msgDados: WideString; out msgRetWS: WideString;
+                                      out cStat: Integer; out msgResultado: WideString;
+                                      const proxy: WideString; const usuario: WideString;
+                                      const senha: WideString; const licenca: WideString): WideString; dispid 674;
+    function gConsumoComb(nItem: Integer; vIBS: Double; vCBS: Double; qComb: Double;
+                          const uComb: WideString): WideString; dispid 675;
+    function ev211150_credBensServicos(const siglaWS: WideString; tipoAmbiente: Integer;
+                                       const nomeCertificado: WideString; const Versao: WideString;
+                                       tpAutor: Integer; const CNPJAutor: WideString;
+                                       const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                       const dhEvento: WideString; nSeqEvento: Integer;
+                                       const verAplic: WideString; const gCredito: WideString;
+                                       out nProtocolo: WideString; out dProtocolo: WideString;
+                                       out msgDados: WideString; out msgRetWS: WideString;
+                                       out cStat: Integer; out msgResultado: WideString;
+                                       const proxy: WideString; const usuario: WideString;
+                                       const senha: WideString; const licenca: WideString): WideString; dispid 676;
+    function gCredito(nItem: Integer; vCredIBS: Double; vCredCBS: Double): WideString; dispid 677;
+    function ev212110_transCredIBS(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; const indAceitacao: WideString;
+                                   out nProtocolo: WideString; out dProtocolo: WideString;
+                                   out msgDados: WideString; out msgRetWS: WideString;
+                                   out cStat: Integer; out msgResultado: WideString;
+                                   const proxy: WideString; const usuario: WideString;
+                                   const senha: WideString; const licenca: WideString): WideString; dispid 678;
+    function ev212120_transCredCBS(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; const indAceitacao: WideString;
+                                   out nProtocolo: WideString; out dProtocolo: WideString;
+                                   out msgDados: WideString; out msgRetWS: WideString;
+                                   out cStat: Integer; out msgResultado: WideString;
+                                   const proxy: WideString; const usuario: WideString;
+                                   const senha: WideString; const licenca: WideString): WideString; dispid 679;
+    function ev110001_cancEvento(const siglaWS: WideString; tipoAmbiente: Integer;
+                                 const nomeCertificado: WideString; const Versao: WideString;
+                                 tpAutor: Integer; const CNPJAutor: WideString;
+                                 const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                 const dhEvento: WideString; nSeqEvento: Integer;
+                                 const verAplic: WideString; const tpEventoAut: WideString;
+                                 const nProtEvento: WideString; out nProtocolo: WideString;
+                                 out dProtocolo: WideString; out msgDados: WideString;
+                                 out msgRetWS: WideString; out cStat: Integer;
+                                 out msgResultado: WideString; const proxy: WideString;
+                                 const usuario: WideString; const senha: WideString;
+                                 const licenca: WideString): WideString; dispid 680;
+    function refNFe(const chaveNFe: WideString): WideString; dispid 681;
+    function gTransfCred(vIBS: Double; vCBS: Double): WideString; dispid 682;
+    function gTribCompraGov(pAliqIBSUF: Double; vTribIBSUF: Double; pAliqIBSMun: Double;
+                            vTribIBSMun: Double; pAliqCBS: Double; vTribCBS: Double): WideString; dispid 683;
+    function gCredPresIBSZFM(tpCredPresIBSZFM: Integer; vCredPresIBSZFM: Double): WideString; dispid 684;
+    function ev112130_perdaCIF(const siglaWS: WideString; tipoAmbiente: Integer;
+                               const nomeCertificado: WideString; const Versao: WideString;
+                               tpAutor: Integer; const CNPJAutor: WideString;
+                               const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                               const dhEvento: WideString; nSeqEvento: Integer;
+                               const verAplic: WideString; const gPerecimento: WideString;
+                               out nProtocolo: WideString; out dProtocolo: WideString;
+                               out msgDados: WideString; out msgRetWS: WideString;
+                               out cStat: Integer; out msgResultado: WideString;
+                               const proxy: WideString; const usuario: WideString;
+                               const senha: WideString; const licenca: WideString): WideString; dispid 685;
+    function ev112120_ImpALCZFM(const siglaWS: WideString; tipoAmbiente: Integer;
+                                const nomeCertificado: WideString; const Versao: WideString;
+                                tpAutor: Integer; const CNPJAutor: WideString;
+                                const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                const dhEvento: WideString; nSeqEvento: Integer;
+                                const verAplic: WideString; const gPerecimento: WideString;
+                                out nProtocolo: WideString; out dProtocolo: WideString;
+                                out msgDados: WideString; out msgRetWS: WideString;
+                                out cStat: Integer; out msgResultado: WideString;
+                                const proxy: WideString; const usuario: WideString;
+                                const senha: WideString; const licenca: WideString): WideString; dispid 686;
+    function ev112140_naoOcFornPagAnt(const siglaWS: WideString; tipoAmbiente: Integer;
+                                      const nomeCertificado: WideString; const Versao: WideString;
+                                      tpAutor: Integer; const CNPJAutor: WideString;
+                                      const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                      const dhEvento: WideString; nSeqEvento: Integer;
+                                      const verAplic: WideString; const gPerecimento: WideString;
+                                      out nProtocolo: WideString; out dProtocolo: WideString;
+                                      out msgDados: WideString; out msgRetWS: WideString;
+                                      out cStat: Integer; out msgResultado: WideString;
+                                      const proxy: WideString; const usuario: WideString;
+                                      const senha: WideString; const licenca: WideString): WideString; dispid 687;
+    function gItemNaoFornecido(nItem: Integer; vIBS: Double; vCBS: Double; qNaoFornecida: Double;
+                               const uNaoFornecida: WideString): WideString; dispid 688;
+    function gConsumoZFM(nItem: Integer; vIBS: Double; vCBS: Double; qtde: Double;
+                         const unidade: WideString): WideString; dispid 689;
+    function produtoRTC(const cProd: WideString; const cEAN: WideString; const xProd: WideString;
+                        const NCM: WideString; const NVE_Opc: WideString;
+                        const CEST_Opc: WideString; const indEscala_Opc: WideString;
+                        const CNPJFab_Opc: WideString; const cBenef_Opc: WideString;
+                        const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                        const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                        const cEANTrib: WideString; const uTrib: WideString;
+                        const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                        vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                        const DI_Opc: WideString; const detExport_Opc: WideString;
+                        const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                        const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
+                        const rastro_Opc: WideString; const credPresumido_Opc: WideString;
+                        indBemMovelUsado_Opc: Integer): WideString; dispid 690;
+    function identificadorRTCVFP(cUF: Integer; cNF: Integer; const natOp: WideString;
+                                 mod_: Integer; serie: Integer; nNF: Integer;
+                                 const dhEmi: WideString; const dhSaiEnt: WideString;
+                                 tpNF: Integer; idDest: Integer; const cMunFG: WideString;
+                                 const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer;
+                                 cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer;
+                                 indPres: Integer; procEmi: Integer; const verProc: WideString;
+                                 const dhCont_Opc: WideString; const xJust_Opc: WideString;
+                                 indIntermed_Opc: Integer; const camposRTC_Opc: WideString): WideString; dispid 691;
+    function gPerecimentoCIF(nItem: Integer; vIBS: Double; vCBS: Double; qPerecimento: Double;
+                             const uPerecimento: WideString; vEstornoIBS: Double;
+                             vEstornoCBS: Double): WideString; dispid 692;
+    function identificadorRTCv130(cUF: Integer; cNF: Integer; const natOp: WideString;
+                                  mod_: Integer; serie: Integer; nNF: Integer;
+                                  const dhEmi: WideString; const dhSaiEnt: WideString;
+                                  tpNF: Integer; idDest: Integer; const cMunFG: WideString;
+                                  const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer;
+                                  cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer;
+                                  indPres: Integer; procEmi: Integer; const verProc: WideString;
+                                  const dhCont: WideString; const xJust: WideString;
+                                  indIntermed_Opc: Integer; const cMunFGIBS_Opc: WideString;
+                                  const tpNFDebito_Opc: WideString;
+                                  const tpNFCredito_Opc: WideString;
+                                  const gCompraGov_Opc: WideString;
+                                  const NFePagAntecipado_Opc: WideString;
+                                  const dPrevEntrega_Opc: WideString): WideString; dispid 693;
+    function produtoRTCv130(const cProd: WideString; const cEAN: WideString;
+                            const xProd: WideString; const NCM: WideString;
+                            const NVE_Opc: WideString; const CEST_Opc: WideString;
+                            const indEscala_Opc: WideString; const CNPJFab_Opc: WideString;
+                            const cBenef_Opc: WideString; const EXTIPI_Opc: WideString;
+                            CFOP: Integer; const uCom: WideString; const qCom: WideString;
+                            const vUnCom: WideString; vProd: Double; const cEANTrib: WideString;
+                            const uTrib: WideString; const qTrib: WideString;
+                            const vUnTrib: WideString; vFrete: Double; vSeg: Double; vDesc: Double;
+                            vOutro: Double; indTot: Integer; const DI_Opc: WideString;
+                            const detExport_Opc: WideString; const DetEspecifico_Opc: WideString;
+                            const xPed_Opc: WideString; const nItemPed_Opc: WideString;
+                            const nFCI_Opc: WideString; const rastro_Opc: WideString;
+                            const credPresumido_Opc: WideString; indBemMovelUsado_Opc: Integer;
+                            const tpCredPresIBSZFM_Opc: WideString): WideString; dispid 694;
+    function IBSCBSv130(const CST: WideString; const cClassTrib: WideString;
+                        const indDoacao_Opc: WideString; const gTributo: WideString;
+                        const gEstornoCred_Opc: WideString; const gCredPresumido_Opc: WideString): WideString; dispid 695;
+    function gAjusteCompet(const competApur: WideString; vIBS: Double; vCBS: Double): WideString; dispid 696;
+    function gEstornoCred(vIBSEstCred: Double; vCBSEstCred: Double): WideString; dispid 697;
+    function gCredPresOper(vBCCredPres: Double; const cCredPres: WideString;
+                           pIBSCredPres_Opc: Double; vIBSCredPres_Opc: Double;
+                           vIBSCredPresCondSus_Opc: Double; pCBSCredPres_Opc: Double;
+                           vCBSCredPres_Opc: Double; vCBSCredPresCondSus_Opc: Double): WideString; dispid 698;
+    function gCredPresIBSZFMv130(const competApur: WideString; tpCredPresIBSZFM: Integer;
+                                 vCredPresIBSZFM: Double): WideString; dispid 699;
+    function IBSCBSTotv130(vBCIBSCBS: Double; const gIBS_Opc: WideString;
+                           const gCBS_Opc: WideString; const gMono_Opc: WideString;
+                           const gEstornoCred_Opc: WideString): WideString; dispid 700;
+    function ev112150_atualizaDataPrevEntrega(const siglaWS: WideString; tipoAmbiente: Integer;
+                                              const nomeCertificado: WideString;
+                                              const Versao: WideString; tpAutor: Integer;
+                                              const CNPJAutor: WideString;
+                                              const cOrgaoAutor: WideString;
+                                              const chaveNFe: WideString;
+                                              const dhEvento: WideString; nSeqEvento: Integer;
+                                              const verAplic: WideString;
+                                              const dPrevEntrega: WideString;
+                                              out nProtocolo: WideString;
+                                              out dProtocolo: WideString; out msgDados: WideString;
+                                              out msgRetWS: WideString; out cStat: Integer;
+                                              out msgResultado: WideString;
+                                              const proxy: WideString; const usuario: WideString;
+                                              const senha: WideString; const licenca: WideString): WideString; dispid 701;
+    function gIBSCBSv130(vBC: Double; const gIBSUF: WideString; const gIBSMun: WideString;
+                         vIBS: Double; const gCBS: WideString; const gTribRegular_Opc: WideString;
+                         const gTribCompraGov_Opc: WideString): WideString; dispid 702;
+    function identificadorRTCv140(cUF: Integer; cNF: Integer; const natOp: WideString;
+                                  mod_: Integer; serie: Integer; nNF: Integer;
+                                  const dhEmi: WideString; const dhSaiEnt: WideString;
+                                  tpNF: Integer; idDest: Integer; const cMunFG: WideString;
+                                  const NFref_Opc: WideString; tpImp: Integer; tpEmis: Integer;
+                                  cDV: Integer; tpAmb: Integer; finNFe: Integer; indFinal: Integer;
+                                  indPres: Integer; procEmi: Integer; const verProc: WideString;
+                                  const dhCont: WideString; const xJust: WideString;
+                                  indIntermed_Opc: Integer; const cMunFGIBS_Opc: WideString;
+                                  const tpNFDebito_Opc: WideString;
+                                  const tpNFCredito_Opc: WideString;
+                                  const gCompraGov_Opc: WideString;
+                                  const NFePagAntecipado_Opc: WideString;
+                                  const dPrevEntrega_Opc: WideString; const cIndOp_Opc: WideString): WideString; dispid 703;
+    function gCompraGovv140(tpEnteGov: Integer; pRedutor: Double; tpOperGov: Integer;
+                            const refDFeAnt_Opc: WideString): WideString; dispid 704;
+    function refDFeAnt(const chaveDFe: WideString): WideString; dispid 705;
+    function emitenteRTC(const CNPJ: WideString; const CPF: WideString; const xNome: WideString;
+                         const xFant: WideString; const xLgr: WideString; const nro: WideString;
+                         const xCpl: WideString; const xBairro: WideString; const cMun: WideString;
+                         const xMun: WideString; const UF: WideString; const CEP: WideString;
+                         const cPais: WideString; const xPais: WideString; const fone: WideString;
+                         const IE: WideString; const IEST: WideString; const IM: WideString;
+                         const CNAE: WideString; const CRT: WideString; const ISUFEmit: WideString): WideString; dispid 706;
+    function gIBSUFv140(pIBSUF: Double; pDif_Opc: Double; vDif_Opc: Double; pDevTrib_Opc: Double;
+                        vDevTrib_Opc: Double; pRedAliq_Opc: Double; pAliqEfet_Opc: Double;
+                        vIBSUF: Double): WideString; dispid 707;
+    function gIBSMunv140(pIBSMun: Double; pDif_Opc: Double; vDif_Opc: Double; pDevTrib_Opc: Double;
+                         vDevTrib_Opc: Double; pRedAliq_Opc: Double; pAliqEfet_Opc: Double;
+                         vIBSMun: Double): WideString; dispid 708;
+    function gCBSv140(pCBS: Double; pDif_Opc: Double; vDif_Opc: Double; pDevTrib_Opc: Double;
+                      vDevTrib_Opc: Double; pRedAliq_Opc: Double; pAliqEfet_Opc: Double;
+                      const gALCZFMCBS_Opc: WideString; vCBS: Double): WideString; dispid 709;
+    function gALCZFMCBS(tpALCZFMCBS: Integer; const nProcSuframa_Opc: WideString;
+                        pAliqEfetRegCBS: Double; vTribRegCBS: Double): WideString; dispid 710;
+    function gCredPresOperv140(nItem: Integer; vBCCredPres: Double; const cCredPres: WideString;
+                               pIBSCredPres_Opc: Double; vIBSCredPres_Opc: Double;
+                               pCBSCredPres_Opc: Double; vCBSCredPres_Opc: Double): WideString; dispid 711;
+    function gIBSCBSMonov150(const gIBSMonoAdRem_Opc: WideString;
+                             const gIBSMonoAdValorem_Opc: WideString;
+                             const gCBSMonoAdRem_Opc: WideString;
+                             const gCBSMonoAdValorem_Opc: WideString; vTotIBSMonoItem: Double;
+                             vTotCBSMonoItem: Double): WideString; dispid 712;
+    function gIBSMonoAdRem(qBCMono_Opc: Double; adRemIBS_Opc: Double; vIBSMono_Opc: Double;
+                           qBCMonoReten_Opc: Double; adRemIBSReten_Opc: Double;
+                           vIBSMonoReten_Opc: Double; vIBSMonoRet_Opc: Double;
+                           qBCBioComb_Opc: Double; vIBSDiferenca_Opc: Double): WideString; dispid 713;
+    function gIBSMonoAdValorem(vBCMono_Opc: Double; pAliqMonoUF_Opc: Double;
+                               vIBSMonoUF_Opc: Double; pAliqMonoMun_Opc: Double;
+                               vIBSMonoMun_Opc: Double; vIBSMono_Opc: Double;
+                               vBCMonoReten_Opc: Double; pAliqMonoReten_Opc: Double;
+                               vIBSMonoReten_Opc: Double; vIBSMonoRet_Opc: Double;
+                               qBCBioComb_Opc: Double; vIBSDiferenca_Opc: Double): WideString; dispid 714;
+    function gCBSMonoAdRem(qBCMono_Opc: Double; adRemCBS_Opc: Double; vCBSMono_Opc: Double;
+                           qBCMonoReten_Opc: Double; adRemCBSReten_Opc: Double;
+                           vCBSMonoReten_Opc: Double; vCBSMonoRet_Opc: Double;
+                           qBCBioComb_Opc: Double; vCBSDiferenca_Opc: Double): WideString; dispid 715;
+    function gCBSMonoAdValorem(vBCMono_Opc: Double; pAliqMonoCBS_Opc: Double; vCBSMono_Opc: Double;
+                               vBCMonoReten_Opc: Double; pAliqMonoReten_Opc: Double;
+                               vCBSMonoReten_Opc: Double; vCBSMonoRet_Opc: Double;
+                               qBCBioComb_Opc: Double; vCBSDiferenca_Opc: Double): WideString; dispid 716;
+    function produtoRTCvProdLiq(const cProd: WideString; const cEAN: WideString;
+                                const xProd: WideString; const NCM: WideString;
+                                const NVE_Opc: WideString; const CEST_Opc: WideString;
+                                const indEscala_Opc: WideString; const CNPJFab_Opc: WideString;
+                                const cBenef_Opc: WideString; const EXTIPI_Opc: WideString;
+                                CFOP: Integer; const uCom: WideString; const qCom: WideString;
+                                const vUnCom: WideString; vProd: Double;
+                                const cEANTrib: WideString; const uTrib: WideString;
+                                const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                                vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                                const DI_Opc: WideString; const detExport_Opc: WideString;
+                                const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                                const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
+                                const rastro_Opc: WideString; const credPresumido_Opc: WideString;
+                                indBemMovelUsado_Opc: Integer;
+                                const tpCredPresIBSZFM_Opc: WideString;
+                                const vUnComLiq: WideString; vProdLiq: Double): WideString; dispid 717;
+    function ICMSPrevistoPagAnt(vICMSPrevisto: Double): WideString; dispid 718;
+    function totalRTCvProdLiqTot(const ICMSTot: WideString; const ISSQNtot: WideString;
+                                 const retTrib: WideString; vIS: Double;
+                                 const IBSCBSTot: WideString; vNFTot: Double; vProdLiqTot: Double): WideString; dispid 719;
+    function gPgto(nPag: Integer; const idTransacao: WideString; const tpMeioPgto: WideString;
+                   const CNPJReceb: WideString; const CNPJBasePSP: WideString): WideString; dispid 720;
+    function NFeRTC(const Versao: WideString; const Id: WideString; const ide: WideString;
+                    const emit: WideString; const avulsa_Opc: WideString;
+                    const dest_Opc: WideString; const retirada_Opc: WideString;
+                    const entrega_Opc: WideString; const detalhes: WideString;
+                    const total: WideString; const transp: WideString; const cobr_Opc: WideString;
+                    const pag_Opc: WideString; const infAdic_Opc: WideString;
+                    const exporta_Opc: WideString; const compra_Opc: WideString;
+                    const cana_Opc: WideString; const autXML_Opc: WideString;
+                    const infRespTec_Opc: WideString; const infIntermed_Opc: WideString;
+                    const agropecuario_Opc: WideString; const gPgtoVinc_Opc: WideString): WideString; dispid 721;
+    function ev110300_vinculaPagto(const siglaWS: WideString; tipoAmbiente: Integer;
+                                   const nomeCertificado: WideString; const Versao: WideString;
+                                   tpAutor: Integer; const CNPJAutor: WideString;
+                                   const cOrgaoAutor: WideString; const chaveNFe: WideString;
+                                   const dhEvento: WideString; nSeqEvento: Integer;
+                                   const verAplic: WideString; const nProt: WideString;
+                                   const idTransacao: WideString; const tpMeioPgto: WideString;
+                                   const CNPJReceb: WideString; const CNPJBasePSP: WideString;
+                                   out nProtocolo: WideString; out dProtocolo: WideString;
+                                   out msgDados: WideString; out msgRetWS: WideString;
+                                   out cStat: Integer; out msgResultado: WideString;
+                                   const proxy: WideString; const usuario: WideString;
+                                   const senha: WideString; const licenca: WideString): WideString; dispid 722;
+    function emitenteSN(const _CNPJ: WideString; const _CPF: WideString; const _xNome: WideString;
+                        const _xFant: WideString; const _xLgr: WideString; const _nro: WideString;
+                        const _xCpl: WideString; const _xBairro: WideString;
+                        const _cMun: WideString; const _xMun: WideString; const _UF: WideString;
+                        const _CEP: WideString; const _cPais: WideString; const _xPais: WideString;
+                        const _fone: WideString; const _IE: WideString; const _IEST: WideString;
+                        const _IM: WideString; const _CNAE: WideString; const _CRT: WideString;
+                        const _ISUFEmit: WideString; const tpRegimeIBSCBS: WideString): WideString; dispid 723;
+    function produtoSN(const cProd: WideString; const cEAN: WideString; const xProd: WideString;
+                       const NCM: WideString; const NVE_Opc: WideString;
+                       const CEST_Opc: WideString; const indEscala_Opc: WideString;
+                       const CNPJFab_Opc: WideString; const cBenef_Opc: WideString;
+                       const EXTIPI_Opc: WideString; CFOP: Integer; const uCom: WideString;
+                       const qCom: WideString; const vUnCom: WideString; vProd: Double;
+                       const cEANTrib: WideString; const uTrib: WideString;
+                       const qTrib: WideString; const vUnTrib: WideString; vFrete: Double;
+                       vSeg: Double; vDesc: Double; vOutro: Double; indTot: Integer;
+                       const DI_Opc: WideString; const detExport_Opc: WideString;
+                       const DetEspecifico_Opc: WideString; const xPed_Opc: WideString;
+                       const nItemPed_Opc: WideString; const nFCI_Opc: WideString;
+                       const rastro_Opc: WideString; const credPresumido_Opc: WideString;
+                       indBemMovelUsado_Opc: Integer; const tpCredPresIBSZFM_Opc: WideString;
+                       const vUnComLiq: WideString; vProdLiq: Double; const cAtivSN_Opc: WideString): WideString; dispid 724;
+    function gTribSN(pIBSSN_Opc: Double; vIBSSN_Opc: Double; pCBSSN_Opc: Double; vCBSSN_Opc: Double): WideString; dispid 725;
+    function IBSCBSSN(const CST: WideString; const cClassTrib: WideString;
+                      const indDoacao_Opc: WideString; const gTributo: WideString;
+                      const gEstornoCred_Opc: WideString; const gCredPresumido_Opc: WideString;
+                      const gTribSN_Opc: WideString): WideString; dispid 726;
+    function gTribSNTot(vIBSSN: Double; vCBSSN: Double): WideString; dispid 727;
+    function IBSCBSTotSN(vBCIBSCBS: Double; const gIBS_Opc: WideString; const gCBS_Opc: WideString;
+                         const gMono_Opc: WideString; const gEstornoCred_Opc: WideString;
+                         const gTribSN_Opc: WideString): WideString; dispid 728;
   end;
 
 // *********************************************************************//
@@ -5199,11 +6400,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoUtil provides a Create and CreateRemote method to          
-// create instances of the default interface NFe_Util_2G_Interface exposed by              
-// the CoClass Util. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoUtil provides a Create and CreateRemote method to
+// create instances of the default interface NFe_Util_2G_Interface exposed by
+// the CoClass Util. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoUtil = class
     class function Create: NFe_Util_2G_Interface;
@@ -5211,23 +6412,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFeWebDownLoad provides a Create and CreateRemote method to          
-// create instances of the default interface _NFeWebDownLoad exposed by              
-// the CoClass NFeWebDownLoad. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
-// *********************************************************************//
-  CoNFeWebDownLoad = class
-    class function Create: _NFeWebDownLoad;
-    class function CreateRemote(const MachineName: string): _NFeWebDownLoad;
-  end;
-
-// *********************************************************************//
-// The Class CoSCERecepcaoRFB provides a Create and CreateRemote method to          
-// create instances of the default interface _SCERecepcaoRFB exposed by              
-// the CoClass SCERecepcaoRFB. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoSCERecepcaoRFB provides a Create and CreateRemote method to
+// create instances of the default interface _SCERecepcaoRFB exposed by
+// the CoClass SCERecepcaoRFB. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoSCERecepcaoRFB = class
     class function Create: _SCERecepcaoRFB;
@@ -5235,11 +6424,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg exposed by              
-// the CoClass NFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg exposed by
+// the CoClass NFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg = class
     class function Create: _NFe_Util_2G_sceRecepcaoDPEC_sceCabecMsg;
@@ -5247,11 +6436,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CosceRecepcaoDPECCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _sceRecepcaoDPECCompletedEventHandler exposed by              
-// the CoClass sceRecepcaoDPECCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CosceRecepcaoDPECCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _sceRecepcaoDPECCompletedEventHandler exposed by
+// the CoClass sceRecepcaoDPECCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CosceRecepcaoDPECCompletedEventHandler = class
     class function Create: _sceRecepcaoDPECCompletedEventHandler;
@@ -5259,11 +6448,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CosceRecepcaoDPECCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _sceRecepcaoDPECCompletedEventArgs exposed by              
-// the CoClass sceRecepcaoDPECCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CosceRecepcaoDPECCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _sceRecepcaoDPECCompletedEventArgs exposed by
+// the CoClass sceRecepcaoDPECCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CosceRecepcaoDPECCompletedEventArgs = class
     class function Create: _sceRecepcaoDPECCompletedEventArgs;
@@ -5271,11 +6460,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoSCEConsultaRFB provides a Create and CreateRemote method to          
-// create instances of the default interface _SCEConsultaRFB exposed by              
-// the CoClass SCEConsultaRFB. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoSCEConsultaRFB provides a Create and CreateRemote method to
+// create instances of the default interface _SCEConsultaRFB exposed by
+// the CoClass SCEConsultaRFB. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoSCEConsultaRFB = class
     class function Create: _SCEConsultaRFB;
@@ -5283,11 +6472,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_sceConsultaDPEC_sceCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_sceConsultaDPEC_sceCabecMsg exposed by              
-// the CoClass NFe_Util_2G_sceConsultaDPEC_sceCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_sceConsultaDPEC_sceCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_sceConsultaDPEC_sceCabecMsg exposed by
+// the CoClass NFe_Util_2G_sceConsultaDPEC_sceCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_sceConsultaDPEC_sceCabecMsg = class
     class function Create: _NFe_Util_2G_sceConsultaDPEC_sceCabecMsg;
@@ -5295,11 +6484,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CosceConsultaDPECCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _sceConsultaDPECCompletedEventHandler exposed by              
-// the CoClass sceConsultaDPECCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CosceConsultaDPECCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _sceConsultaDPECCompletedEventHandler exposed by
+// the CoClass sceConsultaDPECCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CosceConsultaDPECCompletedEventHandler = class
     class function Create: _sceConsultaDPECCompletedEventHandler;
@@ -5307,11 +6496,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CosceConsultaDPECCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _sceConsultaDPECCompletedEventArgs exposed by              
-// the CoClass sceConsultaDPECCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CosceConsultaDPECCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _sceConsultaDPECCompletedEventArgs exposed by
+// the CoClass sceConsultaDPECCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CosceConsultaDPECCompletedEventArgs = class
     class function Create: _sceConsultaDPECCompletedEventArgs;
@@ -5319,11 +6508,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoRecepcaoEvento provides a Create and CreateRemote method to          
-// create instances of the default interface _RecepcaoEvento exposed by              
-// the CoClass RecepcaoEvento. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoRecepcaoEvento provides a Create and CreateRemote method to
+// create instances of the default interface _RecepcaoEvento exposed by
+// the CoClass RecepcaoEvento. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoRecepcaoEvento = class
     class function Create: _RecepcaoEvento;
@@ -5331,11 +6520,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_RecepcaoEvento_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_RecepcaoEvento_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_RecepcaoEvento_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_RecepcaoEvento_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_RecepcaoEvento_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_RecepcaoEvento_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_RecepcaoEvento_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_RecepcaoEvento_nfeCabecMsg;
@@ -5343,11 +6532,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler = class
     class function Create: _NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler;
@@ -5355,11 +6544,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs = class
     class function Create: _NFe_Util_2G_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs;
@@ -5367,11 +6556,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeAutorizacao provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeAutorizacao exposed by              
-// the CoClass NfeAutorizacao. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeAutorizacao provides a Create and CreateRemote method to
+// create instances of the default interface _NfeAutorizacao exposed by
+// the CoClass NfeAutorizacao. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeAutorizacao = class
     class function Create: _NfeAutorizacao;
@@ -5379,11 +6568,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeAutorizacao_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_nfeAutorizacao_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeAutorizacao_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_nfeAutorizacao_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeAutorizacao_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_nfeAutorizacao_nfeCabecMsg;
@@ -5391,11 +6580,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventHandler;
@@ -5403,11 +6592,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteCompletedEventArgs;
@@ -5415,11 +6604,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventHandler;
@@ -5427,11 +6616,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfeAutorizacao_nfeAutorizacaoLoteZipCompletedEventArgs;
@@ -5439,11 +6628,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeStatusServico provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeStatusServico exposed by              
-// the CoClass NfeStatusServico. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeStatusServico provides a Create and CreateRemote method to
+// create instances of the default interface _NfeStatusServico exposed by
+// the CoClass NfeStatusServico. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeStatusServico = class
     class function Create: _NfeStatusServico;
@@ -5451,11 +6640,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventHandler;
@@ -5463,11 +6652,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfeStatusServico_nfeStatusServicoNFCompletedEventArgs;
@@ -5475,11 +6664,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeStatusServico2 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeStatusServico2 exposed by              
-// the CoClass NfeStatusServico2. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeStatusServico2 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeStatusServico2 exposed by
+// the CoClass NfeStatusServico2. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeStatusServico2 = class
     class function Create: _NfeStatusServico2;
@@ -5487,11 +6676,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_NfeStatusServico2_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_NfeStatusServico2_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_NfeStatusServico2_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_NfeStatusServico2_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_NfeStatusServico2_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_NfeStatusServico2_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_NfeStatusServico2_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_NfeStatusServico2_nfeCabecMsg;
@@ -5499,11 +6688,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeStatusServicoNF2CompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeStatusServicoNF2CompletedEventHandler exposed by              
-// the CoClass nfeStatusServicoNF2CompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeStatusServicoNF2CompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeStatusServicoNF2CompletedEventHandler exposed by
+// the CoClass nfeStatusServicoNF2CompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeStatusServicoNF2CompletedEventHandler = class
     class function Create: _nfeStatusServicoNF2CompletedEventHandler;
@@ -5511,11 +6700,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeStatusServicoNF2CompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeStatusServicoNF2CompletedEventArgs exposed by              
-// the CoClass nfeStatusServicoNF2CompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeStatusServicoNF2CompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeStatusServicoNF2CompletedEventArgs exposed by
+// the CoClass nfeStatusServicoNF2CompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeStatusServicoNF2CompletedEventArgs = class
     class function Create: _nfeStatusServicoNF2CompletedEventArgs;
@@ -5523,11 +6712,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeRetRecepcao provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeRetRecepcao exposed by              
-// the CoClass NfeRetRecepcao. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeRetRecepcao provides a Create and CreateRemote method to
+// create instances of the default interface _NfeRetRecepcao exposed by
+// the CoClass NfeRetRecepcao. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeRetRecepcao = class
     class function Create: _NfeRetRecepcao;
@@ -5535,11 +6724,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeRetRecepcaoCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeRetRecepcaoCompletedEventHandler exposed by              
-// the CoClass nfeRetRecepcaoCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeRetRecepcaoCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeRetRecepcaoCompletedEventHandler exposed by
+// the CoClass nfeRetRecepcaoCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeRetRecepcaoCompletedEventHandler = class
     class function Create: _nfeRetRecepcaoCompletedEventHandler;
@@ -5547,11 +6736,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeRetRecepcaoCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeRetRecepcaoCompletedEventArgs exposed by              
-// the CoClass nfeRetRecepcaoCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeRetRecepcaoCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeRetRecepcaoCompletedEventArgs exposed by
+// the CoClass nfeRetRecepcaoCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeRetRecepcaoCompletedEventArgs = class
     class function Create: _nfeRetRecepcaoCompletedEventArgs;
@@ -5559,11 +6748,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeRetAutorizacao4 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeRetAutorizacao4 exposed by              
-// the CoClass NfeRetAutorizacao4. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeRetAutorizacao4 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeRetAutorizacao4 exposed by
+// the CoClass NfeRetAutorizacao4. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeRetAutorizacao4 = class
     class function Create: _NfeRetAutorizacao4;
@@ -5571,11 +6760,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventHandler;
@@ -5583,11 +6772,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfe4_RetRecepcao_nfeRetAutorizacaoLoteCompletedEventArgs;
@@ -5595,11 +6784,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeRetRecepcao2 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeRetRecepcao2 exposed by              
-// the CoClass NfeRetRecepcao2. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeRetRecepcao2 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeRetRecepcao2 exposed by
+// the CoClass NfeRetRecepcao2. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeRetRecepcao2 = class
     class function Create: _NfeRetRecepcao2;
@@ -5607,11 +6796,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_NfeRetRecepcao2_nfeCabecMsg;
@@ -5619,11 +6808,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeRetRecepcao2CompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeRetRecepcao2CompletedEventHandler exposed by              
-// the CoClass nfeRetRecepcao2CompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeRetRecepcao2CompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeRetRecepcao2CompletedEventHandler exposed by
+// the CoClass nfeRetRecepcao2CompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeRetRecepcao2CompletedEventHandler = class
     class function Create: _nfeRetRecepcao2CompletedEventHandler;
@@ -5631,11 +6820,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeRetRecepcao2CompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeRetRecepcao2CompletedEventArgs exposed by              
-// the CoClass nfeRetRecepcao2CompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeRetRecepcao2CompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeRetRecepcao2CompletedEventArgs exposed by
+// the CoClass nfeRetRecepcao2CompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeRetRecepcao2CompletedEventArgs = class
     class function Create: _nfeRetRecepcao2CompletedEventArgs;
@@ -5643,11 +6832,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeRetAutorizacao provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeRetAutorizacao exposed by              
-// the CoClass NfeRetAutorizacao. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeRetAutorizacao provides a Create and CreateRemote method to
+// create instances of the default interface _NfeRetAutorizacao exposed by
+// the CoClass NfeRetAutorizacao. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeRetAutorizacao = class
     class function Create: _NfeRetAutorizacao;
@@ -5655,11 +6844,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_nfeRetAutorizacao_nfeCabecMsg;
@@ -5667,11 +6856,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventHandler;
@@ -5679,11 +6868,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfeRetAutorizacao_nfeRetAutorizacaoLoteCompletedEventArgs;
@@ -5691,11 +6880,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeRecepcao provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeRecepcao exposed by              
-// the CoClass NfeRecepcao. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeRecepcao provides a Create and CreateRemote method to
+// create instances of the default interface _NfeRecepcao exposed by
+// the CoClass NfeRecepcao. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeRecepcao = class
     class function Create: _NfeRecepcao;
@@ -5703,11 +6892,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeRecepcaoLoteCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeRecepcaoLoteCompletedEventHandler exposed by              
-// the CoClass nfeRecepcaoLoteCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeRecepcaoLoteCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeRecepcaoLoteCompletedEventHandler exposed by
+// the CoClass nfeRecepcaoLoteCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeRecepcaoLoteCompletedEventHandler = class
     class function Create: _nfeRecepcaoLoteCompletedEventHandler;
@@ -5715,11 +6904,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeRecepcaoLoteCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeRecepcaoLoteCompletedEventArgs exposed by              
-// the CoClass nfeRecepcaoLoteCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeRecepcaoLoteCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeRecepcaoLoteCompletedEventArgs exposed by
+// the CoClass nfeRecepcaoLoteCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeRecepcaoLoteCompletedEventArgs = class
     class function Create: _nfeRecepcaoLoteCompletedEventArgs;
@@ -5727,11 +6916,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoRecepcaoEvento4 provides a Create and CreateRemote method to          
-// create instances of the default interface _RecepcaoEvento4 exposed by              
-// the CoClass RecepcaoEvento4. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoRecepcaoEvento4 provides a Create and CreateRemote method to
+// create instances of the default interface _RecepcaoEvento4 exposed by
+// the CoClass RecepcaoEvento4. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoRecepcaoEvento4 = class
     class function Create: _RecepcaoEvento4;
@@ -5739,11 +6928,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventHandler;
@@ -5751,11 +6940,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfe4_RecepcaoEvento_nfeRecepcaoEventoCompletedEventArgs;
@@ -5763,11 +6952,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeAutorizacao4 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeAutorizacao4 exposed by              
-// the CoClass NfeAutorizacao4. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeAutorizacao4 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeAutorizacao4 exposed by
+// the CoClass NfeAutorizacao4. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeAutorizacao4 = class
     class function Create: _NfeAutorizacao4;
@@ -5775,11 +6964,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventHandler;
@@ -5787,11 +6976,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteCompletedEventArgs;
@@ -5799,11 +6988,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventHandler;
@@ -5811,11 +7000,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfe4_Recepcao_nfeAutorizacaoLoteZipCompletedEventArgs;
@@ -5823,11 +7012,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeRecepcao2 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeRecepcao2 exposed by              
-// the CoClass NfeRecepcao2. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeRecepcao2 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeRecepcao2 exposed by
+// the CoClass NfeRecepcao2. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeRecepcao2 = class
     class function Create: _NfeRecepcao2;
@@ -5835,11 +7024,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_NFeRecepcao2_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_NFeRecepcao2_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_NFeRecepcao2_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_NFeRecepcao2_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_NFeRecepcao2_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_NFeRecepcao2_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_NFeRecepcao2_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_NFeRecepcao2_nfeCabecMsg;
@@ -5847,11 +7036,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeRecepcaoLote2CompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeRecepcaoLote2CompletedEventHandler exposed by              
-// the CoClass nfeRecepcaoLote2CompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeRecepcaoLote2CompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeRecepcaoLote2CompletedEventHandler exposed by
+// the CoClass nfeRecepcaoLote2CompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeRecepcaoLote2CompletedEventHandler = class
     class function Create: _nfeRecepcaoLote2CompletedEventHandler;
@@ -5859,11 +7048,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeRecepcaoLote2CompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeRecepcaoLote2CompletedEventArgs exposed by              
-// the CoClass nfeRecepcaoLote2CompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeRecepcaoLote2CompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeRecepcaoLote2CompletedEventArgs exposed by
+// the CoClass nfeRecepcaoLote2CompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeRecepcaoLote2CompletedEventArgs = class
     class function Create: _nfeRecepcaoLote2CompletedEventArgs;
@@ -5871,11 +7060,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeInutilizacao provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeInutilizacao exposed by              
-// the CoClass NfeInutilizacao. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeInutilizacao provides a Create and CreateRemote method to
+// create instances of the default interface _NfeInutilizacao exposed by
+// the CoClass NfeInutilizacao. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeInutilizacao = class
     class function Create: _NfeInutilizacao;
@@ -5883,11 +7072,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventHandler;
@@ -5895,11 +7084,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfeInutilizacao_nfeInutilizacaoNFCompletedEventArgs;
@@ -5907,11 +7096,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeInutilizacao4 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeInutilizacao4 exposed by              
-// the CoClass NfeInutilizacao4. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeInutilizacao4 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeInutilizacao4 exposed by
+// the CoClass NfeInutilizacao4. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeInutilizacao4 = class
     class function Create: _NfeInutilizacao4;
@@ -5919,11 +7108,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventHandler;
@@ -5931,11 +7120,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfe4_Inutilizacao_nfeInutilizacaoNFCompletedEventArgs;
@@ -5943,11 +7132,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeInutilizacao2 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeInutilizacao2 exposed by              
-// the CoClass NfeInutilizacao2. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeInutilizacao2 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeInutilizacao2 exposed by
+// the CoClass NfeInutilizacao2. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeInutilizacao2 = class
     class function Create: _NfeInutilizacao2;
@@ -5955,11 +7144,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeinutilizacao2_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeinutilizacao2_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_nfeinutilizacao2_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeinutilizacao2_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeinutilizacao2_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_nfeinutilizacao2_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeinutilizacao2_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_nfeinutilizacao2_nfeCabecMsg;
@@ -5967,11 +7156,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeInutilizacaoNF2CompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeInutilizacaoNF2CompletedEventHandler exposed by              
-// the CoClass nfeInutilizacaoNF2CompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeInutilizacaoNF2CompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeInutilizacaoNF2CompletedEventHandler exposed by
+// the CoClass nfeInutilizacaoNF2CompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeInutilizacaoNF2CompletedEventHandler = class
     class function Create: _nfeInutilizacaoNF2CompletedEventHandler;
@@ -5979,11 +7168,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeInutilizacaoNF2CompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeInutilizacaoNF2CompletedEventArgs exposed by              
-// the CoClass nfeInutilizacaoNF2CompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeInutilizacaoNF2CompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeInutilizacaoNF2CompletedEventArgs exposed by
+// the CoClass nfeInutilizacaoNF2CompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeInutilizacaoNF2CompletedEventArgs = class
     class function Create: _nfeInutilizacaoNF2CompletedEventArgs;
@@ -5991,11 +7180,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeConsulta provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeConsulta exposed by              
-// the CoClass NfeConsulta. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeConsulta provides a Create and CreateRemote method to
+// create instances of the default interface _NfeConsulta exposed by
+// the CoClass NfeConsulta. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeConsulta = class
     class function Create: _NfeConsulta;
@@ -6003,11 +7192,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventHandler;
@@ -6015,11 +7204,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfeConsultaNF_nfeConsultaNFCompletedEventArgs;
@@ -6027,11 +7216,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeConsultaDest provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeConsultaDest exposed by              
-// the CoClass NfeConsultaDest. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeConsultaDest provides a Create and CreateRemote method to
+// create instances of the default interface _NfeConsultaDest exposed by
+// the CoClass NfeConsultaDest. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeConsultaDest = class
     class function Create: _NfeConsultaDest;
@@ -6039,11 +7228,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeConsultaDest_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeConsultaDest_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_nfeConsultaDest_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeConsultaDest_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeConsultaDest_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_nfeConsultaDest_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeConsultaDest_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_nfeConsultaDest_nfeCabecMsg;
@@ -6051,11 +7240,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeConsultaNFDestCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeConsultaNFDestCompletedEventHandler exposed by              
-// the CoClass nfeConsultaNFDestCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeConsultaNFDestCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeConsultaNFDestCompletedEventHandler exposed by
+// the CoClass nfeConsultaNFDestCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeConsultaNFDestCompletedEventHandler = class
     class function Create: _nfeConsultaNFDestCompletedEventHandler;
@@ -6063,11 +7252,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeConsultaNFDestCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeConsultaNFDestCompletedEventArgs exposed by              
-// the CoClass nfeConsultaNFDestCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeConsultaNFDestCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeConsultaNFDestCompletedEventArgs exposed by
+// the CoClass nfeConsultaNFDestCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeConsultaNFDestCompletedEventArgs = class
     class function Create: _nfeConsultaNFDestCompletedEventArgs;
@@ -6075,11 +7264,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeConsulta2 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeConsulta2 exposed by              
-// the CoClass NfeConsulta2. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeConsulta2 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeConsulta2 exposed by
+// the CoClass NfeConsulta2. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeConsulta2 = class
     class function Create: _NfeConsulta2;
@@ -6087,11 +7276,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_NfeConsulta2_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_NfeConsulta2_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_NfeConsulta2_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_NfeConsulta2_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_NfeConsulta2_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_NfeConsulta2_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_NfeConsulta2_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_NfeConsulta2_nfeCabecMsg;
@@ -6099,11 +7288,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeConsultaNF2CompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeConsultaNF2CompletedEventHandler exposed by              
-// the CoClass nfeConsultaNF2CompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeConsultaNF2CompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeConsultaNF2CompletedEventHandler exposed by
+// the CoClass nfeConsultaNF2CompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeConsultaNF2CompletedEventHandler = class
     class function Create: _nfeConsultaNF2CompletedEventHandler;
@@ -6111,11 +7300,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeConsultaNF2CompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeConsultaNF2CompletedEventArgs exposed by              
-// the CoClass nfeConsultaNF2CompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeConsultaNF2CompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeConsultaNF2CompletedEventArgs exposed by
+// the CoClass nfeConsultaNF2CompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeConsultaNF2CompletedEventArgs = class
     class function Create: _nfeConsultaNF2CompletedEventArgs;
@@ -6123,11 +7312,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeCancelamento provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeCancelamento exposed by              
-// the CoClass NfeCancelamento. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeCancelamento provides a Create and CreateRemote method to
+// create instances of the default interface _NfeCancelamento exposed by
+// the CoClass NfeCancelamento. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeCancelamento = class
     class function Create: _NfeCancelamento;
@@ -6135,11 +7324,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeCancelamentoNFCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeCancelamentoNFCompletedEventHandler exposed by              
-// the CoClass nfeCancelamentoNFCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeCancelamentoNFCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeCancelamentoNFCompletedEventHandler exposed by
+// the CoClass nfeCancelamentoNFCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeCancelamentoNFCompletedEventHandler = class
     class function Create: _nfeCancelamentoNFCompletedEventHandler;
@@ -6147,11 +7336,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeCancelamentoNFCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeCancelamentoNFCompletedEventArgs exposed by              
-// the CoClass nfeCancelamentoNFCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeCancelamentoNFCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeCancelamentoNFCompletedEventArgs exposed by
+// the CoClass nfeCancelamentoNFCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeCancelamentoNFCompletedEventArgs = class
     class function Create: _nfeCancelamentoNFCompletedEventArgs;
@@ -6159,11 +7348,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeCancelamento2 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeCancelamento2 exposed by              
-// the CoClass NfeCancelamento2. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeCancelamento2 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeCancelamento2 exposed by
+// the CoClass NfeCancelamento2. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeCancelamento2 = class
     class function Create: _NfeCancelamento2;
@@ -6171,11 +7360,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_NfeCancelamento2_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_NfeCancelamento2_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_NfeCancelamento2_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_NfeCancelamento2_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_NfeCancelamento2_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_NfeCancelamento2_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_NfeCancelamento2_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_NfeCancelamento2_nfeCabecMsg;
@@ -6183,11 +7372,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeCancelamentoNF2CompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeCancelamentoNF2CompletedEventHandler exposed by              
-// the CoClass nfeCancelamentoNF2CompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeCancelamentoNF2CompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeCancelamentoNF2CompletedEventHandler exposed by
+// the CoClass nfeCancelamentoNF2CompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeCancelamentoNF2CompletedEventHandler = class
     class function Create: _nfeCancelamentoNF2CompletedEventHandler;
@@ -6195,11 +7384,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeCancelamentoNF2CompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeCancelamentoNF2CompletedEventArgs exposed by              
-// the CoClass nfeCancelamentoNF2CompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeCancelamentoNF2CompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeCancelamentoNF2CompletedEventArgs exposed by
+// the CoClass nfeCancelamentoNF2CompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeCancelamentoNF2CompletedEventArgs = class
     class function Create: _nfeCancelamentoNF2CompletedEventArgs;
@@ -6207,11 +7396,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeDownloadNF provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeDownloadNF exposed by              
-// the CoClass NfeDownloadNF. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeDownloadNF provides a Create and CreateRemote method to
+// create instances of the default interface _NfeDownloadNF exposed by
+// the CoClass NfeDownloadNF. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeDownloadNF = class
     class function Create: _NfeDownloadNF;
@@ -6219,11 +7408,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfeDownload_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfeDownload_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_nfeDownload_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfeDownload_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfeDownload_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_nfeDownload_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfeDownload_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_nfeDownload_nfeCabecMsg;
@@ -6231,11 +7420,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeDownloadNFCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeDownloadNFCompletedEventHandler exposed by              
-// the CoClass nfeDownloadNFCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeDownloadNFCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeDownloadNFCompletedEventHandler exposed by
+// the CoClass nfeDownloadNFCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeDownloadNFCompletedEventHandler = class
     class function Create: _nfeDownloadNFCompletedEventHandler;
@@ -6243,11 +7432,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeDownloadNFCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeDownloadNFCompletedEventArgs exposed by              
-// the CoClass nfeDownloadNFCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeDownloadNFCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeDownloadNFCompletedEventArgs exposed by
+// the CoClass nfeDownloadNFCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeDownloadNFCompletedEventArgs = class
     class function Create: _nfeDownloadNFCompletedEventArgs;
@@ -6255,11 +7444,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFeDistribuicaoDFe provides a Create and CreateRemote method to          
-// create instances of the default interface _NFeDistribuicaoDFe exposed by              
-// the CoClass NFeDistribuicaoDFe. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFeDistribuicaoDFe provides a Create and CreateRemote method to
+// create instances of the default interface _NFeDistribuicaoDFe exposed by
+// the CoClass NFeDistribuicaoDFe. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFeDistribuicaoDFe = class
     class function Create: _NFeDistribuicaoDFe;
@@ -6267,11 +7456,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeDistDFeInteresseCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeDistDFeInteresseCompletedEventHandler exposed by              
-// the CoClass nfeDistDFeInteresseCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeDistDFeInteresseCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _nfeDistDFeInteresseCompletedEventHandler exposed by
+// the CoClass nfeDistDFeInteresseCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeDistDFeInteresseCompletedEventHandler = class
     class function Create: _nfeDistDFeInteresseCompletedEventHandler;
@@ -6279,11 +7468,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class ConfeDistDFeInteresseCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _nfeDistDFeInteresseCompletedEventArgs exposed by              
-// the CoClass nfeDistDFeInteresseCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class ConfeDistDFeInteresseCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _nfeDistDFeInteresseCompletedEventArgs exposed by
+// the CoClass nfeDistDFeInteresseCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   ConfeDistDFeInteresseCompletedEventArgs = class
     class function Create: _nfeDistDFeInteresseCompletedEventArgs;
@@ -6291,11 +7480,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeConsulta4 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeConsulta4 exposed by              
-// the CoClass NfeConsulta4. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeConsulta4 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeConsulta4 exposed by
+// the CoClass NfeConsulta4. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeConsulta4 = class
     class function Create: _NfeConsulta4;
@@ -6303,11 +7492,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventHandler;
@@ -6315,11 +7504,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfe4_ConsultaNF_nfeConsultaNFCompletedEventArgs;
@@ -6327,11 +7516,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNfeStatusServico4 provides a Create and CreateRemote method to          
-// create instances of the default interface _NfeStatusServico4 exposed by              
-// the CoClass NfeStatusServico4. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNfeStatusServico4 provides a Create and CreateRemote method to
+// create instances of the default interface _NfeStatusServico4 exposed by
+// the CoClass NfeStatusServico4. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNfeStatusServico4 = class
     class function Create: _NfeStatusServico4;
@@ -6339,11 +7528,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler = class
     class function Create: _NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventHandler;
@@ -6351,11 +7540,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs = class
     class function Create: _NFe_Util_2G_nfe4_StatusServico_nfeStatusServicoNFCompletedEventArgs;
@@ -6363,11 +7552,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoRegistroSaida2 provides a Create and CreateRemote method to          
-// create instances of the default interface _RegistroSaida2 exposed by              
-// the CoClass RegistroSaida2. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoRegistroSaida2 provides a Create and CreateRemote method to
+// create instances of the default interface _RegistroSaida2 exposed by
+// the CoClass RegistroSaida2. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoRegistroSaida2 = class
     class function Create: _RegistroSaida2;
@@ -6375,11 +7564,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_MGregSai_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_MGregSai_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_MGregSai_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_MGregSai_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_MGregSai_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_MGregSai_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_MGregSai_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_MGregSai_nfeCabecMsg;
@@ -6387,11 +7576,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoregistrarSaidaCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _registrarSaidaCompletedEventHandler exposed by              
-// the CoClass registrarSaidaCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoregistrarSaidaCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _registrarSaidaCompletedEventHandler exposed by
+// the CoClass registrarSaidaCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoregistrarSaidaCompletedEventHandler = class
     class function Create: _registrarSaidaCompletedEventHandler;
@@ -6399,11 +7588,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoregistrarSaidaCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _registrarSaidaCompletedEventArgs exposed by              
-// the CoClass registrarSaidaCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoregistrarSaidaCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _registrarSaidaCompletedEventArgs exposed by
+// the CoClass registrarSaidaCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoregistrarSaidaCompletedEventArgs = class
     class function Create: _registrarSaidaCompletedEventArgs;
@@ -6411,11 +7600,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoCteConsulta provides a Create and CreateRemote method to          
-// create instances of the default interface _CteConsulta exposed by              
-// the CoClass CteConsulta. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoCteConsulta provides a Create and CreateRemote method to
+// create instances of the default interface _CteConsulta exposed by
+// the CoClass CteConsulta. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoCteConsulta = class
     class function Create: _CteConsulta;
@@ -6423,11 +7612,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cteConsulta_cteCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cteConsulta_cteCabecMsg exposed by              
-// the CoClass NFe_Util_2G_cteConsulta_cteCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cteConsulta_cteCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cteConsulta_cteCabecMsg exposed by
+// the CoClass NFe_Util_2G_cteConsulta_cteCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cteConsulta_cteCabecMsg = class
     class function Create: _NFe_Util_2G_cteConsulta_cteCabecMsg;
@@ -6435,11 +7624,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocteConsultaCTCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _cteConsultaCTCompletedEventHandler exposed by              
-// the CoClass cteConsultaCTCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocteConsultaCTCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _cteConsultaCTCompletedEventHandler exposed by
+// the CoClass cteConsultaCTCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocteConsultaCTCompletedEventHandler = class
     class function Create: _cteConsultaCTCompletedEventHandler;
@@ -6447,11 +7636,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocteConsultaCTCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _cteConsultaCTCompletedEventArgs exposed by              
-// the CoClass cteConsultaCTCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocteConsultaCTCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _cteConsultaCTCompletedEventArgs exposed by
+// the CoClass cteConsultaCTCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocteConsultaCTCompletedEventArgs = class
     class function Create: _cteConsultaCTCompletedEventArgs;
@@ -6459,11 +7648,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro exposed by              
-// the CoClass NFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro exposed by
+// the CoClass NFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro = class
     class function Create: _NFe_Util_2G_cadConsCadastroDF_CadConsultaCadastro;
@@ -6471,11 +7660,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler = class
     class function Create: _NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventHandler;
@@ -6483,11 +7672,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs = class
     class function Create: _NFe_Util_2G_cadConsCadastroDF_consultaCadastroCompletedEventArgs;
@@ -6495,11 +7684,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoCleCadastro provides a Create and CreateRemote method to          
-// create instances of the default interface _CleCadastro exposed by              
-// the CoClass CleCadastro. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoCleCadastro provides a Create and CreateRemote method to
+// create instances of the default interface _CleCadastro exposed by
+// the CoClass CleCadastro. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoCleCadastro = class
     class function Create: _CleCadastro;
@@ -6507,11 +7696,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocleCadastroLote provides a Create and CreateRemote method to          
-// create instances of the default interface _cleCadastroLote exposed by              
-// the CoClass cleCadastroLote. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocleCadastroLote provides a Create and CreateRemote method to
+// create instances of the default interface _cleCadastroLote exposed by
+// the CoClass cleCadastroLote. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocleCadastroLote = class
     class function Create: _cleCadastroLote;
@@ -6519,11 +7708,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocleCadastroLoteResponse provides a Create and CreateRemote method to          
-// create instances of the default interface _cleCadastroLoteResponse exposed by              
-// the CoClass cleCadastroLoteResponse. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocleCadastroLoteResponse provides a Create and CreateRemote method to
+// create instances of the default interface _cleCadastroLoteResponse exposed by
+// the CoClass cleCadastroLoteResponse. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocleCadastroLoteResponse = class
     class function Create: _cleCadastroLoteResponse;
@@ -6531,11 +7720,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocleCadastroLoteCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _cleCadastroLoteCompletedEventHandler exposed by              
-// the CoClass cleCadastroLoteCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocleCadastroLoteCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _cleCadastroLoteCompletedEventHandler exposed by
+// the CoClass cleCadastroLoteCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocleCadastroLoteCompletedEventHandler = class
     class function Create: _cleCadastroLoteCompletedEventHandler;
@@ -6543,11 +7732,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocleCadastroLoteCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _cleCadastroLoteCompletedEventArgs exposed by              
-// the CoClass cleCadastroLoteCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocleCadastroLoteCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _cleCadastroLoteCompletedEventArgs exposed by
+// the CoClass cleCadastroLoteCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocleCadastroLoteCompletedEventArgs = class
     class function Create: _cleCadastroLoteCompletedEventArgs;
@@ -6555,11 +7744,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoCancRegSaida2 provides a Create and CreateRemote method to          
-// create instances of the default interface _CancRegSaida2 exposed by              
-// the CoClass CancRegSaida2. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoCancRegSaida2 provides a Create and CreateRemote method to
+// create instances of the default interface _CancRegSaida2 exposed by
+// the CoClass CancRegSaida2. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoCancRegSaida2 = class
     class function Create: _CancRegSaida2;
@@ -6567,11 +7756,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_MGcancRegSai_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_MGcancRegSai_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_MGcancRegSai_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_MGcancRegSai_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_MGcancRegSai_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_MGcancRegSai_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_MGcancRegSai_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_MGcancRegSai_nfeCabecMsg;
@@ -6579,11 +7768,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocancRegSaida2CompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _cancRegSaida2CompletedEventHandler exposed by              
-// the CoClass cancRegSaida2CompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocancRegSaida2CompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _cancRegSaida2CompletedEventHandler exposed by
+// the CoClass cancRegSaida2CompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocancRegSaida2CompletedEventHandler = class
     class function Create: _cancRegSaida2CompletedEventHandler;
@@ -6591,11 +7780,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocancRegSaida2CompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _cancRegSaida2CompletedEventArgs exposed by              
-// the CoClass cancRegSaida2CompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocancRegSaida2CompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _cancRegSaida2CompletedEventArgs exposed by
+// the CoClass cancRegSaida2CompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocancRegSaida2CompletedEventArgs = class
     class function Create: _cancRegSaida2CompletedEventArgs;
@@ -6603,11 +7792,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoCteRecepcaoEvento provides a Create and CreateRemote method to          
-// create instances of the default interface _CteRecepcaoEvento exposed by              
-// the CoClass CteRecepcaoEvento. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoCteRecepcaoEvento provides a Create and CreateRemote method to
+// create instances of the default interface _CteRecepcaoEvento exposed by
+// the CoClass CteRecepcaoEvento. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoCteRecepcaoEvento = class
     class function Create: _CteRecepcaoEvento;
@@ -6615,11 +7804,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cteRecepcaoEvento_cteCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cteRecepcaoEvento_cteCabecMsg exposed by              
-// the CoClass NFe_Util_2G_cteRecepcaoEvento_cteCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cteRecepcaoEvento_cteCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cteRecepcaoEvento_cteCabecMsg exposed by
+// the CoClass NFe_Util_2G_cteRecepcaoEvento_cteCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cteRecepcaoEvento_cteCabecMsg = class
     class function Create: _NFe_Util_2G_cteRecepcaoEvento_cteCabecMsg;
@@ -6627,11 +7816,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocteRecepcaoEventoCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _cteRecepcaoEventoCompletedEventHandler exposed by              
-// the CoClass cteRecepcaoEventoCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocteRecepcaoEventoCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _cteRecepcaoEventoCompletedEventHandler exposed by
+// the CoClass cteRecepcaoEventoCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocteRecepcaoEventoCompletedEventHandler = class
     class function Create: _cteRecepcaoEventoCompletedEventHandler;
@@ -6639,11 +7828,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CocteRecepcaoEventoCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _cteRecepcaoEventoCompletedEventArgs exposed by              
-// the CoClass cteRecepcaoEventoCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CocteRecepcaoEventoCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _cteRecepcaoEventoCompletedEventArgs exposed by
+// the CoClass cteRecepcaoEventoCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CocteRecepcaoEventoCompletedEventArgs = class
     class function Create: _cteRecepcaoEventoCompletedEventArgs;
@@ -6651,11 +7840,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoccgConsGTIN provides a Create and CreateRemote method to          
-// create instances of the default interface _ccgConsGTIN exposed by              
-// the CoClass ccgConsGTIN. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoccgConsGTIN provides a Create and CreateRemote method to
+// create instances of the default interface _ccgConsGTIN exposed by
+// the CoClass ccgConsGTIN. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoccgConsGTIN = class
     class function Create: _ccgConsGTIN;
@@ -6663,11 +7852,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoCallccgConsGTINCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _CallccgConsGTINCompletedEventHandler exposed by              
-// the CoClass CallccgConsGTINCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoCallccgConsGTINCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _CallccgConsGTINCompletedEventHandler exposed by
+// the CoClass CallccgConsGTINCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoCallccgConsGTINCompletedEventHandler = class
     class function Create: _CallccgConsGTINCompletedEventHandler;
@@ -6675,11 +7864,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoCallccgConsGTINCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _CallccgConsGTINCompletedEventArgs exposed by              
-// the CoClass CallccgConsGTINCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoCallccgConsGTINCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _CallccgConsGTINCompletedEventArgs exposed by
+// the CoClass CallccgConsGTINCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoCallccgConsGTINCompletedEventArgs = class
     class function Create: _CallccgConsGTINCompletedEventArgs;
@@ -6687,11 +7876,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro exposed by              
-// the CoClass NFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro exposed by
+// the CoClass NFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro = class
     class function Create: _NFe_Util_2G_cadConsultaCadastro_CadConsultaCadastro;
@@ -6699,11 +7888,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler = class
     class function Create: _NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventHandler;
@@ -6711,11 +7900,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs = class
     class function Create: _NFe_Util_2G_cadConsultaCadastro_consultaCadastroCompletedEventArgs;
@@ -6723,11 +7912,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoCadConsultaCadastro4 provides a Create and CreateRemote method to          
-// create instances of the default interface _CadConsultaCadastro4 exposed by              
-// the CoClass CadConsultaCadastro4. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoCadConsultaCadastro4 provides a Create and CreateRemote method to
+// create instances of the default interface _CadConsultaCadastro4 exposed by
+// the CoClass CadConsultaCadastro4. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoCadConsultaCadastro4 = class
     class function Create: _CadConsultaCadastro4;
@@ -6735,11 +7924,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler exposed by              
-// the CoClass NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler exposed by
+// the CoClass NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler = class
     class function Create: _NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventHandler;
@@ -6747,11 +7936,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs exposed by              
-// the CoClass NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs exposed by
+// the CoClass NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs = class
     class function Create: _NFe_Util_2G_cadConsultaCadastro4_consultaCadastroCompletedEventArgs;
@@ -6759,11 +7948,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoCadConsultaCadastro2 provides a Create and CreateRemote method to          
-// create instances of the default interface _CadConsultaCadastro2 exposed by              
-// the CoClass CadConsultaCadastro2. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoCadConsultaCadastro2 provides a Create and CreateRemote method to
+// create instances of the default interface _CadConsultaCadastro2 exposed by
+// the CoClass CadConsultaCadastro2. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoCadConsultaCadastro2 = class
     class function Create: _CadConsultaCadastro2;
@@ -6771,11 +7960,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoNFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg provides a Create and CreateRemote method to          
-// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg exposed by              
-// the CoClass NFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoNFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg provides a Create and CreateRemote method to
+// create instances of the default interface _NFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg exposed by
+// the CoClass NFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoNFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg = class
     class function Create: _NFe_Util_2G_cadConsultaCadastro2_nfeCabecMsg;
@@ -6783,11 +7972,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoconsultaCadastro2CompletedEventHandler provides a Create and CreateRemote method to          
-// create instances of the default interface _consultaCadastro2CompletedEventHandler exposed by              
-// the CoClass consultaCadastro2CompletedEventHandler. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoconsultaCadastro2CompletedEventHandler provides a Create and CreateRemote method to
+// create instances of the default interface _consultaCadastro2CompletedEventHandler exposed by
+// the CoClass consultaCadastro2CompletedEventHandler. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoconsultaCadastro2CompletedEventHandler = class
     class function Create: _consultaCadastro2CompletedEventHandler;
@@ -6795,11 +7984,11 @@ type
   end;
 
 // *********************************************************************//
-// The Class CoconsultaCadastro2CompletedEventArgs provides a Create and CreateRemote method to          
-// create instances of the default interface _consultaCadastro2CompletedEventArgs exposed by              
-// the CoClass consultaCadastro2CompletedEventArgs. The functions are intended to be used by             
-// clients wishing to automate the CoClass objects exposed by the         
-// server of this typelibrary.                                            
+// The Class CoconsultaCadastro2CompletedEventArgs provides a Create and CreateRemote method to
+// create instances of the default interface _consultaCadastro2CompletedEventArgs exposed by
+// the CoClass consultaCadastro2CompletedEventArgs. The functions are intended to be used by
+// clients wishing to automate the CoClass objects exposed by the
+// server of this typelibrary.
 // *********************************************************************//
   CoconsultaCadastro2CompletedEventArgs = class
     class function Create: _consultaCadastro2CompletedEventArgs;
@@ -6818,16 +8007,6 @@ end;
 class function CoUtil.CreateRemote(const MachineName: string): NFe_Util_2G_Interface;
 begin
   Result := CreateRemoteComObject(MachineName, CLASS_Util) as NFe_Util_2G_Interface;
-end;
-
-class function CoNFeWebDownLoad.Create: _NFeWebDownLoad;
-begin
-  Result := CreateComObject(CLASS_NFeWebDownLoad) as _NFeWebDownLoad;
-end;
-
-class function CoNFeWebDownLoad.CreateRemote(const MachineName: string): _NFeWebDownLoad;
-begin
-  Result := CreateRemoteComObject(MachineName, CLASS_NFeWebDownLoad) as _NFeWebDownLoad;
 end;
 
 class function CoSCERecepcaoRFB.Create: _SCERecepcaoRFB;

@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Usuario.Profile;
 
 interface
@@ -64,6 +66,7 @@ end;
 function Visualizar(DM: TDMAngus; Req: THorseRequest): TJSONObject;
 var Retorno, Registro, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     Usuario:=GetUserFromToken(Req);
 
@@ -95,12 +98,14 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Atualizar(DM: TDMAngus; Req: THorseRequest): TJSONObject;
 var Retorno, Registro, Usuario: TJSONObject;
   USU_CPF, USU_EMAIL: String;
 begin
+  Usuario:=nil;
   try
     Usuario:=GetUserFromToken(Req);
     USU_CPF:=FormatarCPFCNPJ(Req.ContentFields.Field('USU_CPF').AsString);
@@ -167,6 +172,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Avatar(DM: TDMAngus; Req: THorseRequest): TJSONObject;
@@ -176,6 +182,7 @@ var
   Aleatorio: Integer;
   ArquivoDados: TMemoryStream;
 begin
+  Usuario:=nil;
   try
     try
       if (Req.RawWebRequest.Files.Count<=0) or (Req.RawWebRequest.Files.Items[0].Stream.Size<=0) then
@@ -237,12 +244,14 @@ begin
     DM.Query1.Close;
     DM.TBUsuarios.Close;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Senha(DM: TDMAngus; Req: THorseRequest): TJSONObject;
 var Retorno, Usuario: TJSONObject;
   SenhaAtual, SenhaNova1, SenhaNova2, SenhaHash: String;
 begin
+  Usuario:=nil;
   try
     SenhaAtual:=San(Req.ContentFields.Field('senhaatual').AsString);
     SenhaNova1:=San(Req.ContentFields.Field('senhanova1').AsString);
@@ -284,12 +293,14 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Confirmar(DM: TDMAngus; Req: THorseRequest): TJSONObject;
 var Retorno, Usu: TJSONObject;
   Codigo: String;
 begin
+  Usu:=nil;
   try
     Codigo:=San(Req.ContentFields.Field('codigo').AsString,4);
     if Codigo='' then
@@ -322,6 +333,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usu); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Reenviar(DM: TDMAngus; Req: THorseRequest): TJSONObject;
@@ -329,6 +341,7 @@ var Retorno, Usuario: TJSONObject;
   MM: TMemo;
   RetEmail: String;
 begin
+  Usuario:=nil;
   try
     Usuario:=GetUserFromToken(Req);
     FormMain.Logar(PrefixLog+'(reenviar) '+Usuario.GetValue<String>('USU_CODIGO'));
@@ -379,6 +392,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 end.

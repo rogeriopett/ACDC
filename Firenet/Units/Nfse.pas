@@ -982,9 +982,10 @@ begin
       {$ENDREGION}
 
       {$REGION 'Dados do Prestador'}
+      Fone:=LimparFormatacao(DM.TBEmpresaEMP_FONE1.Value);
       Prestador.Contato.DDD:=Copy(Fone,1,2); //só o DDD.
       Prestador.Contato.Email:=DM.TBEmpresaEMP_EMAIL.Value;
-      Prestador.Contato.Telefone:=LimparFormatacao(DM.TBEmpresaEMP_FONE1.Value);
+      Prestador.Contato.Telefone:=Fone; //LimparFormatacao(DM.TBEmpresaEMP_FONE1.Value);
       Prestador.Endereco.Bairro:=DM.TBEmpresaEMP_BAIRRO.Value;
       Prestador.Endereco.CEP:=LimparFormatacao(DM.TBEmpresaEMP_CEP.Value);
       Prestador.Endereco.CodigoMunicipio:=IntToStr(DM.TBEmpresaEMP_CIDADECODIGO.Value);
@@ -3849,7 +3850,7 @@ begin
       MessageDlg('Este cliente está com seu limite de crédito ultrapassado.',mtWarning,[mbOk],0);
       if FormClientesLoc.QYClientesCLI_BLOQUEARVENDA.Value='S' then
       begin
-        DM.TBVendas.Edit;
+        DM.TBNfse.Edit;
         LimparCampos;
         Exit;
       end;
@@ -3858,7 +3859,7 @@ begin
     if Qtde>=1 then
     begin
       MessageDlg('Existem '+IntToStr(Qtde)+' débitos vencidos a mais de '+IntToStr(DM.TBParametrosPAR_BLOQUEARCLIENTEDIAS.Value)+' dias para este cliente. Total Vencido: '+Format('%m',[Valor])+'.',mtWarning,[mbOk],0);
-      DM.TBVendas.Edit;
+      DM.TBNfse.Edit;
       LimparCampos;
       Exit;
     end;

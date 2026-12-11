@@ -1,35 +1,35 @@
 object DMFirenet: TDMFirenet
   OnCreate = DataModuleCreate
-  Height = 574
-  Width = 1245
+  Height = 806
+  Width = 1279
   object DSCondicoes: TDataSource
     DataSet = TBCondicoes
-    Left = 352
+    Left = 448
     Top = 224
   end
   object DSMarkups: TDataSource
     DataSet = TBMarkups
-    Left = 1024
-    Top = 224
+    Left = 32
+    Top = 440
   end
   object DSConsultas: TDataSource
     DataSet = TBConsultas
-    Left = 416
+    Left = 512
     Top = 224
   end
   object DSVendas: TDataSource
     DataSet = TBVendas
-    Left = 544
+    Left = 1120
     Top = 440
   end
   object DSProdutos: TDataSource
     DataSet = TBProdutos
-    Left = 256
+    Left = 672
     Top = 440
   end
   object DSNfe: TDataSource
     DataSet = TBNfe
-    Left = 64
+    Left = 352
     Top = 440
   end
   object FDConnection1: TFDConnection
@@ -186,14 +186,14 @@ object DMFirenet: TDMFirenet
     UpdateObject = FDUpdateSQL1
     SQL.Strings = (
       '')
-    Left = 784
-    Top = 296
+    Left = 1008
+    Top = 584
   end
   object FDTransaction1: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 784
-    Top = 392
+    Left = 1008
+    Top = 680
   end
   object FDUpdateSQL1: TFDUpdateSQL
     Connection = FDConnection1
@@ -238,8 +238,8 @@ object DMFirenet: TDMFirenet
       '  AGR_HRATUALIZACAO, AGR_HRCADASTRO, AGR_USUARIO'
       'FROM AGRUPADORES'
       'WHERE AGR_CODIGO = :OLD_AGR_CODIGO')
-    Left = 784
-    Top = 344
+    Left = 1008
+    Top = 632
   end
   object TBAliquotas: TFDQuery
     Connection = FDConnection1
@@ -855,7 +855,7 @@ object DMFirenet: TDMFirenet
       'where CAI_CODIGO=:codigo '
       'order by CAI_CODIGO'
       '')
-    Left = 224
+    Left = 288
     Top = 80
     ParamData = <
       item
@@ -982,7 +982,7 @@ object DMFirenet: TDMFirenet
   object TRCaixa: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 224
+    Left = 288
     Top = 176
   end
   object UPCaixa: TFDUpdateSQL
@@ -1073,7 +1073,7 @@ object DMFirenet: TDMFirenet
       '  CAI_VENDEDOR'
       'FROM CAIXAMOV'
       'WHERE CAI_CODIGO = :OLD_CAI_CODIGO')
-    Left = 224
+    Left = 288
     Top = 128
   end
   object TBClassFiscal: TFDQuery
@@ -1086,7 +1086,7 @@ object DMFirenet: TDMFirenet
       'CLF_EXCECAO=:excecao '
       'order by CLF_CODIGO'
       '')
-    Left = 288
+    Left = 352
     Top = 80
     ParamData = <
       item
@@ -1172,7 +1172,7 @@ object DMFirenet: TDMFirenet
   object TRClassFiscal: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 288
+    Left = 352
     Top = 176
   end
   object UPClassFiscal: TFDUpdateSQL
@@ -1258,7 +1258,7 @@ object DMFirenet: TDMFirenet
       
         'WHERE CLF_CODIGO = :OLD_CLF_CODIGO AND CLF_EXCECAO = :OLD_CLF_EX' +
         'CECAO')
-    Left = 288
+    Left = 352
     Top = 128
   end
   object TBClientes: TFDQuery
@@ -1396,7 +1396,7 @@ object DMFirenet: TDMFirenet
       'where CLI_CODIGO=:codigo'
       'order by CLI_CODIGO'
       '')
-    Left = 320
+    Left = 416
     Top = 80
     ParamData = <
       item
@@ -1959,7 +1959,7 @@ object DMFirenet: TDMFirenet
   object TRClientes: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 320
+    Left = 416
     Top = 176
   end
   object UPClientes: TFDUpdateSQL
@@ -2303,7 +2303,7 @@ object DMFirenet: TDMFirenet
       '  CLI_TIPOPESSOA, CLI_TRANSPORTADORA, CLI_USUARIO, CLI_VENDEDOR'
       'FROM CLIENTES'
       'WHERE CLI_CODIGO = :OLD_CLI_CODIGO')
-    Left = 320
+    Left = 416
     Top = 128
   end
   object TBCondicoes: TFDQuery
@@ -2343,7 +2343,7 @@ object DMFirenet: TDMFirenet
       'where CPG_CODIGO=:codigo'
       'order by CPG_CODIGO'
       '')
-    Left = 352
+    Left = 448
     Top = 80
     ParamData = <
       item
@@ -2481,7 +2481,7 @@ object DMFirenet: TDMFirenet
   object TRCondicoes: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 352
+    Left = 448
     Top = 176
   end
   object UPCondicoes: TFDUpdateSQL
@@ -2582,7 +2582,7 @@ object DMFirenet: TDMFirenet
       '  CPG_USUARIO'
       'FROM CONDICOES'
       'WHERE CPG_CODIGO = :OLD_CPG_CODIGO')
-    Left = 352
+    Left = 448
     Top = 128
   end
   object TBCondicoesItens: TFDQuery
@@ -2596,7 +2596,7 @@ object DMFirenet: TDMFirenet
       'where CPI_CONDICAO=:CPG_CODIGO'
       'order by CPI_DIAS'
       '')
-    Left = 384
+    Left = 480
     Top = 80
     ParamData = <
       item
@@ -2629,7 +2629,7 @@ object DMFirenet: TDMFirenet
   object TRCondicoesItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 384
+    Left = 480
     Top = 176
   end
   object UPCondicoesItens: TFDUpdateSQL
@@ -2658,7 +2658,7 @@ object DMFirenet: TDMFirenet
       'SELECT CPI_CODIGO, CPI_CONDICAO, CPI_DIAS, CPI_PORCENTAGEM'
       'FROM CONDICOESITENS'
       'WHERE CPI_CODIGO = :OLD_CPI_CODIGO')
-    Left = 384
+    Left = 480
     Top = 128
   end
   object TBConsultas: TFDQuery
@@ -2697,7 +2697,7 @@ object DMFirenet: TDMFirenet
       'where COS_CODIGO=:codigo '
       'order by COS_CODIGO'
       '')
-    Left = 416
+    Left = 512
     Top = 80
     ParamData = <
       item
@@ -2819,7 +2819,7 @@ object DMFirenet: TDMFirenet
   object TRConsultas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 416
+    Left = 512
     Top = 176
   end
   object UPConsultas: TFDUpdateSQL
@@ -2898,7 +2898,7 @@ object DMFirenet: TDMFirenet
         'RTOTAL'
       'FROM CONSULTAS'
       'WHERE COS_CODIGO = :OLD_COS_CODIGO')
-    Left = 416
+    Left = 512
     Top = 128
   end
   object TBConsultasItens: TFDQuery
@@ -2912,7 +2912,7 @@ object DMFirenet: TDMFirenet
       'where CSI_CONSULTA=:COS_CODIGO '
       'order by CSI_CODIGO'
       '')
-    Left = 448
+    Left = 544
     Top = 80
     ParamData = <
       item
@@ -2954,7 +2954,7 @@ object DMFirenet: TDMFirenet
   object TRConsultasItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 448
+    Left = 544
     Top = 176
   end
   object UPConsultasItens: TFDUpdateSQL
@@ -2993,7 +2993,7 @@ object DMFirenet: TDMFirenet
       '  CSI_VALOR'
       'FROM CONSULTASITENS'
       'WHERE CSI_CODIGO = :OLD_CSI_CODIGO')
-    Left = 448
+    Left = 544
     Top = 128
   end
   object TBContas: TFDQuery
@@ -3064,7 +3064,7 @@ object DMFirenet: TDMFirenet
       'where CON_CODIGO=:codigo '
       'order by CON_CODIGO'
       '')
-    Left = 480
+    Left = 576
     Top = 80
     ParamData = <
       item
@@ -3341,7 +3341,7 @@ object DMFirenet: TDMFirenet
   object TRContas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 480
+    Left = 576
     Top = 176
   end
   object UPContas: TFDUpdateSQL
@@ -3526,35 +3526,34 @@ object DMFirenet: TDMFirenet
         '  CON_BANCO, CON_CARTEIRA, CON_CARTEIRACOD, CON_CEDENTE, CON_CED' +
         'ENTEDIGITO, '
       
-        '  CON_CEDENTEDOC, CON_CEDENTENOME, CON_CHAVEPIX, CON_CHAVEPIXTIP' +
-        'O, '
+        '  CON_CEDENTEDOC, CON_CEDENTENOME, CON_CERTIFICADOCRT, CON_CERTI' +
+        'FICADOKEY, '
       
-        '  CON_CLIENTID, CON_CLIENTSECRET, CON_CNPJ, CON_CODIGO, CON_CONT' +
-        'A, '
-      '  CON_CONTADIGITO, CON_CONTATO, CON_CONVENIO, CON_DESCONTOTIPO, '
-      
-        '  CON_DIASBAIXA, CON_DIASPROTESTO, CON_DTATUALIZACAO, CON_DTCADA' +
-        'STRO, '
-      
-        '  CON_ESPECIE, CON_ESPECIEDOC, CON_FONE1, CON_FONE2, CON_HRATUAL' +
-        'IZACAO, '
-      
-        '  CON_HRCADASTRO, CON_INSTRUCAO1, CON_INSTRUCAO2, CON_INSTRUCAO3' +
+        '  CON_CHAVEPIX, CON_CHAVEPIXTIPO, CON_CLIENTID, CON_CLIENTSECRET' +
         ', '
-      '  CON_INSTRUCAO4, CON_INSTRUCAO5, CON_KEYUSER, CON_LAYOUT, '
       
-        '  CON_LOCALPAGTO, CON_MODALIDADE, CON_MORACODIGO, CON_MORAJUROS,' +
+        '  CON_CNPJ, CON_CODIGO, CON_CONTA, CON_CONTADIGITO, CON_CONTATO,' +
         ' '
       
-        '  CON_MORATIPO, CON_MULTA, CON_MULTATIPO, CON_NOME, CON_NOSSONUM' +
-        'DIGITOS, '
+        '  CON_CONVENIO, CON_DESCONTOTIPO, CON_DIASBAIXA, CON_DIASPROTEST' +
+        'O, '
+      
+        '  CON_DTATUALIZACAO, CON_DTCADASTRO, CON_ESPECIE, CON_ESPECIEDOC' +
+        ', '
+      '  CON_FONE1, CON_FONE2, CON_HRATUALIZACAO, CON_HRCADASTRO, '
+      
+        '  CON_INSTRUCAO1, CON_INSTRUCAO2, CON_INSTRUCAO3, CON_INSTRUCAO4' +
+        ', '
+      '  CON_INSTRUCAO5, CON_KEYUSER, CON_LAYOUT, CON_LOCALPAGTO, '
+      '  CON_MODALIDADE, CON_MORACODIGO, CON_MORAJUROS, CON_MORATIPO, '
+      '  CON_MULTA, CON_MULTATIPO, CON_NOME, CON_NOSSONUMDIGITOS, '
       '  CON_NOSSONUMFORMATAR, CON_PROTESTOCODIGO, CON_PROTESTOTIPO, '
       
         '  CON_SALDO, CON_STATUS, CON_TIPOCOBRANCA, CON_USUARIO, CON_VALO' +
         'RBOLETO'
       'FROM CONTAS'
       'WHERE CON_CODIGO = :OLD_CON_CODIGO')
-    Left = 480
+    Left = 576
     Top = 128
   end
   object TBContatos: TFDQuery
@@ -3566,7 +3565,7 @@ object DMFirenet: TDMFirenet
       'where CTT_CLIENTE=:cliente and CTT_CODIGO=:codigo'
       'order by CTT_CODIGO'
       '')
-    Left = 512
+    Left = 608
     Top = 80
     ParamData = <
       item
@@ -3627,7 +3626,7 @@ object DMFirenet: TDMFirenet
   object TRContatos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 512
+    Left = 608
     Top = 176
   end
   object UPContatos: TFDUpdateSQL
@@ -3679,7 +3678,7 @@ object DMFirenet: TDMFirenet
       '  CTT_NOME, CTT_USUARIO'
       'FROM CONTATOS'
       'WHERE CTT_CODIGO = :OLD_CTT_CODIGO')
-    Left = 512
+    Left = 608
     Top = 128
   end
   object TBConvenios: TFDQuery
@@ -3691,7 +3690,7 @@ object DMFirenet: TDMFirenet
       'where COV_CODIGO=:codigo '
       'order by COV_CODIGO'
       '')
-    Left = 544
+    Left = 640
     Top = 80
     ParamData = <
       item
@@ -3743,7 +3742,7 @@ object DMFirenet: TDMFirenet
   object TRConvenios: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 544
+    Left = 640
     Top = 176
   end
   object UPConvenios: TFDUpdateSQL
@@ -3797,7 +3796,7 @@ object DMFirenet: TDMFirenet
       '  COV_USUARIO'
       'FROM CONVENIOS'
       'WHERE COV_CODIGO = :OLD_COV_CODIGO')
-    Left = 544
+    Left = 640
     Top = 128
   end
   object TBDespesas: TFDQuery
@@ -3820,7 +3819,7 @@ object DMFirenet: TDMFirenet
       'where DES_CODIGO=:codigo '
       'order by DES_CODIGO'
       '')
-    Left = 576
+    Left = 736
     Top = 80
     ParamData = <
       item
@@ -3874,7 +3873,7 @@ object DMFirenet: TDMFirenet
   object TRDespesas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 576
+    Left = 736
     Top = 176
   end
   object UPDespesas: TFDUpdateSQL
@@ -3924,7 +3923,7 @@ object DMFirenet: TDMFirenet
       '  DES_DTCADASTRO, DES_HRATUALIZACAO, DES_HRCADASTRO, DES_USUARIO'
       'FROM DESPESAS'
       'WHERE DES_CODIGO = :OLD_DES_CODIGO')
-    Left = 576
+    Left = 736
     Top = 128
   end
   object TBEmailsContas: TFDQuery
@@ -3936,7 +3935,7 @@ object DMFirenet: TDMFirenet
       'where EMC_CODIGO=:codigo '
       'order by EMC_CODIGO'
       '')
-    Left = 608
+    Left = 768
     Top = 80
     ParamData = <
       item
@@ -4045,7 +4044,7 @@ object DMFirenet: TDMFirenet
   object TREmailsContas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 608
+    Left = 768
     Top = 176
   end
   object UPEmailsContas: TFDUpdateSQL
@@ -4125,7 +4124,7 @@ object DMFirenet: TDMFirenet
       '  EMC_TIMEOUT, EMC_TLS, EMC_USUARIO'
       'FROM EMAILSCONTAS'
       'WHERE EMC_CODIGO = :OLD_EMC_CODIGO')
-    Left = 608
+    Left = 768
     Top = 128
   end
   object TBEmpresa: TFDQuery
@@ -4133,7 +4132,7 @@ object DMFirenet: TDMFirenet
     Transaction = TREmpresa
     UpdateObject = UPEmpresa
     SQL.Strings = (
-      'select'
+      'select '
       'EMP_BAIRRO,'
       'EMP_CEP,'
       'EMP_CIDADE,'
@@ -4142,38 +4141,49 @@ object DMFirenet: TDMFirenet
       'EMP_CNPJ,'
       'EMP_CNPJPREFEITURA,'
       'EMP_CODIGO,'
-      'EMP_CODIGOCLIENTE,'
       'EMP_CONTABILIDADE,'
+      'EMP_DATALIBERACAO,'
+      'EMP_DATAULTUTILIZACAO,'
+      'EMP_DIASLIBERACAO,'
       'EMP_EMAIL,'
       'EMP_EMAILSUPORTE,'
       'EMP_ENDERECO,'
       'EMP_ENQUADRAMENTO,'
       'EMP_ENQUADRAMENTOISS,'
+      'EMP_ENQUADRAMENTOISS2,'
       'EMP_ESTADO,'
       'EMP_ESTADOCODIGO,'
       'EMP_FONE1,'
       'EMP_FONE2,'
+      'EMP_HASH,'
       'EMP_HOMEPAGE,'
       'EMP_HRATUALIZACAO,'
       'EMP_IE,'
       'EMP_IM,'
+      'EMP_IMINFORMAR,'
+      'EMP_LEITURA,'
+      'EMP_LIBERADO,'
+      'EMP_LIMITEUSUARIOS,'
       'EMP_LOGO,'
+      'EMP_LOGOSVG,'
       'EMP_NOME,'
       'EMP_NOMEFANTASIA,'
       'EMP_NUMERO,'
       'EMP_PAIS,'
       'EMP_PAISCODIGO,'
-      'EMP_SUPERSENHA'
-      'from EMPRESA '
-      'where EMP_CODIGO=:codigo '
-      'order by EMP_CODIGO'
+      'EMP_REGIMEAPURACAOISS,'
+      'EMP_SUPERSENHA,'
+      'FOR_CNPJ,'
+      'FOR_NOME'
+      'from EMPRESA'
+      'left join FORNECEDORES on EMP_CONTABILIDADE=FOR_CODIGO'
+      'where EMP_CODIGO=:codigo'
       '')
-    Left = 640
+    Left = 800
     Top = 80
     ParamData = <
       item
         Name = 'CODIGO'
-        DataType = ftInteger
         ParamType = ptInput
       end>
     object TBEmpresaEMP_BAIRRO: TStringField
@@ -4213,13 +4223,21 @@ object DMFirenet: TDMFirenet
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
       Required = True
     end
-    object TBEmpresaEMP_CODIGOCLIENTE: TIntegerField
-      FieldName = 'EMP_CODIGOCLIENTE'
-      Origin = 'EMP_CODIGOCLIENTE'
-    end
     object TBEmpresaEMP_CONTABILIDADE: TIntegerField
       FieldName = 'EMP_CONTABILIDADE'
       Origin = 'EMP_CONTABILIDADE'
+    end
+    object TBEmpresaEMP_DATALIBERACAO: TStringField
+      FieldName = 'EMP_DATALIBERACAO'
+      Origin = 'EMP_DATALIBERACAO'
+    end
+    object TBEmpresaEMP_DATAULTUTILIZACAO: TStringField
+      FieldName = 'EMP_DATAULTUTILIZACAO'
+      Origin = 'EMP_DATAULTUTILIZACAO'
+    end
+    object TBEmpresaEMP_DIASLIBERACAO: TStringField
+      FieldName = 'EMP_DIASLIBERACAO'
+      Origin = 'EMP_DIASLIBERACAO'
     end
     object TBEmpresaEMP_EMAIL: TStringField
       FieldName = 'EMP_EMAIL'
@@ -4246,6 +4264,11 @@ object DMFirenet: TDMFirenet
       Origin = 'EMP_ENQUADRAMENTOISS'
       Size = 50
     end
+    object TBEmpresaEMP_ENQUADRAMENTOISS2: TStringField
+      FieldName = 'EMP_ENQUADRAMENTOISS2'
+      Origin = 'EMP_ENQUADRAMENTOISS2'
+      Size = 50
+    end
     object TBEmpresaEMP_ESTADO: TStringField
       FieldName = 'EMP_ESTADO'
       Origin = 'EMP_ESTADO'
@@ -4262,6 +4285,11 @@ object DMFirenet: TDMFirenet
     object TBEmpresaEMP_FONE2: TStringField
       FieldName = 'EMP_FONE2'
       Origin = 'EMP_FONE2'
+    end
+    object TBEmpresaEMP_HASH: TStringField
+      FieldName = 'EMP_HASH'
+      Origin = 'EMP_HASH'
+      Size = 40
     end
     object TBEmpresaEMP_HOMEPAGE: TStringField
       FieldName = 'EMP_HOMEPAGE'
@@ -4280,10 +4308,33 @@ object DMFirenet: TDMFirenet
       FieldName = 'EMP_IM'
       Origin = 'EMP_IM'
     end
+    object TBEmpresaEMP_IMINFORMAR: TStringField
+      FieldName = 'EMP_IMINFORMAR'
+      Origin = 'EMP_IMINFORMAR'
+      Size = 10
+    end
+    object TBEmpresaEMP_LEITURA: TStringField
+      FieldName = 'EMP_LEITURA'
+      Origin = 'EMP_LEITURA'
+      Size = 1
+    end
+    object TBEmpresaEMP_LIBERADO: TStringField
+      FieldName = 'EMP_LIBERADO'
+      Origin = 'EMP_LIBERADO'
+    end
+    object TBEmpresaEMP_LIMITEUSUARIOS: TStringField
+      FieldName = 'EMP_LIMITEUSUARIOS'
+      Origin = 'EMP_LIMITEUSUARIOS'
+    end
     object TBEmpresaEMP_LOGO: TStringField
       FieldName = 'EMP_LOGO'
       Origin = 'EMP_LOGO'
       Size = 80
+    end
+    object TBEmpresaEMP_LOGOSVG: TMemoField
+      FieldName = 'EMP_LOGOSVG'
+      Origin = 'EMP_LOGOSVG'
+      BlobType = ftMemo
     end
     object TBEmpresaEMP_NOME: TStringField
       FieldName = 'EMP_NOME'
@@ -4309,16 +4360,36 @@ object DMFirenet: TDMFirenet
       FieldName = 'EMP_PAISCODIGO'
       Origin = 'EMP_PAISCODIGO'
     end
+    object TBEmpresaEMP_REGIMEAPURACAOISS: TStringField
+      FieldName = 'EMP_REGIMEAPURACAOISS'
+      Origin = 'EMP_REGIMEAPURACAOISS'
+      Size = 150
+    end
     object TBEmpresaEMP_SUPERSENHA: TStringField
       FieldName = 'EMP_SUPERSENHA'
       Origin = 'EMP_SUPERSENHA'
       Size = 40
     end
+    object TBEmpresaFOR_CNPJ: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'FOR_CNPJ'
+      Origin = 'FOR_CNPJ'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object TBEmpresaFOR_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'FOR_NOME'
+      Origin = 'FOR_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 80
+    end
   end
   object TREmpresa: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 640
+    Left = 800
     Top = 176
   end
   object UPEmpresa: TFDUpdateSQL
@@ -4327,12 +4398,15 @@ object DMFirenet: TDMFirenet
       'INSERT INTO EMPRESA'
       '(EMP_BAIRRO, EMP_CEP, EMP_CIDADE, EMP_CIDADECODIGO, '
       '  EMP_CNAE, EMP_CNPJ, EMP_CNPJPREFEITURA, EMP_CODIGO, '
-      '  EMP_CODIGOCLIENTE, EMP_CONTABILIDADE, EMP_EMAIL, '
-      '  EMP_EMAILSUPORTE, EMP_ENDERECO, EMP_ENQUADRAMENTO, '
-      '  EMP_ENQUADRAMENTOISS, EMP_ESTADO, EMP_ESTADOCODIGO, '
-      '  EMP_FONE1, EMP_FONE2, EMP_HOMEPAGE, EMP_HRATUALIZACAO, '
-      '  EMP_IE, EMP_IM, EMP_LOGO, EMP_NOME, '
-      '  EMP_NOMEFANTASIA, EMP_NUMERO, EMP_PAIS, EMP_PAISCODIGO, '
+      '  EMP_CONTABILIDADE, EMP_DATALIBERACAO, EMP_DATAULTUTILIZACAO, '
+      '  EMP_DIASLIBERACAO, EMP_EMAIL, EMP_EMAILSUPORTE, '
+      '  EMP_ENDERECO, EMP_ENQUADRAMENTO, EMP_ENQUADRAMENTOISS, '
+      '  EMP_ENQUADRAMENTOISS2, EMP_ESTADO, EMP_ESTADOCODIGO, '
+      '  EMP_FONE1, EMP_FONE2, EMP_HASH, EMP_HOMEPAGE, '
+      '  EMP_HRATUALIZACAO, EMP_IE, EMP_IM, EMP_IMINFORMAR, '
+      '  EMP_LEITURA, EMP_LIBERADO, EMP_LIMITEUSUARIOS, '
+      '  EMP_LOGO, EMP_LOGOSVG, EMP_NOME, EMP_NOMEFANTASIA, '
+      '  EMP_NUMERO, EMP_PAIS, EMP_PAISCODIGO, EMP_REGIMEAPURACAOISS, '
       '  EMP_SUPERSENHA)'
       
         'VALUES (:NEW_EMP_BAIRRO, :NEW_EMP_CEP, :NEW_EMP_CIDADE, :NEW_EMP' +
@@ -4341,30 +4415,42 @@ object DMFirenet: TDMFirenet
         '  :NEW_EMP_CNAE, :NEW_EMP_CNPJ, :NEW_EMP_CNPJPREFEITURA, :NEW_EM' +
         'P_CODIGO, '
       
-        '  :NEW_EMP_CODIGOCLIENTE, :NEW_EMP_CONTABILIDADE, :NEW_EMP_EMAIL' +
-        ', '
+        '  :NEW_EMP_CONTABILIDADE, :NEW_EMP_DATALIBERACAO, :NEW_EMP_DATAU' +
+        'LTUTILIZACAO, '
       
-        '  :NEW_EMP_EMAILSUPORTE, :NEW_EMP_ENDERECO, :NEW_EMP_ENQUADRAMEN' +
-        'TO, '
+        '  :NEW_EMP_DIASLIBERACAO, :NEW_EMP_EMAIL, :NEW_EMP_EMAILSUPORTE,' +
+        ' '
       
-        '  :NEW_EMP_ENQUADRAMENTOISS, :NEW_EMP_ESTADO, :NEW_EMP_ESTADOCOD' +
-        'IGO, '
+        '  :NEW_EMP_ENDERECO, :NEW_EMP_ENQUADRAMENTO, :NEW_EMP_ENQUADRAME' +
+        'NTOISS, '
       
-        '  :NEW_EMP_FONE1, :NEW_EMP_FONE2, :NEW_EMP_HOMEPAGE, :NEW_EMP_HR' +
-        'ATUALIZACAO, '
-      '  :NEW_EMP_IE, :NEW_EMP_IM, :NEW_EMP_LOGO, :NEW_EMP_NOME, '
+        '  :NEW_EMP_ENQUADRAMENTOISS2, :NEW_EMP_ESTADO, :NEW_EMP_ESTADOCO' +
+        'DIGO, '
       
-        '  :NEW_EMP_NOMEFANTASIA, :NEW_EMP_NUMERO, :NEW_EMP_PAIS, :NEW_EM' +
-        'P_PAISCODIGO, '
+        '  :NEW_EMP_FONE1, :NEW_EMP_FONE2, :NEW_EMP_HASH, :NEW_EMP_HOMEPA' +
+        'GE, '
+      
+        '  :NEW_EMP_HRATUALIZACAO, :NEW_EMP_IE, :NEW_EMP_IM, :NEW_EMP_IMI' +
+        'NFORMAR, '
+      '  :NEW_EMP_LEITURA, :NEW_EMP_LIBERADO, :NEW_EMP_LIMITEUSUARIOS, '
+      
+        '  :NEW_EMP_LOGO, :NEW_EMP_LOGOSVG, :NEW_EMP_NOME, :NEW_EMP_NOMEF' +
+        'ANTASIA, '
+      
+        '  :NEW_EMP_NUMERO, :NEW_EMP_PAIS, :NEW_EMP_PAISCODIGO, :NEW_EMP_' +
+        'REGIMEAPURACAOISS, '
       '  :NEW_EMP_SUPERSENHA)'
       
         'RETURNING EMP_BAIRRO, EMP_CEP, EMP_CIDADE, EMP_CIDADECODIGO, EMP' +
-        '_CNAE, EMP_CNPJ, EMP_CNPJPREFEITURA, EMP_CODIGO, EMP_CODIGOCLIEN' +
-        'TE, EMP_CONTABILIDADE, EMP_EMAIL, EMP_EMAILSUPORTE, EMP_ENDERECO' +
-        ', EMP_ENQUADRAMENTO, EMP_ENQUADRAMENTOISS, EMP_ESTADO, EMP_ESTAD' +
-        'OCODIGO, EMP_FONE1, EMP_FONE2, EMP_HOMEPAGE, EMP_HRATUALIZACAO, ' +
-        'EMP_IE, EMP_IM, EMP_LOGO, EMP_NOME, EMP_NOMEFANTASIA, EMP_NUMERO' +
-        ', EMP_PAIS, EMP_PAISCODIGO, EMP_SUPERSENHA')
+        '_CNAE, EMP_CNPJ, EMP_CNPJPREFEITURA, EMP_CODIGO, EMP_CONTABILIDA' +
+        'DE, EMP_DATALIBERACAO, EMP_DATAULTUTILIZACAO, EMP_DIASLIBERACAO,' +
+        ' EMP_EMAIL, EMP_EMAILSUPORTE, EMP_ENDERECO, EMP_ENQUADRAMENTO, E' +
+        'MP_ENQUADRAMENTOISS, EMP_ENQUADRAMENTOISS2, EMP_ESTADO, EMP_ESTA' +
+        'DOCODIGO, EMP_FONE1, EMP_FONE2, EMP_HASH, EMP_HOMEPAGE, EMP_HRAT' +
+        'UALIZACAO, EMP_IE, EMP_IM, EMP_IMINFORMAR, EMP_LEITURA, EMP_LIBE' +
+        'RADO, EMP_LIMITEUSUARIOS, EMP_LOGO, EMP_LOGOSVG, EMP_NOME, EMP_N' +
+        'OMEFANTASIA, EMP_NUMERO, EMP_PAIS, EMP_PAISCODIGO, EMP_REGIMEAPU' +
+        'RACAOISS, EMP_SUPERSENHA')
     ModifySQL.Strings = (
       'UPDATE EMPRESA'
       
@@ -4377,10 +4463,13 @@ object DMFirenet: TDMFirenet
         '  EMP_CNPJ = :NEW_EMP_CNPJ, EMP_CNPJPREFEITURA = :NEW_EMP_CNPJPR' +
         'EFEITURA, '
       
-        '  EMP_CODIGO = :NEW_EMP_CODIGO, EMP_CODIGOCLIENTE = :NEW_EMP_COD' +
-        'IGOCLIENTE, '
+        '  EMP_CODIGO = :NEW_EMP_CODIGO, EMP_CONTABILIDADE = :NEW_EMP_CON' +
+        'TABILIDADE, '
       
-        '  EMP_CONTABILIDADE = :NEW_EMP_CONTABILIDADE, EMP_EMAIL = :NEW_E' +
+        '  EMP_DATALIBERACAO = :NEW_EMP_DATALIBERACAO, EMP_DATAULTUTILIZA' +
+        'CAO = :NEW_EMP_DATAULTUTILIZACAO, '
+      
+        '  EMP_DIASLIBERACAO = :NEW_EMP_DIASLIBERACAO, EMP_EMAIL = :NEW_E' +
         'MP_EMAIL, '
       
         '  EMP_EMAILSUPORTE = :NEW_EMP_EMAILSUPORTE, EMP_ENDERECO = :NEW_' +
@@ -4389,31 +4478,46 @@ object DMFirenet: TDMFirenet
         '  EMP_ENQUADRAMENTO = :NEW_EMP_ENQUADRAMENTO, EMP_ENQUADRAMENTOI' +
         'SS = :NEW_EMP_ENQUADRAMENTOISS, '
       
-        '  EMP_ESTADO = :NEW_EMP_ESTADO, EMP_ESTADOCODIGO = :NEW_EMP_ESTA' +
-        'DOCODIGO, '
-      '  EMP_FONE1 = :NEW_EMP_FONE1, EMP_FONE2 = :NEW_EMP_FONE2, '
+        '  EMP_ENQUADRAMENTOISS2 = :NEW_EMP_ENQUADRAMENTOISS2, EMP_ESTADO' +
+        ' = :NEW_EMP_ESTADO, '
       
-        '  EMP_HOMEPAGE = :NEW_EMP_HOMEPAGE, EMP_HRATUALIZACAO = :NEW_EMP' +
-        '_HRATUALIZACAO, '
+        '  EMP_ESTADOCODIGO = :NEW_EMP_ESTADOCODIGO, EMP_FONE1 = :NEW_EMP' +
+        '_FONE1, '
       
-        '  EMP_IE = :NEW_EMP_IE, EMP_IM = :NEW_EMP_IM, EMP_LOGO = :NEW_EM' +
-        'P_LOGO, '
+        '  EMP_FONE2 = :NEW_EMP_FONE2, EMP_HASH = :NEW_EMP_HASH, EMP_HOME' +
+        'PAGE = :NEW_EMP_HOMEPAGE, '
       
-        '  EMP_NOME = :NEW_EMP_NOME, EMP_NOMEFANTASIA = :NEW_EMP_NOMEFANT' +
-        'ASIA, '
-      '  EMP_NUMERO = :NEW_EMP_NUMERO, EMP_PAIS = :NEW_EMP_PAIS, '
+        '  EMP_HRATUALIZACAO = :NEW_EMP_HRATUALIZACAO, EMP_IE = :NEW_EMP_' +
+        'IE, '
+      '  EMP_IM = :NEW_EMP_IM, EMP_IMINFORMAR = :NEW_EMP_IMINFORMAR, '
       
-        '  EMP_PAISCODIGO = :NEW_EMP_PAISCODIGO, EMP_SUPERSENHA = :NEW_EM' +
-        'P_SUPERSENHA'
+        '  EMP_LEITURA = :NEW_EMP_LEITURA, EMP_LIBERADO = :NEW_EMP_LIBERA' +
+        'DO, '
+      
+        '  EMP_LIMITEUSUARIOS = :NEW_EMP_LIMITEUSUARIOS, EMP_LOGO = :NEW_' +
+        'EMP_LOGO, '
+      '  EMP_LOGOSVG = :NEW_EMP_LOGOSVG, EMP_NOME = :NEW_EMP_NOME, '
+      
+        '  EMP_NOMEFANTASIA = :NEW_EMP_NOMEFANTASIA, EMP_NUMERO = :NEW_EM' +
+        'P_NUMERO, '
+      
+        '  EMP_PAIS = :NEW_EMP_PAIS, EMP_PAISCODIGO = :NEW_EMP_PAISCODIGO' +
+        ', '
+      
+        '  EMP_REGIMEAPURACAOISS = :NEW_EMP_REGIMEAPURACAOISS, EMP_SUPERS' +
+        'ENHA = :NEW_EMP_SUPERSENHA'
       'WHERE EMP_CODIGO = :OLD_EMP_CODIGO'
       
         'RETURNING EMP_BAIRRO, EMP_CEP, EMP_CIDADE, EMP_CIDADECODIGO, EMP' +
-        '_CNAE, EMP_CNPJ, EMP_CNPJPREFEITURA, EMP_CODIGO, EMP_CODIGOCLIEN' +
-        'TE, EMP_CONTABILIDADE, EMP_EMAIL, EMP_EMAILSUPORTE, EMP_ENDERECO' +
-        ', EMP_ENQUADRAMENTO, EMP_ENQUADRAMENTOISS, EMP_ESTADO, EMP_ESTAD' +
-        'OCODIGO, EMP_FONE1, EMP_FONE2, EMP_HOMEPAGE, EMP_HRATUALIZACAO, ' +
-        'EMP_IE, EMP_IM, EMP_LOGO, EMP_NOME, EMP_NOMEFANTASIA, EMP_NUMERO' +
-        ', EMP_PAIS, EMP_PAISCODIGO, EMP_SUPERSENHA')
+        '_CNAE, EMP_CNPJ, EMP_CNPJPREFEITURA, EMP_CODIGO, EMP_CONTABILIDA' +
+        'DE, EMP_DATALIBERACAO, EMP_DATAULTUTILIZACAO, EMP_DIASLIBERACAO,' +
+        ' EMP_EMAIL, EMP_EMAILSUPORTE, EMP_ENDERECO, EMP_ENQUADRAMENTO, E' +
+        'MP_ENQUADRAMENTOISS, EMP_ENQUADRAMENTOISS2, EMP_ESTADO, EMP_ESTA' +
+        'DOCODIGO, EMP_FONE1, EMP_FONE2, EMP_HASH, EMP_HOMEPAGE, EMP_HRAT' +
+        'UALIZACAO, EMP_IE, EMP_IM, EMP_IMINFORMAR, EMP_LEITURA, EMP_LIBE' +
+        'RADO, EMP_LIMITEUSUARIOS, EMP_LOGO, EMP_LOGOSVG, EMP_NOME, EMP_N' +
+        'OMEFANTASIA, EMP_NUMERO, EMP_PAIS, EMP_PAISCODIGO, EMP_REGIMEAPU' +
+        'RACAOISS, EMP_SUPERSENHA')
     DeleteSQL.Strings = (
       'DELETE FROM EMPRESA'
       'WHERE EMP_CODIGO = :OLD_EMP_CODIGO')
@@ -4430,24 +4534,21 @@ object DMFirenet: TDMFirenet
         '  EMP_ENDERECO, EMP_ENQUADRAMENTO, EMP_ENQUADRAMENTOISS, EMP_ENQ' +
         'UADRAMENTOISS2, '
       '  EMP_ESTADO, EMP_ESTADOCODIGO, EMP_FONE1, EMP_FONE2, EMP_HASH, '
-      '  EMP_HOMEPAGE, EMP_HRATUALIZACAO, EMP_IE, EMP_IM, EMP_LEITURA, '
       
-        '  EMP_LIBERADO, EMP_LIMITEUSUARIOS, EMP_LOGO, EMP_NOME, EMP_NOME' +
-        'FANTASIA, '
+        '  EMP_HOMEPAGE, EMP_HRATUALIZACAO, EMP_IE, EMP_IM, EMP_IMINFORMA' +
+        'R, '
+      '  EMP_LEITURA, EMP_LIBERADO, EMP_LIMITEUSUARIOS, EMP_LOGO, '
+      '  EMP_LOGOSVG, EMP_NOME, EMP_NOMEFANTASIA, EMP_NOSSOBAIRRO, '
+      '  EMP_NOSSOCEP, EMP_NOSSOCIDADE, EMP_NOSSOCNPJ, EMP_NOSSOEMAIL, '
       
-        '  EMP_NOSSOBAIRRO, EMP_NOSSOCEP, EMP_NOSSOCIDADE, EMP_NOSSOCNPJ,' +
-        ' '
-      
-        '  EMP_NOSSOEMAIL, EMP_NOSSOENDERECO, EMP_NOSSOESTADO, EMP_NOSSOF' +
-        'ONE1, '
-      '  EMP_NOSSOFONE2, EMP_NOSSOIE, EMP_NOSSOIM, EMP_NOSSONOME, '
-      
-        '  EMP_NOSSONUMERO, EMP_NOSSOSITE, EMP_NOSSOSITESENHA, EMP_NUMERO' +
-        ', '
-      '  EMP_PAIS, EMP_PAISCODIGO, EMP_SUPERSENHA'
+        '  EMP_NOSSOENDERECO, EMP_NOSSOESTADO, EMP_NOSSOFONE1, EMP_NOSSOF' +
+        'ONE2, '
+      '  EMP_NOSSOIE, EMP_NOSSOIM, EMP_NOSSONOME, EMP_NOSSONUMERO, '
+      '  EMP_NOSSOSITE, EMP_NOSSOSITESENHA, EMP_NUMERO, EMP_PAIS, '
+      '  EMP_PAISCODIGO, EMP_REGIMEAPURACAOISS, EMP_SUPERSENHA'
       'FROM EMPRESA'
       'WHERE EMP_CODIGO = :OLD_EMP_CODIGO')
-    Left = 640
+    Left = 800
     Top = 128
   end
   object TBEstoque: TFDQuery
@@ -4497,7 +4598,7 @@ object DMFirenet: TDMFirenet
       'left join VENDEDORES on EST_VENDEDOR=VEN_CODIGO'
       'where EST_CODIGO=:codigo'
       '')
-    Left = 672
+    Left = 832
     Top = 80
     ParamData = <
       item
@@ -4676,7 +4777,7 @@ object DMFirenet: TDMFirenet
   object TREstoque: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 672
+    Left = 832
     Top = 176
   end
   object UPEstoque: TFDUpdateSQL
@@ -4778,7 +4879,7 @@ object DMFirenet: TDMFirenet
       '  EST_TRANSACAO, EST_USUARIO, EST_VALORUNIT, EST_VENDEDOR'
       'FROM ESTOQUE'
       'WHERE EST_CODIGO = :OLD_EST_CODIGO')
-    Left = 672
+    Left = 832
     Top = 128
   end
   object TBExamesTipos: TFDQuery
@@ -4790,7 +4891,7 @@ object DMFirenet: TDMFirenet
       'where EXT_CODIGO=:codigo '
       'order by EXT_CODIGO'
       '')
-    Left = 704
+    Left = 896
     Top = 80
     ParamData = <
       item
@@ -4857,7 +4958,7 @@ object DMFirenet: TDMFirenet
   object TRExamesTipos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 704
+    Left = 896
     Top = 176
   end
   object UPExamesTipos: TFDUpdateSQL
@@ -4916,7 +5017,7 @@ object DMFirenet: TDMFirenet
       '  EXT_STATUS, EXT_USUARIO, EXT_VALOR'
       'FROM EXAMESTIPOS'
       'WHERE EXT_CODIGO = :OLD_EXT_CODIGO')
-    Left = 704
+    Left = 896
     Top = 128
   end
   object TBFamilias: TFDQuery
@@ -4928,7 +5029,7 @@ object DMFirenet: TDMFirenet
       'where FAM_CODIGO=:codigo '
       'order by FAM_CODIGO'
       '')
-    Left = 736
+    Left = 928
     Top = 80
     ParamData = <
       item
@@ -4975,7 +5076,7 @@ object DMFirenet: TDMFirenet
   object TRFamilias: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 736
+    Left = 928
     Top = 176
   end
   object UPFamilias: TFDUpdateSQL
@@ -5025,7 +5126,7 @@ object DMFirenet: TDMFirenet
       '  FAM_HRATUALIZACAO, FAM_HRCADASTRO, FAM_INTERNET, FAM_USUARIO'
       'FROM FAMILIAS'
       'WHERE FAM_CODIGO = :OLD_FAM_CODIGO')
-    Left = 736
+    Left = 928
     Top = 128
   end
   object TBFornecedores: TFDQuery
@@ -5083,7 +5184,7 @@ object DMFirenet: TDMFirenet
       'where FOR_CODIGO=:codigo'
       'order by FOR_CODIGO'
       '')
-    Left = 768
+    Left = 960
     Top = 80
     ParamData = <
       item
@@ -5296,7 +5397,7 @@ object DMFirenet: TDMFirenet
   object TRFornecedores: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 768
+    Left = 960
     Top = 176
   end
   object UPFornecedores: TFDUpdateSQL
@@ -5441,7 +5542,7 @@ object DMFirenet: TDMFirenet
       '  FOR_RG, FOR_SITE, FOR_STATUS, FOR_TIPOPESSOA, FOR_USUARIO'
       'FROM FORNECEDORES'
       'WHERE FOR_CODIGO = :OLD_FOR_CODIGO')
-    Left = 768
+    Left = 960
     Top = 128
   end
   object TBGrupos: TFDQuery
@@ -5453,7 +5554,7 @@ object DMFirenet: TDMFirenet
       'where GRU_CODIGO=:codigo '
       'order by GRU_CODIGO'
       '')
-    Left = 800
+    Left = 992
     Top = 80
     ParamData = <
       item
@@ -5505,7 +5606,7 @@ object DMFirenet: TDMFirenet
   object TRGrupos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 800
+    Left = 992
     Top = 176
   end
   object UPGrupos: TFDUpdateSQL
@@ -5557,7 +5658,7 @@ object DMFirenet: TDMFirenet
       '  GRU_USUARIO'
       'FROM GRUPOS'
       'WHERE GRU_CODIGO = :OLD_GRU_CODIGO')
-    Left = 800
+    Left = 992
     Top = 128
   end
   object TBIcms: TFDQuery
@@ -5569,7 +5670,7 @@ object DMFirenet: TDMFirenet
       'where ICM_CODIGO=:codigo '
       'order by ICM_CODIGO'
       '')
-    Left = 832
+    Left = 1024
     Top = 80
     ParamData = <
       item
@@ -5617,7 +5718,7 @@ object DMFirenet: TDMFirenet
   object TRIcms: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 832
+    Left = 1024
     Top = 176
   end
   object UPIcms: TFDUpdateSQL
@@ -5667,7 +5768,7 @@ object DMFirenet: TDMFirenet
       '  ICM_DTCADASTRO, ICM_HRATUALIZACAO, ICM_HRCADASTRO, ICM_USUARIO'
       'FROM ICMS'
       'WHERE ICM_CODIGO = :OLD_ICM_CODIGO')
-    Left = 832
+    Left = 1024
     Top = 128
   end
   object TBIpi: TFDQuery
@@ -5679,7 +5780,7 @@ object DMFirenet: TDMFirenet
       'where IPI_CODIGO=:codigo '
       'order by IPI_CODIGO'
       '')
-    Left = 864
+    Left = 1056
     Top = 80
     ParamData = <
       item
@@ -5722,7 +5823,7 @@ object DMFirenet: TDMFirenet
   object TRIpi: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 864
+    Left = 1056
     Top = 176
   end
   object UPIpi: TFDUpdateSQL
@@ -5768,7 +5869,7 @@ object DMFirenet: TDMFirenet
       '  IPI_HRATUALIZACAO, IPI_HRCADASTRO, IPI_USUARIO'
       'FROM IPI'
       'WHERE IPI_CODIGO = :OLD_IPI_CODIGO')
-    Left = 864
+    Left = 1056
     Top = 128
   end
   object TBIss: TFDQuery
@@ -5780,7 +5881,7 @@ object DMFirenet: TDMFirenet
       'where ISS_CODIGO=:codigo '
       'order by ISS_CODIGO'
       '')
-    Left = 896
+    Left = 1088
     Top = 80
     ParamData = <
       item
@@ -5845,7 +5946,7 @@ object DMFirenet: TDMFirenet
   object TRIss: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 896
+    Left = 1088
     Top = 176
   end
   object UPIss: TFDUpdateSQL
@@ -5910,7 +6011,7 @@ object DMFirenet: TDMFirenet
       '  ISS_DTCADASTRO, ISS_HRATUALIZACAO, ISS_HRCADASTRO, ISS_USUARIO'
       'FROM ISS'
       'WHERE ISS_CODIGO = :OLD_ISS_CODIGO')
-    Left = 896
+    Left = 1088
     Top = 128
   end
   object TBLocais: TFDQuery
@@ -5922,7 +6023,7 @@ object DMFirenet: TDMFirenet
       'where LCA_CODIGO=:codigo '
       'order by LCA_CODIGO'
       '')
-    Left = 928
+    Left = 1120
     Top = 80
     ParamData = <
       item
@@ -5969,7 +6070,7 @@ object DMFirenet: TDMFirenet
   object TRLocais: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 928
+    Left = 1120
     Top = 176
   end
   object UPLocais: TFDUpdateSQL
@@ -6019,7 +6120,7 @@ object DMFirenet: TDMFirenet
       '  LCA_DTCADASTRO, LCA_HRATUALIZACAO, LCA_HRCADASTRO, LCA_USUARIO'
       'FROM LOCAIS'
       'WHERE LCA_CODIGO = :OLD_LCA_CODIGO')
-    Left = 928
+    Left = 1120
     Top = 128
   end
   object TBMailings: TFDQuery
@@ -6031,7 +6132,7 @@ object DMFirenet: TDMFirenet
       'where MAI_CODIGO=:codigo '
       'order by MAI_CODIGO'
       '')
-    Left = 960
+    Left = 1184
     Top = 80
     ParamData = <
       item
@@ -6073,7 +6174,7 @@ object DMFirenet: TDMFirenet
   object TRMailings: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 960
+    Left = 1184
     Top = 176
   end
   object UPMailings: TFDUpdateSQL
@@ -6119,7 +6220,7 @@ object DMFirenet: TDMFirenet
       '  MAI_HRATUALIZACAO, MAI_HRCADASTRO, MAI_USUARIO'
       'FROM MAILINGS'
       'WHERE MAI_CODIGO = :OLD_MAI_CODIGO')
-    Left = 960
+    Left = 1184
     Top = 128
   end
   object TBMarcas: TFDQuery
@@ -6131,7 +6232,7 @@ object DMFirenet: TDMFirenet
       'where MAR_CODIGO=:codigo '
       'order by MAR_CODIGO'
       '')
-    Left = 992
+    Left = 1216
     Top = 80
     ParamData = <
       item
@@ -6173,7 +6274,7 @@ object DMFirenet: TDMFirenet
   object TRMarcas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 992
+    Left = 1216
     Top = 176
   end
   object UPMarcas: TFDUpdateSQL
@@ -6219,7 +6320,7 @@ object DMFirenet: TDMFirenet
       '  MAR_HRATUALIZACAO, MAR_HRCADASTRO, MAR_USUARIO'
       'FROM MARCAS'
       'WHERE MAR_CODIGO = :OLD_MAR_CODIGO')
-    Left = 992
+    Left = 1216
     Top = 128
   end
   object TBMarkups: TFDQuery
@@ -6231,8 +6332,8 @@ object DMFirenet: TDMFirenet
       'where MKP_CODIGO=:codigo '
       'order by MKP_CODIGO'
       '')
-    Left = 1024
-    Top = 80
+    Left = 32
+    Top = 296
     ParamData = <
       item
         Name = 'CODIGO'
@@ -6278,8 +6379,8 @@ object DMFirenet: TDMFirenet
   object TRMarkups: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1024
-    Top = 176
+    Left = 32
+    Top = 392
   end
   object UPMarkups: TFDUpdateSQL
     Connection = FDConnection1
@@ -6326,8 +6427,8 @@ object DMFirenet: TDMFirenet
       '  MKP_HRATUALIZACAO, MKP_HRCADASTRO, MKP_MARKUP, MKP_USUARIO'
       'FROM MARKUPS'
       'WHERE MKP_CODIGO = :OLD_MKP_CODIGO')
-    Left = 1024
-    Top = 128
+    Left = 32
+    Top = 344
   end
   object TBMarkupsItens: TFDQuery
     MasterSource = DSMarkups
@@ -6340,8 +6441,8 @@ object DMFirenet: TDMFirenet
       'where MKI_MARKUP=:MKP_CODIGO'
       'order by MKI_CODIGO'
       '')
-    Left = 1056
-    Top = 80
+    Left = 64
+    Top = 296
     ParamData = <
       item
         Name = 'MKP_CODIGO'
@@ -6372,8 +6473,8 @@ object DMFirenet: TDMFirenet
   object TRMarkupsItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1056
-    Top = 176
+    Left = 64
+    Top = 392
   end
   object UPMarkupsItens: TFDUpdateSQL
     Connection = FDConnection1
@@ -6401,8 +6502,8 @@ object DMFirenet: TDMFirenet
       'SELECT MKI_CODIGO, MKI_DESCRICAO, MKI_MARKUP, MKI_PORCENTAGEM'
       'FROM MARKUPSITENS'
       'WHERE MKI_CODIGO = :OLD_MKI_CODIGO')
-    Left = 1056
-    Top = 128
+    Left = 64
+    Top = 344
   end
   object TBMetas: TFDQuery
     Connection = FDConnection1
@@ -6437,8 +6538,8 @@ object DMFirenet: TDMFirenet
       'where MET_CODIGO=:codigo'
       'order by MET_CODIGO'
       '')
-    Left = 1088
-    Top = 80
+    Left = 128
+    Top = 296
     ParamData = <
       item
         Name = 'CODIGO'
@@ -6558,8 +6659,8 @@ object DMFirenet: TDMFirenet
   object TRMetas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1088
-    Top = 176
+    Left = 128
+    Top = 392
   end
   object UPMetas: TFDUpdateSQL
     Connection = FDConnection1
@@ -6657,8 +6758,8 @@ object DMFirenet: TDMFirenet
       '  MET_USUARIO, MET_VENDEDOR'
       'FROM METAS'
       'WHERE MET_CODIGO = :OLD_MET_CODIGO')
-    Left = 1088
-    Top = 128
+    Left = 128
+    Top = 344
   end
   object TBMetasConfig: TFDQuery
     Connection = FDConnection1
@@ -6668,8 +6769,8 @@ object DMFirenet: TDMFirenet
       'select * from METASCONFIG'
       'order by MTG_CODIGO'
       '')
-    Left = 1120
-    Top = 80
+    Left = 160
+    Top = 296
     object TBMetasConfigMTG_CODIGO: TIntegerField
       FieldName = 'MTG_CODIGO'
       Origin = 'MTG_CODIGO'
@@ -6694,8 +6795,8 @@ object DMFirenet: TDMFirenet
   object TRMetasConfig: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1120
-    Top = 176
+    Left = 160
+    Top = 392
   end
   object UPMetasConfig: TFDUpdateSQL
     Connection = FDConnection1
@@ -6721,8 +6822,8 @@ object DMFirenet: TDMFirenet
       'SELECT MTG_CODIGO, MTG_FIM, MTG_INICIO, MTG_PORCENTAGEM'
       'FROM METASCONFIG'
       'WHERE MTG_CODIGO = :OLD_MTG_CODIGO')
-    Left = 1120
-    Top = 128
+    Left = 160
+    Top = 344
   end
   object TBMotivos: TFDQuery
     Connection = FDConnection1
@@ -6733,8 +6834,8 @@ object DMFirenet: TDMFirenet
       'where MOT_CODIGO=:codigo '
       'order by MOT_CODIGO'
       '')
-    Left = 1152
-    Top = 80
+    Left = 192
+    Top = 296
     ParamData = <
       item
         Name = 'CODIGO'
@@ -6780,8 +6881,8 @@ object DMFirenet: TDMFirenet
   object TRMotivos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 1152
-    Top = 176
+    Left = 192
+    Top = 392
   end
   object UPMotivos: TFDUpdateSQL
     Connection = FDConnection1
@@ -6828,8 +6929,8 @@ object DMFirenet: TDMFirenet
       '  MOT_HRATUALIZACAO, MOT_HRCADASTRO, MOT_STATUS, MOT_USUARIO'
       'FROM MOTIVOS'
       'WHERE MOT_CODIGO = :OLD_MOT_CODIGO')
-    Left = 1152
-    Top = 128
+    Left = 192
+    Top = 344
   end
   object TBNaturezas: TFDQuery
     Connection = FDConnection1
@@ -6840,7 +6941,7 @@ object DMFirenet: TDMFirenet
       'where NAT_CODIGO=:codigo '
       'order by NAT_CODIGO'
       '')
-    Left = 32
+    Left = 224
     Top = 296
     ParamData = <
       item
@@ -6928,7 +7029,7 @@ object DMFirenet: TDMFirenet
   object TRNaturezas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 32
+    Left = 224
     Top = 392
   end
   object UPNaturezas: TFDUpdateSQL
@@ -7011,7 +7112,7 @@ object DMFirenet: TDMFirenet
       '  NAT_OBSERVACOES, NAT_USUARIO'
       'FROM NATUREZAS'
       'WHERE NAT_CODIGO = :OLD_NAT_CODIGO')
-    Left = 32
+    Left = 224
     Top = 344
   end
   object TBNfe: TFDQuery
@@ -7240,7 +7341,7 @@ object DMFirenet: TDMFirenet
         'esentantes.VEN_CODIGO'
       'where NFE_CODIGO=:codigo'
       '')
-    Left = 64
+    Left = 352
     Top = 296
     ParamData = <
       item
@@ -8265,7 +8366,7 @@ object DMFirenet: TDMFirenet
   object TRNfe: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 64
+    Left = 352
     Top = 392
   end
   object UPNfe: TFDUpdateSQL
@@ -8984,12 +9085,14 @@ object DMFirenet: TDMFirenet
       '  NFE_VOLUMES, NFE_VOLUMESNUM'
       'FROM NFE'
       'WHERE NFE_CODIGO = :OLD_NFE_CODIGO')
-    Left = 64
+    Left = 352
     Top = 344
   end
   object TBNfeItens: TFDQuery
     AfterInsert = TBNfeItensAfterInsert
     BeforePost = TBNfeItensBeforePost
+    MasterSource = DSNfe
+    MasterFields = 'NFE_CODIGO'
     Connection = FDConnection1
     Transaction = TRNfeItens
     UpdateObject = UPNfeItens
@@ -9215,7 +9318,7 @@ object DMFirenet: TDMFirenet
         'S.CLT_CODIGO '
       'where NFI_NOTA=:NFE_CODIGO'
       'order by NFI_SEQUENCIA')
-    Left = 96
+    Left = 448
     Top = 296
     ParamData = <
       item
@@ -10245,7 +10348,7 @@ object DMFirenet: TDMFirenet
   object TRNfeItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 96
+    Left = 448
     Top = 392
   end
   object UPNfeItens: TFDUpdateSQL
@@ -10913,7 +11016,7 @@ object DMFirenet: TDMFirenet
       '  NFI_VALORUNIT'
       'FROM NFEITENS'
       'WHERE NFI_CODIGO = :OLD_NFI_CODIGO')
-    Left = 96
+    Left = 448
     Top = 344
   end
   object TBPagar: TFDQuery
@@ -10968,7 +11071,7 @@ object DMFirenet: TDMFirenet
       'where PAG_CODIGO=:codigo'
       'order by PAG_CODIGO'
       '')
-    Left = 128
+    Left = 544
     Top = 296
     ParamData = <
       item
@@ -11166,7 +11269,7 @@ object DMFirenet: TDMFirenet
   object TRPagar: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 128
+    Left = 544
     Top = 392
   end
   object UPPagar: TFDUpdateSQL
@@ -11307,7 +11410,7 @@ object DMFirenet: TDMFirenet
       '  PAG_VALORORIGINAL, PAG_VALORPAGO'
       'FROM PAGAR'
       'WHERE PAG_CODIGO = :OLD_PAG_CODIGO')
-    Left = 128
+    Left = 544
     Top = 344
   end
   object TBParametros: TFDQuery
@@ -11319,7 +11422,7 @@ object DMFirenet: TDMFirenet
       'where PAR_CODIGO=:codigo'
       'order by PAR_CODIGO'
       '')
-    Left = 192
+    Left = 608
     Top = 296
     ParamData = <
       item
@@ -12988,7 +13091,7 @@ object DMFirenet: TDMFirenet
   object TRParametros: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 192
+    Left = 608
     Top = 392
   end
   object UPParametros: TFDUpdateSQL
@@ -14495,7 +14598,7 @@ object DMFirenet: TDMFirenet
       '  PAR_ZAPSERVIDOR, PAR_ZAPUSUARIO'
       'FROM PARAMETROS'
       'WHERE PAR_CODIGO = :OLD_PAR_CODIGO')
-    Left = 192
+    Left = 608
     Top = 344
   end
   object TBPiscofins: TFDQuery
@@ -14507,7 +14610,7 @@ object DMFirenet: TDMFirenet
       'where PIS_CODIGO=:codigo '
       'order by PIS_CODIGO'
       '')
-    Left = 224
+    Left = 640
     Top = 296
     ParamData = <
       item
@@ -14550,7 +14653,7 @@ object DMFirenet: TDMFirenet
   object TRPiscofins: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 224
+    Left = 640
     Top = 392
   end
   object UPPiscofins: TFDUpdateSQL
@@ -14596,7 +14699,7 @@ object DMFirenet: TDMFirenet
       '  PIS_HRATUALIZACAO, PIS_HRCADASTRO, PIS_USUARIO'
       'FROM PISCOFINS'
       'WHERE PIS_CODIGO = :OLD_PIS_CODIGO')
-    Left = 224
+    Left = 640
     Top = 344
   end
   object TBProdutos: TFDQuery
@@ -14823,7 +14926,7 @@ object DMFirenet: TDMFirenet
       '--  PRO_TABPRECO6 = :PRO_TABPRECO6,'
       ''
       '')
-    Left = 256
+    Left = 672
     Top = 296
     ParamData = <
       item
@@ -15710,7 +15813,7 @@ object DMFirenet: TDMFirenet
   object TRProdutos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 256
+    Left = 672
     Top = 392
   end
   object UPProdutos: TFDUpdateSQL
@@ -16070,7 +16173,7 @@ object DMFirenet: TDMFirenet
       '  PRO_TIPOITEM, PRO_TRIBUTO, PRO_TROCA, PRO_UNIDADE, PRO_USUARIO'
       'FROM PRODUTOS'
       'WHERE PRO_CODIGO = :OLD_PRO_CODIGO')
-    Left = 256
+    Left = 672
     Top = 344
   end
   object TBProdutosQtde: TFDQuery
@@ -16090,7 +16193,7 @@ object DMFirenet: TDMFirenet
       'where PRQ_PRODUTO=:PRO_CODIGO and ALM_STATUS='#39'A'#39
       'order by ALM_CODIGO'
       '')
-    Left = 288
+    Left = 800
     Top = 296
     ParamData = <
       item
@@ -16126,7 +16229,7 @@ object DMFirenet: TDMFirenet
   object TRProdutosQtde: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 288
+    Left = 800
     Top = 392
   end
   object UPProdutosQtde: TFDUpdateSQL
@@ -16159,7 +16262,7 @@ object DMFirenet: TDMFirenet
       
         'WHERE PRQ_ALMOXARIFADO = :OLD_PRQ_ALMOXARIFADO AND PRQ_PRODUTO =' +
         ' :OLD_PRQ_PRODUTO')
-    Left = 288
+    Left = 800
     Top = 344
   end
   object TBReceber: TFDQuery
@@ -16200,6 +16303,7 @@ object DMFirenet: TDMFirenet
       'REE_PARCELAQTDE,'
       'REE_PORCJUROS,'
       'REE_RECEITA,'
+      'REE_REPRESENTANTE,'
       'REE_STATUS,'
       'REE_TIPOBAIXA,'
       'REE_TIPODOCTO,'
@@ -16213,35 +16317,36 @@ object DMFirenet: TDMFirenet
       'REE_VALORSEMDESCONTO,'
       'REE_VENDA,'
       'REE_VENDEDOR,'
-      'CLI_BAIRROCOB,'
-      'CLI_CEPCOB,'
-      'CLI_CIDADECOB,'
-      'CLI_CIDADECODIGOCOB,'
-      'CLI_CODIGO,'
-      'CLI_CNPJCOB,'
+      'CLI_BAIRRO,'
+      'CLI_CEP,'
+      'CLI_CIDADE,'
+      'CLI_CIDADECODIGO,'
+      'CLI_CNPJ,'
       'CLI_CPF,'
-      'CLI_ENDERECOCOB,'
-      'CLI_ESTADOCOB,'
-      'CLI_ESTADOCODIGOCOB,'
+      'CLI_ENDERECO,'
+      'CLI_ESTADO,'
+      'CLI_ESTADOCODIGO,'
       'CLI_NOME,'
-      'CLI_NUMEROCOB,'
+      'CLI_NUMERO,'
       'CLI_TIPOPESSOA,'
-      'CON_CODIGO,'
       'CON_NOME,'
       'CON_SALDO,'
-      'REC_CODIGO,'
       'REC_DESCRICAO,'
-      'VEN_CODIGO,'
-      'VEN_NOME'
+      'vendedores.VEN_NOME as VEN_NOME,'
+      'representantes.VEN_NOME as VEN_NOME1'
       'from RECEBER'
       'left join CLIENTES on REE_CLIENTE=CLI_CODIGO'
       'left join RECEITAS on REE_RECEITA=REC_CODIGO'
       'left join CONTAS on REE_CONTA=CON_CODIGO'
-      'left join VENDEDORES on REE_VENDEDOR=VEN_CODIGO'
+      
+        'left join VENDEDORES as vendedores on REE_VENDEDOR=vendedores.VE' +
+        'N_CODIGO'
+      
+        'left join VENDEDORES as representantes on REE_REPRESENTANTE=repr' +
+        'esentantes.VEN_CODIGO'
       'where REE_CODIGO=:codigo'
-      'order by REE_CODIGO'
       '')
-    Left = 320
+    Left = 832
     Top = 296
     ParamData = <
       item
@@ -16393,6 +16498,11 @@ object DMFirenet: TDMFirenet
       Origin = 'REE_RECEITA'
       Required = True
     end
+    object TBReceberREE_REPRESENTANTE: TIntegerField
+      FieldName = 'REE_REPRESENTANTE'
+      Origin = 'REE_REPRESENTANTE'
+      Required = True
+    end
     object TBReceberREE_STATUS: TStringField
       FieldName = 'REE_STATUS'
       Origin = 'REE_STATUS'
@@ -16455,44 +16565,43 @@ object DMFirenet: TDMFirenet
       Origin = 'REE_VENDEDOR'
       Required = True
     end
-    object TBReceberCLI_BAIRROCOB: TStringField
+    object TBReceberCLI_BAIRRO: TStringField
       AutoGenerateValue = arDefault
-      FieldName = 'CLI_BAIRROCOB'
-      Origin = 'CLI_BAIRROCOB'
+      FieldName = 'CLI_BAIRRO'
+      Origin = 'CLI_BAIRRO'
       ProviderFlags = []
+      ReadOnly = True
       Size = 50
     end
-    object TBReceberCLI_CEPCOB: TStringField
+    object TBReceberCLI_CEP: TStringField
       AutoGenerateValue = arDefault
-      FieldName = 'CLI_CEPCOB'
-      Origin = 'CLI_CEPCOB'
+      FieldName = 'CLI_CEP'
+      Origin = 'CLI_CEP'
       ProviderFlags = []
+      ReadOnly = True
       Size = 10
     end
-    object TBReceberCLI_CIDADECOB: TStringField
+    object TBReceberCLI_CIDADE: TStringField
       AutoGenerateValue = arDefault
-      FieldName = 'CLI_CIDADECOB'
-      Origin = 'CLI_CIDADECOB'
+      FieldName = 'CLI_CIDADE'
+      Origin = 'CLI_CIDADE'
       ProviderFlags = []
+      ReadOnly = True
       Size = 50
     end
-    object TBReceberCLI_CIDADECODIGOCOB: TIntegerField
+    object TBReceberCLI_CIDADECODIGO: TIntegerField
       AutoGenerateValue = arDefault
-      FieldName = 'CLI_CIDADECODIGOCOB'
-      Origin = 'CLI_CIDADECODIGOCOB'
+      FieldName = 'CLI_CIDADECODIGO'
+      Origin = 'CLI_CIDADECODIGO'
       ProviderFlags = []
+      ReadOnly = True
     end
-    object TBReceberCLI_CODIGO: TIntegerField
+    object TBReceberCLI_CNPJ: TStringField
       AutoGenerateValue = arDefault
-      FieldName = 'CLI_CODIGO'
-      Origin = 'CLI_CODIGO'
+      FieldName = 'CLI_CNPJ'
+      Origin = 'CLI_CNPJ'
       ProviderFlags = []
-    end
-    object TBReceberCLI_CNPJCOB: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'CLI_CNPJCOB'
-      Origin = 'CLI_CNPJCOB'
-      ProviderFlags = []
+      ReadOnly = True
     end
     object TBReceberCLI_CPF: TStringField
       AutoGenerateValue = arDefault
@@ -16500,25 +16609,28 @@ object DMFirenet: TDMFirenet
       Origin = 'CLI_CPF'
       ProviderFlags = []
     end
-    object TBReceberCLI_ENDERECOCOB: TStringField
+    object TBReceberCLI_ENDERECO: TStringField
       AutoGenerateValue = arDefault
-      FieldName = 'CLI_ENDERECOCOB'
-      Origin = 'CLI_ENDERECOCOB'
+      FieldName = 'CLI_ENDERECO'
+      Origin = 'CLI_ENDERECO'
       ProviderFlags = []
+      ReadOnly = True
       Size = 100
     end
-    object TBReceberCLI_ESTADOCOB: TStringField
+    object TBReceberCLI_ESTADO: TStringField
       AutoGenerateValue = arDefault
-      FieldName = 'CLI_ESTADOCOB'
-      Origin = 'CLI_ESTADOCOB'
+      FieldName = 'CLI_ESTADO'
+      Origin = 'CLI_ESTADO'
       ProviderFlags = []
+      ReadOnly = True
       Size = 2
     end
-    object TBReceberCLI_ESTADOCODIGOCOB: TIntegerField
+    object TBReceberCLI_ESTADOCODIGO: TIntegerField
       AutoGenerateValue = arDefault
-      FieldName = 'CLI_ESTADOCODIGOCOB'
-      Origin = 'CLI_ESTADOCODIGOCOB'
+      FieldName = 'CLI_ESTADOCODIGO'
+      Origin = 'CLI_ESTADOCODIGO'
       ProviderFlags = []
+      ReadOnly = True
     end
     object TBReceberCLI_NOME: TStringField
       AutoGenerateValue = arDefault
@@ -16527,11 +16639,12 @@ object DMFirenet: TDMFirenet
       ProviderFlags = []
       Size = 80
     end
-    object TBReceberCLI_NUMEROCOB: TStringField
+    object TBReceberCLI_NUMERO: TStringField
       AutoGenerateValue = arDefault
-      FieldName = 'CLI_NUMEROCOB'
-      Origin = 'CLI_NUMEROCOB'
+      FieldName = 'CLI_NUMERO'
+      Origin = 'CLI_NUMERO'
       ProviderFlags = []
+      ReadOnly = True
       Size = 15
     end
     object TBReceberCLI_TIPOPESSOA: TStringField
@@ -16540,12 +16653,6 @@ object DMFirenet: TDMFirenet
       Origin = 'CLI_TIPOPESSOA'
       ProviderFlags = []
       Size = 1
-    end
-    object TBReceberCON_CODIGO: TIntegerField
-      AutoGenerateValue = arDefault
-      FieldName = 'CON_CODIGO'
-      Origin = 'CON_CODIGO'
-      ProviderFlags = []
     end
     object TBReceberCON_NOME: TStringField
       AutoGenerateValue = arDefault
@@ -16561,24 +16668,12 @@ object DMFirenet: TDMFirenet
       ProviderFlags = []
       Precision = 18
     end
-    object TBReceberREC_CODIGO: TIntegerField
-      AutoGenerateValue = arDefault
-      FieldName = 'REC_CODIGO'
-      Origin = 'REC_CODIGO'
-      ProviderFlags = []
-    end
     object TBReceberREC_DESCRICAO: TStringField
       AutoGenerateValue = arDefault
       FieldName = 'REC_DESCRICAO'
       Origin = 'REC_DESCRICAO'
       ProviderFlags = []
       Size = 50
-    end
-    object TBReceberVEN_CODIGO: TIntegerField
-      AutoGenerateValue = arDefault
-      FieldName = 'VEN_CODIGO'
-      Origin = 'VEN_CODIGO'
-      ProviderFlags = []
     end
     object TBReceberVEN_NOME: TStringField
       AutoGenerateValue = arDefault
@@ -16587,11 +16682,19 @@ object DMFirenet: TDMFirenet
       ProviderFlags = []
       Size = 80
     end
+    object TBReceberVEN_NOME1: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'VEN_NOME1'
+      Origin = 'VEN_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 80
+    end
   end
   object TRReceber: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 320
+    Left = 832
     Top = 392
   end
   object UPReceber: TFDUpdateSQL
@@ -16608,11 +16711,11 @@ object DMFirenet: TDMFirenet
       '  REE_HRCADASTRO, REE_JUROSPAGO, REE_MULTAPAGO, '
       '  REE_NOVOCODIGO, REE_NUMDOCTO, REE_OBSERVACOES, '
       '  REE_PARCELANUM, REE_PARCELAQTDE, REE_PORCJUROS, '
-      '  REE_RECEITA, REE_STATUS, REE_TIPOBAIXA, REE_TIPODOCTO, '
-      '  REE_USUARIO, REE_VALOR, REE_VALORACESSORIAS, '
-      '  REE_VALORJUROS, REE_VALORMULTA, REE_VALORORIGINAL, '
-      '  REE_VALORPAGO, REE_VALORSEMDESCONTO, REE_VENDA, '
-      '  REE_VENDEDOR)'
+      '  REE_RECEITA, REE_REPRESENTANTE, REE_STATUS, '
+      '  REE_TIPOBAIXA, REE_TIPODOCTO, REE_USUARIO, '
+      '  REE_VALOR, REE_VALORACESSORIAS, REE_VALORJUROS, '
+      '  REE_VALORMULTA, REE_VALORORIGINAL, REE_VALORPAGO, '
+      '  REE_VALORSEMDESCONTO, REE_VENDA, REE_VENDEDOR)'
       
         'VALUES (:NEW_REE_ACRESCIMOPORC, :NEW_REE_ACRESCIMOPORCPAGO, :NEW' +
         '_REE_ACRESCIMOVALOR, '
@@ -16639,17 +16742,15 @@ object DMFirenet: TDMFirenet
       
         '  :NEW_REE_PARCELANUM, :NEW_REE_PARCELAQTDE, :NEW_REE_PORCJUROS,' +
         ' '
+      '  :NEW_REE_RECEITA, :NEW_REE_REPRESENTANTE, :NEW_REE_STATUS, '
+      '  :NEW_REE_TIPOBAIXA, :NEW_REE_TIPODOCTO, :NEW_REE_USUARIO, '
       
-        '  :NEW_REE_RECEITA, :NEW_REE_STATUS, :NEW_REE_TIPOBAIXA, :NEW_RE' +
-        'E_TIPODOCTO, '
-      '  :NEW_REE_USUARIO, :NEW_REE_VALOR, :NEW_REE_VALORACESSORIAS, '
-      
-        '  :NEW_REE_VALORJUROS, :NEW_REE_VALORMULTA, :NEW_REE_VALORORIGIN' +
-        'AL, '
-      
-        '  :NEW_REE_VALORPAGO, :NEW_REE_VALORSEMDESCONTO, :NEW_REE_VENDA,' +
+        '  :NEW_REE_VALOR, :NEW_REE_VALORACESSORIAS, :NEW_REE_VALORJUROS,' +
         ' '
-      '  :NEW_REE_VENDEDOR)'
+      
+        '  :NEW_REE_VALORMULTA, :NEW_REE_VALORORIGINAL, :NEW_REE_VALORPAG' +
+        'O, '
+      '  :NEW_REE_VALORSEMDESCONTO, :NEW_REE_VENDA, :NEW_REE_VENDEDOR)'
       
         'RETURNING REE_ACRESCIMOPORC, REE_ACRESCIMOPORCPAGO, REE_ACRESCIM' +
         'OVALOR, REE_ACRESCIMOVALORPAGO, REE_BAIXADOPOR, REE_BOLETO, REE_' +
@@ -16659,10 +16760,10 @@ object DMFirenet: TDMFirenet
         'APOS, REE_DTPAGAMENTO, REE_DTVENCIMENTO, REE_HRATUALIZACAO, REE_' +
         'HRCADASTRO, REE_JUROSPAGO, REE_MULTAPAGO, REE_NOVOCODIGO, REE_NU' +
         'MDOCTO, REE_OBSERVACOES, REE_PARCELANUM, REE_PARCELAQTDE, REE_PO' +
-        'RCJUROS, REE_RECEITA, REE_STATUS, REE_TIPOBAIXA, REE_TIPODOCTO, ' +
-        'REE_USUARIO, REE_VALOR, REE_VALORACESSORIAS, REE_VALORJUROS, REE' +
-        '_VALORMULTA, REE_VALORORIGINAL, REE_VALORPAGO, REE_VALORSEMDESCO' +
-        'NTO, REE_VENDA, REE_VENDEDOR')
+        'RCJUROS, REE_RECEITA, REE_REPRESENTANTE, REE_STATUS, REE_TIPOBAI' +
+        'XA, REE_TIPODOCTO, REE_USUARIO, REE_VALOR, REE_VALORACESSORIAS, ' +
+        'REE_VALORJUROS, REE_VALORMULTA, REE_VALORORIGINAL, REE_VALORPAGO' +
+        ', REE_VALORSEMDESCONTO, REE_VENDA, REE_VENDEDOR')
     ModifySQL.Strings = (
       'UPDATE RECEBER'
       
@@ -16710,24 +16811,22 @@ object DMFirenet: TDMFirenet
         '  REE_PORCJUROS = :NEW_REE_PORCJUROS, REE_RECEITA = :NEW_REE_REC' +
         'EITA, '
       
-        '  REE_STATUS = :NEW_REE_STATUS, REE_TIPOBAIXA = :NEW_REE_TIPOBAI' +
-        'XA, '
+        '  REE_REPRESENTANTE = :NEW_REE_REPRESENTANTE, REE_STATUS = :NEW_' +
+        'REE_STATUS, '
       
-        '  REE_TIPODOCTO = :NEW_REE_TIPODOCTO, REE_USUARIO = :NEW_REE_USU' +
-        'ARIO, '
+        '  REE_TIPOBAIXA = :NEW_REE_TIPOBAIXA, REE_TIPODOCTO = :NEW_REE_T' +
+        'IPODOCTO, '
+      '  REE_USUARIO = :NEW_REE_USUARIO, REE_VALOR = :NEW_REE_VALOR, '
       
-        '  REE_VALOR = :NEW_REE_VALOR, REE_VALORACESSORIAS = :NEW_REE_VAL' +
-        'ORACESSORIAS, '
+        '  REE_VALORACESSORIAS = :NEW_REE_VALORACESSORIAS, REE_VALORJUROS' +
+        ' = :NEW_REE_VALORJUROS, '
       
-        '  REE_VALORJUROS = :NEW_REE_VALORJUROS, REE_VALORMULTA = :NEW_RE' +
-        'E_VALORMULTA, '
+        '  REE_VALORMULTA = :NEW_REE_VALORMULTA, REE_VALORORIGINAL = :NEW' +
+        '_REE_VALORORIGINAL, '
       
-        '  REE_VALORORIGINAL = :NEW_REE_VALORORIGINAL, REE_VALORPAGO = :N' +
-        'EW_REE_VALORPAGO, '
-      
-        '  REE_VALORSEMDESCONTO = :NEW_REE_VALORSEMDESCONTO, REE_VENDA = ' +
-        ':NEW_REE_VENDA, '
-      '  REE_VENDEDOR = :NEW_REE_VENDEDOR'
+        '  REE_VALORPAGO = :NEW_REE_VALORPAGO, REE_VALORSEMDESCONTO = :NE' +
+        'W_REE_VALORSEMDESCONTO, '
+      '  REE_VENDA = :NEW_REE_VENDA, REE_VENDEDOR = :NEW_REE_VENDEDOR'
       'WHERE REE_CODIGO = :OLD_REE_CODIGO'
       
         'RETURNING REE_ACRESCIMOPORC, REE_ACRESCIMOPORCPAGO, REE_ACRESCIM' +
@@ -16738,10 +16837,10 @@ object DMFirenet: TDMFirenet
         'APOS, REE_DTPAGAMENTO, REE_DTVENCIMENTO, REE_HRATUALIZACAO, REE_' +
         'HRCADASTRO, REE_JUROSPAGO, REE_MULTAPAGO, REE_NOVOCODIGO, REE_NU' +
         'MDOCTO, REE_OBSERVACOES, REE_PARCELANUM, REE_PARCELAQTDE, REE_PO' +
-        'RCJUROS, REE_RECEITA, REE_STATUS, REE_TIPOBAIXA, REE_TIPODOCTO, ' +
-        'REE_USUARIO, REE_VALOR, REE_VALORACESSORIAS, REE_VALORJUROS, REE' +
-        '_VALORMULTA, REE_VALORORIGINAL, REE_VALORPAGO, REE_VALORSEMDESCO' +
-        'NTO, REE_VENDA, REE_VENDEDOR')
+        'RCJUROS, REE_RECEITA, REE_REPRESENTANTE, REE_STATUS, REE_TIPOBAI' +
+        'XA, REE_TIPODOCTO, REE_USUARIO, REE_VALOR, REE_VALORACESSORIAS, ' +
+        'REE_VALORJUROS, REE_VALORMULTA, REE_VALORORIGINAL, REE_VALORPAGO' +
+        ', REE_VALORSEMDESCONTO, REE_VENDA, REE_VENDEDOR')
     DeleteSQL.Strings = (
       'DELETE FROM RECEBER'
       'WHERE REE_CODIGO = :OLD_REE_CODIGO')
@@ -16764,17 +16863,15 @@ object DMFirenet: TDMFirenet
       
         '  REE_OBSERVACOES, REE_PARCELANUM, REE_PARCELAQTDE, REE_PORCJURO' +
         'S, '
+      '  REE_RECEITA, REE_REPRESENTANTE, REE_STATUS, REE_TIPOBAIXA, '
+      '  REE_TIPODOCTO, REE_USUARIO, REE_VALOR, REE_VALORACESSORIAS, '
       
-        '  REE_RECEITA, REE_STATUS, REE_TIPOBAIXA, REE_TIPODOCTO, REE_USU' +
-        'ARIO, '
-      
-        '  REE_VALOR, REE_VALORACESSORIAS, REE_VALORJUROS, REE_VALORMULTA' +
-        ', '
-      '  REE_VALORORIGINAL, REE_VALORPAGO, REE_VALORSEMDESCONTO, '
-      '  REE_VENDA, REE_VENDEDOR'
+        '  REE_VALORJUROS, REE_VALORMULTA, REE_VALORORIGINAL, REE_VALORPA' +
+        'GO, '
+      '  REE_VALORSEMDESCONTO, REE_VENDA, REE_VENDEDOR'
       'FROM RECEBER'
       'WHERE REE_CODIGO = :OLD_REE_CODIGO')
-    Left = 320
+    Left = 832
     Top = 344
   end
   object TBReceitas: TFDQuery
@@ -16797,7 +16894,7 @@ object DMFirenet: TDMFirenet
       'where REC_CODIGO=:codigo '
       'order by REC_CODIGO'
       '')
-    Left = 352
+    Left = 864
     Top = 296
     ParamData = <
       item
@@ -16851,7 +16948,7 @@ object DMFirenet: TDMFirenet
   object TRReceitas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 352
+    Left = 864
     Top = 392
   end
   object UPReceitas: TFDUpdateSQL
@@ -16901,7 +16998,7 @@ object DMFirenet: TDMFirenet
       '  REC_DTCADASTRO, REC_HRATUALIZACAO, REC_HRCADASTRO, REC_USUARIO'
       'FROM RECEITAS'
       'WHERE REC_CODIGO = :OLD_REC_CODIGO')
-    Left = 352
+    Left = 864
     Top = 344
   end
   object TBRecibos: TFDQuery
@@ -16913,7 +17010,7 @@ object DMFirenet: TDMFirenet
       'where RCB_CODIGO=:codigo'
       'order by RCB_CODIGO'
       '')
-    Left = 384
+    Left = 896
     Top = 296
     ParamData = <
       item
@@ -17045,7 +17142,7 @@ object DMFirenet: TDMFirenet
   object TRRecibos: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 384
+    Left = 896
     Top = 392
   end
   object UPRecibos: TFDUpdateSQL
@@ -17142,7 +17239,7 @@ object DMFirenet: TDMFirenet
       '  RCB_VALOR, RCB_VALOREXTENSO'
       'FROM RECIBOS'
       'WHERE RCB_CODIGO = :OLD_RCB_CODIGO')
-    Left = 384
+    Left = 896
     Top = 344
   end
   object TBTabPreco: TFDQuery
@@ -17154,7 +17251,7 @@ object DMFirenet: TDMFirenet
       'where TAB_CODIGO=:codigo'
       'order by TAB_CODIGO'
       '')
-    Left = 416
+    Left = 960
     Top = 296
     ParamData = <
       item
@@ -17243,7 +17340,7 @@ object DMFirenet: TDMFirenet
   object TRTabPreco: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 416
+    Left = 960
     Top = 392
   end
   object UPTabPreco: TFDUpdateSQL
@@ -17317,7 +17414,7 @@ object DMFirenet: TDMFirenet
       '  TAB_MARGEM4, TAB_MARGEM5, TAB_MARGEM6, TAB_USUARIO'
       'FROM TABPRECO'
       'WHERE TAB_CODIGO = :OLD_TAB_CODIGO')
-    Left = 416
+    Left = 960
     Top = 344
   end
   object TBTaxas: TFDQuery
@@ -17329,7 +17426,7 @@ object DMFirenet: TDMFirenet
       'where TAX_CODIGO=:codigo '
       'order by TAX_CODIGO'
       '')
-    Left = 448
+    Left = 992
     Top = 296
     ParamData = <
       item
@@ -17386,7 +17483,7 @@ object DMFirenet: TDMFirenet
   object TRTaxas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 448
+    Left = 992
     Top = 392
   end
   object UPTaxas: TFDUpdateSQL
@@ -17438,7 +17535,7 @@ object DMFirenet: TDMFirenet
       '  TAX_USUARIO, TAX_VALOR'
       'FROM TAXAS'
       'WHERE TAX_CODIGO = :OLD_TAX_CODIGO')
-    Left = 448
+    Left = 992
     Top = 344
   end
   object TBUnidades: TFDQuery
@@ -17450,7 +17547,7 @@ object DMFirenet: TDMFirenet
       'where UNI_CODIGO=:codigo '
       'order by UNI_CODIGO'
       '')
-    Left = 480
+    Left = 1056
     Top = 296
     ParamData = <
       item
@@ -17500,7 +17597,7 @@ object DMFirenet: TDMFirenet
   object TRUnidades: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 480
+    Left = 1056
     Top = 392
   end
   object UPUnidades: TFDUpdateSQL
@@ -17550,7 +17647,7 @@ object DMFirenet: TDMFirenet
       '  UNI_DTCADASTRO, UNI_HRATUALIZACAO, UNI_HRCADASTRO, UNI_USUARIO'
       'FROM UNIDADES'
       'WHERE UNI_CODIGO = :OLD_UNI_CODIGO')
-    Left = 480
+    Left = 1056
     Top = 344
   end
   object TBUsuarios: TFDQuery
@@ -17560,7 +17657,7 @@ object DMFirenet: TDMFirenet
     SQL.Strings = (
       'select * from USUARIOS order by USU_NOME'
       '')
-    Left = 512
+    Left = 1088
     Top = 296
     object TBUsuariosUSU_CODIGO: TIntegerField
       FieldName = 'USU_CODIGO'
@@ -17640,7 +17737,7 @@ object DMFirenet: TDMFirenet
   object TRUsuarios: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 512
+    Left = 1088
     Top = 392
   end
   object UPUsuarios: TFDUpdateSQL
@@ -17706,7 +17803,7 @@ object DMFirenet: TDMFirenet
       '  USU_STATUS, USU_TEMA, USU_VENDEDOR'
       'FROM USUARIOS'
       'WHERE USU_CODIGO = :OLD_USU_CODIGO')
-    Left = 512
+    Left = 1088
     Top = 344
   end
   object TBVendas: TFDQuery
@@ -17921,7 +18018,7 @@ object DMFirenet: TDMFirenet
         'esentantes.VEN_CODIGO'
       'where VED_CODIGO=:codigo'
       '')
-    Left = 544
+    Left = 1120
     Top = 296
     ParamData = <
       item
@@ -18866,7 +18963,7 @@ object DMFirenet: TDMFirenet
   object TRVendas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 544
+    Left = 1120
     Top = 392
   end
   object UPVendas: TFDUpdateSQL
@@ -19546,7 +19643,7 @@ object DMFirenet: TDMFirenet
       '  VED_VIAINTERNETSTATUS, VED_VOLUMES, VED_VOLUMESNUM'
       'FROM VENDAS'
       'WHERE VED_CODIGO = :OLD_VED_CODIGO')
-    Left = 544
+    Left = 1120
     Top = 344
   end
   object TBVendasItens: TFDQuery
@@ -19779,7 +19876,7 @@ object DMFirenet: TDMFirenet
       'where VEI_VENDA=:VED_CODIGO'
       'order by VEI_SEQUENCIA'
       '')
-    Left = 576
+    Left = 1152
     Top = 296
     ParamData = <
       item
@@ -20799,7 +20896,7 @@ object DMFirenet: TDMFirenet
   object TRVendasItens: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 576
+    Left = 1152
     Top = 392
   end
   object UPVendasItens: TFDUpdateSQL
@@ -21486,7 +21583,7 @@ object DMFirenet: TDMFirenet
       '  VEI_VALORUNIT, VEI_VENDA'
       'FROM VENDASITENS'
       'WHERE VEI_CODIGO = :OLD_VEI_CODIGO')
-    Left = 576
+    Left = 1152
     Top = 344
   end
   object TBVendedores: TFDQuery
@@ -21541,7 +21638,7 @@ object DMFirenet: TDMFirenet
       'where VEN_CODIGO=:codigo'
       'order by VEN_CODIGO'
       '')
-    Left = 608
+    Left = 1184
     Top = 296
     ParamData = <
       item
@@ -21744,7 +21841,7 @@ object DMFirenet: TDMFirenet
   object TRVendedores: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 608
+    Left = 1184
     Top = 392
   end
   object UPVendedores: TFDUpdateSQL
@@ -21892,7 +21989,7 @@ object DMFirenet: TDMFirenet
       '  VEN_USUARIO'
       'FROM VENDEDORES'
       'WHERE VEN_CODIGO = :OLD_VEN_CODIGO')
-    Left = 608
+    Left = 1184
     Top = 344
   end
   object TBVias: TFDQuery
@@ -21904,7 +22001,7 @@ object DMFirenet: TDMFirenet
       'where VIA_CODIGO=:codigo '
       'order by VIA_CODIGO'
       '')
-    Left = 640
+    Left = 1216
     Top = 296
     ParamData = <
       item
@@ -21951,7 +22048,7 @@ object DMFirenet: TDMFirenet
   object TRVias: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 640
+    Left = 1216
     Top = 392
   end
   object UPVias: TFDUpdateSQL
@@ -21999,7 +22096,7 @@ object DMFirenet: TDMFirenet
       '  VIA_HRATUALIZACAO, VIA_HRCADASTRO, VIA_STATUS, VIA_USUARIO'
       'FROM VIAS'
       'WHERE VIA_CODIGO = :OLD_VIA_CODIGO')
-    Left = 640
+    Left = 1216
     Top = 344
   end
   object TBCidades: TFDQuery
@@ -22017,7 +22114,7 @@ object DMFirenet: TDMFirenet
       'where CID_CODIGO=:codigo '
       'order by CID_CODIGO'
       '')
-    Left = 256
+    Left = 320
     Top = 80
     ParamData = <
       item
@@ -22054,7 +22151,7 @@ object DMFirenet: TDMFirenet
   object TRCidades: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 256
+    Left = 320
     Top = 176
   end
   object UPCidades: TFDUpdateSQL
@@ -22083,7 +22180,7 @@ object DMFirenet: TDMFirenet
       'SELECT CID_CODIGO, CID_DIMOB, CID_ESTADO, CID_NOME, CID_PAIS'
       'FROM CIDADES'
       'WHERE CID_CODIGO = :OLD_CID_CODIGO')
-    Left = 256
+    Left = 320
     Top = 128
   end
   object TBPaises: TFDQuery
@@ -22099,7 +22196,7 @@ object DMFirenet: TDMFirenet
       'where PAI_CODIGO=:codigo'
       'order by PAI_CODIGO'
       '')
-    Left = 160
+    Left = 576
     Top = 296
     ParamData = <
       item
@@ -22127,7 +22224,7 @@ object DMFirenet: TDMFirenet
   object TRPaises: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 160
+    Left = 576
     Top = 392
   end
   object UPPaises: TFDUpdateSQL
@@ -22151,7 +22248,7 @@ object DMFirenet: TDMFirenet
       'SELECT PAI_CODIGO, PAI_NOME, PAI_SIGLA'
       'FROM PAISES'
       'WHERE PAI_CODIGO = :OLD_PAI_CODIGO')
-    Left = 160
+    Left = 576
     Top = 344
   end
   object TBTelevendas: TFDQuery
@@ -22197,8 +22294,8 @@ object DMFirenet: TDMFirenet
       'where TEV_CODIGO=:codigo'
       'order by TEV_CODIGO'
       '')
-    Left = 936
-    Top = 288
+    Left = 1024
+    Top = 296
     ParamData = <
       item
         Name = 'CODIGO'
@@ -22352,8 +22449,8 @@ object DMFirenet: TDMFirenet
   object TRTelevendas: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = FDConnection1
-    Left = 936
-    Top = 336
+    Left = 1024
+    Top = 344
   end
   object UPTelevendas: TFDUpdateSQL
     Connection = FDConnection1
@@ -22449,7 +22546,10478 @@ object DMFirenet: TDMFirenet
       '  TEV_USUARIO, TEV_VENDA, TEV_VENDEDOR, TEV_VIA'
       'FROM TELEVENDAS'
       'WHERE TEV_CODIGO = :OLD_TEV_CODIGO')
-    Left = 936
-    Top = 384
+    Left = 1024
+    Top = 392
+  end
+  object TRRegrasFiscais: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 928
+    Top = 392
+  end
+  object UPRegrasFiscais: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO REGRASFISCAIS'
+      '(RGF_ALIQCBS, RGF_ALIQIBSMUN, RGF_ALIQIBSUF, RGF_ALIQIS, '
+      '  RGF_CLASSTRIBIBSCBS, RGF_CLASSTRIBIS, RGF_CODIGO, '
+      '  RGF_CREDITOPRES, RGF_CSTIBSCBS, RGF_CSTIS, '
+      '  RGF_DESCRICAO, RGF_DTATUALIZACAO, RGF_DTCADASTRO, '
+      '  RGF_HRATUALIZACAO, RGF_HRCADASTRO, RGF_OBSERVACOES, '
+      '  RGF_USUARIO)'
+      
+        'VALUES (:NEW_RGF_ALIQCBS, :NEW_RGF_ALIQIBSMUN, :NEW_RGF_ALIQIBSU' +
+        'F, :NEW_RGF_ALIQIS, '
+      
+        '  :NEW_RGF_CLASSTRIBIBSCBS, :NEW_RGF_CLASSTRIBIS, gen_id(GEN_REG' +
+        'RASFISCAIS,1), '
+      '  :NEW_RGF_CREDITOPRES, :NEW_RGF_CSTIBSCBS, :NEW_RGF_CSTIS, '
+      
+        '  :NEW_RGF_DESCRICAO, :NEW_RGF_DTATUALIZACAO, :NEW_RGF_DTCADASTR' +
+        'O, '
+      
+        '  :NEW_RGF_HRATUALIZACAO, :NEW_RGF_HRCADASTRO, :NEW_RGF_OBSERVAC' +
+        'OES, '
+      '  :NEW_RGF_USUARIO)'
+      
+        'RETURNING RGF_ALIQCBS, RGF_ALIQIBSMUN, RGF_ALIQIBSUF, RGF_ALIQIS' +
+        ', RGF_CLASSTRIBIBSCBS, RGF_CLASSTRIBIS, RGF_CODIGO, RGF_CREDITOP' +
+        'RES, RGF_CSTIBSCBS, RGF_CSTIS, RGF_DESCRICAO, RGF_DTATUALIZACAO,' +
+        ' RGF_DTCADASTRO, RGF_HRATUALIZACAO, RGF_HRCADASTRO, RGF_OBSERVAC' +
+        'OES, RGF_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE REGRASFISCAIS'
+      
+        'SET RGF_ALIQCBS = :NEW_RGF_ALIQCBS, RGF_ALIQIBSMUN = :NEW_RGF_AL' +
+        'IQIBSMUN, '
+      
+        '  RGF_ALIQIBSUF = :NEW_RGF_ALIQIBSUF, RGF_ALIQIS = :NEW_RGF_ALIQ' +
+        'IS, '
+      
+        '  RGF_CLASSTRIBIBSCBS = :NEW_RGF_CLASSTRIBIBSCBS, RGF_CLASSTRIBI' +
+        'S = :NEW_RGF_CLASSTRIBIS, '
+      
+        '  RGF_CODIGO = :NEW_RGF_CODIGO, RGF_CREDITOPRES = :NEW_RGF_CREDI' +
+        'TOPRES, '
+      
+        '  RGF_CSTIBSCBS = :NEW_RGF_CSTIBSCBS, RGF_CSTIS = :NEW_RGF_CSTIS' +
+        ', '
+      
+        '  RGF_DESCRICAO = :NEW_RGF_DESCRICAO, RGF_DTATUALIZACAO = :NEW_R' +
+        'GF_DTATUALIZACAO, '
+      
+        '  RGF_DTCADASTRO = :NEW_RGF_DTCADASTRO, RGF_HRATUALIZACAO = :NEW' +
+        '_RGF_HRATUALIZACAO, '
+      
+        '  RGF_HRCADASTRO = :NEW_RGF_HRCADASTRO, RGF_OBSERVACOES = :NEW_R' +
+        'GF_OBSERVACOES, '
+      '  RGF_USUARIO = :NEW_RGF_USUARIO'
+      'WHERE RGF_CODIGO = :OLD_RGF_CODIGO'
+      
+        'RETURNING RGF_ALIQCBS, RGF_ALIQIBSMUN, RGF_ALIQIBSUF, RGF_ALIQIS' +
+        ', RGF_CLASSTRIBIBSCBS, RGF_CLASSTRIBIS, RGF_CODIGO, RGF_CREDITOP' +
+        'RES, RGF_CSTIBSCBS, RGF_CSTIS, RGF_DESCRICAO, RGF_DTATUALIZACAO,' +
+        ' RGF_DTCADASTRO, RGF_HRATUALIZACAO, RGF_HRCADASTRO, RGF_OBSERVAC' +
+        'OES, RGF_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM REGRASFISCAIS'
+      'WHERE RGF_CODIGO = :OLD_RGF_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT RGF_ALIQCBS, RGF_ALIQIBSMUN, RGF_ALIQIBSUF, RGF_ALIQIS, R' +
+        'GF_CLASSTRIBIBSCBS, '
+      '  RGF_CLASSTRIBIS, RGF_CODIGO, RGF_CREDITOPRES, RGF_CSTIBSCBS, '
+      '  RGF_CSTIS, RGF_DESCRICAO, RGF_DTATUALIZACAO, RGF_DTCADASTRO, '
+      
+        '  RGF_HRATUALIZACAO, RGF_HRCADASTRO, RGF_OBSERVACOES, RGF_USUARI' +
+        'O'
+      'FROM REGRASFISCAIS'
+      'WHERE RGF_CODIGO = :OLD_RGF_CODIGO')
+    Left = 928
+    Top = 344
+  end
+  object TBRegrasFiscais: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRRegrasFiscais
+    UpdateObject = UPRegrasFiscais
+    SQL.Strings = (
+      'select'
+      'RGF_ALIQCBS, '
+      'RGF_ALIQIBSMUN, '
+      'RGF_ALIQIBSUF,'
+      'RGF_ALIQIS, '
+      'RGF_CLASSTRIBIBSCBS, '
+      'RGF_CLASSTRIBIS, '
+      'RGF_CODIGO, '
+      'RGF_CREDITOPRES, '
+      'RGF_CSTIBSCBS, '
+      'RGF_CSTIS, '
+      'RGF_DESCRICAO, '
+      'RGF_DTATUALIZACAO, '
+      'RGF_DTCADASTRO, '
+      'RGF_HRATUALIZACAO, '
+      'RGF_HRCADASTRO, '
+      'RGF_OBSERVACOES, '
+      'RGF_USUARIO,'
+      'CPR_APROPRIADFE,'
+      'CPR_APROPRIAEVENTO,'
+      'CPR_CBS,'
+      'CPR_DEDUZTOTAL,'
+      'CPR_DESCRICAO,'
+      'CPR_IBS,'
+      'IBSCBS.CLT_DESCRICAO as CLT_DESCRICAO_IC,'
+      'IBSCBS.CLT_ALIQCBSRED as CLT_ALIQCBSRED_IC,'
+      'IBSCBS.CLT_ALIQIBSRED as CLT_ALIQIBSRED_IC,'
+      'IBSCBS.CLT_CREDITOPRESUMIDO as CLT_CREDITOPRESUMIDO_IC,'
+      'IBSCBS.CLT_MONODIFERIMENTO as CLT_MONODIFERIMENTO_IC,'
+      'IBSCBS.CLT_MONOFASICO as CLT_MONOFASICO_IC,'
+      'IBSCBS.CLT_MONORETENCAO as CLT_MONORETENCAO_IC,'
+      'IBSCBS.CLT_MONORETIDO as CLT_MONORETIDO_IC,'
+      'IBSCBS.CLT_REDBASE as CLT_REDBASE_IC,'
+      'IBSCBS.CLT_TIPOALIQUOTA as CLT_TIPOALIQUOTA_IC,'
+      'IBSCBS.CLT_TRIBUTACAOREGULAR as CLT_TRIBUTACAOREGULAR_IC,'
+      'IS_.CLT_DESCRICAO as CLT_DESCRICAO_IS,'
+      'IS_.CLT_ALIQCBSRED as CLT_ALIQCBSRED_IS,'
+      'IS_.CLT_ALIQIBSRED as CLT_ALIQIBSRED_IS,'
+      'IS_.CLT_CREDITOPRESUMIDO as CLT_CREDITOPRESUMIDO_IS,'
+      'IS_.CLT_MONODIFERIMENTO as CLT_MONODIFERIMENTO_IS,'
+      'IS_.CLT_MONOFASICO as CLT_MONOFASICO_IS,'
+      'IS_.CLT_MONORETENCAO as CLT_MONORETENCAO_IS,'
+      'IS_.CLT_MONORETIDO as CLT_MONORETIDO_IS,'
+      'IS_.CLT_REDBASE as CLT_REDBASE_IS,'
+      'IS_.CLT_TIPOALIQUOTA as CLT_TIPOALIQUOTA_IS,'
+      'IS_.CLT_TRIBUTACAOREGULAR as CLT_TRIBUTACAOREGULAR_IS'
+      'from REGRASFISCAIS'
+      
+        'left join CLASSTRIB IBSCBS on RGF_CLASSTRIBIBSCBS=IBSCBS.CLT_COD' +
+        'IGO'
+      'left join CLASSTRIB IS_ on RGF_CLASSTRIBIS=IS_.CLT_CODIGO'
+      'left join CREDITOPRES on RGF_CREDITOPRES=CPR_CODIGO'
+      'where RGF_CODIGO=:codigo'
+      '')
+    Left = 928
+    Top = 296
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBRegrasFiscaisRGF_ALIQCBS: TFMTBCDField
+      FieldName = 'RGF_ALIQCBS'
+      Origin = 'RGF_ALIQCBS'
+      Required = True
+      Precision = 18
+    end
+    object TBRegrasFiscaisRGF_ALIQIBSMUN: TFMTBCDField
+      FieldName = 'RGF_ALIQIBSMUN'
+      Origin = 'RGF_ALIQIBSMUN'
+      Required = True
+      Precision = 18
+    end
+    object TBRegrasFiscaisRGF_ALIQIBSUF: TFMTBCDField
+      FieldName = 'RGF_ALIQIBSUF'
+      Origin = 'RGF_ALIQIBSUF'
+      Required = True
+      Precision = 18
+    end
+    object TBRegrasFiscaisRGF_ALIQIS: TFMTBCDField
+      FieldName = 'RGF_ALIQIS'
+      Origin = 'RGF_ALIQIS'
+      Precision = 18
+    end
+    object TBRegrasFiscaisRGF_CLASSTRIBIBSCBS: TStringField
+      FieldName = 'RGF_CLASSTRIBIBSCBS'
+      Origin = 'RGF_CLASSTRIBIBSCBS'
+      Required = True
+      Size = 15
+    end
+    object TBRegrasFiscaisRGF_CLASSTRIBIS: TStringField
+      FieldName = 'RGF_CLASSTRIBIS'
+      Origin = 'RGF_CLASSTRIBIS'
+      Required = True
+      Size = 15
+    end
+    object TBRegrasFiscaisRGF_CODIGO: TIntegerField
+      FieldName = 'RGF_CODIGO'
+      Origin = 'RGF_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBRegrasFiscaisRGF_CREDITOPRES: TIntegerField
+      FieldName = 'RGF_CREDITOPRES'
+      Origin = 'RGF_CREDITOPRES'
+      Required = True
+    end
+    object TBRegrasFiscaisRGF_CSTIBSCBS: TStringField
+      FieldName = 'RGF_CSTIBSCBS'
+      Origin = 'RGF_CSTIBSCBS'
+      Required = True
+      Size = 15
+    end
+    object TBRegrasFiscaisRGF_CSTIS: TStringField
+      FieldName = 'RGF_CSTIS'
+      Origin = 'RGF_CSTIS'
+      Required = True
+      Size = 15
+    end
+    object TBRegrasFiscaisRGF_DESCRICAO: TStringField
+      FieldName = 'RGF_DESCRICAO'
+      Origin = 'RGF_DESCRICAO'
+      Required = True
+      Size = 50
+    end
+    object TBRegrasFiscaisRGF_DTATUALIZACAO: TDateField
+      FieldName = 'RGF_DTATUALIZACAO'
+      Origin = 'RGF_DTATUALIZACAO'
+    end
+    object TBRegrasFiscaisRGF_DTCADASTRO: TDateField
+      FieldName = 'RGF_DTCADASTRO'
+      Origin = 'RGF_DTCADASTRO'
+    end
+    object TBRegrasFiscaisRGF_HRATUALIZACAO: TTimeField
+      FieldName = 'RGF_HRATUALIZACAO'
+      Origin = 'RGF_HRATUALIZACAO'
+    end
+    object TBRegrasFiscaisRGF_HRCADASTRO: TTimeField
+      FieldName = 'RGF_HRCADASTRO'
+      Origin = 'RGF_HRCADASTRO'
+    end
+    object TBRegrasFiscaisRGF_OBSERVACOES: TMemoField
+      FieldName = 'RGF_OBSERVACOES'
+      Origin = 'RGF_OBSERVACOES'
+      BlobType = ftMemo
+    end
+    object TBRegrasFiscaisRGF_USUARIO: TStringField
+      FieldName = 'RGF_USUARIO'
+      Origin = 'RGF_USUARIO'
+    end
+    object TBRegrasFiscaisCPR_APROPRIADFE: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPR_APROPRIADFE'
+      Origin = 'CPR_APROPRIADFE'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCPR_APROPRIAEVENTO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPR_APROPRIAEVENTO'
+      Origin = 'CPR_APROPRIAEVENTO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCPR_CBS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPR_CBS'
+      Origin = 'CPR_CBS'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCPR_DEDUZTOTAL: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPR_DEDUZTOTAL'
+      Origin = 'CPR_DEDUZTOTAL'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCPR_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPR_DESCRICAO'
+      Origin = 'CPR_DESCRICAO'
+      ProviderFlags = []
+      Size = 300
+    end
+    object TBRegrasFiscaisCPR_IBS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPR_IBS'
+      Origin = 'CPR_IBS'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_DESCRICAO_IC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_DESCRICAO_IC'
+      Origin = 'CLT_DESCRICAO'
+      ProviderFlags = []
+      Size = 300
+    end
+    object TBRegrasFiscaisCLT_ALIQCBSRED_IC: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_ALIQCBSRED_IC'
+      Origin = 'CLT_ALIQCBSRED'
+      ProviderFlags = []
+      Precision = 18
+    end
+    object TBRegrasFiscaisCLT_ALIQIBSRED_IC: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_ALIQIBSRED_IC'
+      Origin = 'CLT_ALIQIBSRED'
+      ProviderFlags = []
+      Precision = 18
+    end
+    object TBRegrasFiscaisCLT_CREDITOPRESUMIDO_IC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_CREDITOPRESUMIDO_IC'
+      Origin = 'CLT_CREDITOPRESUMIDO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_MONODIFERIMENTO_IC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_MONODIFERIMENTO_IC'
+      Origin = 'CLT_MONODIFERIMENTO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_MONOFASICO_IC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_MONOFASICO_IC'
+      Origin = 'CLT_MONOFASICO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_MONORETENCAO_IC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_MONORETENCAO_IC'
+      Origin = 'CLT_MONORETENCAO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_MONORETIDO_IC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_MONORETIDO_IC'
+      Origin = 'CLT_MONORETIDO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_REDBASE_IC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_REDBASE_IC'
+      Origin = 'CLT_REDBASE'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_TIPOALIQUOTA_IC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_TIPOALIQUOTA_IC'
+      Origin = 'CLT_TIPOALIQUOTA'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 25
+    end
+    object TBRegrasFiscaisCLT_TRIBUTACAOREGULAR_IC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_TRIBUTACAOREGULAR_IC'
+      Origin = 'CLT_TRIBUTACAOREGULAR'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_DESCRICAO_IS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_DESCRICAO_IS'
+      Origin = 'CLT_DESCRICAO'
+      ProviderFlags = []
+      Size = 300
+    end
+    object TBRegrasFiscaisCLT_ALIQCBSRED_IS: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_ALIQCBSRED_IS'
+      Origin = 'CLT_ALIQCBSRED'
+      ProviderFlags = []
+      Precision = 18
+    end
+    object TBRegrasFiscaisCLT_ALIQIBSRED_IS: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_ALIQIBSRED_IS'
+      Origin = 'CLT_ALIQIBSRED'
+      ProviderFlags = []
+      Precision = 18
+    end
+    object TBRegrasFiscaisCLT_CREDITOPRESUMIDO_IS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_CREDITOPRESUMIDO_IS'
+      Origin = 'CLT_CREDITOPRESUMIDO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_MONODIFERIMENTO_IS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_MONODIFERIMENTO_IS'
+      Origin = 'CLT_MONODIFERIMENTO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_MONOFASICO_IS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_MONOFASICO_IS'
+      Origin = 'CLT_MONOFASICO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_MONORETENCAO_IS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_MONORETENCAO_IS'
+      Origin = 'CLT_MONORETENCAO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_MONORETIDO_IS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_MONORETIDO_IS'
+      Origin = 'CLT_MONORETIDO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_REDBASE_IS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_REDBASE_IS'
+      Origin = 'CLT_REDBASE'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBRegrasFiscaisCLT_TIPOALIQUOTA_IS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_TIPOALIQUOTA_IS'
+      Origin = 'CLT_TIPOALIQUOTA'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 25
+    end
+    object TBRegrasFiscaisCLT_TRIBUTACAOREGULAR_IS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLT_TRIBUTACAOREGULAR_IS'
+      Origin = 'CLT_TRIBUTACAOREGULAR'
+      ProviderFlags = []
+      Size = 1
+    end
+  end
+  object TRClassTrib: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 384
+    Top = 176
+  end
+  object UPClassTrib: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO CLASSTRIB'
+      
+        '(CLT_ALIQCBSRED, CLT_ALIQIBSRED, CLT_CODIGO, CLT_CREDITOPRESUMID' +
+        'O, '
+      '  CLT_DESCRICAO, CLT_DOCBPE, CLT_DOCBPETA, '
+      '  CLT_DOCBPETM, CLT_DOCCTE, CLT_DOCCTEOS, CLT_DOCDERE, '
+      '  CLT_DOCDIR, CLT_DOCDUIMP, CLT_DOCNFAG, CLT_DOCNFCE, '
+      '  CLT_DOCNFCOM, CLT_DOCNFEABI, CLT_DOCNFE, '
+      '  CLT_DOCNFGAS, CLT_DOCNFSE, CLT_DOCNFSEVIA, '
+      '  CLT_DOCNF3E, CLT_DTATUALIZACAO, CLT_DTCADASTRO, '
+      '  CLT_DTPUBLICACAO, CLT_DTVIGENCIAINICIO, CLT_DTVIGENCIAFIM, '
+      '  CLT_ESTORNOCREDITO, CLT_HRATUALIZACAO, CLT_HRCADASTRO, '
+      '  CLT_LINK, CLT_MONODIFERIMENTO, CLT_MONOFASICO, '
+      '  CLT_MONORETENCAO, CLT_MONORETIDO, CLT_REDBASE, '
+      '  CLT_TIPOALIQUOTA, CLT_TIPORECEITA, CLT_TRIBUTACAOREGULAR, '
+      '  CLT_USUARIO)'
+      
+        'VALUES (:NEW_CLT_ALIQCBSRED, :NEW_CLT_ALIQIBSRED, :NEW_CLT_CODIG' +
+        'O, :NEW_CLT_CREDITOPRESUMIDO, '
+      '  :NEW_CLT_DESCRICAO, :NEW_CLT_DOCBPE, :NEW_CLT_DOCBPETA, '
+      
+        '  :NEW_CLT_DOCBPETM, :NEW_CLT_DOCCTE, :NEW_CLT_DOCCTEOS, :NEW_CL' +
+        'T_DOCDERE, '
+      
+        '  :NEW_CLT_DOCDIR, :NEW_CLT_DOCDUIMP, :NEW_CLT_DOCNFAG, :NEW_CLT' +
+        '_DOCNFCE, '
+      '  :NEW_CLT_DOCNFCOM, :NEW_CLT_DOCNFEABI, :NEW_CLT_DOCNFE, '
+      '  :NEW_CLT_DOCNFGAS, :NEW_CLT_DOCNFSE, :NEW_CLT_DOCNFSEVIA, '
+      
+        '  :NEW_CLT_DOCNF3E, :NEW_CLT_DTATUALIZACAO, :NEW_CLT_DTCADASTRO,' +
+        ' '
+      
+        '  :NEW_CLT_DTPUBLICACAO, :NEW_CLT_DTVIGENCIAINICIO, :NEW_CLT_DTV' +
+        'IGENCIAFIM, '
+      
+        '  :NEW_CLT_ESTORNOCREDITO, :NEW_CLT_HRATUALIZACAO, :NEW_CLT_HRCA' +
+        'DASTRO, '
+      '  :NEW_CLT_LINK, :NEW_CLT_MONODIFERIMENTO, :NEW_CLT_MONOFASICO, '
+      '  :NEW_CLT_MONORETENCAO, :NEW_CLT_MONORETIDO, :NEW_CLT_REDBASE, '
+      
+        '  :NEW_CLT_TIPOALIQUOTA, :NEW_CLT_TIPORECEITA, :NEW_CLT_TRIBUTAC' +
+        'AOREGULAR, '
+      '  :NEW_CLT_USUARIO)'
+      
+        'RETURNING CLT_ALIQCBSRED, CLT_ALIQIBSRED, CLT_CODIGO, CLT_CREDIT' +
+        'OPRESUMIDO, CLT_DESCRICAO, CLT_DOCBPE, CLT_DOCBPETA, CLT_DOCBPET' +
+        'M, CLT_DOCCTE, CLT_DOCCTEOS, CLT_DOCDERE, CLT_DOCDIR, CLT_DOCDUI' +
+        'MP, CLT_DOCNFAG, CLT_DOCNFCE, CLT_DOCNFCOM, CLT_DOCNFEABI, CLT_D' +
+        'OCNFE, CLT_DOCNFGAS, CLT_DOCNFSE, CLT_DOCNFSEVIA, CLT_DOCNF3E, C' +
+        'LT_DTATUALIZACAO, CLT_DTCADASTRO, CLT_DTPUBLICACAO, CLT_DTVIGENC' +
+        'IAINICIO, CLT_DTVIGENCIAFIM, CLT_ESTORNOCREDITO, CLT_HRATUALIZAC' +
+        'AO, CLT_HRCADASTRO, CLT_LINK, CLT_MONODIFERIMENTO, CLT_MONOFASIC' +
+        'O, CLT_MONORETENCAO, CLT_MONORETIDO, CLT_REDBASE, CLT_TIPOALIQUO' +
+        'TA, CLT_TIPORECEITA, CLT_TRIBUTACAOREGULAR, CLT_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE CLASSTRIB'
+      
+        'SET CLT_ALIQCBSRED = :NEW_CLT_ALIQCBSRED, CLT_ALIQIBSRED = :NEW_' +
+        'CLT_ALIQIBSRED, '
+      
+        '  CLT_CODIGO = :NEW_CLT_CODIGO, CLT_CREDITOPRESUMIDO = :NEW_CLT_' +
+        'CREDITOPRESUMIDO, '
+      
+        '  CLT_DESCRICAO = :NEW_CLT_DESCRICAO, CLT_DOCBPE = :NEW_CLT_DOCB' +
+        'PE, '
+      
+        '  CLT_DOCBPETA = :NEW_CLT_DOCBPETA, CLT_DOCBPETM = :NEW_CLT_DOCB' +
+        'PETM, '
+      
+        '  CLT_DOCCTE = :NEW_CLT_DOCCTE, CLT_DOCCTEOS = :NEW_CLT_DOCCTEOS' +
+        ', '
+      '  CLT_DOCDERE = :NEW_CLT_DOCDERE, CLT_DOCDIR = :NEW_CLT_DOCDIR, '
+      
+        '  CLT_DOCDUIMP = :NEW_CLT_DOCDUIMP, CLT_DOCNFAG = :NEW_CLT_DOCNF' +
+        'AG, '
+      
+        '  CLT_DOCNFCE = :NEW_CLT_DOCNFCE, CLT_DOCNFCOM = :NEW_CLT_DOCNFC' +
+        'OM, '
+      
+        '  CLT_DOCNFEABI = :NEW_CLT_DOCNFEABI, CLT_DOCNFE = :NEW_CLT_DOCN' +
+        'FE, '
+      
+        '  CLT_DOCNFGAS = :NEW_CLT_DOCNFGAS, CLT_DOCNFSE = :NEW_CLT_DOCNF' +
+        'SE, '
+      
+        '  CLT_DOCNFSEVIA = :NEW_CLT_DOCNFSEVIA, CLT_DOCNF3E = :NEW_CLT_D' +
+        'OCNF3E, '
+      
+        '  CLT_DTATUALIZACAO = :NEW_CLT_DTATUALIZACAO, CLT_DTCADASTRO = :' +
+        'NEW_CLT_DTCADASTRO, '
+      
+        '  CLT_DTPUBLICACAO = :NEW_CLT_DTPUBLICACAO, CLT_DTVIGENCIAINICIO' +
+        ' = :NEW_CLT_DTVIGENCIAINICIO, '
+      
+        '  CLT_DTVIGENCIAFIM = :NEW_CLT_DTVIGENCIAFIM, CLT_ESTORNOCREDITO' +
+        ' = :NEW_CLT_ESTORNOCREDITO, '
+      
+        '  CLT_HRATUALIZACAO = :NEW_CLT_HRATUALIZACAO, CLT_HRCADASTRO = :' +
+        'NEW_CLT_HRCADASTRO, '
+      
+        '  CLT_LINK = :NEW_CLT_LINK, CLT_MONODIFERIMENTO = :NEW_CLT_MONOD' +
+        'IFERIMENTO, '
+      
+        '  CLT_MONOFASICO = :NEW_CLT_MONOFASICO, CLT_MONORETENCAO = :NEW_' +
+        'CLT_MONORETENCAO, '
+      
+        '  CLT_MONORETIDO = :NEW_CLT_MONORETIDO, CLT_REDBASE = :NEW_CLT_R' +
+        'EDBASE, '
+      
+        '  CLT_TIPOALIQUOTA = :NEW_CLT_TIPOALIQUOTA, CLT_TIPORECEITA = :N' +
+        'EW_CLT_TIPORECEITA, '
+      
+        '  CLT_TRIBUTACAOREGULAR = :NEW_CLT_TRIBUTACAOREGULAR, CLT_USUARI' +
+        'O = :NEW_CLT_USUARIO'
+      'WHERE CLT_CODIGO = :OLD_CLT_CODIGO'
+      
+        'RETURNING CLT_ALIQCBSRED, CLT_ALIQIBSRED, CLT_CODIGO, CLT_CREDIT' +
+        'OPRESUMIDO, CLT_DESCRICAO, CLT_DOCBPE, CLT_DOCBPETA, CLT_DOCBPET' +
+        'M, CLT_DOCCTE, CLT_DOCCTEOS, CLT_DOCDERE, CLT_DOCDIR, CLT_DOCDUI' +
+        'MP, CLT_DOCNFAG, CLT_DOCNFCE, CLT_DOCNFCOM, CLT_DOCNFEABI, CLT_D' +
+        'OCNFE, CLT_DOCNFGAS, CLT_DOCNFSE, CLT_DOCNFSEVIA, CLT_DOCNF3E, C' +
+        'LT_DTATUALIZACAO, CLT_DTCADASTRO, CLT_DTPUBLICACAO, CLT_DTVIGENC' +
+        'IAINICIO, CLT_DTVIGENCIAFIM, CLT_ESTORNOCREDITO, CLT_HRATUALIZAC' +
+        'AO, CLT_HRCADASTRO, CLT_LINK, CLT_MONODIFERIMENTO, CLT_MONOFASIC' +
+        'O, CLT_MONORETENCAO, CLT_MONORETIDO, CLT_REDBASE, CLT_TIPOALIQUO' +
+        'TA, CLT_TIPORECEITA, CLT_TRIBUTACAOREGULAR, CLT_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM CLASSTRIB'
+      'WHERE CLT_CODIGO = :OLD_CLT_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT CLT_ALIQCBSRED, CLT_ALIQIBSRED, CLT_CODIGO, CLT_CREDITOPR' +
+        'ESUMIDO, '
+      
+        '  CLT_DESCRICAO, CLT_DOCBPE, CLT_DOCBPETA, CLT_DOCBPETM, CLT_DOC' +
+        'CTE, '
+      
+        '  CLT_DOCCTEOS, CLT_DOCDERE, CLT_DOCDIR, CLT_DOCDUIMP, CLT_DOCNF' +
+        'AG, '
+      
+        '  CLT_DOCNFCE, CLT_DOCNFCOM, CLT_DOCNFEABI, CLT_DOCNFE, CLT_DOCN' +
+        'FGAS, '
+      '  CLT_DOCNFSE, CLT_DOCNFSEVIA, CLT_DOCNF3E, CLT_DTATUALIZACAO, '
+      '  CLT_DTCADASTRO, CLT_DTPUBLICACAO, CLT_DTVIGENCIAINICIO, '
+      '  CLT_DTVIGENCIAFIM, CLT_ESTORNOCREDITO, CLT_HRATUALIZACAO, '
+      
+        '  CLT_HRCADASTRO, CLT_LINK, CLT_MONODIFERIMENTO, CLT_MONOFASICO,' +
+        ' '
+      
+        '  CLT_MONORETENCAO, CLT_MONORETIDO, CLT_REDBASE, CLT_TIPOALIQUOT' +
+        'A, '
+      '  CLT_TIPORECEITA, CLT_TRIBUTACAOREGULAR, CLT_USUARIO'
+      'FROM CLASSTRIB'
+      'WHERE CLT_CODIGO = :OLD_CLT_CODIGO')
+    Left = 384
+    Top = 128
+  end
+  object TBClassTrib: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRClassTrib
+    UpdateObject = UPClassTrib
+    SQL.Strings = (
+      'select'
+      'CLT_ALIQCBSRED, '
+      'CLT_ALIQIBSRED, '
+      'CLT_CODIGO, '
+      'CLT_CREDITOPRESUMIDO, '
+      'CLT_DESCRICAO, '
+      'CLT_DOCBPE, '
+      'CLT_DOCBPETA, '
+      'CLT_DOCBPETM, '
+      'CLT_DOCCTE, '
+      'CLT_DOCCTEOS, '
+      'CLT_DOCDERE, '
+      'CLT_DOCDIR,'
+      'CLT_DOCDUIMP,'
+      'CLT_DOCNFAG, '
+      'CLT_DOCNFCE, '
+      'CLT_DOCNFCOM, '
+      'CLT_DOCNFE, '
+      'CLT_DOCNFEABI, '
+      'CLT_DOCNFGAS, '
+      'CLT_DOCNFSE, '
+      'CLT_DOCNFSEVIA, '
+      'CLT_DOCNF3E, '
+      'CLT_DTATUALIZACAO, '
+      'CLT_DTCADASTRO,'
+      'CLT_DTPUBLICACAO,'
+      'CLT_DTVIGENCIAFIM,'
+      'CLT_DTVIGENCIAINICIO,'
+      'CLT_ESTORNOCREDITO, '
+      'CLT_HRATUALIZACAO, '
+      'CLT_HRCADASTRO, '
+      'CLT_LINK,'
+      'CLT_MONODIFERIMENTO, '
+      'CLT_MONOFASICO, '
+      'CLT_MONORETENCAO, '
+      'CLT_MONORETIDO, '
+      'CLT_REDBASE,'
+      'CLT_TIPOALIQUOTA,'
+      'CLT_TIPORECEITA, '
+      'CLT_TRIBUTACAOREGULAR, '
+      'CLT_USUARIO'
+      'from CLASSTRIB '
+      'where CLT_CODIGO=:codigo'
+      '')
+    Left = 384
+    Top = 80
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftString
+        ParamType = ptInput
+        Size = 20
+        Value = Null
+      end>
+    object TBClassTribCLT_ALIQCBSRED: TFMTBCDField
+      FieldName = 'CLT_ALIQCBSRED'
+      Origin = 'CLT_ALIQCBSRED'
+      Precision = 18
+    end
+    object TBClassTribCLT_ALIQIBSRED: TFMTBCDField
+      FieldName = 'CLT_ALIQIBSRED'
+      Origin = 'CLT_ALIQIBSRED'
+      Precision = 18
+    end
+    object TBClassTribCLT_CODIGO: TStringField
+      FieldName = 'CLT_CODIGO'
+      Origin = 'CLT_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+      Size = 15
+    end
+    object TBClassTribCLT_CREDITOPRESUMIDO: TStringField
+      FieldName = 'CLT_CREDITOPRESUMIDO'
+      Origin = 'CLT_CREDITOPRESUMIDO'
+      Size = 1
+    end
+    object TBClassTribCLT_DESCRICAO: TStringField
+      FieldName = 'CLT_DESCRICAO'
+      Origin = 'CLT_DESCRICAO'
+      Size = 300
+    end
+    object TBClassTribCLT_DOCBPE: TStringField
+      FieldName = 'CLT_DOCBPE'
+      Origin = 'CLT_DOCBPE'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCBPETA: TStringField
+      FieldName = 'CLT_DOCBPETA'
+      Origin = 'CLT_DOCBPETA'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCBPETM: TStringField
+      FieldName = 'CLT_DOCBPETM'
+      Origin = 'CLT_DOCBPETM'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCCTE: TStringField
+      FieldName = 'CLT_DOCCTE'
+      Origin = 'CLT_DOCCTE'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCCTEOS: TStringField
+      FieldName = 'CLT_DOCCTEOS'
+      Origin = 'CLT_DOCCTEOS'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCDERE: TStringField
+      FieldName = 'CLT_DOCDERE'
+      Origin = 'CLT_DOCDERE'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCDIR: TStringField
+      FieldName = 'CLT_DOCDIR'
+      Origin = 'CLT_DOCDIR'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCDUIMP: TStringField
+      FieldName = 'CLT_DOCDUIMP'
+      Origin = 'CLT_DOCDUIMP'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCNFAG: TStringField
+      FieldName = 'CLT_DOCNFAG'
+      Origin = 'CLT_DOCNFAG'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCNFCE: TStringField
+      FieldName = 'CLT_DOCNFCE'
+      Origin = 'CLT_DOCNFCE'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCNFCOM: TStringField
+      FieldName = 'CLT_DOCNFCOM'
+      Origin = 'CLT_DOCNFCOM'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCNFE: TStringField
+      FieldName = 'CLT_DOCNFE'
+      Origin = 'CLT_DOCNFE'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCNFEABI: TStringField
+      FieldName = 'CLT_DOCNFEABI'
+      Origin = 'CLT_DOCNFEABI'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCNFGAS: TStringField
+      FieldName = 'CLT_DOCNFGAS'
+      Origin = 'CLT_DOCNFGAS'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCNFSE: TStringField
+      FieldName = 'CLT_DOCNFSE'
+      Origin = 'CLT_DOCNFSE'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCNFSEVIA: TStringField
+      FieldName = 'CLT_DOCNFSEVIA'
+      Origin = 'CLT_DOCNFSEVIA'
+      Size = 1
+    end
+    object TBClassTribCLT_DOCNF3E: TStringField
+      FieldName = 'CLT_DOCNF3E'
+      Origin = 'CLT_DOCNF3E'
+      Size = 1
+    end
+    object TBClassTribCLT_DTATUALIZACAO: TDateField
+      FieldName = 'CLT_DTATUALIZACAO'
+      Origin = 'CLT_DTATUALIZACAO'
+    end
+    object TBClassTribCLT_DTCADASTRO: TDateField
+      FieldName = 'CLT_DTCADASTRO'
+      Origin = 'CLT_DTCADASTRO'
+    end
+    object TBClassTribCLT_DTPUBLICACAO: TDateField
+      FieldName = 'CLT_DTPUBLICACAO'
+      Origin = 'CLT_DTPUBLICACAO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBClassTribCLT_DTVIGENCIAFIM: TDateField
+      FieldName = 'CLT_DTVIGENCIAFIM'
+      Origin = 'CLT_DTVIGENCIAFIM'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBClassTribCLT_DTVIGENCIAINICIO: TDateField
+      FieldName = 'CLT_DTVIGENCIAINICIO'
+      Origin = 'CLT_DTVIGENCIAINICIO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBClassTribCLT_ESTORNOCREDITO: TStringField
+      FieldName = 'CLT_ESTORNOCREDITO'
+      Origin = 'CLT_ESTORNOCREDITO'
+      Size = 1
+    end
+    object TBClassTribCLT_HRATUALIZACAO: TTimeField
+      FieldName = 'CLT_HRATUALIZACAO'
+      Origin = 'CLT_HRATUALIZACAO'
+    end
+    object TBClassTribCLT_HRCADASTRO: TTimeField
+      FieldName = 'CLT_HRCADASTRO'
+      Origin = 'CLT_HRCADASTRO'
+    end
+    object TBClassTribCLT_LINK: TStringField
+      FieldName = 'CLT_LINK'
+      Origin = 'CLT_LINK'
+      Size = 200
+    end
+    object TBClassTribCLT_MONODIFERIMENTO: TStringField
+      FieldName = 'CLT_MONODIFERIMENTO'
+      Origin = 'CLT_MONODIFERIMENTO'
+      Size = 1
+    end
+    object TBClassTribCLT_MONOFASICO: TStringField
+      FieldName = 'CLT_MONOFASICO'
+      Origin = 'CLT_MONOFASICO'
+      Size = 1
+    end
+    object TBClassTribCLT_MONORETENCAO: TStringField
+      FieldName = 'CLT_MONORETENCAO'
+      Origin = 'CLT_MONORETENCAO'
+      Size = 1
+    end
+    object TBClassTribCLT_MONORETIDO: TStringField
+      FieldName = 'CLT_MONORETIDO'
+      Origin = 'CLT_MONORETIDO'
+      Size = 1
+    end
+    object TBClassTribCLT_REDBASE: TStringField
+      FieldName = 'CLT_REDBASE'
+      Origin = 'CLT_REDBASE'
+      Size = 1
+    end
+    object TBClassTribCLT_TIPOALIQUOTA: TStringField
+      FieldName = 'CLT_TIPOALIQUOTA'
+      Origin = 'CLT_TIPOALIQUOTA'
+      Size = 25
+    end
+    object TBClassTribCLT_TIPORECEITA: TStringField
+      FieldName = 'CLT_TIPORECEITA'
+      Origin = 'CLT_TIPORECEITA'
+      Size = 50
+    end
+    object TBClassTribCLT_TRIBUTACAOREGULAR: TStringField
+      FieldName = 'CLT_TRIBUTACAOREGULAR'
+      Origin = 'CLT_TRIBUTACAOREGULAR'
+      Size = 1
+    end
+    object TBClassTribCLT_USUARIO: TStringField
+      FieldName = 'CLT_USUARIO'
+      Origin = 'CLT_USUARIO'
+    end
+  end
+  object TRCst: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 704
+    Top = 176
+  end
+  object UPCst: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO CST'
+      '(CST_AJUSTECREDITO, CST_CODIGO, CST_CREDPRESIBSZFM, '
+      '  CST_DESCRICAO, CST_DIFERIMENTO, CST_DTATUALIZACAO, '
+      '  CST_DTCADASTRO, CST_EXIGETRIBUTACAO, CST_HRATUALIZACAO, '
+      '  CST_HRCADASTRO, CST_MONOFASICA, CST_REDALIQUOTA, '
+      '  CST_REDBASE, CST_TRANSFCREDITO, CST_USUARIO)'
+      
+        'VALUES (:NEW_CST_AJUSTECREDITO, :NEW_CST_CODIGO, :NEW_CST_CREDPR' +
+        'ESIBSZFM, '
+      
+        '  :NEW_CST_DESCRICAO, :NEW_CST_DIFERIMENTO, :NEW_CST_DTATUALIZAC' +
+        'AO, '
+      
+        '  :NEW_CST_DTCADASTRO, :NEW_CST_EXIGETRIBUTACAO, :NEW_CST_HRATUA' +
+        'LIZACAO, '
+      
+        '  :NEW_CST_HRCADASTRO, :NEW_CST_MONOFASICA, :NEW_CST_REDALIQUOTA' +
+        ', '
+      '  :NEW_CST_REDBASE, :NEW_CST_TRANSFCREDITO, :NEW_CST_USUARIO)'
+      
+        'RETURNING CST_AJUSTECREDITO, CST_CODIGO, CST_CREDPRESIBSZFM, CST' +
+        '_DESCRICAO, CST_DIFERIMENTO, CST_DTATUALIZACAO, CST_DTCADASTRO, ' +
+        'CST_EXIGETRIBUTACAO, CST_HRATUALIZACAO, CST_HRCADASTRO, CST_MONO' +
+        'FASICA, CST_REDALIQUOTA, CST_REDBASE, CST_TRANSFCREDITO, CST_USU' +
+        'ARIO')
+    ModifySQL.Strings = (
+      'UPDATE CST'
+      
+        'SET CST_AJUSTECREDITO = :NEW_CST_AJUSTECREDITO, CST_CODIGO = :NE' +
+        'W_CST_CODIGO, '
+      
+        '  CST_CREDPRESIBSZFM = :NEW_CST_CREDPRESIBSZFM, CST_DESCRICAO = ' +
+        ':NEW_CST_DESCRICAO, '
+      
+        '  CST_DIFERIMENTO = :NEW_CST_DIFERIMENTO, CST_DTATUALIZACAO = :N' +
+        'EW_CST_DTATUALIZACAO, '
+      
+        '  CST_DTCADASTRO = :NEW_CST_DTCADASTRO, CST_EXIGETRIBUTACAO = :N' +
+        'EW_CST_EXIGETRIBUTACAO, '
+      
+        '  CST_HRATUALIZACAO = :NEW_CST_HRATUALIZACAO, CST_HRCADASTRO = :' +
+        'NEW_CST_HRCADASTRO, '
+      
+        '  CST_MONOFASICA = :NEW_CST_MONOFASICA, CST_REDALIQUOTA = :NEW_C' +
+        'ST_REDALIQUOTA, '
+      
+        '  CST_REDBASE = :NEW_CST_REDBASE, CST_TRANSFCREDITO = :NEW_CST_T' +
+        'RANSFCREDITO, '
+      '  CST_USUARIO = :NEW_CST_USUARIO'
+      'WHERE CST_CODIGO = :OLD_CST_CODIGO'
+      
+        'RETURNING CST_AJUSTECREDITO, CST_CODIGO, CST_CREDPRESIBSZFM, CST' +
+        '_DESCRICAO, CST_DIFERIMENTO, CST_DTATUALIZACAO, CST_DTCADASTRO, ' +
+        'CST_EXIGETRIBUTACAO, CST_HRATUALIZACAO, CST_HRCADASTRO, CST_MONO' +
+        'FASICA, CST_REDALIQUOTA, CST_REDBASE, CST_TRANSFCREDITO, CST_USU' +
+        'ARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM CST'
+      'WHERE CST_CODIGO = :OLD_CST_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT CST_AJUSTECREDITO, CST_CODIGO, CST_CREDPRESIBSZFM, CST_DE' +
+        'SCRICAO, '
+      
+        '  CST_DIFERIMENTO, CST_DTATUALIZACAO, CST_DTCADASTRO, CST_EXIGET' +
+        'RIBUTACAO, '
+      
+        '  CST_HRATUALIZACAO, CST_HRCADASTRO, CST_MONOFASICA, CST_REDALIQ' +
+        'UOTA, '
+      '  CST_REDBASE, CST_TRANSFCREDITO, CST_USUARIO'
+      'FROM CST'
+      'WHERE CST_CODIGO = :OLD_CST_CODIGO')
+    Left = 704
+    Top = 128
+  end
+  object TBCst: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRCst
+    UpdateObject = UPCst
+    SQL.Strings = (
+      'select'
+      'CST_AJUSTECREDITO, '
+      'CST_CODIGO, '
+      'CST_CREDPRESIBSZFM, '
+      'CST_DESCRICAO, '
+      'CST_DIFERIMENTO, '
+      'CST_DTATUALIZACAO, '
+      'CST_DTCADASTRO, '
+      'CST_EXIGETRIBUTACAO, '
+      'CST_HRATUALIZACAO, '
+      'CST_HRCADASTRO, '
+      'CST_MONOFASICA, '
+      'CST_REDALIQUOTA, '
+      'CST_REDBASE, '
+      'CST_TRANSFCREDITO, '
+      'CST_USUARIO'
+      'from CST'
+      'where CST_CODIGO=:codigo'
+      '')
+    Left = 704
+    Top = 80
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object TBCstCST_AJUSTECREDITO: TStringField
+      FieldName = 'CST_AJUSTECREDITO'
+      Origin = 'CST_AJUSTECREDITO'
+      Size = 1
+    end
+    object TBCstCST_CREDPRESIBSZFM: TStringField
+      FieldName = 'CST_CREDPRESIBSZFM'
+      Origin = 'CST_CREDPRESIBSZFM'
+      Size = 1
+    end
+    object TBCstCST_CODIGO: TStringField
+      FieldName = 'CST_CODIGO'
+      Origin = 'CST_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+      Size = 15
+    end
+    object TBCstCST_DESCRICAO: TStringField
+      FieldName = 'CST_DESCRICAO'
+      Origin = 'CST_DESCRICAO'
+      Size = 50
+    end
+    object TBCstCST_DIFERIMENTO: TStringField
+      FieldName = 'CST_DIFERIMENTO'
+      Origin = 'CST_DIFERIMENTO'
+      Size = 1
+    end
+    object TBCstCST_DTATUALIZACAO: TDateField
+      FieldName = 'CST_DTATUALIZACAO'
+      Origin = 'CST_DTATUALIZACAO'
+    end
+    object TBCstCST_DTCADASTRO: TDateField
+      FieldName = 'CST_DTCADASTRO'
+      Origin = 'CST_DTCADASTRO'
+    end
+    object TBCstCST_EXIGETRIBUTACAO: TStringField
+      FieldName = 'CST_EXIGETRIBUTACAO'
+      Origin = 'CST_EXIGETRIBUTACAO'
+      Size = 1
+    end
+    object TBCstCST_HRATUALIZACAO: TTimeField
+      FieldName = 'CST_HRATUALIZACAO'
+      Origin = 'CST_HRATUALIZACAO'
+    end
+    object TBCstCST_HRCADASTRO: TTimeField
+      FieldName = 'CST_HRCADASTRO'
+      Origin = 'CST_HRCADASTRO'
+    end
+    object TBCstCST_MONOFASICA: TStringField
+      FieldName = 'CST_MONOFASICA'
+      Origin = 'CST_MONOFASICA'
+      Size = 1
+    end
+    object TBCstCST_REDALIQUOTA: TStringField
+      FieldName = 'CST_REDALIQUOTA'
+      Origin = 'CST_REDALIQUOTA'
+      Size = 1
+    end
+    object TBCstCST_REDBASE: TStringField
+      FieldName = 'CST_REDBASE'
+      Origin = 'CST_REDBASE'
+      Size = 1
+    end
+    object TBCstCST_TRANSFCREDITO: TStringField
+      FieldName = 'CST_TRANSFCREDITO'
+      Origin = 'CST_TRANSFCREDITO'
+      Size = 1
+    end
+    object TBCstCST_USUARIO: TStringField
+      FieldName = 'CST_USUARIO'
+      Origin = 'CST_USUARIO'
+    end
+  end
+  object TRCreditoPres: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 672
+    Top = 176
+  end
+  object UPCreditoPres: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO CREDITOPRES'
+      '(CPR_APROPRIADFE, CPR_APROPRIAEVENTO, CPR_CBS, '
+      '  CPR_CODIGO, CPR_DEDUZTOTAL, CPR_DESCRICAO, '
+      '  CPR_DTATUALIZACAO, CPR_DTCADASTRO, CPR_HRATUALIZACAO, '
+      '  CPR_HRCADASTRO, CPR_IBS, CPR_USUARIO)'
+      
+        'VALUES (:NEW_CPR_APROPRIADFE, :NEW_CPR_APROPRIAEVENTO, :NEW_CPR_' +
+        'CBS, '
+      '  :NEW_CPR_CODIGO, :NEW_CPR_DEDUZTOTAL, :NEW_CPR_DESCRICAO, '
+      
+        '  :NEW_CPR_DTATUALIZACAO, :NEW_CPR_DTCADASTRO, :NEW_CPR_HRATUALI' +
+        'ZACAO, '
+      '  :NEW_CPR_HRCADASTRO, :NEW_CPR_IBS, :NEW_CPR_USUARIO)'
+      
+        'RETURNING CPR_APROPRIADFE, CPR_APROPRIAEVENTO, CPR_CBS, CPR_CODI' +
+        'GO, CPR_DEDUZTOTAL, CPR_DESCRICAO, CPR_DTATUALIZACAO, CPR_DTCADA' +
+        'STRO, CPR_HRATUALIZACAO, CPR_HRCADASTRO, CPR_IBS, CPR_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE CREDITOPRES'
+      
+        'SET CPR_APROPRIADFE = :NEW_CPR_APROPRIADFE, CPR_APROPRIAEVENTO =' +
+        ' :NEW_CPR_APROPRIAEVENTO, '
+      
+        '  CPR_CBS = :NEW_CPR_CBS, CPR_CODIGO = :NEW_CPR_CODIGO, CPR_DEDU' +
+        'ZTOTAL = :NEW_CPR_DEDUZTOTAL, '
+      
+        '  CPR_DESCRICAO = :NEW_CPR_DESCRICAO, CPR_DTATUALIZACAO = :NEW_C' +
+        'PR_DTATUALIZACAO, '
+      
+        '  CPR_DTCADASTRO = :NEW_CPR_DTCADASTRO, CPR_HRATUALIZACAO = :NEW' +
+        '_CPR_HRATUALIZACAO, '
+      '  CPR_HRCADASTRO = :NEW_CPR_HRCADASTRO, CPR_IBS = :NEW_CPR_IBS, '
+      '  CPR_USUARIO = :NEW_CPR_USUARIO'
+      'WHERE CPR_CODIGO = :OLD_CPR_CODIGO'
+      
+        'RETURNING CPR_APROPRIADFE, CPR_APROPRIAEVENTO, CPR_CBS, CPR_CODI' +
+        'GO, CPR_DEDUZTOTAL, CPR_DESCRICAO, CPR_DTATUALIZACAO, CPR_DTCADA' +
+        'STRO, CPR_HRATUALIZACAO, CPR_HRCADASTRO, CPR_IBS, CPR_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM CREDITOPRES'
+      'WHERE CPR_CODIGO = :OLD_CPR_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT CPR_APROPRIADFE, CPR_APROPRIAEVENTO, CPR_CBS, CPR_CODIGO,' +
+        ' CPR_DEDUZTOTAL, '
+      
+        '  CPR_DESCRICAO, CPR_DTATUALIZACAO, CPR_DTCADASTRO, CPR_HRATUALI' +
+        'ZACAO, '
+      '  CPR_HRCADASTRO, CPR_IBS, CPR_USUARIO'
+      'FROM CREDITOPRES'
+      'WHERE CPR_CODIGO = :OLD_CPR_CODIGO')
+    Left = 672
+    Top = 128
+  end
+  object TBCreditoPres: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRCreditoPres
+    UpdateObject = UPCreditoPres
+    SQL.Strings = (
+      'select'
+      'CPR_APROPRIADFE,'
+      'CPR_APROPRIAEVENTO,'
+      'CPR_CBS,'
+      'CPR_CODIGO,'
+      'CPR_DEDUZTOTAL,'
+      'CPR_DESCRICAO,'
+      'CPR_DTATUALIZACAO,'
+      'CPR_DTCADASTRO,'
+      'CPR_HRATUALIZACAO,'
+      'CPR_HRCADASTRO,'
+      'CPR_IBS,'
+      'CPR_USUARIO '
+      'from CREDITOPRES'
+      'where CPR_CODIGO=:codigo'
+      '')
+    Left = 672
+    Top = 80
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBCreditoPresCPR_APROPRIADFE: TStringField
+      FieldName = 'CPR_APROPRIADFE'
+      Origin = 'CPR_APROPRIADFE'
+      Size = 1
+    end
+    object TBCreditoPresCPR_APROPRIAEVENTO: TStringField
+      FieldName = 'CPR_APROPRIAEVENTO'
+      Origin = 'CPR_APROPRIAEVENTO'
+      Size = 1
+    end
+    object TBCreditoPresCPR_CBS: TStringField
+      FieldName = 'CPR_CBS'
+      Origin = 'CPR_CBS'
+      Size = 1
+    end
+    object TBCreditoPresCPR_CODIGO: TIntegerField
+      FieldName = 'CPR_CODIGO'
+      Origin = 'CPR_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object TBCreditoPresCPR_DEDUZTOTAL: TStringField
+      FieldName = 'CPR_DEDUZTOTAL'
+      Origin = 'CPR_DEDUZTOTAL'
+      Size = 1
+    end
+    object TBCreditoPresCPR_DESCRICAO: TStringField
+      FieldName = 'CPR_DESCRICAO'
+      Origin = 'CPR_DESCRICAO'
+      Size = 300
+    end
+    object TBCreditoPresCPR_DTATUALIZACAO: TDateField
+      FieldName = 'CPR_DTATUALIZACAO'
+      Origin = 'CPR_DTATUALIZACAO'
+    end
+    object TBCreditoPresCPR_DTCADASTRO: TDateField
+      FieldName = 'CPR_DTCADASTRO'
+      Origin = 'CPR_DTCADASTRO'
+    end
+    object TBCreditoPresCPR_HRATUALIZACAO: TTimeField
+      FieldName = 'CPR_HRATUALIZACAO'
+      Origin = 'CPR_HRATUALIZACAO'
+    end
+    object TBCreditoPresCPR_HRCADASTRO: TTimeField
+      FieldName = 'CPR_HRCADASTRO'
+      Origin = 'CPR_HRCADASTRO'
+    end
+    object TBCreditoPresCPR_IBS: TStringField
+      FieldName = 'CPR_IBS'
+      Origin = 'CPR_IBS'
+      Size = 1
+    end
+    object TBCreditoPresCPR_USUARIO: TStringField
+      FieldName = 'CPR_USUARIO'
+      Origin = 'CPR_USUARIO'
+    end
+  end
+  object TREtiquetas: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 864
+    Top = 176
+  end
+  object UPEtiquetas: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO ETIQUETAS'
+      '(ETQ_CODIGO, ETQ_CONTEUDO, ETQ_DESCRICAO, ETQ_DTATUALIZACAO, '
+      '  ETQ_DTCADASTRO, ETQ_HRATUALIZACAO, ETQ_HRCADASTRO, '
+      '  ETQ_STATUS, ETQ_USUARIO)'
+      
+        'VALUES (gen_id(GEN_ETIQUETAS,1), :NEW_ETQ_CONTEUDO, :NEW_ETQ_DES' +
+        'CRICAO, :NEW_ETQ_DTATUALIZACAO, '
+      
+        '  :NEW_ETQ_DTCADASTRO, :NEW_ETQ_HRATUALIZACAO, :NEW_ETQ_HRCADAST' +
+        'RO, '
+      '  :NEW_ETQ_STATUS, :NEW_ETQ_USUARIO)'
+      
+        'RETURNING ETQ_CODIGO, ETQ_CONTEUDO, ETQ_DESCRICAO, ETQ_DTATUALIZ' +
+        'ACAO, ETQ_DTCADASTRO, ETQ_HRATUALIZACAO, ETQ_HRCADASTRO, ETQ_STA' +
+        'TUS, ETQ_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE ETIQUETAS'
+      
+        'SET ETQ_CODIGO = :NEW_ETQ_CODIGO, ETQ_CONTEUDO = :NEW_ETQ_CONTEU' +
+        'DO, '
+      
+        '  ETQ_DESCRICAO = :NEW_ETQ_DESCRICAO, ETQ_DTATUALIZACAO = :NEW_E' +
+        'TQ_DTATUALIZACAO, '
+      
+        '  ETQ_DTCADASTRO = :NEW_ETQ_DTCADASTRO, ETQ_HRATUALIZACAO = :NEW' +
+        '_ETQ_HRATUALIZACAO, '
+      
+        '  ETQ_HRCADASTRO = :NEW_ETQ_HRCADASTRO, ETQ_STATUS = :NEW_ETQ_ST' +
+        'ATUS, '
+      '  ETQ_USUARIO = :NEW_ETQ_USUARIO'
+      'WHERE ETQ_CODIGO = :OLD_ETQ_CODIGO'
+      
+        'RETURNING ETQ_CODIGO, ETQ_CONTEUDO, ETQ_DESCRICAO, ETQ_DTATUALIZ' +
+        'ACAO, ETQ_DTCADASTRO, ETQ_HRATUALIZACAO, ETQ_HRCADASTRO, ETQ_STA' +
+        'TUS, ETQ_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM ETIQUETAS'
+      'WHERE ETQ_CODIGO = :OLD_ETQ_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT ETQ_CODIGO, ETQ_CONTEUDO, ETQ_DESCRICAO, ETQ_DTATUALIZACA' +
+        'O, '
+      
+        '  ETQ_DTCADASTRO, ETQ_HRATUALIZACAO, ETQ_HRCADASTRO, ETQ_STATUS,' +
+        ' '
+      '  ETQ_USUARIO'
+      'FROM ETIQUETAS'
+      'WHERE ETQ_CODIGO = :OLD_ETQ_CODIGO')
+    Left = 864
+    Top = 128
+  end
+  object TBEtiquetas: TFDQuery
+    Connection = FDConnection1
+    Transaction = TREtiquetas
+    UpdateObject = UPEtiquetas
+    SQL.Strings = (
+      'select'
+      'ETQ_CODIGO, '
+      'ETQ_CONTEUDO,'
+      'ETQ_DESCRICAO,'
+      'ETQ_DTATUALIZACAO,'
+      'ETQ_DTCADASTRO,'
+      'ETQ_HRATUALIZACAO,'
+      'ETQ_HRCADASTRO,'
+      'ETQ_STATUS,'
+      'ETQ_USUARIO'
+      'from ETIQUETAS'
+      'where ETQ_CODIGO=:codigo'
+      '')
+    Left = 864
+    Top = 80
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBEtiquetasETQ_CODIGO: TIntegerField
+      FieldName = 'ETQ_CODIGO'
+      Origin = 'ETQ_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBEtiquetasETQ_CONTEUDO: TMemoField
+      FieldName = 'ETQ_CONTEUDO'
+      Origin = 'ETQ_CONTEUDO'
+      BlobType = ftMemo
+    end
+    object TBEtiquetasETQ_DESCRICAO: TStringField
+      FieldName = 'ETQ_DESCRICAO'
+      Origin = 'ETQ_DESCRICAO'
+      Size = 50
+    end
+    object TBEtiquetasETQ_DTATUALIZACAO: TDateField
+      FieldName = 'ETQ_DTATUALIZACAO'
+      Origin = 'ETQ_DTATUALIZACAO'
+    end
+    object TBEtiquetasETQ_DTCADASTRO: TDateField
+      FieldName = 'ETQ_DTCADASTRO'
+      Origin = 'ETQ_DTCADASTRO'
+    end
+    object TBEtiquetasETQ_HRATUALIZACAO: TTimeField
+      FieldName = 'ETQ_HRATUALIZACAO'
+      Origin = 'ETQ_HRATUALIZACAO'
+    end
+    object TBEtiquetasETQ_HRCADASTRO: TTimeField
+      FieldName = 'ETQ_HRCADASTRO'
+      Origin = 'ETQ_HRCADASTRO'
+    end
+    object TBEtiquetasETQ_STATUS: TStringField
+      FieldName = 'ETQ_STATUS'
+      Origin = 'ETQ_STATUS'
+      Size = 1
+    end
+    object TBEtiquetasETQ_USUARIO: TStringField
+      FieldName = 'ETQ_USUARIO'
+      Origin = 'ETQ_USUARIO'
+    end
+  end
+  object TRMensalidades: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 96
+    Top = 392
+  end
+  object UPMensalidades: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO MENSALIDADES'
+      '(MNS_CLIENTE, MNS_CODIGO, MNS_CONTA, MNS_DESCRICAO, '
+      '  MNS_DTATUALIZACAO, MNS_DTCADASTRO, MNS_HRATUALIZACAO, '
+      '  MNS_HRCADASTRO, MNS_PERIODO, MNS_RECEITA, '
+      '  MNS_STATUS, MNS_TIPODOCTO, MNS_USUARIO, MNS_VALOR, '
+      '  MNS_VENCIMENTO)'
+      
+        'VALUES (:NEW_MNS_CLIENTE, gen_id(GEN_MENSALIDADES,1), :NEW_MNS_C' +
+        'ONTA, :NEW_MNS_DESCRICAO, '
+      
+        '  :NEW_MNS_DTATUALIZACAO, :NEW_MNS_DTCADASTRO, :NEW_MNS_HRATUALI' +
+        'ZACAO, '
+      '  :NEW_MNS_HRCADASTRO, :NEW_MNS_PERIODO, :NEW_MNS_RECEITA, '
+      
+        '  :NEW_MNS_STATUS, :NEW_MNS_TIPODOCTO, :NEW_MNS_USUARIO, :NEW_MN' +
+        'S_VALOR, '
+      '  :NEW_MNS_VENCIMENTO)'
+      
+        'RETURNING MNS_CLIENTE, MNS_CODIGO, MNS_CONTA, MNS_DESCRICAO, MNS' +
+        '_DTATUALIZACAO, MNS_DTCADASTRO, MNS_HRATUALIZACAO, MNS_HRCADASTR' +
+        'O, MNS_PERIODO, MNS_RECEITA, MNS_STATUS, MNS_TIPODOCTO, MNS_USUA' +
+        'RIO, MNS_VALOR, MNS_VENCIMENTO')
+    ModifySQL.Strings = (
+      'UPDATE MENSALIDADES'
+      
+        'SET MNS_CLIENTE = :NEW_MNS_CLIENTE, MNS_CODIGO = :NEW_MNS_CODIGO' +
+        ', '
+      
+        '  MNS_CONTA = :NEW_MNS_CONTA, MNS_DESCRICAO = :NEW_MNS_DESCRICAO' +
+        ', '
+      
+        '  MNS_DTATUALIZACAO = :NEW_MNS_DTATUALIZACAO, MNS_DTCADASTRO = :' +
+        'NEW_MNS_DTCADASTRO, '
+      
+        '  MNS_HRATUALIZACAO = :NEW_MNS_HRATUALIZACAO, MNS_HRCADASTRO = :' +
+        'NEW_MNS_HRCADASTRO, '
+      
+        '  MNS_PERIODO = :NEW_MNS_PERIODO, MNS_RECEITA = :NEW_MNS_RECEITA' +
+        ', '
+      
+        '  MNS_STATUS = :NEW_MNS_STATUS, MNS_TIPODOCTO = :NEW_MNS_TIPODOC' +
+        'TO, '
+      '  MNS_USUARIO = :NEW_MNS_USUARIO, MNS_VALOR = :NEW_MNS_VALOR, '
+      '  MNS_VENCIMENTO = :NEW_MNS_VENCIMENTO'
+      'WHERE MNS_CODIGO = :OLD_MNS_CODIGO'
+      
+        'RETURNING MNS_CLIENTE, MNS_CODIGO, MNS_CONTA, MNS_DESCRICAO, MNS' +
+        '_DTATUALIZACAO, MNS_DTCADASTRO, MNS_HRATUALIZACAO, MNS_HRCADASTR' +
+        'O, MNS_PERIODO, MNS_RECEITA, MNS_STATUS, MNS_TIPODOCTO, MNS_USUA' +
+        'RIO, MNS_VALOR, MNS_VENCIMENTO')
+    DeleteSQL.Strings = (
+      'DELETE FROM MENSALIDADES'
+      'WHERE MNS_CODIGO = :OLD_MNS_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT MNS_CLIENTE, MNS_CODIGO, MNS_CONTA, MNS_DESCRICAO, MNS_DT' +
+        'ATUALIZACAO, '
+      
+        '  MNS_DTCADASTRO, MNS_HRATUALIZACAO, MNS_HRCADASTRO, MNS_PERIODO' +
+        ', '
+      
+        '  MNS_RECEITA, MNS_STATUS, MNS_TIPODOCTO, MNS_USUARIO, MNS_VALOR' +
+        ', '
+      '  MNS_VENCIMENTO'
+      'FROM MENSALIDADES'
+      'WHERE MNS_CODIGO = :OLD_MNS_CODIGO')
+    Left = 96
+    Top = 344
+  end
+  object TBMensalidades: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRMensalidades
+    UpdateObject = UPMensalidades
+    SQL.Strings = (
+      'select '
+      'MNS_CLIENTE,'
+      'MNS_CODIGO,'
+      'MNS_CONTA,'
+      'MNS_DESCRICAO,'
+      'MNS_DTATUALIZACAO,'
+      'MNS_DTCADASTRO,'
+      'MNS_HRATUALIZACAO,'
+      'MNS_HRCADASTRO,'
+      'MNS_PERIODO,'
+      'MNS_RECEITA,'
+      'MNS_STATUS,'
+      'MNS_TIPODOCTO,'
+      'MNS_USUARIO,'
+      'MNS_VALOR,'
+      'MNS_VENCIMENTO,'
+      'CLI_NOME,'
+      'CON_NOME,'
+      'REC_DESCRICAO'
+      'from MENSALIDADES'
+      'left join CLIENTES on MNS_CLIENTE=CLI_CODIGO'
+      'left join CONTAS on MNS_CONTA=CON_CODIGO'
+      'left join RECEITAS on MNS_RECEITA=REC_CODIGO'
+      'where MNS_CODIGO=:codigo'
+      '')
+    Left = 96
+    Top = 296
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBMensalidadesMNS_CLIENTE: TIntegerField
+      FieldName = 'MNS_CLIENTE'
+      Origin = 'MNS_CLIENTE'
+      Required = True
+    end
+    object TBMensalidadesMNS_CODIGO: TIntegerField
+      FieldName = 'MNS_CODIGO'
+      Origin = 'MNS_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBMensalidadesMNS_CONTA: TIntegerField
+      FieldName = 'MNS_CONTA'
+      Origin = 'MNS_CONTA'
+      Required = True
+    end
+    object TBMensalidadesMNS_DESCRICAO: TStringField
+      FieldName = 'MNS_DESCRICAO'
+      Origin = 'MNS_DESCRICAO'
+      Size = 120
+    end
+    object TBMensalidadesMNS_DTATUALIZACAO: TDateField
+      FieldName = 'MNS_DTATUALIZACAO'
+      Origin = 'MNS_DTATUALIZACAO'
+    end
+    object TBMensalidadesMNS_DTCADASTRO: TDateField
+      FieldName = 'MNS_DTCADASTRO'
+      Origin = 'MNS_DTCADASTRO'
+    end
+    object TBMensalidadesMNS_HRATUALIZACAO: TTimeField
+      FieldName = 'MNS_HRATUALIZACAO'
+      Origin = 'MNS_HRATUALIZACAO'
+    end
+    object TBMensalidadesMNS_HRCADASTRO: TTimeField
+      FieldName = 'MNS_HRCADASTRO'
+      Origin = 'MNS_HRCADASTRO'
+    end
+    object TBMensalidadesMNS_PERIODO: TStringField
+      FieldName = 'MNS_PERIODO'
+      Origin = 'MNS_PERIODO'
+      Size = 10
+    end
+    object TBMensalidadesMNS_RECEITA: TIntegerField
+      FieldName = 'MNS_RECEITA'
+      Origin = 'MNS_RECEITA'
+      Required = True
+    end
+    object TBMensalidadesMNS_STATUS: TStringField
+      FieldName = 'MNS_STATUS'
+      Origin = 'MNS_STATUS'
+      Size = 1
+    end
+    object TBMensalidadesMNS_TIPODOCTO: TStringField
+      FieldName = 'MNS_TIPODOCTO'
+      Origin = 'MNS_TIPODOCTO'
+    end
+    object TBMensalidadesMNS_USUARIO: TStringField
+      FieldName = 'MNS_USUARIO'
+      Origin = 'MNS_USUARIO'
+    end
+    object TBMensalidadesMNS_VALOR: TFMTBCDField
+      FieldName = 'MNS_VALOR'
+      Origin = 'MNS_VALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBMensalidadesMNS_VENCIMENTO: TIntegerField
+      FieldName = 'MNS_VENCIMENTO'
+      Origin = 'MNS_VENCIMENTO'
+    end
+    object TBMensalidadesCLI_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_NOME'
+      Origin = 'CLI_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+    object TBMensalidadesCON_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_NOME'
+      Origin = 'CON_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+    object TBMensalidadesREC_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'REC_DESCRICAO'
+      Origin = 'REC_DESCRICAO'
+      ProviderFlags = []
+      Size = 50
+    end
+  end
+  object TRBoletos: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 224
+    Top = 176
+  end
+  object UPBoletos: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO BOLETOS'
+      '(BOL_ACEITE, BOL_BAIRRO, BOL_BAIXACODIGO, BOL_BAIXADOPOR, '
+      '  BOL_CARTEIRA, BOL_CARTEIRACOD, BOL_CEP, BOL_CIDADE, '
+      '  BOL_CLIENTE, BOL_CNPJ, BOL_CODIGO, BOL_CODIGOBARRAS, '
+      '  BOL_CODIGOSOLICITACAO, BOL_COMPLEMENTO, BOL_CONTA, '
+      '  BOL_CONVENIO, BOL_CPF, BOL_DESCONTOTIPO, '
+      '  BOL_DESCPORC, BOL_DESCTIPO, BOL_DESCVALOR, '
+      '  BOL_DIASBAIXA, BOL_DIASPROTESTO, BOL_DTATUALIZACAO, '
+      '  BOL_DTBAIXABANCO, BOL_DTCADASTRO, BOL_DTDESCONTO, '
+      '  BOL_DTJUROSAPOS, BOL_DTPAGAMENTO, BOL_DTPROTESTO, '
+      '  BOL_DTVENCIMENTO, BOL_ENDERECO, BOL_ESPECIE, '
+      '  BOL_ESPECIEDOC, BOL_ESTADO, BOL_GEROUREMESSA, '
+      '  BOL_HRATUALIZACAO, BOL_HRCADASTRO, BOL_INSTRUCAO1, '
+      '  BOL_INSTRUCAO2, BOL_INSTRUCAO3, BOL_INSTRUCAO4, '
+      '  BOL_INSTRUCAO5, BOL_LINHADIGITAVEL, BOL_LOCALPAGTO, '
+      '  BOL_MODALIDADE, BOL_MORACODIGO, BOL_MORAJUROS, '
+      '  BOL_MORATIPO, BOL_MULTA, BOL_MULTATIPO, BOL_NOME, '
+      '  BOL_NOSSONUMERO, BOL_NUMERO, BOL_OBSERVACOES, '
+      '  BOL_PROTESTOCODIGO, BOL_PROTESTOTIPO, BOL_QRCODEPIX, '
+      '  BOL_STATUS, BOL_TIPOPESSOA, BOL_USUARIO, '
+      '  BOL_VALORBOLETO, BOL_VALORITENS, BOL_VALORJUROS, '
+      '  BOL_VALORMULTA, BOL_VALORPAGO, BOL_VALORTOTAL)'
+      
+        'VALUES (:NEW_BOL_ACEITE, :NEW_BOL_BAIRRO, :NEW_BOL_BAIXACODIGO, ' +
+        ':NEW_BOL_BAIXADOPOR, '
+      
+        '  :NEW_BOL_CARTEIRA, :NEW_BOL_CARTEIRACOD, :NEW_BOL_CEP, :NEW_BO' +
+        'L_CIDADE, '
+      
+        '  :NEW_BOL_CLIENTE, :NEW_BOL_CNPJ, gen_id(GEN_BOLETOS,1), :NEW_B' +
+        'OL_CODIGOBARRAS, '
+      
+        '  :NEW_BOL_CODIGOSOLICITACAO, :NEW_BOL_COMPLEMENTO, :NEW_BOL_CON' +
+        'TA, '
+      '  :NEW_BOL_CONVENIO, :NEW_BOL_CPF, :NEW_BOL_DESCONTOTIPO, '
+      '  :NEW_BOL_DESCPORC, :NEW_BOL_DESCTIPO, :NEW_BOL_DESCVALOR, '
+      
+        '  :NEW_BOL_DIASBAIXA, :NEW_BOL_DIASPROTESTO, :NEW_BOL_DTATUALIZA' +
+        'CAO, '
+      
+        '  :NEW_BOL_DTBAIXABANCO, :NEW_BOL_DTCADASTRO, :NEW_BOL_DTDESCONT' +
+        'O, '
+      
+        '  :NEW_BOL_DTJUROSAPOS, :NEW_BOL_DTPAGAMENTO, :NEW_BOL_DTPROTEST' +
+        'O, '
+      '  :NEW_BOL_DTVENCIMENTO, :NEW_BOL_ENDERECO, :NEW_BOL_ESPECIE, '
+      '  :NEW_BOL_ESPECIEDOC, :NEW_BOL_ESTADO, :NEW_BOL_GEROUREMESSA, '
+      
+        '  :NEW_BOL_HRATUALIZACAO, :NEW_BOL_HRCADASTRO, :NEW_BOL_INSTRUCA' +
+        'O1, '
+      
+        '  :NEW_BOL_INSTRUCAO2, :NEW_BOL_INSTRUCAO3, :NEW_BOL_INSTRUCAO4,' +
+        ' '
+      
+        '  :NEW_BOL_INSTRUCAO5, :NEW_BOL_LINHADIGITAVEL, :NEW_BOL_LOCALPA' +
+        'GTO, '
+      '  :NEW_BOL_MODALIDADE, :NEW_BOL_MORACODIGO, :NEW_BOL_MORAJUROS, '
+      
+        '  :NEW_BOL_MORATIPO, :NEW_BOL_MULTA, :NEW_BOL_MULTATIPO, :NEW_BO' +
+        'L_NOME, '
+      '  :NEW_BOL_NOSSONUMERO, :NEW_BOL_NUMERO, :NEW_BOL_OBSERVACOES, '
+      
+        '  :NEW_BOL_PROTESTOCODIGO, :NEW_BOL_PROTESTOTIPO, :NEW_BOL_QRCOD' +
+        'EPIX, '
+      '  :NEW_BOL_STATUS, :NEW_BOL_TIPOPESSOA, :NEW_BOL_USUARIO, '
+      
+        '  :NEW_BOL_VALORBOLETO, :NEW_BOL_VALORITENS, :NEW_BOL_VALORJUROS' +
+        ', '
+      '  :NEW_BOL_VALORMULTA, :NEW_BOL_VALORPAGO, :NEW_BOL_VALORTOTAL)'
+      
+        'RETURNING BOL_ACEITE, BOL_BAIRRO, BOL_BAIXACODIGO, BOL_BAIXADOPO' +
+        'R, BOL_CARTEIRA, BOL_CARTEIRACOD, BOL_CEP, BOL_CIDADE, BOL_CLIEN' +
+        'TE, BOL_CNPJ, BOL_CODIGO, BOL_CODIGOBARRAS, BOL_CODIGOSOLICITACA' +
+        'O, BOL_COMPLEMENTO, BOL_CONTA, BOL_CONVENIO, BOL_CPF, BOL_DESCON' +
+        'TOTIPO, BOL_DESCPORC, BOL_DESCTIPO, BOL_DESCVALOR, BOL_DIASBAIXA' +
+        ', BOL_DIASPROTESTO, BOL_DTATUALIZACAO, BOL_DTBAIXABANCO, BOL_DTC' +
+        'ADASTRO, BOL_DTDESCONTO, BOL_DTJUROSAPOS, BOL_DTPAGAMENTO, BOL_D' +
+        'TPROTESTO, BOL_DTVENCIMENTO, BOL_ENDERECO, BOL_ESPECIE, BOL_ESPE' +
+        'CIEDOC, BOL_ESTADO, BOL_GEROUREMESSA, BOL_HRATUALIZACAO, BOL_HRC' +
+        'ADASTRO, BOL_INSTRUCAO1, BOL_INSTRUCAO2, BOL_INSTRUCAO3, BOL_INS' +
+        'TRUCAO4, BOL_INSTRUCAO5, BOL_LINHADIGITAVEL, BOL_LOCALPAGTO, BOL' +
+        '_MODALIDADE, BOL_MORACODIGO, BOL_MORAJUROS, BOL_MORATIPO, BOL_MU' +
+        'LTA, BOL_MULTATIPO, BOL_NOME, BOL_NOSSONUMERO, BOL_NUMERO, BOL_O' +
+        'BSERVACOES, BOL_PROTESTOCODIGO, BOL_PROTESTOTIPO, BOL_QRCODEPIX,' +
+        ' BOL_STATUS, BOL_TIPOPESSOA, BOL_USUARIO, BOL_VALORBOLETO, BOL_V' +
+        'ALORITENS, BOL_VALORJUROS, BOL_VALORMULTA, BOL_VALORPAGO, BOL_VA' +
+        'LORTOTAL')
+    ModifySQL.Strings = (
+      'UPDATE BOLETOS'
+      'SET BOL_ACEITE = :NEW_BOL_ACEITE, BOL_BAIRRO = :NEW_BOL_BAIRRO, '
+      
+        '  BOL_BAIXACODIGO = :NEW_BOL_BAIXACODIGO, BOL_BAIXADOPOR = :NEW_' +
+        'BOL_BAIXADOPOR, '
+      
+        '  BOL_CARTEIRA = :NEW_BOL_CARTEIRA, BOL_CARTEIRACOD = :NEW_BOL_C' +
+        'ARTEIRACOD, '
+      
+        '  BOL_CEP = :NEW_BOL_CEP, BOL_CIDADE = :NEW_BOL_CIDADE, BOL_CLIE' +
+        'NTE = :NEW_BOL_CLIENTE, '
+      '  BOL_CNPJ = :NEW_BOL_CNPJ, BOL_CODIGO = :NEW_BOL_CODIGO, '
+      
+        '  BOL_CODIGOBARRAS = :NEW_BOL_CODIGOBARRAS, BOL_CODIGOSOLICITACA' +
+        'O = :NEW_BOL_CODIGOSOLICITACAO, '
+      
+        '  BOL_COMPLEMENTO = :NEW_BOL_COMPLEMENTO, BOL_CONTA = :NEW_BOL_C' +
+        'ONTA, '
+      '  BOL_CONVENIO = :NEW_BOL_CONVENIO, BOL_CPF = :NEW_BOL_CPF, '
+      
+        '  BOL_DESCONTOTIPO = :NEW_BOL_DESCONTOTIPO, BOL_DESCPORC = :NEW_' +
+        'BOL_DESCPORC, '
+      
+        '  BOL_DESCTIPO = :NEW_BOL_DESCTIPO, BOL_DESCVALOR = :NEW_BOL_DES' +
+        'CVALOR, '
+      
+        '  BOL_DIASBAIXA = :NEW_BOL_DIASBAIXA, BOL_DIASPROTESTO = :NEW_BO' +
+        'L_DIASPROTESTO, '
+      
+        '  BOL_DTATUALIZACAO = :NEW_BOL_DTATUALIZACAO, BOL_DTBAIXABANCO =' +
+        ' :NEW_BOL_DTBAIXABANCO, '
+      
+        '  BOL_DTCADASTRO = :NEW_BOL_DTCADASTRO, BOL_DTDESCONTO = :NEW_BO' +
+        'L_DTDESCONTO, '
+      
+        '  BOL_DTJUROSAPOS = :NEW_BOL_DTJUROSAPOS, BOL_DTPAGAMENTO = :NEW' +
+        '_BOL_DTPAGAMENTO, '
+      
+        '  BOL_DTPROTESTO = :NEW_BOL_DTPROTESTO, BOL_DTVENCIMENTO = :NEW_' +
+        'BOL_DTVENCIMENTO, '
+      
+        '  BOL_ENDERECO = :NEW_BOL_ENDERECO, BOL_ESPECIE = :NEW_BOL_ESPEC' +
+        'IE, '
+      
+        '  BOL_ESPECIEDOC = :NEW_BOL_ESPECIEDOC, BOL_ESTADO = :NEW_BOL_ES' +
+        'TADO, '
+      
+        '  BOL_GEROUREMESSA = :NEW_BOL_GEROUREMESSA, BOL_HRATUALIZACAO = ' +
+        ':NEW_BOL_HRATUALIZACAO, '
+      
+        '  BOL_HRCADASTRO = :NEW_BOL_HRCADASTRO, BOL_INSTRUCAO1 = :NEW_BO' +
+        'L_INSTRUCAO1, '
+      
+        '  BOL_INSTRUCAO2 = :NEW_BOL_INSTRUCAO2, BOL_INSTRUCAO3 = :NEW_BO' +
+        'L_INSTRUCAO3, '
+      
+        '  BOL_INSTRUCAO4 = :NEW_BOL_INSTRUCAO4, BOL_INSTRUCAO5 = :NEW_BO' +
+        'L_INSTRUCAO5, '
+      
+        '  BOL_LINHADIGITAVEL = :NEW_BOL_LINHADIGITAVEL, BOL_LOCALPAGTO =' +
+        ' :NEW_BOL_LOCALPAGTO, '
+      
+        '  BOL_MODALIDADE = :NEW_BOL_MODALIDADE, BOL_MORACODIGO = :NEW_BO' +
+        'L_MORACODIGO, '
+      
+        '  BOL_MORAJUROS = :NEW_BOL_MORAJUROS, BOL_MORATIPO = :NEW_BOL_MO' +
+        'RATIPO, '
+      
+        '  BOL_MULTA = :NEW_BOL_MULTA, BOL_MULTATIPO = :NEW_BOL_MULTATIPO' +
+        ', '
+      
+        '  BOL_NOME = :NEW_BOL_NOME, BOL_NOSSONUMERO = :NEW_BOL_NOSSONUME' +
+        'RO, '
+      
+        '  BOL_NUMERO = :NEW_BOL_NUMERO, BOL_OBSERVACOES = :NEW_BOL_OBSER' +
+        'VACOES, '
+      
+        '  BOL_PROTESTOCODIGO = :NEW_BOL_PROTESTOCODIGO, BOL_PROTESTOTIPO' +
+        ' = :NEW_BOL_PROTESTOTIPO, '
+      
+        '  BOL_QRCODEPIX = :NEW_BOL_QRCODEPIX, BOL_STATUS = :NEW_BOL_STAT' +
+        'US, '
+      
+        '  BOL_TIPOPESSOA = :NEW_BOL_TIPOPESSOA, BOL_USUARIO = :NEW_BOL_U' +
+        'SUARIO, '
+      
+        '  BOL_VALORBOLETO = :NEW_BOL_VALORBOLETO, BOL_VALORITENS = :NEW_' +
+        'BOL_VALORITENS, '
+      
+        '  BOL_VALORJUROS = :NEW_BOL_VALORJUROS, BOL_VALORMULTA = :NEW_BO' +
+        'L_VALORMULTA, '
+      
+        '  BOL_VALORPAGO = :NEW_BOL_VALORPAGO, BOL_VALORTOTAL = :NEW_BOL_' +
+        'VALORTOTAL'
+      'WHERE BOL_CODIGO = :OLD_BOL_CODIGO'
+      
+        'RETURNING BOL_ACEITE, BOL_BAIRRO, BOL_BAIXACODIGO, BOL_BAIXADOPO' +
+        'R, BOL_CARTEIRA, BOL_CARTEIRACOD, BOL_CEP, BOL_CIDADE, BOL_CLIEN' +
+        'TE, BOL_CNPJ, BOL_CODIGO, BOL_CODIGOBARRAS, BOL_CODIGOSOLICITACA' +
+        'O, BOL_COMPLEMENTO, BOL_CONTA, BOL_CONVENIO, BOL_CPF, BOL_DESCON' +
+        'TOTIPO, BOL_DESCPORC, BOL_DESCTIPO, BOL_DESCVALOR, BOL_DIASBAIXA' +
+        ', BOL_DIASPROTESTO, BOL_DTATUALIZACAO, BOL_DTBAIXABANCO, BOL_DTC' +
+        'ADASTRO, BOL_DTDESCONTO, BOL_DTJUROSAPOS, BOL_DTPAGAMENTO, BOL_D' +
+        'TPROTESTO, BOL_DTVENCIMENTO, BOL_ENDERECO, BOL_ESPECIE, BOL_ESPE' +
+        'CIEDOC, BOL_ESTADO, BOL_GEROUREMESSA, BOL_HRATUALIZACAO, BOL_HRC' +
+        'ADASTRO, BOL_INSTRUCAO1, BOL_INSTRUCAO2, BOL_INSTRUCAO3, BOL_INS' +
+        'TRUCAO4, BOL_INSTRUCAO5, BOL_LINHADIGITAVEL, BOL_LOCALPAGTO, BOL' +
+        '_MODALIDADE, BOL_MORACODIGO, BOL_MORAJUROS, BOL_MORATIPO, BOL_MU' +
+        'LTA, BOL_MULTATIPO, BOL_NOME, BOL_NOSSONUMERO, BOL_NUMERO, BOL_O' +
+        'BSERVACOES, BOL_PROTESTOCODIGO, BOL_PROTESTOTIPO, BOL_QRCODEPIX,' +
+        ' BOL_STATUS, BOL_TIPOPESSOA, BOL_USUARIO, BOL_VALORBOLETO, BOL_V' +
+        'ALORITENS, BOL_VALORJUROS, BOL_VALORMULTA, BOL_VALORPAGO, BOL_VA' +
+        'LORTOTAL')
+    DeleteSQL.Strings = (
+      'DELETE FROM BOLETOS'
+      'WHERE BOL_CODIGO = :OLD_BOL_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT BOL_ACEITE, BOL_BAIRRO, BOL_BAIXACODIGO, BOL_BAIXADOPOR, ' +
+        'BOL_CARTEIRA, '
+      '  BOL_CARTEIRACOD, BOL_CEP, BOL_CIDADE, BOL_CLIENTE, BOL_CNPJ, '
+      
+        '  BOL_CODIGO, BOL_CODIGOBARRAS, BOL_CODIGOSOLICITACAO, BOL_COMPL' +
+        'EMENTO, '
+      
+        '  BOL_CONTA, BOL_CONVENIO, BOL_CPF, BOL_DESCONTOTIPO, BOL_DESCPO' +
+        'RC, '
+      '  BOL_DESCTIPO, BOL_DESCVALOR, BOL_DIASBAIXA, BOL_DIASPROTESTO, '
+      
+        '  BOL_DTATUALIZACAO, BOL_DTBAIXABANCO, BOL_DTCADASTRO, BOL_DTDES' +
+        'CONTO, '
+      
+        '  BOL_DTJUROSAPOS, BOL_DTPAGAMENTO, BOL_DTPROTESTO, BOL_DTVENCIM' +
+        'ENTO, '
+      
+        '  BOL_ENDERECO, BOL_ESPECIE, BOL_ESPECIEDOC, BOL_ESTADO, BOL_GER' +
+        'OUREMESSA, '
+      
+        '  BOL_HRATUALIZACAO, BOL_HRCADASTRO, BOL_INSTRUCAO1, BOL_INSTRUC' +
+        'AO2, '
+      
+        '  BOL_INSTRUCAO3, BOL_INSTRUCAO4, BOL_INSTRUCAO5, BOL_LINHADIGIT' +
+        'AVEL, '
+      
+        '  BOL_LOCALPAGTO, BOL_MODALIDADE, BOL_MORACODIGO, BOL_MORAJUROS,' +
+        ' '
+      
+        '  BOL_MORATIPO, BOL_MULTA, BOL_MULTATIPO, BOL_NOME, BOL_NOSSONUM' +
+        'ERO, '
+      
+        '  BOL_NUMERO, BOL_OBSERVACOES, BOL_PROTESTOCODIGO, BOL_PROTESTOT' +
+        'IPO, '
+      '  BOL_QRCODEPIX, BOL_STATUS, BOL_TIPOPESSOA, BOL_USUARIO, '
+      
+        '  BOL_VALORBOLETO, BOL_VALORITENS, BOL_VALORJUROS, BOL_VALORMULT' +
+        'A, '
+      '  BOL_VALORPAGO, BOL_VALORTOTAL'
+      'FROM BOLETOS'
+      'WHERE BOL_CODIGO = :OLD_BOL_CODIGO')
+    Left = 224
+    Top = 128
+  end
+  object TBBoletos: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRBoletos
+    UpdateObject = UPBoletos
+    SQL.Strings = (
+      'select'
+      'BOL_ACEITE,'
+      'BOL_BAIRRO,'
+      'BOL_BAIXACODIGO,'
+      'BOL_BAIXADOPOR,'
+      'BOL_CARTEIRA,'
+      'BOL_CARTEIRACOD,'
+      'BOL_CEP,'
+      'BOL_CIDADE,'
+      'BOL_CLIENTE,'
+      'BOL_CNPJ,'
+      'BOL_CODIGO,'
+      'BOL_CODIGOBARRAS,'
+      'BOL_CODIGOSOLICITACAO,'
+      'BOL_COMPLEMENTO,'
+      'BOL_CONTA,'
+      'BOL_CONVENIO,'
+      'BOL_CPF,'
+      'BOL_DESCONTOTIPO,'
+      'BOL_DESCPORC,'
+      'BOL_DESCTIPO,'
+      'BOL_DESCVALOR,'
+      'BOL_DIASBAIXA,'
+      'BOL_DIASPROTESTO,'
+      'BOL_DTATUALIZACAO,'
+      'BOL_DTBAIXABANCO,'
+      'BOL_DTCADASTRO,'
+      'BOL_DTDESCONTO,'
+      'BOL_DTJUROSAPOS,'
+      'BOL_DTPAGAMENTO,'
+      'BOL_DTPROTESTO,'
+      'BOL_DTVENCIMENTO,'
+      'BOL_ENDERECO,'
+      'BOL_ESPECIE,'
+      'BOL_ESPECIEDOC,'
+      'BOL_ESTADO,'
+      'BOL_GEROUREMESSA,'
+      'BOL_HRATUALIZACAO,'
+      'BOL_HRCADASTRO,'
+      'BOL_INSTRUCAO1,'
+      'BOL_INSTRUCAO2,'
+      'BOL_INSTRUCAO3,'
+      'BOL_INSTRUCAO4,'
+      'BOL_INSTRUCAO5,'
+      'BOL_LINHADIGITAVEL,'
+      'BOL_LOCALPAGTO,'
+      'BOL_MODALIDADE,'
+      'BOL_MORACODIGO,'
+      'BOL_MORAJUROS,'
+      'BOL_MORATIPO,'
+      'BOL_MULTA,'
+      'BOL_MULTATIPO,'
+      'BOL_NOME,'
+      'BOL_NOSSONUMERO,'
+      'BOL_NUMERO,'
+      'BOL_OBSERVACOES,'
+      'BOL_PROTESTOCODIGO,'
+      'BOL_PROTESTOTIPO,'
+      'BOL_QRCODEPIX,'
+      'BOL_STATUS,'
+      'BOL_TIPOPESSOA,'
+      'BOL_USUARIO,'
+      'BOL_VALORBOLETO,'
+      'BOL_VALORITENS,'
+      'BOL_VALORJUROS,'
+      'BOL_VALORMULTA,'
+      'BOL_VALORPAGO,'
+      'BOL_VALORTOTAL,'
+      'BAN_NOME,'
+      'CON_AGENCIA,'
+      'CON_AGENCIADIGITO,'
+      'CON_BANCO,'
+      'CON_CEDENTE,'
+      'CON_CEDENTEDIGITO,'
+      'CON_CEDENTENOME,'
+      'CON_CHAVEPIX,'
+      'CON_CLIENTID,'
+      'CON_CLIENTSECRET,'
+      'CON_CONTA,'
+      'CON_CONTADIGITO,'
+      'CON_KEYUSER,'
+      'CON_NOME,'
+      'CON_NOSSONUMDIGITOS,'
+      'CON_NOSSONUMFORMATAR,'
+      'CON_TIPOCOBRANCA,CON_VALORBOLETO'
+      'from BOLETOS'
+      'left join CONTAS on BOL_CONTA=CON_CODIGO'
+      'left join BANCOS on CON_BANCO=BAN_CODIGO'
+      'where BOL_CODIGO=:codigo'
+      '')
+    Left = 224
+    Top = 80
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBBoletosBOL_ACEITE: TStringField
+      FieldName = 'BOL_ACEITE'
+      Origin = 'BOL_ACEITE'
+      Size = 1
+    end
+    object TBBoletosBOL_BAIRRO: TStringField
+      FieldName = 'BOL_BAIRRO'
+      Origin = 'BOL_BAIRRO'
+      Size = 50
+    end
+    object TBBoletosBOL_BAIXACODIGO: TIntegerField
+      FieldName = 'BOL_BAIXACODIGO'
+      Origin = 'BOL_BAIXACODIGO'
+    end
+    object TBBoletosBOL_BAIXADOPOR: TStringField
+      FieldName = 'BOL_BAIXADOPOR'
+      Origin = 'BOL_BAIXADOPOR'
+    end
+    object TBBoletosBOL_CARTEIRA: TStringField
+      FieldName = 'BOL_CARTEIRA'
+      Origin = 'BOL_CARTEIRA'
+      Size = 10
+    end
+    object TBBoletosBOL_CARTEIRACOD: TIntegerField
+      FieldName = 'BOL_CARTEIRACOD'
+      Origin = 'BOL_CARTEIRACOD'
+    end
+    object TBBoletosBOL_CEP: TStringField
+      FieldName = 'BOL_CEP'
+      Origin = 'BOL_CEP'
+      EditMask = '99999\-999;1;_'
+      Size = 10
+    end
+    object TBBoletosBOL_CIDADE: TStringField
+      FieldName = 'BOL_CIDADE'
+      Origin = 'BOL_CIDADE'
+      Size = 50
+    end
+    object TBBoletosBOL_CLIENTE: TIntegerField
+      FieldName = 'BOL_CLIENTE'
+      Origin = 'BOL_CLIENTE'
+      Required = True
+    end
+    object TBBoletosBOL_CNPJ: TStringField
+      FieldName = 'BOL_CNPJ'
+      Origin = 'BOL_CNPJ'
+      EditMask = 'AA\.AAA\.AAA\/AAAA\-99;1;_'
+    end
+    object TBBoletosBOL_CODIGO: TIntegerField
+      FieldName = 'BOL_CODIGO'
+      Origin = 'BOL_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBBoletosBOL_CODIGOBARRAS: TStringField
+      FieldName = 'BOL_CODIGOBARRAS'
+      Origin = 'BOL_CODIGOBARRAS'
+      Size = 50
+    end
+    object TBBoletosBOL_CODIGOSOLICITACAO: TStringField
+      FieldName = 'BOL_CODIGOSOLICITACAO'
+      Origin = 'BOL_CODIGOSOLICITACAO'
+      Size = 50
+    end
+    object TBBoletosBOL_COMPLEMENTO: TStringField
+      FieldName = 'BOL_COMPLEMENTO'
+      Origin = 'BOL_COMPLEMENTO'
+      Size = 80
+    end
+    object TBBoletosBOL_CONTA: TIntegerField
+      FieldName = 'BOL_CONTA'
+      Origin = 'BOL_CONTA'
+      Required = True
+    end
+    object TBBoletosBOL_CONVENIO: TStringField
+      FieldName = 'BOL_CONVENIO'
+      Origin = 'BOL_CONVENIO'
+    end
+    object TBBoletosBOL_CPF: TStringField
+      FieldName = 'BOL_CPF'
+      Origin = 'BOL_CPF'
+      EditMask = '999\.999\.999\-99;1;_'
+    end
+    object TBBoletosBOL_DESCONTOTIPO: TStringField
+      FieldName = 'BOL_DESCONTOTIPO'
+      Origin = 'BOL_DESCONTOTIPO'
+      Size = 15
+    end
+    object TBBoletosBOL_DESCPORC: TFMTBCDField
+      FieldName = 'BOL_DESCPORC'
+      Origin = 'BOL_DESCPORC'
+      Precision = 18
+    end
+    object TBBoletosBOL_DESCTIPO: TStringField
+      FieldName = 'BOL_DESCTIPO'
+      Origin = 'BOL_DESCTIPO'
+      Size = 50
+    end
+    object TBBoletosBOL_DESCVALOR: TFMTBCDField
+      FieldName = 'BOL_DESCVALOR'
+      Origin = 'BOL_DESCVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBBoletosBOL_DIASBAIXA: TIntegerField
+      FieldName = 'BOL_DIASBAIXA'
+      Origin = 'BOL_DIASBAIXA'
+    end
+    object TBBoletosBOL_DIASPROTESTO: TIntegerField
+      FieldName = 'BOL_DIASPROTESTO'
+      Origin = 'BOL_DIASPROTESTO'
+    end
+    object TBBoletosBOL_DTATUALIZACAO: TDateField
+      FieldName = 'BOL_DTATUALIZACAO'
+      Origin = 'BOL_DTATUALIZACAO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBBoletosBOL_DTBAIXABANCO: TDateField
+      FieldName = 'BOL_DTBAIXABANCO'
+      Origin = 'BOL_DTBAIXABANCO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBBoletosBOL_DTCADASTRO: TDateField
+      FieldName = 'BOL_DTCADASTRO'
+      Origin = 'BOL_DTCADASTRO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBBoletosBOL_DTDESCONTO: TDateField
+      FieldName = 'BOL_DTDESCONTO'
+      Origin = 'BOL_DTDESCONTO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBBoletosBOL_DTJUROSAPOS: TDateField
+      FieldName = 'BOL_DTJUROSAPOS'
+      Origin = 'BOL_DTJUROSAPOS'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBBoletosBOL_DTPAGAMENTO: TDateField
+      FieldName = 'BOL_DTPAGAMENTO'
+      Origin = 'BOL_DTPAGAMENTO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBBoletosBOL_DTPROTESTO: TDateField
+      FieldName = 'BOL_DTPROTESTO'
+      Origin = 'BOL_DTPROTESTO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBBoletosBOL_DTVENCIMENTO: TDateField
+      FieldName = 'BOL_DTVENCIMENTO'
+      Origin = 'BOL_DTVENCIMENTO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBBoletosBOL_ENDERECO: TStringField
+      FieldName = 'BOL_ENDERECO'
+      Origin = 'BOL_ENDERECO'
+      Size = 100
+    end
+    object TBBoletosBOL_ESPECIE: TStringField
+      FieldName = 'BOL_ESPECIE'
+      Origin = 'BOL_ESPECIE'
+      Size = 5
+    end
+    object TBBoletosBOL_ESPECIEDOC: TStringField
+      FieldName = 'BOL_ESPECIEDOC'
+      Origin = 'BOL_ESPECIEDOC'
+      Size = 50
+    end
+    object TBBoletosBOL_ESTADO: TStringField
+      FieldName = 'BOL_ESTADO'
+      Origin = 'BOL_ESTADO'
+      Size = 2
+    end
+    object TBBoletosBOL_GEROUREMESSA: TStringField
+      FieldName = 'BOL_GEROUREMESSA'
+      Origin = 'BOL_GEROUREMESSA'
+      Size = 1
+    end
+    object TBBoletosBOL_HRATUALIZACAO: TTimeField
+      FieldName = 'BOL_HRATUALIZACAO'
+      Origin = 'BOL_HRATUALIZACAO'
+    end
+    object TBBoletosBOL_HRCADASTRO: TTimeField
+      FieldName = 'BOL_HRCADASTRO'
+      Origin = 'BOL_HRCADASTRO'
+    end
+    object TBBoletosBOL_INSTRUCAO1: TStringField
+      FieldName = 'BOL_INSTRUCAO1'
+      Origin = 'BOL_INSTRUCAO1'
+      Size = 100
+    end
+    object TBBoletosBOL_INSTRUCAO2: TStringField
+      FieldName = 'BOL_INSTRUCAO2'
+      Origin = 'BOL_INSTRUCAO2'
+      Size = 100
+    end
+    object TBBoletosBOL_INSTRUCAO3: TStringField
+      FieldName = 'BOL_INSTRUCAO3'
+      Origin = 'BOL_INSTRUCAO3'
+      Size = 100
+    end
+    object TBBoletosBOL_INSTRUCAO4: TStringField
+      FieldName = 'BOL_INSTRUCAO4'
+      Origin = 'BOL_INSTRUCAO4'
+      Size = 100
+    end
+    object TBBoletosBOL_INSTRUCAO5: TStringField
+      FieldName = 'BOL_INSTRUCAO5'
+      Origin = 'BOL_INSTRUCAO5'
+      Size = 100
+    end
+    object TBBoletosBOL_LINHADIGITAVEL: TStringField
+      FieldName = 'BOL_LINHADIGITAVEL'
+      Origin = 'BOL_LINHADIGITAVEL'
+      Size = 55
+    end
+    object TBBoletosBOL_LOCALPAGTO: TStringField
+      FieldName = 'BOL_LOCALPAGTO'
+      Origin = 'BOL_LOCALPAGTO'
+      Size = 120
+    end
+    object TBBoletosBOL_MODALIDADE: TIntegerField
+      FieldName = 'BOL_MODALIDADE'
+      Origin = 'BOL_MODALIDADE'
+    end
+    object TBBoletosBOL_MORACODIGO: TStringField
+      FieldName = 'BOL_MORACODIGO'
+      Origin = 'BOL_MORACODIGO'
+      Size = 5
+    end
+    object TBBoletosBOL_MORAJUROS: TFMTBCDField
+      FieldName = 'BOL_MORAJUROS'
+      Origin = 'BOL_MORAJUROS'
+      Precision = 18
+    end
+    object TBBoletosBOL_MORATIPO: TStringField
+      FieldName = 'BOL_MORATIPO'
+      Origin = 'BOL_MORATIPO'
+      Size = 15
+    end
+    object TBBoletosBOL_MULTA: TFMTBCDField
+      FieldName = 'BOL_MULTA'
+      Origin = 'BOL_MULTA'
+      Precision = 18
+    end
+    object TBBoletosBOL_MULTATIPO: TStringField
+      FieldName = 'BOL_MULTATIPO'
+      Origin = 'BOL_MULTATIPO'
+      Size = 10
+    end
+    object TBBoletosBOL_NOME: TStringField
+      FieldName = 'BOL_NOME'
+      Origin = 'BOL_NOME'
+      Size = 80
+    end
+    object TBBoletosBOL_NOSSONUMERO: TStringField
+      FieldName = 'BOL_NOSSONUMERO'
+      Origin = 'BOL_NOSSONUMERO'
+      Size = 30
+    end
+    object TBBoletosBOL_NUMERO: TStringField
+      FieldName = 'BOL_NUMERO'
+      Origin = 'BOL_NUMERO'
+      Size = 15
+    end
+    object TBBoletosBOL_OBSERVACOES: TMemoField
+      FieldName = 'BOL_OBSERVACOES'
+      Origin = 'BOL_OBSERVACOES'
+      BlobType = ftMemo
+    end
+    object TBBoletosBOL_PROTESTOCODIGO: TIntegerField
+      FieldName = 'BOL_PROTESTOCODIGO'
+      Origin = 'BOL_PROTESTOCODIGO'
+    end
+    object TBBoletosBOL_PROTESTOTIPO: TStringField
+      FieldName = 'BOL_PROTESTOTIPO'
+      Origin = 'BOL_PROTESTOTIPO'
+    end
+    object TBBoletosBOL_QRCODEPIX: TStringField
+      FieldName = 'BOL_QRCODEPIX'
+      Origin = 'BOL_QRCODEPIX'
+      Size = 250
+    end
+    object TBBoletosBOL_STATUS: TStringField
+      FieldName = 'BOL_STATUS'
+      Origin = 'BOL_STATUS'
+      Size = 1
+    end
+    object TBBoletosBOL_TIPOPESSOA: TStringField
+      FieldName = 'BOL_TIPOPESSOA'
+      Origin = 'BOL_TIPOPESSOA'
+      Size = 1
+    end
+    object TBBoletosBOL_USUARIO: TStringField
+      FieldName = 'BOL_USUARIO'
+      Origin = 'BOL_USUARIO'
+    end
+    object TBBoletosBOL_VALORBOLETO: TFMTBCDField
+      FieldName = 'BOL_VALORBOLETO'
+      Origin = 'BOL_VALORBOLETO'
+      currency = True
+      Precision = 18
+    end
+    object TBBoletosBOL_VALORITENS: TFMTBCDField
+      FieldName = 'BOL_VALORITENS'
+      Origin = 'BOL_VALORITENS'
+      currency = True
+      Precision = 18
+    end
+    object TBBoletosBOL_VALORJUROS: TFMTBCDField
+      FieldName = 'BOL_VALORJUROS'
+      Origin = 'BOL_VALORJUROS'
+      currency = True
+      Precision = 18
+    end
+    object TBBoletosBOL_VALORMULTA: TFMTBCDField
+      FieldName = 'BOL_VALORMULTA'
+      Origin = 'BOL_VALORMULTA'
+      currency = True
+      Precision = 18
+    end
+    object TBBoletosBOL_VALORPAGO: TFMTBCDField
+      FieldName = 'BOL_VALORPAGO'
+      Origin = 'BOL_VALORPAGO'
+      currency = True
+      Precision = 18
+    end
+    object TBBoletosBOL_VALORTOTAL: TFMTBCDField
+      FieldName = 'BOL_VALORTOTAL'
+      Origin = 'BOL_VALORTOTAL'
+      currency = True
+      Precision = 18
+    end
+    object TBBoletosBAN_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'BAN_NOME'
+      Origin = 'BAN_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+    object TBBoletosCON_AGENCIA: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_AGENCIA'
+      Origin = 'CON_AGENCIA'
+      ProviderFlags = []
+      Size = 10
+    end
+    object TBBoletosCON_AGENCIADIGITO: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_AGENCIADIGITO'
+      Origin = 'CON_AGENCIADIGITO'
+      ProviderFlags = []
+    end
+    object TBBoletosCON_BANCO: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_BANCO'
+      Origin = 'CON_BANCO'
+      ProviderFlags = []
+    end
+    object TBBoletosCON_CEDENTE: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_CEDENTE'
+      Origin = 'CON_CEDENTE'
+      ProviderFlags = []
+    end
+    object TBBoletosCON_CEDENTEDIGITO: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_CEDENTEDIGITO'
+      Origin = 'CON_CEDENTEDIGITO'
+      ProviderFlags = []
+    end
+    object TBBoletosCON_CEDENTENOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_CEDENTENOME'
+      Origin = 'CON_CEDENTENOME'
+      ProviderFlags = []
+      Size = 80
+    end
+    object TBBoletosCON_CHAVEPIX: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_CHAVEPIX'
+      Origin = 'CON_CHAVEPIX'
+      ProviderFlags = []
+      Size = 50
+    end
+    object TBBoletosCON_CLIENTID: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_CLIENTID'
+      Origin = 'CON_CLIENTID'
+      ProviderFlags = []
+      Size = 300
+    end
+    object TBBoletosCON_CLIENTSECRET: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_CLIENTSECRET'
+      Origin = 'CON_CLIENTSECRET'
+      ProviderFlags = []
+      Size = 300
+    end
+    object TBBoletosCON_CONTA: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_CONTA'
+      Origin = 'CON_CONTA'
+      ProviderFlags = []
+      Size = 15
+    end
+    object TBBoletosCON_CONTADIGITO: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_CONTADIGITO'
+      Origin = 'CON_CONTADIGITO'
+      ProviderFlags = []
+    end
+    object TBBoletosCON_KEYUSER: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_KEYUSER'
+      Origin = 'CON_KEYUSER'
+      ProviderFlags = []
+      Size = 300
+    end
+    object TBBoletosCON_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_NOME'
+      Origin = 'CON_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+    object TBBoletosCON_NOSSONUMDIGITOS: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_NOSSONUMDIGITOS'
+      Origin = 'CON_NOSSONUMDIGITOS'
+      ProviderFlags = []
+    end
+    object TBBoletosCON_NOSSONUMFORMATAR: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_NOSSONUMFORMATAR'
+      Origin = 'CON_NOSSONUMFORMATAR'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBBoletosCON_TIPOCOBRANCA: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_TIPOCOBRANCA'
+      Origin = 'CON_TIPOCOBRANCA'
+      ProviderFlags = []
+    end
+    object TBBoletosCON_VALORBOLETO: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'CON_VALORBOLETO'
+      Origin = 'CON_VALORBOLETO'
+      ProviderFlags = []
+      Precision = 18
+    end
+  end
+  object TRBoletosItens: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 256
+    Top = 176
+  end
+  object UPBoletosItens: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO BOLETOSITENS'
+      '(BOI_BOLETO, BOI_CODIGO, BOI_RECEBER)'
+      
+        'VALUES (:NEW_BOI_BOLETO, gen_id(GEN_BOLETOSITENS,1), :NEW_BOI_RE' +
+        'CEBER)'
+      'RETURNING BOI_BOLETO, BOI_CODIGO, BOI_RECEBER')
+    ModifySQL.Strings = (
+      'UPDATE BOLETOSITENS'
+      'SET BOI_BOLETO = :NEW_BOI_BOLETO, BOI_CODIGO = :NEW_BOI_CODIGO, '
+      '  BOI_RECEBER = :NEW_BOI_RECEBER'
+      'WHERE BOI_CODIGO = :OLD_BOI_CODIGO'
+      'RETURNING BOI_BOLETO, BOI_CODIGO, BOI_RECEBER')
+    DeleteSQL.Strings = (
+      'DELETE FROM BOLETOSITENS'
+      'WHERE BOI_CODIGO = :OLD_BOI_CODIGO')
+    FetchRowSQL.Strings = (
+      'SELECT BOI_BOLETO, BOI_CODIGO, BOI_RECEBER'
+      'FROM BOLETOSITENS'
+      'WHERE BOI_CODIGO = :OLD_BOI_CODIGO')
+    Left = 256
+    Top = 128
+  end
+  object TBBoletosItens: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRBoletosItens
+    UpdateObject = UPBoletosItens
+    SQL.Strings = (
+      'select'
+      'BOI_BOLETO,'
+      'BOI_CODIGO,'
+      'BOI_RECEBER,'
+      'REE_CLIENTE,'
+      'REE_CONTA,'
+      'REE_DTEMISSAO,'
+      'REE_DTPAGAMENTO,'
+      'REE_DTVENCIMENTO,'
+      'REE_NUMDOCTO,'
+      'REE_PARCELANUM,'
+      'REE_PARCELAQTDE,'
+      'REE_STATUS,'
+      'REE_TIPODOCTO,'
+      'REE_VALOR,'
+      'REE_VALORPAGO,'
+      'REE_VENDEDOR'
+      'from BOLETOSITENS'
+      'left join RECEBER on BOI_RECEBER=REE_CODIGO'
+      'where BOI_BOLETO=:BOL_CODIGO'
+      'order by REE_DTVENCIMENTO'
+      '')
+    Left = 256
+    Top = 80
+    ParamData = <
+      item
+        Name = 'BOL_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBBoletosItensBOI_BOLETO: TIntegerField
+      FieldName = 'BOI_BOLETO'
+      Origin = 'BOI_BOLETO'
+      Required = True
+    end
+    object TBBoletosItensBOI_CODIGO: TIntegerField
+      FieldName = 'BOI_CODIGO'
+      Origin = 'BOI_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBBoletosItensBOI_RECEBER: TIntegerField
+      FieldName = 'BOI_RECEBER'
+      Origin = 'BOI_RECEBER'
+      Required = True
+    end
+    object TBBoletosItensREE_CLIENTE: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_CLIENTE'
+      Origin = 'REE_CLIENTE'
+      ProviderFlags = []
+    end
+    object TBBoletosItensREE_CONTA: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_CONTA'
+      Origin = 'REE_CONTA'
+      ProviderFlags = []
+    end
+    object TBBoletosItensREE_DTEMISSAO: TDateField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_DTEMISSAO'
+      Origin = 'REE_DTEMISSAO'
+      ProviderFlags = []
+    end
+    object TBBoletosItensREE_DTPAGAMENTO: TDateField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_DTPAGAMENTO'
+      Origin = 'REE_DTPAGAMENTO'
+      ProviderFlags = []
+    end
+    object TBBoletosItensREE_DTVENCIMENTO: TDateField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_DTVENCIMENTO'
+      Origin = 'REE_DTVENCIMENTO'
+      ProviderFlags = []
+    end
+    object TBBoletosItensREE_NUMDOCTO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_NUMDOCTO'
+      Origin = 'REE_NUMDOCTO'
+      ProviderFlags = []
+    end
+    object TBBoletosItensREE_PARCELANUM: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_PARCELANUM'
+      Origin = 'REE_PARCELANUM'
+      ProviderFlags = []
+    end
+    object TBBoletosItensREE_PARCELAQTDE: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_PARCELAQTDE'
+      Origin = 'REE_PARCELAQTDE'
+      ProviderFlags = []
+    end
+    object TBBoletosItensREE_STATUS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_STATUS'
+      Origin = 'REE_STATUS'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBBoletosItensREE_TIPODOCTO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_TIPODOCTO'
+      Origin = 'REE_TIPODOCTO'
+      ProviderFlags = []
+    end
+    object TBBoletosItensREE_VALOR: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_VALOR'
+      Origin = 'REE_VALOR'
+      ProviderFlags = []
+      currency = True
+      Precision = 18
+    end
+    object TBBoletosItensREE_VALORPAGO: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_VALORPAGO'
+      Origin = 'REE_VALORPAGO'
+      ProviderFlags = []
+      currency = True
+      Precision = 18
+    end
+    object TBBoletosItensREE_VENDEDOR: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'REE_VENDEDOR'
+      Origin = 'REE_VENDEDOR'
+      ProviderFlags = []
+    end
+  end
+  object TBNfeRef: TFDQuery
+    MasterSource = DSNfe
+    MasterFields = 'NFE_CODIGO'
+    Connection = FDConnection1
+    Transaction = TRNfeRef
+    UpdateObject = UPNfeRef
+    SQL.Strings = (
+      'select'
+      'NFR_ANOMES,'
+      'NFR_CHAVEACESSO,'
+      'NFR_CNPJEMITENTE,'
+      'NFR_CODIGO,'
+      'NFR_COO,'
+      'NFR_CPFEMITENTE,'
+      'NFR_ESTADOCODIGO,'
+      'NFR_IEEMITENTE,'
+      'NFR_MODELO,'
+      'NFR_NFE,'
+      'NFR_NUMERO,'
+      'NFR_SERIE,'
+      'NFR_TIPO'
+      'from NFEREF'
+      'where NFR_NFE=:NFE_CODIGO'
+      'order by NFR_TIPO'
+      '')
+    Left = 512
+    Top = 296
+    ParamData = <
+      item
+        Name = 'NFE_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBNfeRefNFR_ANOMES: TStringField
+      FieldName = 'NFR_ANOMES'
+      Origin = 'NFR_ANOMES'
+      Size = 4
+    end
+    object TBNfeRefNFR_CHAVEACESSO: TStringField
+      FieldName = 'NFR_CHAVEACESSO'
+      Origin = 'NFR_CHAVEACESSO'
+      Size = 50
+    end
+    object TBNfeRefNFR_CNPJEMITENTE: TStringField
+      FieldName = 'NFR_CNPJEMITENTE'
+      Origin = 'NFR_CNPJEMITENTE'
+    end
+    object TBNfeRefNFR_CODIGO: TIntegerField
+      FieldName = 'NFR_CODIGO'
+      Origin = 'NFR_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfeRefNFR_COO: TIntegerField
+      FieldName = 'NFR_COO'
+      Origin = 'NFR_COO'
+    end
+    object TBNfeRefNFR_CPFEMITENTE: TStringField
+      FieldName = 'NFR_CPFEMITENTE'
+      Origin = 'NFR_CPFEMITENTE'
+    end
+    object TBNfeRefNFR_ESTADOCODIGO: TIntegerField
+      FieldName = 'NFR_ESTADOCODIGO'
+      Origin = 'NFR_ESTADOCODIGO'
+    end
+    object TBNfeRefNFR_IEEMITENTE: TStringField
+      FieldName = 'NFR_IEEMITENTE'
+      Origin = 'NFR_IEEMITENTE'
+    end
+    object TBNfeRefNFR_MODELO: TStringField
+      FieldName = 'NFR_MODELO'
+      Origin = 'NFR_MODELO'
+      Size = 2
+    end
+    object TBNfeRefNFR_NFE: TIntegerField
+      FieldName = 'NFR_NFE'
+      Origin = 'NFR_NFE'
+      Required = True
+    end
+    object TBNfeRefNFR_NUMERO: TIntegerField
+      FieldName = 'NFR_NUMERO'
+      Origin = 'NFR_NUMERO'
+    end
+    object TBNfeRefNFR_SERIE: TIntegerField
+      FieldName = 'NFR_SERIE'
+      Origin = 'NFR_SERIE'
+    end
+    object TBNfeRefNFR_TIPO: TStringField
+      FieldName = 'NFR_TIPO'
+      Origin = 'NFR_TIPO'
+      Size = 5
+    end
+  end
+  object TRNfeRef: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 512
+    Top = 392
+  end
+  object UPNfeRef: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFEREF'
+      '(NFR_ANOMES, NFR_CHAVEACESSO, NFR_CNPJEMITENTE, '
+      '  NFR_CODIGO, NFR_COO, NFR_CPFEMITENTE, NFR_ESTADOCODIGO, '
+      '  NFR_IEEMITENTE, NFR_MODELO, NFR_NFE, NFR_NUMERO, '
+      '  NFR_SERIE, NFR_TIPO)'
+      
+        'VALUES (:NEW_NFR_ANOMES, :NEW_NFR_CHAVEACESSO, :NEW_NFR_CNPJEMIT' +
+        'ENTE, '
+      
+        '  gen_id(GEN_NFEREF,1), :NEW_NFR_COO, :NEW_NFR_CPFEMITENTE, :NEW' +
+        '_NFR_ESTADOCODIGO, '
+      
+        '  :NEW_NFR_IEEMITENTE, :NEW_NFR_MODELO, :NEW_NFR_NFE, :NEW_NFR_N' +
+        'UMERO, '
+      '  :NEW_NFR_SERIE, :NEW_NFR_TIPO)'
+      
+        'RETURNING NFR_ANOMES, NFR_CHAVEACESSO, NFR_CNPJEMITENTE, NFR_COD' +
+        'IGO, NFR_COO, NFR_CPFEMITENTE, NFR_ESTADOCODIGO, NFR_IEEMITENTE,' +
+        ' NFR_MODELO, NFR_NFE, NFR_NUMERO, NFR_SERIE, NFR_TIPO')
+    ModifySQL.Strings = (
+      'UPDATE NFEREF'
+      
+        'SET NFR_ANOMES = :NEW_NFR_ANOMES, NFR_CHAVEACESSO = :NEW_NFR_CHA' +
+        'VEACESSO, '
+      
+        '  NFR_CNPJEMITENTE = :NEW_NFR_CNPJEMITENTE, NFR_CODIGO = :NEW_NF' +
+        'R_CODIGO, '
+      
+        '  NFR_COO = :NEW_NFR_COO, NFR_CPFEMITENTE = :NEW_NFR_CPFEMITENTE' +
+        ', '
+      
+        '  NFR_ESTADOCODIGO = :NEW_NFR_ESTADOCODIGO, NFR_IEEMITENTE = :NE' +
+        'W_NFR_IEEMITENTE, '
+      
+        '  NFR_MODELO = :NEW_NFR_MODELO, NFR_NFE = :NEW_NFR_NFE, NFR_NUME' +
+        'RO = :NEW_NFR_NUMERO, '
+      '  NFR_SERIE = :NEW_NFR_SERIE, NFR_TIPO = :NEW_NFR_TIPO'
+      'WHERE NFR_CODIGO = :OLD_NFR_CODIGO'
+      
+        'RETURNING NFR_ANOMES, NFR_CHAVEACESSO, NFR_CNPJEMITENTE, NFR_COD' +
+        'IGO, NFR_COO, NFR_CPFEMITENTE, NFR_ESTADOCODIGO, NFR_IEEMITENTE,' +
+        ' NFR_MODELO, NFR_NFE, NFR_NUMERO, NFR_SERIE, NFR_TIPO')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFEREF'
+      'WHERE NFR_CODIGO = :OLD_NFR_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NFR_ANOMES, NFR_CHAVEACESSO, NFR_CNPJEMITENTE, NFR_CODIGO' +
+        ', NFR_COO, '
+      
+        '  NFR_CPFEMITENTE, NFR_ESTADOCODIGO, NFR_IEEMITENTE, NFR_MODELO,' +
+        ' '
+      '  NFR_NFE, NFR_NUMERO, NFR_SERIE, NFR_TIPO'
+      'FROM NFEREF'
+      'WHERE NFR_CODIGO = :OLD_NFR_CODIGO')
+    Left = 512
+    Top = 344
+  end
+  object TBNfeItensAdicoes: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRNfeItensAdicoes
+    UpdateObject = UPNfeItensAdicoes
+    SQL.Strings = (
+      'select'
+      'NFA_CODIGO,'
+      'NFA_NFEITEM,'
+      'NFA_NUMERO,'
+      'NFA_SEQUENCIA,'
+      'NFA_FABRICANTE,'
+      'NFA_DESCONTODI,'
+      'NFA_DRAWBACK'
+      'from NFEITENSADICOES'
+      'where NFA_NFEITEM=:NFI_CODIGO'
+      '')
+    Left = 480
+    Top = 296
+    ParamData = <
+      item
+        Name = 'NFI_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBNfeItensAdicoesNFA_CODIGO: TIntegerField
+      FieldName = 'NFA_CODIGO'
+      Origin = 'NFA_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfeItensAdicoesNFA_NFEITEM: TIntegerField
+      FieldName = 'NFA_NFEITEM'
+      Origin = 'NFA_NFEITEM'
+      Required = True
+    end
+    object TBNfeItensAdicoesNFA_NUMERO: TIntegerField
+      FieldName = 'NFA_NUMERO'
+      Origin = 'NFA_NUMERO'
+    end
+    object TBNfeItensAdicoesNFA_SEQUENCIA: TIntegerField
+      FieldName = 'NFA_SEQUENCIA'
+      Origin = 'NFA_SEQUENCIA'
+    end
+    object TBNfeItensAdicoesNFA_FABRICANTE: TStringField
+      FieldName = 'NFA_FABRICANTE'
+      Origin = 'NFA_FABRICANTE'
+      Size = 80
+    end
+    object TBNfeItensAdicoesNFA_DESCONTODI: TFMTBCDField
+      FieldName = 'NFA_DESCONTODI'
+      Origin = 'NFA_DESCONTODI'
+      Precision = 18
+    end
+    object TBNfeItensAdicoesNFA_DRAWBACK: TStringField
+      FieldName = 'NFA_DRAWBACK'
+      Origin = 'NFA_DRAWBACK'
+      Size = 15
+    end
+  end
+  object TRNfeItensAdicoes: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 480
+    Top = 392
+  end
+  object UPNfeItensAdicoes: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFEITENSADICOES'
+      '(NFA_CODIGO, NFA_DESCONTODI, NFA_DRAWBACK, NFA_FABRICANTE, '
+      '  NFA_NFEITEM, NFA_NUMERO, NFA_SEQUENCIA)'
+      
+        'VALUES (gen_id(GEN_NFEITENSADICOES,1), :NEW_NFA_DESCONTODI, :NEW' +
+        '_NFA_DRAWBACK, :NEW_NFA_FABRICANTE, '
+      '  :NEW_NFA_NFEITEM, :NEW_NFA_NUMERO, :NEW_NFA_SEQUENCIA)'
+      
+        'RETURNING NFA_CODIGO, NFA_DESCONTODI, NFA_DRAWBACK, NFA_FABRICAN' +
+        'TE, NFA_NFEITEM, NFA_NUMERO, NFA_SEQUENCIA')
+    ModifySQL.Strings = (
+      'UPDATE NFEITENSADICOES'
+      
+        'SET NFA_CODIGO = :NEW_NFA_CODIGO, NFA_DESCONTODI = :NEW_NFA_DESC' +
+        'ONTODI, '
+      
+        '  NFA_DRAWBACK = :NEW_NFA_DRAWBACK, NFA_FABRICANTE = :NEW_NFA_FA' +
+        'BRICANTE, '
+      '  NFA_NFEITEM = :NEW_NFA_NFEITEM, NFA_NUMERO = :NEW_NFA_NUMERO, '
+      '  NFA_SEQUENCIA = :NEW_NFA_SEQUENCIA'
+      'WHERE NFA_CODIGO = :OLD_NFA_CODIGO'
+      
+        'RETURNING NFA_CODIGO, NFA_DESCONTODI, NFA_DRAWBACK, NFA_FABRICAN' +
+        'TE, NFA_NFEITEM, NFA_NUMERO, NFA_SEQUENCIA')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFEITENSADICOES'
+      'WHERE NFA_CODIGO = :OLD_NFA_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NFA_CODIGO, NFA_DESCONTODI, NFA_DRAWBACK, NFA_FABRICANTE,' +
+        ' NFA_NFEITEM, '
+      '  NFA_NUMERO, NFA_SEQUENCIA'
+      'FROM NFEITENSADICOES'
+      'WHERE NFA_CODIGO = :OLD_NFA_CODIGO')
+    Left = 480
+    Top = 344
+  end
+  object TBNfeCce: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRNfeCce
+    UpdateObject = UPNfeCce
+    SQL.Strings = (
+      'select'
+      'NCC_CODIGO,'
+      'NCC_DATA,'
+      'NCC_DTATUALIZACAO,'
+      'NCC_DTCADASTRO,'
+      'NCC_HORA,'
+      'NCC_HRATUALIZACAO,'
+      'NCC_HRCADASTRO,'
+      'NCC_NFE,'
+      'NCC_PROTOCOLO,'
+      'NCC_PROTOCOLODH,'
+      'NCC_SEQUENCIAL,'
+      'NCC_TEXTO,'
+      'NCC_USUARIO'
+      'from NFECCE'
+      'where NCC_NFE=:NFE_CODIGO'
+      'order by NCC_SEQUENCIAL desc'
+      '')
+    Left = 384
+    Top = 296
+    ParamData = <
+      item
+        Name = 'NFE_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBNfeCceNCC_CODIGO: TIntegerField
+      FieldName = 'NCC_CODIGO'
+      Origin = 'NCC_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfeCceNCC_DATA: TDateField
+      FieldName = 'NCC_DATA'
+      Origin = 'NCC_DATA'
+    end
+    object TBNfeCceNCC_DTATUALIZACAO: TDateField
+      FieldName = 'NCC_DTATUALIZACAO'
+      Origin = 'NCC_DTATUALIZACAO'
+    end
+    object TBNfeCceNCC_DTCADASTRO: TDateField
+      FieldName = 'NCC_DTCADASTRO'
+      Origin = 'NCC_DTCADASTRO'
+    end
+    object TBNfeCceNCC_HORA: TTimeField
+      FieldName = 'NCC_HORA'
+      Origin = 'NCC_HORA'
+    end
+    object TBNfeCceNCC_HRATUALIZACAO: TTimeField
+      FieldName = 'NCC_HRATUALIZACAO'
+      Origin = 'NCC_HRATUALIZACAO'
+    end
+    object TBNfeCceNCC_HRCADASTRO: TTimeField
+      FieldName = 'NCC_HRCADASTRO'
+      Origin = 'NCC_HRCADASTRO'
+    end
+    object TBNfeCceNCC_NFE: TIntegerField
+      FieldName = 'NCC_NFE'
+      Origin = 'NCC_NFE'
+      Required = True
+    end
+    object TBNfeCceNCC_PROTOCOLO: TStringField
+      FieldName = 'NCC_PROTOCOLO'
+      Origin = 'NCC_PROTOCOLO'
+      Size = 40
+    end
+    object TBNfeCceNCC_PROTOCOLODH: TStringField
+      FieldName = 'NCC_PROTOCOLODH'
+      Origin = 'NCC_PROTOCOLODH'
+      Size = 30
+    end
+    object TBNfeCceNCC_SEQUENCIAL: TIntegerField
+      FieldName = 'NCC_SEQUENCIAL'
+      Origin = 'NCC_SEQUENCIAL'
+    end
+    object TBNfeCceNCC_TEXTO: TStringField
+      FieldName = 'NCC_TEXTO'
+      Origin = 'NCC_TEXTO'
+      Size = 1000
+    end
+    object TBNfeCceNCC_USUARIO: TStringField
+      FieldName = 'NCC_USUARIO'
+      Origin = 'NCC_USUARIO'
+    end
+  end
+  object TRNfeCce: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 384
+    Top = 392
+  end
+  object UPNfeCce: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFECCE'
+      '(NCC_CODIGO, NCC_DATA, NCC_DTATUALIZACAO, NCC_DTCADASTRO, '
+      '  NCC_HORA, NCC_HRATUALIZACAO, NCC_HRCADASTRO, '
+      '  NCC_NFE, NCC_PROTOCOLO, NCC_PROTOCOLODH, '
+      '  NCC_SEQUENCIAL, NCC_TEXTO, NCC_USUARIO)'
+      
+        'VALUES (gen_id(GEN_NFECCE,1), :NEW_NCC_DATA, :NEW_NCC_DTATUALIZA' +
+        'CAO, :NEW_NCC_DTCADASTRO, '
+      '  :NEW_NCC_HORA, :NEW_NCC_HRATUALIZACAO, :NEW_NCC_HRCADASTRO, '
+      '  :NEW_NCC_NFE, :NEW_NCC_PROTOCOLO, :NEW_NCC_PROTOCOLODH, '
+      '  :NEW_NCC_SEQUENCIAL, :NEW_NCC_TEXTO, :NEW_NCC_USUARIO)'
+      
+        'RETURNING NCC_CODIGO, NCC_DATA, NCC_DTATUALIZACAO, NCC_DTCADASTR' +
+        'O, NCC_HORA, NCC_HRATUALIZACAO, NCC_HRCADASTRO, NCC_NFE, NCC_PRO' +
+        'TOCOLO, NCC_PROTOCOLODH, NCC_SEQUENCIAL, NCC_TEXTO, NCC_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE NFECCE'
+      
+        'SET NCC_CODIGO = :NEW_NCC_CODIGO, NCC_DATA = :NEW_NCC_DATA, NCC_' +
+        'DTATUALIZACAO = :NEW_NCC_DTATUALIZACAO, '
+      
+        '  NCC_DTCADASTRO = :NEW_NCC_DTCADASTRO, NCC_HORA = :NEW_NCC_HORA' +
+        ', '
+      
+        '  NCC_HRATUALIZACAO = :NEW_NCC_HRATUALIZACAO, NCC_HRCADASTRO = :' +
+        'NEW_NCC_HRCADASTRO, '
+      '  NCC_NFE = :NEW_NCC_NFE, NCC_PROTOCOLO = :NEW_NCC_PROTOCOLO, '
+      
+        '  NCC_PROTOCOLODH = :NEW_NCC_PROTOCOLODH, NCC_SEQUENCIAL = :NEW_' +
+        'NCC_SEQUENCIAL, '
+      '  NCC_TEXTO = :NEW_NCC_TEXTO, NCC_USUARIO = :NEW_NCC_USUARIO'
+      'WHERE NCC_CODIGO = :OLD_NCC_CODIGO'
+      
+        'RETURNING NCC_CODIGO, NCC_DATA, NCC_DTATUALIZACAO, NCC_DTCADASTR' +
+        'O, NCC_HORA, NCC_HRATUALIZACAO, NCC_HRCADASTRO, NCC_NFE, NCC_PRO' +
+        'TOCOLO, NCC_PROTOCOLODH, NCC_SEQUENCIAL, NCC_TEXTO, NCC_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFECCE'
+      'WHERE NCC_CODIGO = :OLD_NCC_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NCC_CODIGO, NCC_DATA, NCC_DTATUALIZACAO, NCC_DTCADASTRO, ' +
+        'NCC_HORA, '
+      '  NCC_HRATUALIZACAO, NCC_HRCADASTRO, NCC_NFE, NCC_PROTOCOLO, '
+      '  NCC_PROTOCOLODH, NCC_SEQUENCIAL, NCC_TEXTO, NCC_USUARIO'
+      'FROM NFECCE'
+      'WHERE NCC_CODIGO = :OLD_NCC_CODIGO')
+    Left = 384
+    Top = 344
+  end
+  object TBNfeInutilizadas: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRNfeInutilizadas
+    UpdateObject = UPNfeInutilizadas
+    SQL.Strings = (
+      'select'
+      'NIN_ANO,'
+      'NIN_CODIGO,'
+      'NIN_DTATUALIZACAO,'
+      'NIN_DTCADASTRO,'
+      'NIN_HRATUALIZACAO,'
+      'NIN_HRCADASTRO,'
+      'NIN_JUSTIFICATIVA,'
+      'NIN_MODELO,'
+      'NIN_NUMFINAL,'
+      'NIN_NUMINICIAL,'
+      'NIN_PROTOCOLO,'
+      'NIN_PROTOCOLODH,'
+      'NIN_SERIE,'
+      'NIN_USUARIO'
+      'from NFEINUTILIZADAS'
+      'where NIN_CODIGO=:codigo'
+      '')
+    Left = 416
+    Top = 296
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBNfeInutilizadasNIN_ANO: TStringField
+      FieldName = 'NIN_ANO'
+      Origin = 'NIN_ANO'
+      Size = 4
+    end
+    object TBNfeInutilizadasNIN_CODIGO: TIntegerField
+      FieldName = 'NIN_CODIGO'
+      Origin = 'NIN_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfeInutilizadasNIN_DTATUALIZACAO: TDateField
+      FieldName = 'NIN_DTATUALIZACAO'
+      Origin = 'NIN_DTATUALIZACAO'
+    end
+    object TBNfeInutilizadasNIN_DTCADASTRO: TDateField
+      FieldName = 'NIN_DTCADASTRO'
+      Origin = 'NIN_DTCADASTRO'
+    end
+    object TBNfeInutilizadasNIN_HRATUALIZACAO: TTimeField
+      FieldName = 'NIN_HRATUALIZACAO'
+      Origin = 'NIN_HRATUALIZACAO'
+    end
+    object TBNfeInutilizadasNIN_HRCADASTRO: TTimeField
+      FieldName = 'NIN_HRCADASTRO'
+      Origin = 'NIN_HRCADASTRO'
+    end
+    object TBNfeInutilizadasNIN_JUSTIFICATIVA: TStringField
+      FieldName = 'NIN_JUSTIFICATIVA'
+      Origin = 'NIN_JUSTIFICATIVA'
+      Size = 120
+    end
+    object TBNfeInutilizadasNIN_MODELO: TIntegerField
+      FieldName = 'NIN_MODELO'
+      Origin = 'NIN_MODELO'
+    end
+    object TBNfeInutilizadasNIN_NUMFINAL: TIntegerField
+      FieldName = 'NIN_NUMFINAL'
+      Origin = 'NIN_NUMFINAL'
+    end
+    object TBNfeInutilizadasNIN_NUMINICIAL: TIntegerField
+      FieldName = 'NIN_NUMINICIAL'
+      Origin = 'NIN_NUMINICIAL'
+    end
+    object TBNfeInutilizadasNIN_PROTOCOLO: TStringField
+      FieldName = 'NIN_PROTOCOLO'
+      Origin = 'NIN_PROTOCOLO'
+      Size = 40
+    end
+    object TBNfeInutilizadasNIN_PROTOCOLODH: TStringField
+      FieldName = 'NIN_PROTOCOLODH'
+      Origin = 'NIN_PROTOCOLODH'
+      Size = 30
+    end
+    object TBNfeInutilizadasNIN_SERIE: TIntegerField
+      FieldName = 'NIN_SERIE'
+      Origin = 'NIN_SERIE'
+    end
+    object TBNfeInutilizadasNIN_USUARIO: TStringField
+      FieldName = 'NIN_USUARIO'
+      Origin = 'NIN_USUARIO'
+    end
+  end
+  object TRNfeInutilizadas: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 416
+    Top = 392
+  end
+  object UPNfeInutilizadas: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFEINUTILIZADAS'
+      '(NIN_ANO, NIN_CODIGO, NIN_DTATUALIZACAO, NIN_DTCADASTRO, '
+      '  NIN_HRATUALIZACAO, NIN_HRCADASTRO, NIN_JUSTIFICATIVA, '
+      '  NIN_MODELO, NIN_NUMFINAL, NIN_NUMINICIAL, '
+      '  NIN_PROTOCOLO, NIN_PROTOCOLODH, NIN_SERIE, '
+      '  NIN_USUARIO)'
+      
+        'VALUES (:NEW_NIN_ANO, gen_id(GEN_NFEINUTILIZADAS,1), :NEW_NIN_DT' +
+        'ATUALIZACAO, :NEW_NIN_DTCADASTRO, '
+      
+        '  :NEW_NIN_HRATUALIZACAO, :NEW_NIN_HRCADASTRO, :NEW_NIN_JUSTIFIC' +
+        'ATIVA, '
+      '  :NEW_NIN_MODELO, :NEW_NIN_NUMFINAL, :NEW_NIN_NUMINICIAL, '
+      '  :NEW_NIN_PROTOCOLO, :NEW_NIN_PROTOCOLODH, :NEW_NIN_SERIE, '
+      '  :NEW_NIN_USUARIO)'
+      
+        'RETURNING NIN_ANO, NIN_CODIGO, NIN_DTATUALIZACAO, NIN_DTCADASTRO' +
+        ', NIN_HRATUALIZACAO, NIN_HRCADASTRO, NIN_JUSTIFICATIVA, NIN_MODE' +
+        'LO, NIN_NUMFINAL, NIN_NUMINICIAL, NIN_PROTOCOLO, NIN_PROTOCOLODH' +
+        ', NIN_SERIE, NIN_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE NFEINUTILIZADAS'
+      
+        'SET NIN_ANO = :NEW_NIN_ANO, NIN_CODIGO = :NEW_NIN_CODIGO, NIN_DT' +
+        'ATUALIZACAO = :NEW_NIN_DTATUALIZACAO, '
+      
+        '  NIN_DTCADASTRO = :NEW_NIN_DTCADASTRO, NIN_HRATUALIZACAO = :NEW' +
+        '_NIN_HRATUALIZACAO, '
+      
+        '  NIN_HRCADASTRO = :NEW_NIN_HRCADASTRO, NIN_JUSTIFICATIVA = :NEW' +
+        '_NIN_JUSTIFICATIVA, '
+      
+        '  NIN_MODELO = :NEW_NIN_MODELO, NIN_NUMFINAL = :NEW_NIN_NUMFINAL' +
+        ', '
+      
+        '  NIN_NUMINICIAL = :NEW_NIN_NUMINICIAL, NIN_PROTOCOLO = :NEW_NIN' +
+        '_PROTOCOLO, '
+      
+        '  NIN_PROTOCOLODH = :NEW_NIN_PROTOCOLODH, NIN_SERIE = :NEW_NIN_S' +
+        'ERIE, '
+      '  NIN_USUARIO = :NEW_NIN_USUARIO'
+      'WHERE NIN_CODIGO = :OLD_NIN_CODIGO'
+      
+        'RETURNING NIN_ANO, NIN_CODIGO, NIN_DTATUALIZACAO, NIN_DTCADASTRO' +
+        ', NIN_HRATUALIZACAO, NIN_HRCADASTRO, NIN_JUSTIFICATIVA, NIN_MODE' +
+        'LO, NIN_NUMFINAL, NIN_NUMINICIAL, NIN_PROTOCOLO, NIN_PROTOCOLODH' +
+        ', NIN_SERIE, NIN_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFEINUTILIZADAS'
+      'WHERE NIN_CODIGO = :OLD_NIN_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NIN_ANO, NIN_CODIGO, NIN_DTATUALIZACAO, NIN_DTCADASTRO, N' +
+        'IN_HRATUALIZACAO, '
+      '  NIN_HRCADASTRO, NIN_JUSTIFICATIVA, NIN_MODELO, NIN_NUMFINAL, '
+      '  NIN_NUMINICIAL, NIN_PROTOCOLO, NIN_PROTOCOLODH, NIN_SERIE, '
+      '  NIN_USUARIO'
+      'FROM NFEINUTILIZADAS'
+      'WHERE NIN_CODIGO = :OLD_NIN_CODIGO')
+    Left = 416
+    Top = 344
+  end
+  object TBProdutosCodigos: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRProdutosCodigos
+    UpdateObject = UPProdutosCodigos
+    SQL.Strings = (
+      'select '
+      'PCO_CODIGO,'
+      'PCO_CODIGOFORNECEDOR,'
+      'PCO_DTATUALIZACAO,'
+      'PCO_DTCADASTRO,'
+      'PCO_FORNECEDOR,'
+      'PCO_HRATUALIZACAO,'
+      'PCO_HRCADASTRO,'
+      'PCO_PRODUTO,'
+      'PCO_USUARIO,'
+      'FOR_NOME'
+      'from PRODUTOSCODIGOS'
+      'left join FORNECEDORES on PCO_FORNECEDOR=FOR_CODIGO'
+      'where PCO_PRODUTO=:PRO_CODIGO'
+      'order by FOR_NOME'
+      '')
+    Left = 704
+    Top = 296
+    ParamData = <
+      item
+        Name = 'PRO_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBProdutosCodigosPCO_CODIGO: TIntegerField
+      FieldName = 'PCO_CODIGO'
+      Origin = 'PCO_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBProdutosCodigosPCO_CODIGOFORNECEDOR: TStringField
+      FieldName = 'PCO_CODIGOFORNECEDOR'
+      Origin = 'PCO_CODIGOFORNECEDOR'
+    end
+    object TBProdutosCodigosPCO_DTATUALIZACAO: TDateField
+      FieldName = 'PCO_DTATUALIZACAO'
+      Origin = 'PCO_DTATUALIZACAO'
+    end
+    object TBProdutosCodigosPCO_DTCADASTRO: TDateField
+      FieldName = 'PCO_DTCADASTRO'
+      Origin = 'PCO_DTCADASTRO'
+    end
+    object TBProdutosCodigosPCO_FORNECEDOR: TIntegerField
+      FieldName = 'PCO_FORNECEDOR'
+      Origin = 'PCO_FORNECEDOR'
+      Required = True
+    end
+    object TBProdutosCodigosPCO_HRATUALIZACAO: TTimeField
+      FieldName = 'PCO_HRATUALIZACAO'
+      Origin = 'PCO_HRATUALIZACAO'
+    end
+    object TBProdutosCodigosPCO_HRCADASTRO: TTimeField
+      FieldName = 'PCO_HRCADASTRO'
+      Origin = 'PCO_HRCADASTRO'
+    end
+    object TBProdutosCodigosPCO_PRODUTO: TIntegerField
+      FieldName = 'PCO_PRODUTO'
+      Origin = 'PCO_PRODUTO'
+      Required = True
+    end
+    object TBProdutosCodigosPCO_USUARIO: TStringField
+      FieldName = 'PCO_USUARIO'
+      Origin = 'PCO_USUARIO'
+    end
+    object TBProdutosCodigosFOR_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'FOR_NOME'
+      Origin = 'FOR_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 80
+    end
+  end
+  object TRProdutosCodigos: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 704
+    Top = 392
+  end
+  object UPProdutosCodigos: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO PRODUTOSCODIGOS'
+      '(PCO_CODIGO, PCO_CODIGOFORNECEDOR, PCO_DTATUALIZACAO, '
+      '  PCO_DTCADASTRO, PCO_FORNECEDOR, PCO_HRATUALIZACAO, '
+      '  PCO_HRCADASTRO, PCO_PRODUTO, PCO_USUARIO)'
+      
+        'VALUES (gen_id(GEN_PRODUTOSCODIGOS,1), :NEW_PCO_CODIGOFORNECEDOR' +
+        ', :NEW_PCO_DTATUALIZACAO, '
+      
+        '  :NEW_PCO_DTCADASTRO, :NEW_PCO_FORNECEDOR, :NEW_PCO_HRATUALIZAC' +
+        'AO, '
+      '  :NEW_PCO_HRCADASTRO, :NEW_PCO_PRODUTO, :NEW_PCO_USUARIO)'
+      
+        'RETURNING PCO_CODIGO, PCO_CODIGOFORNECEDOR, PCO_DTATUALIZACAO, P' +
+        'CO_DTCADASTRO, PCO_FORNECEDOR, PCO_HRATUALIZACAO, PCO_HRCADASTRO' +
+        ', PCO_PRODUTO, PCO_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE PRODUTOSCODIGOS'
+      
+        'SET PCO_CODIGO = :NEW_PCO_CODIGO, PCO_CODIGOFORNECEDOR = :NEW_PC' +
+        'O_CODIGOFORNECEDOR, '
+      
+        '  PCO_DTATUALIZACAO = :NEW_PCO_DTATUALIZACAO, PCO_DTCADASTRO = :' +
+        'NEW_PCO_DTCADASTRO, '
+      
+        '  PCO_FORNECEDOR = :NEW_PCO_FORNECEDOR, PCO_HRATUALIZACAO = :NEW' +
+        '_PCO_HRATUALIZACAO, '
+      
+        '  PCO_HRCADASTRO = :NEW_PCO_HRCADASTRO, PCO_PRODUTO = :NEW_PCO_P' +
+        'RODUTO, '
+      '  PCO_USUARIO = :NEW_PCO_USUARIO'
+      'WHERE PCO_CODIGO = :OLD_PCO_CODIGO'
+      
+        'RETURNING PCO_CODIGO, PCO_CODIGOFORNECEDOR, PCO_DTATUALIZACAO, P' +
+        'CO_DTCADASTRO, PCO_FORNECEDOR, PCO_HRATUALIZACAO, PCO_HRCADASTRO' +
+        ', PCO_PRODUTO, PCO_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM PRODUTOSCODIGOS'
+      'WHERE PCO_CODIGO = :OLD_PCO_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT PCO_CODIGO, PCO_CODIGOFORNECEDOR, PCO_DTATUALIZACAO, PCO_' +
+        'DTCADASTRO, '
+      
+        '  PCO_FORNECEDOR, PCO_HRATUALIZACAO, PCO_HRCADASTRO, PCO_PRODUTO' +
+        ', '
+      '  PCO_USUARIO'
+      'FROM PRODUTOSCODIGOS'
+      'WHERE PCO_CODIGO = :OLD_PCO_CODIGO')
+    Left = 704
+    Top = 344
+  end
+  object TBProdutosFotos: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRProdutosFotos
+    UpdateObject = UPProdutosFotos
+    SQL.Strings = (
+      'select'
+      'PRF_ARQUIVO,'
+      'PRF_CODIGO,'
+      'PRF_DESCRICAO,'
+      'PRF_DTATUALIZACAO,'
+      'PRF_DTCADASTRO,'
+      'PRF_HRATUALIZACAO,'
+      'PRF_HRCADASTRO,'
+      'PRF_PRINCIPAL,'
+      'PRF_PRODUTO,'
+      'PRF_USUARIO'
+      'from PRODUTOSFOTOS'
+      'where PRF_PRODUTO=:PRO_CODIGO'
+      'order by PRF_CODIGO desc'
+      '')
+    Left = 768
+    Top = 296
+    ParamData = <
+      item
+        Name = 'PRO_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBProdutosFotosPRF_ARQUIVO: TStringField
+      FieldName = 'PRF_ARQUIVO'
+      Origin = 'PRF_ARQUIVO'
+      Size = 30
+    end
+    object TBProdutosFotosPRF_CODIGO: TIntegerField
+      FieldName = 'PRF_CODIGO'
+      Origin = 'PRF_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBProdutosFotosPRF_DESCRICAO: TStringField
+      FieldName = 'PRF_DESCRICAO'
+      Origin = 'PRF_DESCRICAO'
+      Size = 80
+    end
+    object TBProdutosFotosPRF_DTATUALIZACAO: TDateField
+      FieldName = 'PRF_DTATUALIZACAO'
+      Origin = 'PRF_DTATUALIZACAO'
+    end
+    object TBProdutosFotosPRF_DTCADASTRO: TDateField
+      FieldName = 'PRF_DTCADASTRO'
+      Origin = 'PRF_DTCADASTRO'
+    end
+    object TBProdutosFotosPRF_HRATUALIZACAO: TTimeField
+      FieldName = 'PRF_HRATUALIZACAO'
+      Origin = 'PRF_HRATUALIZACAO'
+    end
+    object TBProdutosFotosPRF_HRCADASTRO: TTimeField
+      FieldName = 'PRF_HRCADASTRO'
+      Origin = 'PRF_HRCADASTRO'
+    end
+    object TBProdutosFotosPRF_PRINCIPAL: TStringField
+      FieldName = 'PRF_PRINCIPAL'
+      Origin = 'PRF_PRINCIPAL'
+      Size = 1
+    end
+    object TBProdutosFotosPRF_PRODUTO: TIntegerField
+      FieldName = 'PRF_PRODUTO'
+      Origin = 'PRF_PRODUTO'
+      Required = True
+    end
+    object TBProdutosFotosPRF_USUARIO: TStringField
+      FieldName = 'PRF_USUARIO'
+      Origin = 'PRF_USUARIO'
+    end
+  end
+  object TRProdutosFotos: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 768
+    Top = 392
+  end
+  object UPProdutosFotos: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO PRODUTOSFOTOS'
+      '(PRF_ARQUIVO, PRF_CODIGO, PRF_DESCRICAO, PRF_DTATUALIZACAO, '
+      '  PRF_DTCADASTRO, PRF_HRATUALIZACAO, PRF_HRCADASTRO, '
+      '  PRF_PRINCIPAL, PRF_PRODUTO, PRF_USUARIO)'
+      
+        'VALUES (:NEW_PRF_ARQUIVO, gen_id(GEN_PRODUTOSFOTOS,1), :NEW_PRF_' +
+        'DESCRICAO, :NEW_PRF_DTATUALIZACAO, '
+      
+        '  :NEW_PRF_DTCADASTRO, :NEW_PRF_HRATUALIZACAO, :NEW_PRF_HRCADAST' +
+        'RO, '
+      '  :NEW_PRF_PRINCIPAL, :NEW_PRF_PRODUTO, :NEW_PRF_USUARIO)'
+      
+        'RETURNING PRF_ARQUIVO, PRF_CODIGO, PRF_DESCRICAO, PRF_DTATUALIZA' +
+        'CAO, PRF_DTCADASTRO, PRF_HRATUALIZACAO, PRF_HRCADASTRO, PRF_PRIN' +
+        'CIPAL, PRF_PRODUTO, PRF_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE PRODUTOSFOTOS'
+      
+        'SET PRF_ARQUIVO = :NEW_PRF_ARQUIVO, PRF_CODIGO = :NEW_PRF_CODIGO' +
+        ', '
+      
+        '  PRF_DESCRICAO = :NEW_PRF_DESCRICAO, PRF_DTATUALIZACAO = :NEW_P' +
+        'RF_DTATUALIZACAO, '
+      
+        '  PRF_DTCADASTRO = :NEW_PRF_DTCADASTRO, PRF_HRATUALIZACAO = :NEW' +
+        '_PRF_HRATUALIZACAO, '
+      
+        '  PRF_HRCADASTRO = :NEW_PRF_HRCADASTRO, PRF_PRINCIPAL = :NEW_PRF' +
+        '_PRINCIPAL, '
+      '  PRF_PRODUTO = :NEW_PRF_PRODUTO, PRF_USUARIO = :NEW_PRF_USUARIO'
+      'WHERE PRF_CODIGO = :OLD_PRF_CODIGO'
+      
+        'RETURNING PRF_ARQUIVO, PRF_CODIGO, PRF_DESCRICAO, PRF_DTATUALIZA' +
+        'CAO, PRF_DTCADASTRO, PRF_HRATUALIZACAO, PRF_HRCADASTRO, PRF_PRIN' +
+        'CIPAL, PRF_PRODUTO, PRF_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM PRODUTOSFOTOS'
+      'WHERE PRF_CODIGO = :OLD_PRF_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT PRF_ARQUIVO, PRF_CODIGO, PRF_DESCRICAO, PRF_DTATUALIZACAO' +
+        ', PRF_DTCADASTRO, '
+      
+        '  PRF_HRATUALIZACAO, PRF_HRCADASTRO, PRF_PRINCIPAL, PRF_PRODUTO,' +
+        ' '
+      '  PRF_USUARIO'
+      'FROM PRODUTOSFOTOS'
+      'WHERE PRF_CODIGO = :OLD_PRF_CODIGO')
+    Left = 768
+    Top = 344
+  end
+  object TBProdutosComp: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRProdutosComp
+    UpdateObject = UPProdutosComp
+    SQL.Strings = (
+      'select '
+      'PRC_BAIXAR,'
+      'PRC_CODIGO,'
+      'PRC_DTATUALIZACAO,'
+      'PRC_DTCADASTRO,'
+      'PRC_HRATUALIZACAO,'
+      'PRC_HRCADASTRO,'
+      'PRC_ORDEM,'
+      'PRC_PRODUTO,'
+      'PRC_PRODUTOCOMP,'
+      'PRC_QUANTIDADE,'
+      'PRC_USUARIO,'
+      'PRO_COMPOSTO,'
+      'PRO_NOME, '
+      'PRO_PRECOCUSTO,'
+      '(PRC_QUANTIDADE * PRO_PRECOCUSTO) as PRO_PRECOCUSTOCOMP,'
+      'PRO_UNIDADE'
+      'from PRODUTOSCOMP'
+      'left join PRODUTOS on PRC_PRODUTOCOMP=PRO_CODIGO'
+      'where PRC_PRODUTO=:PRO_CODIGO'
+      'order by PRC_ORDEM, PRO_NOME'
+      '')
+    Left = 736
+    Top = 296
+    ParamData = <
+      item
+        Name = 'PRO_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBProdutosCompPRC_BAIXAR: TStringField
+      FieldName = 'PRC_BAIXAR'
+      Origin = 'PRC_BAIXAR'
+      Size = 1
+    end
+    object TBProdutosCompPRC_CODIGO: TIntegerField
+      FieldName = 'PRC_CODIGO'
+      Origin = 'PRC_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBProdutosCompPRC_DTATUALIZACAO: TDateField
+      FieldName = 'PRC_DTATUALIZACAO'
+      Origin = 'PRC_DTATUALIZACAO'
+    end
+    object TBProdutosCompPRC_DTCADASTRO: TDateField
+      FieldName = 'PRC_DTCADASTRO'
+      Origin = 'PRC_DTCADASTRO'
+    end
+    object TBProdutosCompPRC_HRATUALIZACAO: TTimeField
+      FieldName = 'PRC_HRATUALIZACAO'
+      Origin = 'PRC_HRATUALIZACAO'
+    end
+    object TBProdutosCompPRC_HRCADASTRO: TTimeField
+      FieldName = 'PRC_HRCADASTRO'
+      Origin = 'PRC_HRCADASTRO'
+    end
+    object TBProdutosCompPRC_ORDEM: TIntegerField
+      FieldName = 'PRC_ORDEM'
+      Origin = 'PRC_ORDEM'
+    end
+    object TBProdutosCompPRC_PRODUTO: TIntegerField
+      FieldName = 'PRC_PRODUTO'
+      Origin = 'PRC_PRODUTO'
+      Required = True
+    end
+    object TBProdutosCompPRC_PRODUTOCOMP: TIntegerField
+      FieldName = 'PRC_PRODUTOCOMP'
+      Origin = 'PRC_PRODUTOCOMP'
+      Required = True
+    end
+    object TBProdutosCompPRC_QUANTIDADE: TFMTBCDField
+      FieldName = 'PRC_QUANTIDADE'
+      Origin = 'PRC_QUANTIDADE'
+      Precision = 18
+    end
+    object TBProdutosCompPRC_USUARIO: TStringField
+      FieldName = 'PRC_USUARIO'
+      Origin = 'PRC_USUARIO'
+    end
+    object TBProdutosCompPRO_COMPOSTO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRO_COMPOSTO'
+      Origin = 'PRO_COMPOSTO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 1
+    end
+    object TBProdutosCompPRO_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRO_NOME'
+      Origin = 'PRO_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object TBProdutosCompPRO_PRECOCUSTO: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRO_PRECOCUSTO'
+      Origin = 'PRO_PRECOCUSTO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+    end
+    object TBProdutosCompPRO_PRECOCUSTOCOMP: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRO_PRECOCUSTOCOMP'
+      Origin = 'PRO_PRECOCUSTOCOMP'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 38
+      Size = 16
+    end
+    object TBProdutosCompPRO_UNIDADE: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRO_UNIDADE'
+      Origin = 'PRO_UNIDADE'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 3
+    end
+  end
+  object TRProdutosComp: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 736
+    Top = 392
+  end
+  object UPProdutosComp: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO PRODUTOSCOMP'
+      '(PRC_BAIXAR, PRC_CODIGO, PRC_DTATUALIZACAO, PRC_DTCADASTRO, '
+      '  PRC_HRATUALIZACAO, PRC_HRCADASTRO, PRC_ORDEM, '
+      '  PRC_PRODUTO, PRC_PRODUTOCOMP, PRC_QUANTIDADE, '
+      '  PRC_USUARIO)'
+      
+        'VALUES (:NEW_PRC_BAIXAR, gen_id(GEN_PRODUTOSCOMP,1), :NEW_PRC_DT' +
+        'ATUALIZACAO, :NEW_PRC_DTCADASTRO, '
+      '  :NEW_PRC_HRATUALIZACAO, :NEW_PRC_HRCADASTRO, :NEW_PRC_ORDEM, '
+      '  :NEW_PRC_PRODUTO, :NEW_PRC_PRODUTOCOMP, :NEW_PRC_QUANTIDADE, '
+      '  :NEW_PRC_USUARIO)'
+      
+        'RETURNING PRC_BAIXAR, PRC_CODIGO, PRC_DTATUALIZACAO, PRC_DTCADAS' +
+        'TRO, PRC_HRATUALIZACAO, PRC_HRCADASTRO, PRC_ORDEM, PRC_PRODUTO, ' +
+        'PRC_PRODUTOCOMP, PRC_QUANTIDADE, PRC_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE PRODUTOSCOMP'
+      'SET PRC_BAIXAR = :NEW_PRC_BAIXAR, PRC_CODIGO = :NEW_PRC_CODIGO, '
+      
+        '  PRC_DTATUALIZACAO = :NEW_PRC_DTATUALIZACAO, PRC_DTCADASTRO = :' +
+        'NEW_PRC_DTCADASTRO, '
+      
+        '  PRC_HRATUALIZACAO = :NEW_PRC_HRATUALIZACAO, PRC_HRCADASTRO = :' +
+        'NEW_PRC_HRCADASTRO, '
+      '  PRC_ORDEM = :NEW_PRC_ORDEM, PRC_PRODUTO = :NEW_PRC_PRODUTO, '
+      
+        '  PRC_PRODUTOCOMP = :NEW_PRC_PRODUTOCOMP, PRC_QUANTIDADE = :NEW_' +
+        'PRC_QUANTIDADE, '
+      '  PRC_USUARIO = :NEW_PRC_USUARIO'
+      'WHERE PRC_CODIGO = :OLD_PRC_CODIGO'
+      
+        'RETURNING PRC_BAIXAR, PRC_CODIGO, PRC_DTATUALIZACAO, PRC_DTCADAS' +
+        'TRO, PRC_HRATUALIZACAO, PRC_HRCADASTRO, PRC_ORDEM, PRC_PRODUTO, ' +
+        'PRC_PRODUTOCOMP, PRC_QUANTIDADE, PRC_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM PRODUTOSCOMP'
+      'WHERE PRC_CODIGO = :OLD_PRC_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT PRC_BAIXAR, PRC_CODIGO, PRC_DTATUALIZACAO, PRC_DTCADASTRO' +
+        ', PRC_HRATUALIZACAO, '
+      '  PRC_HRCADASTRO, PRC_ORDEM, PRC_PRODUTO, PRC_PRODUTOCOMP, '
+      '  PRC_QUANTIDADE, PRC_USUARIO'
+      'FROM PRODUTOSCOMP'
+      'WHERE PRC_CODIGO = :OLD_PRC_CODIGO')
+    Left = 736
+    Top = 344
+  end
+  object TBLotes: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRLotes
+    UpdateObject = UPLotes
+    SQL.Strings = (
+      'select '
+      'LOT_CODIGO, '
+      'LOT_COMPRA, '
+      'LOT_DTATUALIZACAO, '
+      'LOT_DTCADASTRO, '
+      'LOT_FABRICACAO, '
+      'LOT_HRATUALIZACAO,'
+      'LOT_HRCADASTRO,'
+      'LOT_LOTE, '
+      'LOT_PRODUTO, '
+      'LOT_PROPRIO, '
+      'LOT_QUANTIDADE, '
+      'LOT_STATUS, '
+      'LOT_VALIDADE, '
+      'LOT_USUARIO, '
+      'COM_NOTADATA,'
+      'COM_NOTANUMERO'
+      'from LOTES'
+      'left join COMPRAS on LOT_COMPRA=COM_CODIGO'
+      'where LOT_PRODUTO=:PRO_CODIGO'
+      'order by LOT_VALIDADE desc, LOT_LOTE'
+      '')
+    Left = 1152
+    Top = 80
+    ParamData = <
+      item
+        Name = 'PRO_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBLotesLOT_CODIGO: TIntegerField
+      FieldName = 'LOT_CODIGO'
+      Origin = 'LOT_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBLotesLOT_COMPRA: TIntegerField
+      FieldName = 'LOT_COMPRA'
+      Origin = 'LOT_COMPRA'
+    end
+    object TBLotesLOT_DTATUALIZACAO: TDateField
+      FieldName = 'LOT_DTATUALIZACAO'
+      Origin = 'LOT_DTATUALIZACAO'
+    end
+    object TBLotesLOT_DTCADASTRO: TDateField
+      FieldName = 'LOT_DTCADASTRO'
+      Origin = 'LOT_DTCADASTRO'
+    end
+    object TBLotesLOT_FABRICACAO: TDateField
+      FieldName = 'LOT_FABRICACAO'
+      Origin = 'LOT_FABRICACAO'
+    end
+    object TBLotesLOT_HRATUALIZACAO: TTimeField
+      FieldName = 'LOT_HRATUALIZACAO'
+      Origin = 'LOT_HRATUALIZACAO'
+    end
+    object TBLotesLOT_HRCADASTRO: TTimeField
+      FieldName = 'LOT_HRCADASTRO'
+      Origin = 'LOT_HRCADASTRO'
+    end
+    object TBLotesLOT_LOTE: TStringField
+      FieldName = 'LOT_LOTE'
+      Origin = 'LOT_LOTE'
+    end
+    object TBLotesLOT_PRODUTO: TIntegerField
+      FieldName = 'LOT_PRODUTO'
+      Origin = 'LOT_PRODUTO'
+      Required = True
+    end
+    object TBLotesLOT_PROPRIO: TStringField
+      FieldName = 'LOT_PROPRIO'
+      Origin = 'LOT_PROPRIO'
+      Size = 1
+    end
+    object TBLotesLOT_QUANTIDADE: TFMTBCDField
+      FieldName = 'LOT_QUANTIDADE'
+      Origin = 'LOT_QUANTIDADE'
+      Precision = 18
+    end
+    object TBLotesLOT_STATUS: TStringField
+      FieldName = 'LOT_STATUS'
+      Origin = 'LOT_STATUS'
+      Size = 1
+    end
+    object TBLotesLOT_VALIDADE: TDateField
+      FieldName = 'LOT_VALIDADE'
+      Origin = 'LOT_VALIDADE'
+    end
+    object TBLotesLOT_USUARIO: TStringField
+      FieldName = 'LOT_USUARIO'
+      Origin = 'LOT_USUARIO'
+    end
+    object TBLotesCOM_NOTADATA: TDateField
+      AutoGenerateValue = arDefault
+      FieldName = 'COM_NOTADATA'
+      Origin = 'COM_NOTADATA'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object TBLotesCOM_NOTANUMERO: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'COM_NOTANUMERO'
+      Origin = 'COM_NOTANUMERO'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+  end
+  object TRLotes: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 1152
+    Top = 176
+  end
+  object UPLotes: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO LOTES'
+      '(LOT_CODIGO, LOT_COMPRA, LOT_DTATUALIZACAO, LOT_DTCADASTRO, '
+      '  LOT_FABRICACAO, LOT_HRATUALIZACAO, LOT_HRCADASTRO, '
+      '  LOT_LOTE, LOT_PRODUTO, LOT_PROPRIO, LOT_QUANTIDADE, '
+      '  LOT_STATUS, LOT_USUARIO, LOT_VALIDADE)'
+      
+        'VALUES (gen_id(GEN_LOTES,1), :NEW_LOT_COMPRA, :NEW_LOT_DTATUALIZ' +
+        'ACAO, :NEW_LOT_DTCADASTRO, '
+      
+        '  :NEW_LOT_FABRICACAO, :NEW_LOT_HRATUALIZACAO, :NEW_LOT_HRCADAST' +
+        'RO, '
+      
+        '  :NEW_LOT_LOTE, :NEW_LOT_PRODUTO, :NEW_LOT_PROPRIO, :NEW_LOT_QU' +
+        'ANTIDADE, '
+      '  :NEW_LOT_STATUS, :NEW_LOT_USUARIO, :NEW_LOT_VALIDADE)'
+      
+        'RETURNING LOT_CODIGO, LOT_COMPRA, LOT_DTATUALIZACAO, LOT_DTCADAS' +
+        'TRO, LOT_FABRICACAO, LOT_HRATUALIZACAO, LOT_HRCADASTRO, LOT_LOTE' +
+        ', LOT_PRODUTO, LOT_PROPRIO, LOT_QUANTIDADE, LOT_STATUS, LOT_USUA' +
+        'RIO, LOT_VALIDADE')
+    ModifySQL.Strings = (
+      'UPDATE LOTES'
+      'SET LOT_CODIGO = :NEW_LOT_CODIGO, LOT_COMPRA = :NEW_LOT_COMPRA, '
+      
+        '  LOT_DTATUALIZACAO = :NEW_LOT_DTATUALIZACAO, LOT_DTCADASTRO = :' +
+        'NEW_LOT_DTCADASTRO, '
+      
+        '  LOT_FABRICACAO = :NEW_LOT_FABRICACAO, LOT_HRATUALIZACAO = :NEW' +
+        '_LOT_HRATUALIZACAO, '
+      
+        '  LOT_HRCADASTRO = :NEW_LOT_HRCADASTRO, LOT_LOTE = :NEW_LOT_LOTE' +
+        ', '
+      
+        '  LOT_PRODUTO = :NEW_LOT_PRODUTO, LOT_PROPRIO = :NEW_LOT_PROPRIO' +
+        ', '
+      
+        '  LOT_QUANTIDADE = :NEW_LOT_QUANTIDADE, LOT_STATUS = :NEW_LOT_ST' +
+        'ATUS, '
+      
+        '  LOT_USUARIO = :NEW_LOT_USUARIO, LOT_VALIDADE = :NEW_LOT_VALIDA' +
+        'DE'
+      'WHERE LOT_CODIGO = :OLD_LOT_CODIGO'
+      
+        'RETURNING LOT_CODIGO, LOT_COMPRA, LOT_DTATUALIZACAO, LOT_DTCADAS' +
+        'TRO, LOT_FABRICACAO, LOT_HRATUALIZACAO, LOT_HRCADASTRO, LOT_LOTE' +
+        ', LOT_PRODUTO, LOT_PROPRIO, LOT_QUANTIDADE, LOT_STATUS, LOT_USUA' +
+        'RIO, LOT_VALIDADE')
+    DeleteSQL.Strings = (
+      'DELETE FROM LOTES'
+      'WHERE LOT_CODIGO = :OLD_LOT_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT LOT_CODIGO, LOT_COMPRA, LOT_DTATUALIZACAO, LOT_DTCADASTRO' +
+        ', LOT_FABRICACAO, '
+      '  LOT_HRATUALIZACAO, LOT_HRCADASTRO, LOT_LOTE, LOT_PRODUTO, '
+      
+        '  LOT_PROPRIO, LOT_QUANTIDADE, LOT_STATUS, LOT_USUARIO, LOT_VALI' +
+        'DADE'
+      'FROM LOTES'
+      'WHERE LOT_CODIGO = :OLD_LOT_CODIGO')
+    Left = 1152
+    Top = 128
+  end
+  object TBCursos: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRCursos
+    UpdateObject = UPCursos
+    SQL.Strings = (
+      'select '
+      'CUR_CODIGO,'
+      'CUR_DESCRICAO,'
+      'CUR_DTATUALIZACAO,'
+      'CUR_DTCADASTRO,'
+      'CUR_HRATUALIZACAO,'
+      'CUR_HRCADASTRO,'
+      'CUR_STATUS,'
+      'CUR_USUARIO'
+      'from CURSOS'
+      'where CUR_CODIGO=:codigo')
+    Left = 392
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBCursosCUR_CODIGO: TIntegerField
+      FieldName = 'CUR_CODIGO'
+      Origin = 'CUR_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBCursosCUR_DESCRICAO: TStringField
+      FieldName = 'CUR_DESCRICAO'
+      Origin = 'CUR_DESCRICAO'
+      Size = 50
+    end
+    object TBCursosCUR_DTATUALIZACAO: TDateField
+      FieldName = 'CUR_DTATUALIZACAO'
+      Origin = 'CUR_DTATUALIZACAO'
+    end
+    object TBCursosCUR_DTCADASTRO: TDateField
+      FieldName = 'CUR_DTCADASTRO'
+      Origin = 'CUR_DTCADASTRO'
+    end
+    object TBCursosCUR_HRATUALIZACAO: TTimeField
+      FieldName = 'CUR_HRATUALIZACAO'
+      Origin = 'CUR_HRATUALIZACAO'
+    end
+    object TBCursosCUR_HRCADASTRO: TTimeField
+      FieldName = 'CUR_HRCADASTRO'
+      Origin = 'CUR_HRCADASTRO'
+    end
+    object TBCursosCUR_STATUS: TStringField
+      FieldName = 'CUR_STATUS'
+      Origin = 'CUR_STATUS'
+      Size = 1
+    end
+    object TBCursosCUR_USUARIO: TStringField
+      FieldName = 'CUR_USUARIO'
+      Origin = 'CUR_USUARIO'
+    end
+  end
+  object TRCursos: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 392
+    Top = 656
+  end
+  object UPCursos: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO CURSOS'
+      '(CUR_CODIGO, CUR_DESCRICAO, CUR_DTATUALIZACAO, '
+      '  CUR_DTCADASTRO, CUR_HRATUALIZACAO, CUR_HRCADASTRO, '
+      '  CUR_STATUS, CUR_USUARIO)'
+      
+        'VALUES (gen_id(GEN_CURSOS,1), :NEW_CUR_DESCRICAO, :NEW_CUR_DTATU' +
+        'ALIZACAO, '
+      
+        '  :NEW_CUR_DTCADASTRO, :NEW_CUR_HRATUALIZACAO, :NEW_CUR_HRCADAST' +
+        'RO, '
+      '  :NEW_CUR_STATUS, :NEW_CUR_USUARIO)'
+      
+        'RETURNING CUR_CODIGO, CUR_DESCRICAO, CUR_DTATUALIZACAO, CUR_DTCA' +
+        'DASTRO, CUR_HRATUALIZACAO, CUR_HRCADASTRO, CUR_STATUS, CUR_USUAR' +
+        'IO')
+    ModifySQL.Strings = (
+      'UPDATE CURSOS'
+      
+        'SET CUR_CODIGO = :NEW_CUR_CODIGO, CUR_DESCRICAO = :NEW_CUR_DESCR' +
+        'ICAO, '
+      
+        '  CUR_DTATUALIZACAO = :NEW_CUR_DTATUALIZACAO, CUR_DTCADASTRO = :' +
+        'NEW_CUR_DTCADASTRO, '
+      
+        '  CUR_HRATUALIZACAO = :NEW_CUR_HRATUALIZACAO, CUR_HRCADASTRO = :' +
+        'NEW_CUR_HRCADASTRO, '
+      '  CUR_STATUS = :NEW_CUR_STATUS, CUR_USUARIO = :NEW_CUR_USUARIO'
+      'WHERE CUR_CODIGO = :OLD_CUR_CODIGO'
+      
+        'RETURNING CUR_CODIGO, CUR_DESCRICAO, CUR_DTATUALIZACAO, CUR_DTCA' +
+        'DASTRO, CUR_HRATUALIZACAO, CUR_HRCADASTRO, CUR_STATUS, CUR_USUAR' +
+        'IO')
+    DeleteSQL.Strings = (
+      'DELETE FROM CURSOS'
+      'WHERE CUR_CODIGO = :OLD_CUR_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT CUR_CODIGO, CUR_DESCRICAO, CUR_DTATUALIZACAO, CUR_DTCADAS' +
+        'TRO, '
+      '  CUR_HRATUALIZACAO, CUR_HRCADASTRO, CUR_STATUS, CUR_USUARIO'
+      'FROM CURSOS'
+      'WHERE CUR_CODIGO = :OLD_CUR_CODIGO')
+    Left = 392
+    Top = 608
+  end
+  object TBFeriados: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRFeriados
+    UpdateObject = UPFeriados
+    SQL.Strings = (
+      'select'
+      'FRD_DATA,'
+      'FRD_DESCRICAO,'
+      'FRD_DTATUALIZACAO,'
+      'FRD_DTCADASTRO,'
+      'FRD_HRATUALIZACAO,'
+      'FRD_HRCADASTRO,'
+      'FRD_USUARIO'
+      'from FERIADOS'
+      'where FRD_DATA=:codigo')
+    Left = 456
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object TBFeriadosFRD_DATA: TDateField
+      FieldName = 'FRD_DATA'
+      Origin = 'FRD_DATA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object TBFeriadosFRD_DESCRICAO: TStringField
+      FieldName = 'FRD_DESCRICAO'
+      Origin = 'FRD_DESCRICAO'
+      Size = 50
+    end
+    object TBFeriadosFRD_DTATUALIZACAO: TDateField
+      FieldName = 'FRD_DTATUALIZACAO'
+      Origin = 'FRD_DTATUALIZACAO'
+    end
+    object TBFeriadosFRD_DTCADASTRO: TDateField
+      FieldName = 'FRD_DTCADASTRO'
+      Origin = 'FRD_DTCADASTRO'
+    end
+    object TBFeriadosFRD_HRATUALIZACAO: TTimeField
+      FieldName = 'FRD_HRATUALIZACAO'
+      Origin = 'FRD_HRATUALIZACAO'
+    end
+    object TBFeriadosFRD_HRCADASTRO: TTimeField
+      FieldName = 'FRD_HRCADASTRO'
+      Origin = 'FRD_HRCADASTRO'
+    end
+    object TBFeriadosFRD_USUARIO: TStringField
+      FieldName = 'FRD_USUARIO'
+      Origin = 'FRD_USUARIO'
+    end
+  end
+  object TRFeriados: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 456
+    Top = 656
+  end
+  object UPFeriados: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO FERIADOS'
+      '(FRD_DATA, FRD_DESCRICAO, FRD_DTATUALIZACAO, FRD_DTCADASTRO, '
+      '  FRD_HRATUALIZACAO, FRD_HRCADASTRO, FRD_USUARIO)'
+      
+        'VALUES (:NEW_FRD_DATA, :NEW_FRD_DESCRICAO, :NEW_FRD_DTATUALIZACA' +
+        'O, :NEW_FRD_DTCADASTRO, '
+      '  :NEW_FRD_HRATUALIZACAO, :NEW_FRD_HRCADASTRO, :NEW_FRD_USUARIO)'
+      
+        'RETURNING FRD_DATA, FRD_DESCRICAO, FRD_DTATUALIZACAO, FRD_DTCADA' +
+        'STRO, FRD_HRATUALIZACAO, FRD_HRCADASTRO, FRD_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE FERIADOS'
+      
+        'SET FRD_DATA = :NEW_FRD_DATA, FRD_DESCRICAO = :NEW_FRD_DESCRICAO' +
+        ', '
+      
+        '  FRD_DTATUALIZACAO = :NEW_FRD_DTATUALIZACAO, FRD_DTCADASTRO = :' +
+        'NEW_FRD_DTCADASTRO, '
+      
+        '  FRD_HRATUALIZACAO = :NEW_FRD_HRATUALIZACAO, FRD_HRCADASTRO = :' +
+        'NEW_FRD_HRCADASTRO, '
+      '  FRD_USUARIO = :NEW_FRD_USUARIO'
+      'WHERE FRD_DATA = :OLD_FRD_DATA'
+      
+        'RETURNING FRD_DATA, FRD_DESCRICAO, FRD_DTATUALIZACAO, FRD_DTCADA' +
+        'STRO, FRD_HRATUALIZACAO, FRD_HRCADASTRO, FRD_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM FERIADOS'
+      'WHERE FRD_DATA = :OLD_FRD_DATA')
+    FetchRowSQL.Strings = (
+      
+        'SELECT FRD_DATA, FRD_DESCRICAO, FRD_DTATUALIZACAO, FRD_DTCADASTR' +
+        'O, '
+      '  FRD_HRATUALIZACAO, FRD_HRCADASTRO, FRD_USUARIO'
+      'FROM FERIADOS'
+      'WHERE FRD_DATA = :OLD_FRD_DATA')
+    Left = 456
+    Top = 608
+  end
+  object TBMatriculas: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRMatriculas
+    UpdateObject = UPMatriculas
+    SQL.Strings = (
+      'select'
+      'MAT_APROVADO,'
+      'MAT_CLIENTE,'
+      'MAT_CODIGO,'
+      'MAT_CONCEITODISCURSO,'
+      'MAT_CONCEITOEXERCICIOS,'
+      'MAT_CONCEITOGERAL,'
+      'MAT_CONCEITOLITERATURA,'
+      'MAT_CONTABILIZAR,'
+      'MAT_DESISTENCIA,'
+      'MAT_DTATUALIZACAO,'
+      'MAT_DTCADASTRO,'
+      'MAT_HRATUALIZACAO,'
+      'MAT_HRCADASTRO,'
+      'MAT_MEDIAEXERCICIOS,'
+      'MAT_MEDIAFINAL,'
+      'MAT_OBSERVACOES,'
+      'MAT_STATUS,'
+      'MAT_TIPO,'
+      'MAT_TIPOMATRICULA,'
+      'MAT_TURMA,'
+      'MAT_USUARIO,'
+      'MAT_VENDA,'
+      'MAT_VENDAMATERIAL,'
+      'MAT_VENDEDOR,'
+      'VEN_NOME'
+      'from MATRICULAS'
+      'left join VENDEDORES on MAT_VENDEDOR=VEN_CODIGO'
+      'where MAT_CODIGO=:codigo')
+    Left = 488
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBMatriculasMAT_APROVADO: TStringField
+      FieldName = 'MAT_APROVADO'
+      Origin = 'MAT_APROVADO'
+      Size = 1
+    end
+    object TBMatriculasMAT_CLIENTE: TIntegerField
+      FieldName = 'MAT_CLIENTE'
+      Origin = 'MAT_CLIENTE'
+      Required = True
+    end
+    object TBMatriculasMAT_CODIGO: TIntegerField
+      FieldName = 'MAT_CODIGO'
+      Origin = 'MAT_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBMatriculasMAT_CONCEITODISCURSO: TStringField
+      FieldName = 'MAT_CONCEITODISCURSO'
+      Origin = 'MAT_CONCEITODISCURSO'
+      Size = 2
+    end
+    object TBMatriculasMAT_CONCEITOEXERCICIOS: TStringField
+      FieldName = 'MAT_CONCEITOEXERCICIOS'
+      Origin = 'MAT_CONCEITOEXERCICIOS'
+      Size = 2
+    end
+    object TBMatriculasMAT_CONCEITOGERAL: TStringField
+      FieldName = 'MAT_CONCEITOGERAL'
+      Origin = 'MAT_CONCEITOGERAL'
+      Size = 2
+    end
+    object TBMatriculasMAT_CONCEITOLITERATURA: TStringField
+      FieldName = 'MAT_CONCEITOLITERATURA'
+      Origin = 'MAT_CONCEITOLITERATURA'
+      Size = 2
+    end
+    object TBMatriculasMAT_CONTABILIZAR: TStringField
+      FieldName = 'MAT_CONTABILIZAR'
+      Origin = 'MAT_CONTABILIZAR'
+      Size = 1
+    end
+    object TBMatriculasMAT_DESISTENCIA: TIntegerField
+      FieldName = 'MAT_DESISTENCIA'
+      Origin = 'MAT_DESISTENCIA'
+    end
+    object TBMatriculasMAT_DTATUALIZACAO: TDateField
+      FieldName = 'MAT_DTATUALIZACAO'
+      Origin = 'MAT_DTATUALIZACAO'
+    end
+    object TBMatriculasMAT_DTCADASTRO: TDateField
+      FieldName = 'MAT_DTCADASTRO'
+      Origin = 'MAT_DTCADASTRO'
+    end
+    object TBMatriculasMAT_HRATUALIZACAO: TTimeField
+      FieldName = 'MAT_HRATUALIZACAO'
+      Origin = 'MAT_HRATUALIZACAO'
+    end
+    object TBMatriculasMAT_HRCADASTRO: TTimeField
+      FieldName = 'MAT_HRCADASTRO'
+      Origin = 'MAT_HRCADASTRO'
+    end
+    object TBMatriculasMAT_MEDIAEXERCICIOS: TFMTBCDField
+      FieldName = 'MAT_MEDIAEXERCICIOS'
+      Origin = 'MAT_MEDIAEXERCICIOS'
+      Precision = 18
+    end
+    object TBMatriculasMAT_MEDIAFINAL: TFMTBCDField
+      FieldName = 'MAT_MEDIAFINAL'
+      Origin = 'MAT_MEDIAFINAL'
+      Precision = 18
+    end
+    object TBMatriculasMAT_OBSERVACOES: TMemoField
+      FieldName = 'MAT_OBSERVACOES'
+      Origin = 'MAT_OBSERVACOES'
+      BlobType = ftMemo
+    end
+    object TBMatriculasMAT_STATUS: TStringField
+      FieldName = 'MAT_STATUS'
+      Origin = 'MAT_STATUS'
+      Size = 1
+    end
+    object TBMatriculasMAT_TIPO: TStringField
+      FieldName = 'MAT_TIPO'
+      Origin = 'MAT_TIPO'
+      Size = 1
+    end
+    object TBMatriculasMAT_TIPOMATRICULA: TStringField
+      FieldName = 'MAT_TIPOMATRICULA'
+      Origin = 'MAT_TIPOMATRICULA'
+      Size = 1
+    end
+    object TBMatriculasMAT_TURMA: TIntegerField
+      FieldName = 'MAT_TURMA'
+      Origin = 'MAT_TURMA'
+      Required = True
+    end
+    object TBMatriculasMAT_USUARIO: TStringField
+      FieldName = 'MAT_USUARIO'
+      Origin = 'MAT_USUARIO'
+    end
+    object TBMatriculasMAT_VENDA: TIntegerField
+      FieldName = 'MAT_VENDA'
+      Origin = 'MAT_VENDA'
+      Required = True
+    end
+    object TBMatriculasMAT_VENDAMATERIAL: TIntegerField
+      FieldName = 'MAT_VENDAMATERIAL'
+      Origin = 'MAT_VENDAMATERIAL'
+      Required = True
+    end
+    object TBMatriculasMAT_VENDEDOR: TIntegerField
+      FieldName = 'MAT_VENDEDOR'
+      Origin = 'MAT_VENDEDOR'
+      Required = True
+    end
+    object TBMatriculasVEN_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'VEN_NOME'
+      Origin = 'VEN_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+  end
+  object TRMatriculas: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 488
+    Top = 656
+  end
+  object UPMatriculas: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO MATRICULAS'
+      '(MAT_APROVADO, MAT_CLIENTE, MAT_CODIGO, MAT_CONCEITODISCURSO, '
+      
+        '  MAT_CONCEITOEXERCICIOS, MAT_CONCEITOGERAL, MAT_CONCEITOLITERAT' +
+        'URA, '
+      '  MAT_CONTABILIZAR, MAT_DESISTENCIA, MAT_DTATUALIZACAO, '
+      '  MAT_DTCADASTRO, MAT_HRATUALIZACAO, MAT_HRCADASTRO, '
+      '  MAT_MEDIAEXERCICIOS, MAT_MEDIAFINAL, MAT_OBSERVACOES, '
+      '  MAT_STATUS, MAT_TIPO, MAT_TIPOMATRICULA, '
+      '  MAT_TURMA, MAT_USUARIO, MAT_VENDA, MAT_VENDAMATERIAL, '
+      '  MAT_VENDEDOR)'
+      
+        'VALUES (:NEW_MAT_APROVADO, :NEW_MAT_CLIENTE, gen_id(GEN_MATRICUL' +
+        'AS,1), :NEW_MAT_CONCEITODISCURSO, '
+      
+        '  :NEW_MAT_CONCEITOEXERCICIOS, :NEW_MAT_CONCEITOGERAL, :NEW_MAT_' +
+        'CONCEITOLITERATURA, '
+      
+        '  :NEW_MAT_CONTABILIZAR, :NEW_MAT_DESISTENCIA, :NEW_MAT_DTATUALI' +
+        'ZACAO, '
+      
+        '  :NEW_MAT_DTCADASTRO, :NEW_MAT_HRATUALIZACAO, :NEW_MAT_HRCADAST' +
+        'RO, '
+      
+        '  :NEW_MAT_MEDIAEXERCICIOS, :NEW_MAT_MEDIAFINAL, :NEW_MAT_OBSERV' +
+        'ACOES, '
+      '  :NEW_MAT_STATUS, :NEW_MAT_TIPO, :NEW_MAT_TIPOMATRICULA, '
+      
+        '  :NEW_MAT_TURMA, :NEW_MAT_USUARIO, :NEW_MAT_VENDA, :NEW_MAT_VEN' +
+        'DAMATERIAL, '
+      '  :NEW_MAT_VENDEDOR)'
+      
+        'RETURNING MAT_APROVADO, MAT_CLIENTE, MAT_CODIGO, MAT_CONCEITODIS' +
+        'CURSO, MAT_CONCEITOEXERCICIOS, MAT_CONCEITOGERAL, MAT_CONCEITOLI' +
+        'TERATURA, MAT_CONTABILIZAR, MAT_DESISTENCIA, MAT_DTATUALIZACAO, ' +
+        'MAT_DTCADASTRO, MAT_HRATUALIZACAO, MAT_HRCADASTRO, MAT_MEDIAEXER' +
+        'CICIOS, MAT_MEDIAFINAL, MAT_OBSERVACOES, MAT_STATUS, MAT_TIPO, M' +
+        'AT_TIPOMATRICULA, MAT_TURMA, MAT_USUARIO, MAT_VENDA, MAT_VENDAMA' +
+        'TERIAL, MAT_VENDEDOR')
+    ModifySQL.Strings = (
+      'UPDATE MATRICULAS'
+      
+        'SET MAT_APROVADO = :NEW_MAT_APROVADO, MAT_CLIENTE = :NEW_MAT_CLI' +
+        'ENTE, '
+      
+        '  MAT_CODIGO = :NEW_MAT_CODIGO, MAT_CONCEITODISCURSO = :NEW_MAT_' +
+        'CONCEITODISCURSO, '
+      
+        '  MAT_CONCEITOEXERCICIOS = :NEW_MAT_CONCEITOEXERCICIOS, MAT_CONC' +
+        'EITOGERAL = :NEW_MAT_CONCEITOGERAL, '
+      
+        '  MAT_CONCEITOLITERATURA = :NEW_MAT_CONCEITOLITERATURA, MAT_CONT' +
+        'ABILIZAR = :NEW_MAT_CONTABILIZAR, '
+      
+        '  MAT_DESISTENCIA = :NEW_MAT_DESISTENCIA, MAT_DTATUALIZACAO = :N' +
+        'EW_MAT_DTATUALIZACAO, '
+      
+        '  MAT_DTCADASTRO = :NEW_MAT_DTCADASTRO, MAT_HRATUALIZACAO = :NEW' +
+        '_MAT_HRATUALIZACAO, '
+      
+        '  MAT_HRCADASTRO = :NEW_MAT_HRCADASTRO, MAT_MEDIAEXERCICIOS = :N' +
+        'EW_MAT_MEDIAEXERCICIOS, '
+      
+        '  MAT_MEDIAFINAL = :NEW_MAT_MEDIAFINAL, MAT_OBSERVACOES = :NEW_M' +
+        'AT_OBSERVACOES, '
+      '  MAT_STATUS = :NEW_MAT_STATUS, MAT_TIPO = :NEW_MAT_TIPO, '
+      
+        '  MAT_TIPOMATRICULA = :NEW_MAT_TIPOMATRICULA, MAT_TURMA = :NEW_M' +
+        'AT_TURMA, '
+      '  MAT_USUARIO = :NEW_MAT_USUARIO, MAT_VENDA = :NEW_MAT_VENDA, '
+      
+        '  MAT_VENDAMATERIAL = :NEW_MAT_VENDAMATERIAL, MAT_VENDEDOR = :NE' +
+        'W_MAT_VENDEDOR'
+      'WHERE MAT_CODIGO = :OLD_MAT_CODIGO'
+      
+        'RETURNING MAT_APROVADO, MAT_CLIENTE, MAT_CODIGO, MAT_CONCEITODIS' +
+        'CURSO, MAT_CONCEITOEXERCICIOS, MAT_CONCEITOGERAL, MAT_CONCEITOLI' +
+        'TERATURA, MAT_CONTABILIZAR, MAT_DESISTENCIA, MAT_DTATUALIZACAO, ' +
+        'MAT_DTCADASTRO, MAT_HRATUALIZACAO, MAT_HRCADASTRO, MAT_MEDIAEXER' +
+        'CICIOS, MAT_MEDIAFINAL, MAT_OBSERVACOES, MAT_STATUS, MAT_TIPO, M' +
+        'AT_TIPOMATRICULA, MAT_TURMA, MAT_USUARIO, MAT_VENDA, MAT_VENDAMA' +
+        'TERIAL, MAT_VENDEDOR')
+    DeleteSQL.Strings = (
+      'DELETE FROM MATRICULAS'
+      'WHERE MAT_CODIGO = :OLD_MAT_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT MAT_APROVADO, MAT_CLIENTE, MAT_CODIGO, MAT_CONCEITODISCUR' +
+        'SO, '
+      
+        '  MAT_CONCEITOEXERCICIOS, MAT_CONCEITOGERAL, MAT_CONCEITOLITERAT' +
+        'URA, '
+      
+        '  MAT_CONTABILIZAR, MAT_DESISTENCIA, MAT_DTATUALIZACAO, MAT_DTCA' +
+        'DASTRO, '
+      '  MAT_HRATUALIZACAO, MAT_HRCADASTRO, MAT_MEDIAEXERCICIOS, '
+      
+        '  MAT_MEDIAFINAL, MAT_OBSERVACOES, MAT_STATUS, MAT_TIPO, MAT_TIP' +
+        'OMATRICULA, '
+      
+        '  MAT_TURMA, MAT_USUARIO, MAT_VENDA, MAT_VENDAMATERIAL, MAT_VEND' +
+        'EDOR'
+      'FROM MATRICULAS'
+      'WHERE MAT_CODIGO = :OLD_MAT_CODIGO')
+    Left = 488
+    Top = 608
+  end
+  object TBTurmas: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRTurmas
+    UpdateObject = UPTurmas
+    SQL.Strings = (
+      'select'
+      'TUR_ANO,'
+      'TUR_CARGAHORARIA,'
+      'TUR_CODIGO,'
+      'TUR_CURSO,'
+      'TUR_DESCRICAO,'
+      'TUR_DOMINGO,'
+      'TUR_DOMINGOVEZES,'
+      'TUR_DTATUALIZACAO,'
+      'TUR_DTCADASTRO,'
+      'TUR_DTINICIO,'
+      'TUR_DTTERMINO,'
+      'TUR_ENCONTROS,'
+      'TUR_FERIASINICIO,'
+      'TUR_FERIASTERMINO,'
+      'TUR_HORAAULA,'
+      'TUR_HORAAULAMIN,'
+      'TUR_HORARIO,'
+      'TUR_HRATUALIZACAO,'
+      'TUR_HRCADASTRO,'
+      'TUR_MEDIAMINIMA,'
+      'TUR_OBSERVACOES,'
+      'TUR_PERIODO,'
+      'TUR_PROFESSOR,'
+      'TUR_QUARTA,'
+      'TUR_QUARTAVEZES,'
+      'TUR_QUINTA,'
+      'TUR_QUINTAVEZES,'
+      'TUR_SABADO,'
+      'TUR_SABADOVEZES,'
+      'TUR_SALA,'
+      'TUR_SEGUNDA,'
+      'TUR_SEGUNDAVEZES,'
+      'TUR_SEXTA,'
+      'TUR_SEXTAVEZES,'
+      'TUR_STATUS,'
+      'TUR_TERCA,'
+      'TUR_TERCAVEZES,'
+      'TUR_USUARIO,'
+      'CUR_DESCRICAO,'
+      'VEN_NOME'
+      'from TURMAS'
+      'left join CURSOS on TUR_CURSO=CUR_CODIGO'
+      'left join VENDEDORES on TUR_PROFESSOR=VEN_CODIGO'
+      'where TUR_CODIGO=:codigo')
+    Left = 520
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBTurmasTUR_ANO: TStringField
+      FieldName = 'TUR_ANO'
+      Origin = 'TUR_ANO'
+      Size = 4
+    end
+    object TBTurmasTUR_CARGAHORARIA: TStringField
+      FieldName = 'TUR_CARGAHORARIA'
+      Origin = 'TUR_CARGAHORARIA'
+      Size = 25
+    end
+    object TBTurmasTUR_CODIGO: TIntegerField
+      FieldName = 'TUR_CODIGO'
+      Origin = 'TUR_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBTurmasTUR_CURSO: TIntegerField
+      FieldName = 'TUR_CURSO'
+      Origin = 'TUR_CURSO'
+      Required = True
+    end
+    object TBTurmasTUR_DESCRICAO: TStringField
+      FieldName = 'TUR_DESCRICAO'
+      Origin = 'TUR_DESCRICAO'
+      Size = 50
+    end
+    object TBTurmasTUR_DOMINGO: TStringField
+      FieldName = 'TUR_DOMINGO'
+      Origin = 'TUR_DOMINGO'
+      Size = 1
+    end
+    object TBTurmasTUR_DOMINGOVEZES: TIntegerField
+      FieldName = 'TUR_DOMINGOVEZES'
+      Origin = 'TUR_DOMINGOVEZES'
+    end
+    object TBTurmasTUR_DTATUALIZACAO: TDateField
+      FieldName = 'TUR_DTATUALIZACAO'
+      Origin = 'TUR_DTATUALIZACAO'
+    end
+    object TBTurmasTUR_DTCADASTRO: TDateField
+      FieldName = 'TUR_DTCADASTRO'
+      Origin = 'TUR_DTCADASTRO'
+    end
+    object TBTurmasTUR_DTINICIO: TDateField
+      FieldName = 'TUR_DTINICIO'
+      Origin = 'TUR_DTINICIO'
+    end
+    object TBTurmasTUR_DTTERMINO: TDateField
+      FieldName = 'TUR_DTTERMINO'
+      Origin = 'TUR_DTTERMINO'
+    end
+    object TBTurmasTUR_ENCONTROS: TIntegerField
+      FieldName = 'TUR_ENCONTROS'
+      Origin = 'TUR_ENCONTROS'
+    end
+    object TBTurmasTUR_FERIASINICIO: TDateField
+      FieldName = 'TUR_FERIASINICIO'
+      Origin = 'TUR_FERIASINICIO'
+    end
+    object TBTurmasTUR_FERIASTERMINO: TDateField
+      FieldName = 'TUR_FERIASTERMINO'
+      Origin = 'TUR_FERIASTERMINO'
+    end
+    object TBTurmasTUR_HORAAULA: TTimeField
+      FieldName = 'TUR_HORAAULA'
+      Origin = 'TUR_HORAAULA'
+    end
+    object TBTurmasTUR_HORAAULAMIN: TIntegerField
+      FieldName = 'TUR_HORAAULAMIN'
+      Origin = 'TUR_HORAAULAMIN'
+    end
+    object TBTurmasTUR_HORARIO: TStringField
+      FieldName = 'TUR_HORARIO'
+      Origin = 'TUR_HORARIO'
+      Size = 25
+    end
+    object TBTurmasTUR_HRATUALIZACAO: TTimeField
+      FieldName = 'TUR_HRATUALIZACAO'
+      Origin = 'TUR_HRATUALIZACAO'
+    end
+    object TBTurmasTUR_HRCADASTRO: TTimeField
+      FieldName = 'TUR_HRCADASTRO'
+      Origin = 'TUR_HRCADASTRO'
+    end
+    object TBTurmasTUR_MEDIAMINIMA: TFMTBCDField
+      FieldName = 'TUR_MEDIAMINIMA'
+      Origin = 'TUR_MEDIAMINIMA'
+      Precision = 18
+    end
+    object TBTurmasTUR_OBSERVACOES: TMemoField
+      FieldName = 'TUR_OBSERVACOES'
+      Origin = 'TUR_OBSERVACOES'
+      BlobType = ftMemo
+    end
+    object TBTurmasTUR_PERIODO: TIntegerField
+      FieldName = 'TUR_PERIODO'
+      Origin = 'TUR_PERIODO'
+    end
+    object TBTurmasTUR_PROFESSOR: TIntegerField
+      FieldName = 'TUR_PROFESSOR'
+      Origin = 'TUR_PROFESSOR'
+      Required = True
+    end
+    object TBTurmasTUR_QUARTA: TStringField
+      FieldName = 'TUR_QUARTA'
+      Origin = 'TUR_QUARTA'
+      Size = 1
+    end
+    object TBTurmasTUR_QUARTAVEZES: TIntegerField
+      FieldName = 'TUR_QUARTAVEZES'
+      Origin = 'TUR_QUARTAVEZES'
+    end
+    object TBTurmasTUR_QUINTA: TStringField
+      FieldName = 'TUR_QUINTA'
+      Origin = 'TUR_QUINTA'
+      Size = 1
+    end
+    object TBTurmasTUR_QUINTAVEZES: TIntegerField
+      FieldName = 'TUR_QUINTAVEZES'
+      Origin = 'TUR_QUINTAVEZES'
+    end
+    object TBTurmasTUR_SABADO: TStringField
+      FieldName = 'TUR_SABADO'
+      Origin = 'TUR_SABADO'
+      Size = 1
+    end
+    object TBTurmasTUR_SABADOVEZES: TIntegerField
+      FieldName = 'TUR_SABADOVEZES'
+      Origin = 'TUR_SABADOVEZES'
+    end
+    object TBTurmasTUR_SALA: TStringField
+      FieldName = 'TUR_SALA'
+      Origin = 'TUR_SALA'
+      Size = 50
+    end
+    object TBTurmasTUR_SEGUNDA: TStringField
+      FieldName = 'TUR_SEGUNDA'
+      Origin = 'TUR_SEGUNDA'
+      Size = 1
+    end
+    object TBTurmasTUR_SEGUNDAVEZES: TIntegerField
+      FieldName = 'TUR_SEGUNDAVEZES'
+      Origin = 'TUR_SEGUNDAVEZES'
+    end
+    object TBTurmasTUR_SEXTA: TStringField
+      FieldName = 'TUR_SEXTA'
+      Origin = 'TUR_SEXTA'
+      Size = 1
+    end
+    object TBTurmasTUR_SEXTAVEZES: TIntegerField
+      FieldName = 'TUR_SEXTAVEZES'
+      Origin = 'TUR_SEXTAVEZES'
+    end
+    object TBTurmasTUR_STATUS: TStringField
+      FieldName = 'TUR_STATUS'
+      Origin = 'TUR_STATUS'
+      Size = 1
+    end
+    object TBTurmasTUR_TERCA: TStringField
+      FieldName = 'TUR_TERCA'
+      Origin = 'TUR_TERCA'
+      Size = 1
+    end
+    object TBTurmasTUR_TERCAVEZES: TIntegerField
+      FieldName = 'TUR_TERCAVEZES'
+      Origin = 'TUR_TERCAVEZES'
+    end
+    object TBTurmasTUR_USUARIO: TStringField
+      FieldName = 'TUR_USUARIO'
+      Origin = 'TUR_USUARIO'
+    end
+    object TBTurmasCUR_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CUR_DESCRICAO'
+      Origin = 'CUR_DESCRICAO'
+      ProviderFlags = []
+      Size = 50
+    end
+    object TBTurmasVEN_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'VEN_NOME'
+      Origin = 'VEN_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+  end
+  object TRTurmas: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 520
+    Top = 656
+  end
+  object UPTurmas: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO TURMAS'
+      '(TUR_ANO, TUR_CARGAHORARIA, TUR_CODIGO, TUR_CURSO, '
+      '  TUR_DESCRICAO, TUR_DOMINGO, TUR_DOMINGOVEZES, '
+      '  TUR_DTATUALIZACAO, TUR_DTCADASTRO, TUR_DTINICIO, '
+      '  TUR_DTTERMINO, TUR_ENCONTROS, TUR_FERIASINICIO, '
+      '  TUR_FERIASTERMINO, TUR_HORAAULA, TUR_HORAAULAMIN, '
+      '  TUR_HORARIO, TUR_HRATUALIZACAO, TUR_HRCADASTRO, '
+      '  TUR_MEDIAMINIMA, TUR_OBSERVACOES, TUR_PERIODO, '
+      '  TUR_PROFESSOR, TUR_QUARTA, TUR_QUARTAVEZES, '
+      '  TUR_QUINTA, TUR_QUINTAVEZES, TUR_SABADO, '
+      '  TUR_SABADOVEZES, TUR_SALA, TUR_SEGUNDA, TUR_SEGUNDAVEZES, '
+      '  TUR_SEXTA, TUR_SEXTAVEZES, TUR_STATUS, TUR_TERCA, '
+      '  TUR_TERCAVEZES, TUR_USUARIO)'
+      
+        'VALUES (:NEW_TUR_ANO, :NEW_TUR_CARGAHORARIA, gen_id(GEN_TURMAS,1' +
+        '), :NEW_TUR_CURSO, '
+      '  :NEW_TUR_DESCRICAO, :NEW_TUR_DOMINGO, :NEW_TUR_DOMINGOVEZES, '
+      
+        '  :NEW_TUR_DTATUALIZACAO, :NEW_TUR_DTCADASTRO, :NEW_TUR_DTINICIO' +
+        ', '
+      
+        '  :NEW_TUR_DTTERMINO, :NEW_TUR_ENCONTROS, :NEW_TUR_FERIASINICIO,' +
+        ' '
+      
+        '  :NEW_TUR_FERIASTERMINO, :NEW_TUR_HORAAULA, :NEW_TUR_HORAAULAMI' +
+        'N, '
+      
+        '  :NEW_TUR_HORARIO, :NEW_TUR_HRATUALIZACAO, :NEW_TUR_HRCADASTRO,' +
+        ' '
+      '  :NEW_TUR_MEDIAMINIMA, :NEW_TUR_OBSERVACOES, :NEW_TUR_PERIODO, '
+      '  :NEW_TUR_PROFESSOR, :NEW_TUR_QUARTA, :NEW_TUR_QUARTAVEZES, '
+      '  :NEW_TUR_QUINTA, :NEW_TUR_QUINTAVEZES, :NEW_TUR_SABADO, '
+      
+        '  :NEW_TUR_SABADOVEZES, :NEW_TUR_SALA, :NEW_TUR_SEGUNDA, :NEW_TU' +
+        'R_SEGUNDAVEZES, '
+      
+        '  :NEW_TUR_SEXTA, :NEW_TUR_SEXTAVEZES, :NEW_TUR_STATUS, :NEW_TUR' +
+        '_TERCA, '
+      '  :NEW_TUR_TERCAVEZES, :NEW_TUR_USUARIO)'
+      
+        'RETURNING TUR_ANO, TUR_CARGAHORARIA, TUR_CODIGO, TUR_CURSO, TUR_' +
+        'DESCRICAO, TUR_DOMINGO, TUR_DOMINGOVEZES, TUR_DTATUALIZACAO, TUR' +
+        '_DTCADASTRO, TUR_DTINICIO, TUR_DTTERMINO, TUR_ENCONTROS, TUR_FER' +
+        'IASINICIO, TUR_FERIASTERMINO, TUR_HORAAULA, TUR_HORAAULAMIN, TUR' +
+        '_HORARIO, TUR_HRATUALIZACAO, TUR_HRCADASTRO, TUR_MEDIAMINIMA, TU' +
+        'R_OBSERVACOES, TUR_PERIODO, TUR_PROFESSOR, TUR_QUARTA, TUR_QUART' +
+        'AVEZES, TUR_QUINTA, TUR_QUINTAVEZES, TUR_SABADO, TUR_SABADOVEZES' +
+        ', TUR_SALA, TUR_SEGUNDA, TUR_SEGUNDAVEZES, TUR_SEXTA, TUR_SEXTAV' +
+        'EZES, TUR_STATUS, TUR_TERCA, TUR_TERCAVEZES, TUR_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE TURMAS'
+      
+        'SET TUR_ANO = :NEW_TUR_ANO, TUR_CARGAHORARIA = :NEW_TUR_CARGAHOR' +
+        'ARIA, '
+      '  TUR_CODIGO = :NEW_TUR_CODIGO, TUR_CURSO = :NEW_TUR_CURSO, '
+      
+        '  TUR_DESCRICAO = :NEW_TUR_DESCRICAO, TUR_DOMINGO = :NEW_TUR_DOM' +
+        'INGO, '
+      
+        '  TUR_DOMINGOVEZES = :NEW_TUR_DOMINGOVEZES, TUR_DTATUALIZACAO = ' +
+        ':NEW_TUR_DTATUALIZACAO, '
+      
+        '  TUR_DTCADASTRO = :NEW_TUR_DTCADASTRO, TUR_DTINICIO = :NEW_TUR_' +
+        'DTINICIO, '
+      
+        '  TUR_DTTERMINO = :NEW_TUR_DTTERMINO, TUR_ENCONTROS = :NEW_TUR_E' +
+        'NCONTROS, '
+      
+        '  TUR_FERIASINICIO = :NEW_TUR_FERIASINICIO, TUR_FERIASTERMINO = ' +
+        ':NEW_TUR_FERIASTERMINO, '
+      
+        '  TUR_HORAAULA = :NEW_TUR_HORAAULA, TUR_HORAAULAMIN = :NEW_TUR_H' +
+        'ORAAULAMIN, '
+      
+        '  TUR_HORARIO = :NEW_TUR_HORARIO, TUR_HRATUALIZACAO = :NEW_TUR_H' +
+        'RATUALIZACAO, '
+      
+        '  TUR_HRCADASTRO = :NEW_TUR_HRCADASTRO, TUR_MEDIAMINIMA = :NEW_T' +
+        'UR_MEDIAMINIMA, '
+      
+        '  TUR_OBSERVACOES = :NEW_TUR_OBSERVACOES, TUR_PERIODO = :NEW_TUR' +
+        '_PERIODO, '
+      
+        '  TUR_PROFESSOR = :NEW_TUR_PROFESSOR, TUR_QUARTA = :NEW_TUR_QUAR' +
+        'TA, '
+      
+        '  TUR_QUARTAVEZES = :NEW_TUR_QUARTAVEZES, TUR_QUINTA = :NEW_TUR_' +
+        'QUINTA, '
+      
+        '  TUR_QUINTAVEZES = :NEW_TUR_QUINTAVEZES, TUR_SABADO = :NEW_TUR_' +
+        'SABADO, '
+      
+        '  TUR_SABADOVEZES = :NEW_TUR_SABADOVEZES, TUR_SALA = :NEW_TUR_SA' +
+        'LA, '
+      
+        '  TUR_SEGUNDA = :NEW_TUR_SEGUNDA, TUR_SEGUNDAVEZES = :NEW_TUR_SE' +
+        'GUNDAVEZES, '
+      
+        '  TUR_SEXTA = :NEW_TUR_SEXTA, TUR_SEXTAVEZES = :NEW_TUR_SEXTAVEZ' +
+        'ES, '
+      '  TUR_STATUS = :NEW_TUR_STATUS, TUR_TERCA = :NEW_TUR_TERCA, '
+      
+        '  TUR_TERCAVEZES = :NEW_TUR_TERCAVEZES, TUR_USUARIO = :NEW_TUR_U' +
+        'SUARIO'
+      'WHERE TUR_CODIGO = :OLD_TUR_CODIGO'
+      
+        'RETURNING TUR_ANO, TUR_CARGAHORARIA, TUR_CODIGO, TUR_CURSO, TUR_' +
+        'DESCRICAO, TUR_DOMINGO, TUR_DOMINGOVEZES, TUR_DTATUALIZACAO, TUR' +
+        '_DTCADASTRO, TUR_DTINICIO, TUR_DTTERMINO, TUR_ENCONTROS, TUR_FER' +
+        'IASINICIO, TUR_FERIASTERMINO, TUR_HORAAULA, TUR_HORAAULAMIN, TUR' +
+        '_HORARIO, TUR_HRATUALIZACAO, TUR_HRCADASTRO, TUR_MEDIAMINIMA, TU' +
+        'R_OBSERVACOES, TUR_PERIODO, TUR_PROFESSOR, TUR_QUARTA, TUR_QUART' +
+        'AVEZES, TUR_QUINTA, TUR_QUINTAVEZES, TUR_SABADO, TUR_SABADOVEZES' +
+        ', TUR_SALA, TUR_SEGUNDA, TUR_SEGUNDAVEZES, TUR_SEXTA, TUR_SEXTAV' +
+        'EZES, TUR_STATUS, TUR_TERCA, TUR_TERCAVEZES, TUR_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM TURMAS'
+      'WHERE TUR_CODIGO = :OLD_TUR_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT TUR_ANO, TUR_CARGAHORARIA, TUR_CODIGO, TUR_CURSO, TUR_DES' +
+        'CRICAO, '
+      
+        '  TUR_DOMINGO, TUR_DOMINGOVEZES, TUR_DTATUALIZACAO, TUR_DTCADAST' +
+        'RO, '
+      '  TUR_DTINICIO, TUR_DTTERMINO, TUR_ENCONTROS, TUR_FERIASINICIO, '
+      
+        '  TUR_FERIASTERMINO, TUR_HORAAULA, TUR_HORAAULAMIN, TUR_HORARIO,' +
+        ' '
+      
+        '  TUR_HRATUALIZACAO, TUR_HRCADASTRO, TUR_MEDIAMINIMA, TUR_OBSERV' +
+        'ACOES, '
+      '  TUR_PERIODO, TUR_PROFESSOR, TUR_QUARTA, TUR_QUARTAVEZES, '
+      '  TUR_QUINTA, TUR_QUINTAVEZES, TUR_SABADO, TUR_SABADOVEZES, '
+      
+        '  TUR_SALA, TUR_SEGUNDA, TUR_SEGUNDAVEZES, TUR_SEXTA, TUR_SEXTAV' +
+        'EZES, '
+      '  TUR_STATUS, TUR_TERCA, TUR_TERCAVEZES, TUR_USUARIO'
+      'FROM TURMAS'
+      'WHERE TUR_CODIGO = :OLD_TUR_CODIGO')
+    Left = 520
+    Top = 608
+  end
+  object TBChamadas: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRChamadas
+    UpdateObject = UPChamadas
+    SQL.Strings = (
+      'select'
+      'CHA_CALENDARIO,'
+      'CHA_CLIENTE,'
+      'CHA_CODIGO,'
+      'CHA_MATRICULA,'
+      'CHA_PRESENCA,'
+      'CAL_DATA,'
+      'CLI_NOME,'
+      'MAT_STATUS'
+      'from CHAMADAS'
+      'left join CALENDARIOS on CHA_CALENDARIO=CAL_CODIGO'
+      'left join CLIENTES on CHA_CLIENTE=CLI_CODIGO'
+      'left join MATRICULAS on CHA_MATRICULA=MAT_CODIGO'
+      'where CHA_CALENDARIO=:CAL_CODIGO'
+      'order by CLI_NOME, CHA_CODIGO'
+      '')
+    Left = 328
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CAL_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBChamadasCHA_CALENDARIO: TIntegerField
+      FieldName = 'CHA_CALENDARIO'
+      Origin = 'CHA_CALENDARIO'
+      Required = True
+    end
+    object TBChamadasCHA_CLIENTE: TIntegerField
+      FieldName = 'CHA_CLIENTE'
+      Origin = 'CHA_CLIENTE'
+      Required = True
+    end
+    object TBChamadasCHA_CODIGO: TIntegerField
+      FieldName = 'CHA_CODIGO'
+      Origin = 'CHA_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBChamadasCHA_MATRICULA: TIntegerField
+      FieldName = 'CHA_MATRICULA'
+      Origin = 'CHA_MATRICULA'
+      Required = True
+    end
+    object TBChamadasCHA_PRESENCA: TStringField
+      FieldName = 'CHA_PRESENCA'
+      Origin = 'CHA_PRESENCA'
+      Size = 1
+    end
+    object TBChamadasCAL_DATA: TDateField
+      AutoGenerateValue = arDefault
+      FieldName = 'CAL_DATA'
+      Origin = 'CAL_DATA'
+      ProviderFlags = []
+    end
+    object TBChamadasCLI_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_NOME'
+      Origin = 'CLI_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+    object TBChamadasMAT_STATUS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'MAT_STATUS'
+      Origin = 'MAT_STATUS'
+      ProviderFlags = []
+      Size = 1
+    end
+  end
+  object TRChamadas: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 328
+    Top = 656
+  end
+  object UPChamadas: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO CHAMADAS'
+      '(CHA_CALENDARIO, CHA_CLIENTE, CHA_CODIGO, CHA_MATRICULA, '
+      '  CHA_PRESENCA)'
+      
+        'VALUES (:NEW_CHA_CALENDARIO, :NEW_CHA_CLIENTE, gen_id(GEN_CHAMAD' +
+        'AS,1), :NEW_CHA_MATRICULA, '
+      '  :NEW_CHA_PRESENCA)'
+      
+        'RETURNING CHA_CALENDARIO, CHA_CLIENTE, CHA_CODIGO, CHA_MATRICULA' +
+        ', CHA_PRESENCA')
+    ModifySQL.Strings = (
+      'UPDATE CHAMADAS'
+      
+        'SET CHA_CALENDARIO = :NEW_CHA_CALENDARIO, CHA_CLIENTE = :NEW_CHA' +
+        '_CLIENTE, '
+      
+        '  CHA_CODIGO = :NEW_CHA_CODIGO, CHA_MATRICULA = :NEW_CHA_MATRICU' +
+        'LA, '
+      '  CHA_PRESENCA = :NEW_CHA_PRESENCA'
+      'WHERE CHA_CODIGO = :OLD_CHA_CODIGO'
+      
+        'RETURNING CHA_CALENDARIO, CHA_CLIENTE, CHA_CODIGO, CHA_MATRICULA' +
+        ', CHA_PRESENCA')
+    DeleteSQL.Strings = (
+      'DELETE FROM CHAMADAS'
+      'WHERE CHA_CODIGO = :OLD_CHA_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT CHA_CALENDARIO, CHA_CLIENTE, CHA_CODIGO, CHA_MATRICULA, C' +
+        'HA_PRESENCA'
+      'FROM CHAMADAS'
+      'WHERE CHA_CODIGO = :OLD_CHA_CODIGO')
+    Left = 328
+    Top = 608
+  end
+  object TBCalendarios: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRCalendarios
+    UpdateObject = UPCalendarios
+    SQL.Strings = (
+      'select'
+      'CAL_CODIGO,'
+      'CAL_CONTADOR,'
+      'CAL_DATA,'
+      'CAL_STATUSCHAMADA,'
+      'CAL_TIPO,'
+      'CAL_TURMA'
+      'from CALENDARIOS'
+      'where CAL_TURMA=:TUR_CODIGO'
+      'order by CAL_CONTADOR'
+      '')
+    Left = 296
+    Top = 560
+    ParamData = <
+      item
+        Name = 'TUR_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBCalendariosCAL_CODIGO: TIntegerField
+      FieldName = 'CAL_CODIGO'
+      Origin = 'CAL_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBCalendariosCAL_CONTADOR: TIntegerField
+      FieldName = 'CAL_CONTADOR'
+      Origin = 'CAL_CONTADOR'
+    end
+    object TBCalendariosCAL_DATA: TDateField
+      FieldName = 'CAL_DATA'
+      Origin = 'CAL_DATA'
+    end
+    object TBCalendariosCAL_STATUSCHAMADA: TStringField
+      FieldName = 'CAL_STATUSCHAMADA'
+      Origin = 'CAL_STATUSCHAMADA'
+      Size = 1
+    end
+    object TBCalendariosCAL_TIPO: TStringField
+      FieldName = 'CAL_TIPO'
+      Origin = 'CAL_TIPO'
+      Size = 10
+    end
+    object TBCalendariosCAL_TURMA: TIntegerField
+      FieldName = 'CAL_TURMA'
+      Origin = 'CAL_TURMA'
+      Required = True
+    end
+  end
+  object TRCalendarios: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 296
+    Top = 656
+  end
+  object UPCalendarios: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO CALENDARIOS'
+      '(CAL_CODIGO, CAL_CONTADOR, CAL_DATA, CAL_STATUSCHAMADA, '
+      '  CAL_TIPO, CAL_TURMA)'
+      
+        'VALUES (gen_id(GEN_CALENDARIOS,1), :NEW_CAL_CONTADOR, :NEW_CAL_D' +
+        'ATA, :NEW_CAL_STATUSCHAMADA, '
+      '  :NEW_CAL_TIPO, :NEW_CAL_TURMA)'
+      
+        'RETURNING CAL_CODIGO, CAL_CONTADOR, CAL_DATA, CAL_STATUSCHAMADA,' +
+        ' CAL_TIPO, CAL_TURMA')
+    ModifySQL.Strings = (
+      'UPDATE CALENDARIOS'
+      
+        'SET CAL_CODIGO = :NEW_CAL_CODIGO, CAL_CONTADOR = :NEW_CAL_CONTAD' +
+        'OR, '
+      
+        '  CAL_DATA = :NEW_CAL_DATA, CAL_STATUSCHAMADA = :NEW_CAL_STATUSC' +
+        'HAMADA, '
+      '  CAL_TIPO = :NEW_CAL_TIPO, CAL_TURMA = :NEW_CAL_TURMA'
+      'WHERE CAL_CODIGO = :OLD_CAL_CODIGO'
+      
+        'RETURNING CAL_CODIGO, CAL_CONTADOR, CAL_DATA, CAL_STATUSCHAMADA,' +
+        ' CAL_TIPO, CAL_TURMA')
+    DeleteSQL.Strings = (
+      'DELETE FROM CALENDARIOS'
+      'WHERE CAL_CODIGO = :OLD_CAL_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT CAL_CODIGO, CAL_CONTADOR, CAL_DATA, CAL_STATUSCHAMADA, CA' +
+        'L_TIPO, '
+      '  CAL_TURMA'
+      'FROM CALENDARIOS'
+      'WHERE CAL_CODIGO = :OLD_CAL_CODIGO')
+    Left = 296
+    Top = 608
+  end
+  object TBConteudos: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRConteudos
+    UpdateObject = UPConteudos
+    SQL.Strings = (
+      'select'
+      'CTO_CALENDARIO,'
+      'CTO_CODIGO,'
+      'CTO_CONTEUDO,'
+      'CTO_DTATUALIZACAO,'
+      'CTO_DTCADASTRO,'
+      'CTO_HRATUALIZACAO,'
+      'CTO_HRCADASTRO,'
+      'CTO_USUARIO'
+      'from CONTEUDOS'
+      'where CTO_CALENDARIO=:CAL_CODIGO'
+      '')
+    Left = 360
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CAL_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBConteudosCTO_CALENDARIO: TIntegerField
+      FieldName = 'CTO_CALENDARIO'
+      Origin = 'CTO_CALENDARIO'
+      Required = True
+    end
+    object TBConteudosCTO_CODIGO: TIntegerField
+      FieldName = 'CTO_CODIGO'
+      Origin = 'CTO_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBConteudosCTO_CONTEUDO: TMemoField
+      FieldName = 'CTO_CONTEUDO'
+      Origin = 'CTO_CONTEUDO'
+      BlobType = ftMemo
+    end
+    object TBConteudosCTO_DTATUALIZACAO: TDateField
+      FieldName = 'CTO_DTATUALIZACAO'
+      Origin = 'CTO_DTATUALIZACAO'
+    end
+    object TBConteudosCTO_DTCADASTRO: TDateField
+      FieldName = 'CTO_DTCADASTRO'
+      Origin = 'CTO_DTCADASTRO'
+    end
+    object TBConteudosCTO_HRATUALIZACAO: TTimeField
+      FieldName = 'CTO_HRATUALIZACAO'
+      Origin = 'CTO_HRATUALIZACAO'
+    end
+    object TBConteudosCTO_HRCADASTRO: TTimeField
+      FieldName = 'CTO_HRCADASTRO'
+      Origin = 'CTO_HRCADASTRO'
+    end
+    object TBConteudosCTO_USUARIO: TStringField
+      FieldName = 'CTO_USUARIO'
+      Origin = 'CTO_USUARIO'
+    end
+  end
+  object TRConteudos: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 360
+    Top = 656
+  end
+  object UPConteudos: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO CONTEUDOS'
+      '(CTO_CALENDARIO, CTO_CODIGO, CTO_CONTEUDO, CTO_DTATUALIZACAO, '
+      '  CTO_DTCADASTRO, CTO_HRATUALIZACAO, CTO_HRCADASTRO, '
+      '  CTO_USUARIO)'
+      
+        'VALUES (:NEW_CTO_CALENDARIO, gen_id(GEN_CONTEUDOS,1), :NEW_CTO_C' +
+        'ONTEUDO, :NEW_CTO_DTATUALIZACAO, '
+      
+        '  :NEW_CTO_DTCADASTRO, :NEW_CTO_HRATUALIZACAO, :NEW_CTO_HRCADAST' +
+        'RO, '
+      '  :NEW_CTO_USUARIO)'
+      
+        'RETURNING CTO_CALENDARIO, CTO_CODIGO, CTO_CONTEUDO, CTO_DTATUALI' +
+        'ZACAO, CTO_DTCADASTRO, CTO_HRATUALIZACAO, CTO_HRCADASTRO, CTO_US' +
+        'UARIO')
+    ModifySQL.Strings = (
+      'UPDATE CONTEUDOS'
+      
+        'SET CTO_CALENDARIO = :NEW_CTO_CALENDARIO, CTO_CODIGO = :NEW_CTO_' +
+        'CODIGO, '
+      
+        '  CTO_CONTEUDO = :NEW_CTO_CONTEUDO, CTO_DTATUALIZACAO = :NEW_CTO' +
+        '_DTATUALIZACAO, '
+      
+        '  CTO_DTCADASTRO = :NEW_CTO_DTCADASTRO, CTO_HRATUALIZACAO = :NEW' +
+        '_CTO_HRATUALIZACAO, '
+      
+        '  CTO_HRCADASTRO = :NEW_CTO_HRCADASTRO, CTO_USUARIO = :NEW_CTO_U' +
+        'SUARIO'
+      'WHERE CTO_CODIGO = :OLD_CTO_CODIGO'
+      
+        'RETURNING CTO_CALENDARIO, CTO_CODIGO, CTO_CONTEUDO, CTO_DTATUALI' +
+        'ZACAO, CTO_DTCADASTRO, CTO_HRATUALIZACAO, CTO_HRCADASTRO, CTO_US' +
+        'UARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM CONTEUDOS'
+      'WHERE CTO_CODIGO = :OLD_CTO_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT CTO_CALENDARIO, CTO_CODIGO, CTO_CONTEUDO, CTO_DTATUALIZAC' +
+        'AO, '
+      '  CTO_DTCADASTRO, CTO_HRATUALIZACAO, CTO_HRCADASTRO, CTO_USUARIO'
+      'FROM CONTEUDOS'
+      'WHERE CTO_CODIGO = :OLD_CTO_CODIGO')
+    Left = 360
+    Top = 608
+  end
+  object TBAvaliacoesTipo: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRAvaliacoesTipo
+    UpdateObject = UPAvaliacoesTipo
+    SQL.Strings = (
+      'select'
+      'AVT_CODIGO, '
+      'AVT_DESCRICAO, '
+      'AVT_DTATUALIZACAO, '
+      'AVT_DTCADASTRO, '
+      'AVT_HRATUALIZACAO, '
+      'AVT_HRCADASTRO, '
+      'AVT_USUARIO'
+      'from AVALIACOESTIPO'
+      'where AVT_CODIGO=:codigo'
+      '')
+    Left = 264
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBAvaliacoesTipoAVT_CODIGO: TIntegerField
+      FieldName = 'AVT_CODIGO'
+      Origin = 'AVT_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBAvaliacoesTipoAVT_DESCRICAO: TStringField
+      FieldName = 'AVT_DESCRICAO'
+      Origin = 'AVT_DESCRICAO'
+      Size = 50
+    end
+    object TBAvaliacoesTipoAVT_DTATUALIZACAO: TDateField
+      FieldName = 'AVT_DTATUALIZACAO'
+      Origin = 'AVT_DTATUALIZACAO'
+    end
+    object TBAvaliacoesTipoAVT_DTCADASTRO: TDateField
+      FieldName = 'AVT_DTCADASTRO'
+      Origin = 'AVT_DTCADASTRO'
+    end
+    object TBAvaliacoesTipoAVT_HRATUALIZACAO: TTimeField
+      FieldName = 'AVT_HRATUALIZACAO'
+      Origin = 'AVT_HRATUALIZACAO'
+    end
+    object TBAvaliacoesTipoAVT_HRCADASTRO: TTimeField
+      FieldName = 'AVT_HRCADASTRO'
+      Origin = 'AVT_HRCADASTRO'
+    end
+    object TBAvaliacoesTipoAVT_USUARIO: TStringField
+      FieldName = 'AVT_USUARIO'
+      Origin = 'AVT_USUARIO'
+    end
+  end
+  object TRAvaliacoesTipo: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 264
+    Top = 656
+  end
+  object UPAvaliacoesTipo: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO AVALIACOESTIPO'
+      '(AVT_CODIGO, AVT_DESCRICAO, AVT_DTATUALIZACAO, '
+      '  AVT_DTCADASTRO, AVT_HRATUALIZACAO, AVT_HRCADASTRO, '
+      '  AVT_USUARIO)'
+      
+        'VALUES (gen_id(GEN_AVALIACOESTIPO,1), :NEW_AVT_DESCRICAO, :NEW_A' +
+        'VT_DTATUALIZACAO, '
+      
+        '  :NEW_AVT_DTCADASTRO, :NEW_AVT_HRATUALIZACAO, :NEW_AVT_HRCADAST' +
+        'RO, '
+      '  :NEW_AVT_USUARIO)'
+      
+        'RETURNING AVT_CODIGO, AVT_DESCRICAO, AVT_DTATUALIZACAO, AVT_DTCA' +
+        'DASTRO, AVT_HRATUALIZACAO, AVT_HRCADASTRO, AVT_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE AVALIACOESTIPO'
+      
+        'SET AVT_CODIGO = :NEW_AVT_CODIGO, AVT_DESCRICAO = :NEW_AVT_DESCR' +
+        'ICAO, '
+      
+        '  AVT_DTATUALIZACAO = :NEW_AVT_DTATUALIZACAO, AVT_DTCADASTRO = :' +
+        'NEW_AVT_DTCADASTRO, '
+      
+        '  AVT_HRATUALIZACAO = :NEW_AVT_HRATUALIZACAO, AVT_HRCADASTRO = :' +
+        'NEW_AVT_HRCADASTRO, '
+      '  AVT_USUARIO = :NEW_AVT_USUARIO'
+      'WHERE AVT_CODIGO = :OLD_AVT_CODIGO'
+      
+        'RETURNING AVT_CODIGO, AVT_DESCRICAO, AVT_DTATUALIZACAO, AVT_DTCA' +
+        'DASTRO, AVT_HRATUALIZACAO, AVT_HRCADASTRO, AVT_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM AVALIACOESTIPO'
+      'WHERE AVT_CODIGO = :OLD_AVT_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT AVT_CODIGO, AVT_DESCRICAO, AVT_DTATUALIZACAO, AVT_DTCADAS' +
+        'TRO, '
+      '  AVT_HRATUALIZACAO, AVT_HRCADASTRO, AVT_USUARIO'
+      'FROM AVALIACOESTIPO'
+      'WHERE AVT_CODIGO = :OLD_AVT_CODIGO')
+    Left = 264
+    Top = 608
+  end
+  object TBAvaliacoes: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRAvaliacoes
+    UpdateObject = UPAvaliacoes
+    SQL.Strings = (
+      'select '
+      'AVA_CODIGO, '
+      'AVA_CONTAMEDIA, '
+      'AVA_DTATUALIZACAO,'
+      'AVA_DTCADASTRO, '
+      'AVA_HRATUALIZACAO,'
+      'AVA_HRCADASTRO,'
+      'AVA_MATRICULA, '
+      'AVA_NOTA, '
+      'AVA_TIPO,'
+      'AVA_USUARIO, '
+      'CLI_NOME, '
+      'AVT_DESCRICAO'
+      'from AVALIACOES'
+      'left join AVALIACOESTIPO on AVA_TIPO=AVT_CODIGO'
+      'left join MATRICULAS on AVA_MATRICULA=MAT_CODIGO'
+      'left join CLIENTES on MAT_CLIENTE=CLI_CODIGO'
+      'where AVA_MATRICULA=:MAT_CODIGO'
+      'order by AVA_DTCADASTRO desc'
+      '')
+    Left = 232
+    Top = 560
+    ParamData = <
+      item
+        Name = 'MAT_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBAvaliacoesAVA_CODIGO: TIntegerField
+      FieldName = 'AVA_CODIGO'
+      Origin = 'AVA_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBAvaliacoesAVA_CONTAMEDIA: TStringField
+      FieldName = 'AVA_CONTAMEDIA'
+      Origin = 'AVA_CONTAMEDIA'
+      Size = 1
+    end
+    object TBAvaliacoesAVA_DTATUALIZACAO: TDateField
+      FieldName = 'AVA_DTATUALIZACAO'
+      Origin = 'AVA_DTATUALIZACAO'
+    end
+    object TBAvaliacoesAVA_DTCADASTRO: TDateField
+      FieldName = 'AVA_DTCADASTRO'
+      Origin = 'AVA_DTCADASTRO'
+    end
+    object TBAvaliacoesAVA_HRATUALIZACAO: TTimeField
+      FieldName = 'AVA_HRATUALIZACAO'
+      Origin = 'AVA_HRATUALIZACAO'
+    end
+    object TBAvaliacoesAVA_HRCADASTRO: TTimeField
+      FieldName = 'AVA_HRCADASTRO'
+      Origin = 'AVA_HRCADASTRO'
+    end
+    object TBAvaliacoesAVA_MATRICULA: TIntegerField
+      FieldName = 'AVA_MATRICULA'
+      Origin = 'AVA_MATRICULA'
+      Required = True
+    end
+    object TBAvaliacoesAVA_NOTA: TFMTBCDField
+      FieldName = 'AVA_NOTA'
+      Origin = 'AVA_NOTA'
+      Precision = 18
+    end
+    object TBAvaliacoesAVA_TIPO: TIntegerField
+      FieldName = 'AVA_TIPO'
+      Origin = 'AVA_TIPO'
+      Required = True
+    end
+    object TBAvaliacoesAVA_USUARIO: TStringField
+      FieldName = 'AVA_USUARIO'
+      Origin = 'AVA_USUARIO'
+    end
+    object TBAvaliacoesCLI_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_NOME'
+      Origin = 'CLI_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+    object TBAvaliacoesAVT_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'AVT_DESCRICAO'
+      Origin = 'AVT_DESCRICAO'
+      ProviderFlags = []
+      Size = 50
+    end
+  end
+  object TRAvaliacoes: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 232
+    Top = 656
+  end
+  object UPAvaliacoes: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO AVALIACOES'
+      '(AVA_CODIGO, AVA_CONTAMEDIA, AVA_DTATUALIZACAO, '
+      '  AVA_DTCADASTRO, AVA_HRATUALIZACAO, AVA_HRCADASTRO, '
+      '  AVA_MATRICULA, AVA_NOTA, AVA_TIPO, AVA_USUARIO)'
+      
+        'VALUES (gen_id(GEN_AVALIACOES,1), :NEW_AVA_CONTAMEDIA, :NEW_AVA_' +
+        'DTATUALIZACAO, '
+      
+        '  :NEW_AVA_DTCADASTRO, :NEW_AVA_HRATUALIZACAO, :NEW_AVA_HRCADAST' +
+        'RO, '
+      
+        '  :NEW_AVA_MATRICULA, :NEW_AVA_NOTA, :NEW_AVA_TIPO, :NEW_AVA_USU' +
+        'ARIO)'
+      
+        'RETURNING AVA_CODIGO, AVA_CONTAMEDIA, AVA_DTATUALIZACAO, AVA_DTC' +
+        'ADASTRO, AVA_HRATUALIZACAO, AVA_HRCADASTRO, AVA_MATRICULA, AVA_N' +
+        'OTA, AVA_TIPO, AVA_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE AVALIACOES'
+      
+        'SET AVA_CODIGO = :NEW_AVA_CODIGO, AVA_CONTAMEDIA = :NEW_AVA_CONT' +
+        'AMEDIA, '
+      
+        '  AVA_DTATUALIZACAO = :NEW_AVA_DTATUALIZACAO, AVA_DTCADASTRO = :' +
+        'NEW_AVA_DTCADASTRO, '
+      
+        '  AVA_HRATUALIZACAO = :NEW_AVA_HRATUALIZACAO, AVA_HRCADASTRO = :' +
+        'NEW_AVA_HRCADASTRO, '
+      '  AVA_MATRICULA = :NEW_AVA_MATRICULA, AVA_NOTA = :NEW_AVA_NOTA, '
+      '  AVA_TIPO = :NEW_AVA_TIPO, AVA_USUARIO = :NEW_AVA_USUARIO'
+      'WHERE AVA_CODIGO = :OLD_AVA_CODIGO'
+      
+        'RETURNING AVA_CODIGO, AVA_CONTAMEDIA, AVA_DTATUALIZACAO, AVA_DTC' +
+        'ADASTRO, AVA_HRATUALIZACAO, AVA_HRCADASTRO, AVA_MATRICULA, AVA_N' +
+        'OTA, AVA_TIPO, AVA_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM AVALIACOES'
+      'WHERE AVA_CODIGO = :OLD_AVA_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT AVA_CODIGO, AVA_CONTAMEDIA, AVA_DTATUALIZACAO, AVA_DTCADA' +
+        'STRO, '
+      '  AVA_HRATUALIZACAO, AVA_HRCADASTRO, AVA_MATRICULA, AVA_NOTA, '
+      '  AVA_TIPO, AVA_USUARIO'
+      'FROM AVALIACOES'
+      'WHERE AVA_CODIGO = :OLD_AVA_CODIGO')
+    Left = 232
+    Top = 608
+  end
+  object TBExercicios: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRExercicios
+    UpdateObject = UPExercicios
+    SQL.Strings = (
+      'select '
+      'EXE_CODIGO, '
+      'EXE_DESCRICAO, '
+      'EXE_DTATUALIZACAO, '
+      'EXE_DTCADASTRO,'
+      'EXE_HRATUALIZACAO,'
+      'EXE_HRCADASTRO,'
+      'EXE_MATRICULA, '
+      'EXE_NOTA, '
+      'EXE_NOTAREVISAO, '
+      'EXE_USUARIO, '
+      'CLI_NOME'
+      'from EXERCICIOS'
+      'left join MATRICULAS on EXE_MATRICULA=MAT_CODIGO'
+      'left join CLIENTES on MAT_CLIENTE=CLI_CODIGO'
+      'where EXE_MATRICULA=:MAT_CODIGO'
+      'order by EXE_DTCADASTRO desc'
+      '')
+    Left = 424
+    Top = 560
+    ParamData = <
+      item
+        Name = 'MAT_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBExerciciosEXE_CODIGO: TIntegerField
+      FieldName = 'EXE_CODIGO'
+      Origin = 'EXE_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBExerciciosEXE_DESCRICAO: TStringField
+      FieldName = 'EXE_DESCRICAO'
+      Origin = 'EXE_DESCRICAO'
+      Size = 50
+    end
+    object TBExerciciosEXE_DTATUALIZACAO: TDateField
+      FieldName = 'EXE_DTATUALIZACAO'
+      Origin = 'EXE_DTATUALIZACAO'
+    end
+    object TBExerciciosEXE_DTCADASTRO: TDateField
+      FieldName = 'EXE_DTCADASTRO'
+      Origin = 'EXE_DTCADASTRO'
+    end
+    object TBExerciciosEXE_HRATUALIZACAO: TTimeField
+      FieldName = 'EXE_HRATUALIZACAO'
+      Origin = 'EXE_HRATUALIZACAO'
+    end
+    object TBExerciciosEXE_HRCADASTRO: TTimeField
+      FieldName = 'EXE_HRCADASTRO'
+      Origin = 'EXE_HRCADASTRO'
+    end
+    object TBExerciciosEXE_MATRICULA: TIntegerField
+      FieldName = 'EXE_MATRICULA'
+      Origin = 'EXE_MATRICULA'
+      Required = True
+    end
+    object TBExerciciosEXE_NOTA: TFMTBCDField
+      FieldName = 'EXE_NOTA'
+      Origin = 'EXE_NOTA'
+      Precision = 18
+    end
+    object TBExerciciosEXE_NOTAREVISAO: TFMTBCDField
+      FieldName = 'EXE_NOTAREVISAO'
+      Origin = 'EXE_NOTAREVISAO'
+      Precision = 18
+    end
+    object TBExerciciosEXE_USUARIO: TStringField
+      FieldName = 'EXE_USUARIO'
+      Origin = 'EXE_USUARIO'
+    end
+    object TBExerciciosCLI_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_NOME'
+      Origin = 'CLI_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+  end
+  object TRExercicios: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 424
+    Top = 656
+  end
+  object UPExercicios: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO EXERCICIOS'
+      '(EXE_CODIGO, EXE_DESCRICAO, EXE_DTATUALIZACAO, '
+      '  EXE_DTCADASTRO, EXE_HRATUALIZACAO, EXE_HRCADASTRO, '
+      '  EXE_MATRICULA, EXE_NOTA, EXE_NOTAREVISAO, '
+      '  EXE_USUARIO)'
+      
+        'VALUES (gen_id(GEN_EXERCICIOS,1), :NEW_EXE_DESCRICAO, :NEW_EXE_D' +
+        'TATUALIZACAO, '
+      
+        '  :NEW_EXE_DTCADASTRO, :NEW_EXE_HRATUALIZACAO, :NEW_EXE_HRCADAST' +
+        'RO, '
+      '  :NEW_EXE_MATRICULA, :NEW_EXE_NOTA, :NEW_EXE_NOTAREVISAO, '
+      '  :NEW_EXE_USUARIO)'
+      
+        'RETURNING EXE_CODIGO, EXE_DESCRICAO, EXE_DTATUALIZACAO, EXE_DTCA' +
+        'DASTRO, EXE_HRATUALIZACAO, EXE_HRCADASTRO, EXE_MATRICULA, EXE_NO' +
+        'TA, EXE_NOTAREVISAO, EXE_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE EXERCICIOS'
+      
+        'SET EXE_CODIGO = :NEW_EXE_CODIGO, EXE_DESCRICAO = :NEW_EXE_DESCR' +
+        'ICAO, '
+      
+        '  EXE_DTATUALIZACAO = :NEW_EXE_DTATUALIZACAO, EXE_DTCADASTRO = :' +
+        'NEW_EXE_DTCADASTRO, '
+      
+        '  EXE_HRATUALIZACAO = :NEW_EXE_HRATUALIZACAO, EXE_HRCADASTRO = :' +
+        'NEW_EXE_HRCADASTRO, '
+      '  EXE_MATRICULA = :NEW_EXE_MATRICULA, EXE_NOTA = :NEW_EXE_NOTA, '
+      
+        '  EXE_NOTAREVISAO = :NEW_EXE_NOTAREVISAO, EXE_USUARIO = :NEW_EXE' +
+        '_USUARIO'
+      'WHERE EXE_CODIGO = :OLD_EXE_CODIGO'
+      
+        'RETURNING EXE_CODIGO, EXE_DESCRICAO, EXE_DTATUALIZACAO, EXE_DTCA' +
+        'DASTRO, EXE_HRATUALIZACAO, EXE_HRCADASTRO, EXE_MATRICULA, EXE_NO' +
+        'TA, EXE_NOTAREVISAO, EXE_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM EXERCICIOS'
+      'WHERE EXE_CODIGO = :OLD_EXE_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT EXE_CODIGO, EXE_DESCRICAO, EXE_DTATUALIZACAO, EXE_DTCADAS' +
+        'TRO, '
+      '  EXE_HRATUALIZACAO, EXE_HRCADASTRO, EXE_MATRICULA, EXE_NOTA, '
+      '  EXE_NOTAREVISAO, EXE_USUARIO'
+      'FROM EXERCICIOS'
+      'WHERE EXE_CODIGO = :OLD_EXE_CODIGO')
+    Left = 424
+    Top = 608
+  end
+  object TRNfce: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 680
+    Top = 624
+  end
+  object UPNfce: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFCE'
+      '(NFC_ACREPORC, NFC_ACREVALOR, NFC_ALIQICMSCREDSN, '
+      '  NFC_BAIRRO, NFC_BASECOFINS, NFC_BASECOFINSST, '
+      '  NFC_BASEIBSCBS, NFC_BASEICMS, NFC_BASEICMSST, '
+      '  NFC_BASEIPI, NFC_BASEIS, NFC_BASEPIS, NFC_BASEPISST, '
+      '  NFC_CBSCREDPRES, NFC_CBSCREDPRESSUS, NFC_CBSDEVOLUCAO, '
+      '  NFC_CBSDIFERIMENTO, NFC_CBSMONO, NFC_CBSMONORETENCAO, '
+      '  NFC_CBSMONORETIDO, NFC_CBSVALOR, NFC_CEP, '
+      '  NFC_CFOP, NFC_CHAVEACESSO, NFC_CIDADE, NFC_CIDADECODIGO, '
+      '  NFC_CLIENTE, NFC_CNPJ, NFC_CODIGO, NFC_CODIGONFCE, '
+      '  NFC_CODIGONUMERICO, NFC_COMISSAO, NFC_COMISSAOPOR, '
+      '  NFC_COMPLEMENTO, NFC_CONDICAO, NFC_CONTATO, '
+      '  NFC_CONTINGENCIA, NFC_CPF, NFC_CUSTOTOTAL, '
+      '  NFC_DESCPORC, NFC_DESCVALOR, NFC_DTATUALIZACAO, '
+      '  NFC_DTCADASTRO, NFC_DTEMISSAO, NFC_ENDERECO, '
+      '  NFC_ESTADO, NFC_ESTADOCODIGO, NFC_FINALIDADE, '
+      '  NFC_FONE1, NFC_FORMAPAGTO, NFC_GOVERNAMENTAL, '
+      '  NFC_GOVERNAMENTALALIQRED, NFC_GOVERNAMENTALOP, '
+      '  NFC_HRATUALIZACAO, NFC_HRCADASTRO, NFC_IBSCREDPRES, '
+      '  NFC_IBSCREDPRESSUS, NFC_IBSMONO, NFC_IBSMONORETENCAO, '
+      
+        '  NFC_IBSMONORETIDO, NFC_IBSMUNDEVOLUCAO, NFC_IBSMUNDIFERIMENTO,' +
+        ' '
+      '  NFC_IBSMUNVALOR, NFC_IBSUFDEVOLUCAO, NFC_IBSUFDIFERIMENTO, '
+      '  NFC_IBSUFVALOR, NFC_IBSVALOR, NFC_IE, NFC_INFOADICFISCO, '
+      '  NFC_LUCROPORC, NFC_LUCROVALOR, NFC_MODELO, '
+      '  NFC_MOTIVOCANCELAMENTO, NFC_MOTIVOINUTILIZACAO, '
+      '  NFC_MOVIMENTAESTOQUE, NFC_MOVIMENTAFINANCEIRO, '
+      '  NFC_NOME, NFC_NOTACREDITO, NFC_NOTADEBITO, '
+      '  NFC_NUMERO, NFC_OBSERVACOES, NFC_PESOBRUTO, '
+      '  NFC_PESOLIQ, NFC_PROTOCOLO, NFC_PROTOCOLOCANC, '
+      '  NFC_PROTOCOLOCANCDH, NFC_PROTOCOLODH, NFC_PROTOCOLOINUT, '
+      '  NFC_PROTOCOLOINUTDH, NFC_QRCODE, NFC_SEQUENCIAITEM, '
+      '  NFC_SERIE, NFC_STATUS, NFC_TABELAPRECO, NFC_TIPOATENDIMENTO, '
+      '  NFC_TIPOCONSUMIDOR, NFC_TIPOEMISSAO, NFC_TIPOOPERACAO, '
+      '  NFC_TOTALCOFINS, NFC_TOTALCOFINSST, NFC_TOTALCOMISSAO, '
+      '  NFC_TOTALFCP, NFC_TOTALFCPST, NFC_TOTALICMS, '
+      '  NFC_TOTALICMSCREDSN, NFC_TOTALICMSST, NFC_TOTALICMSUFDEST, '
+      '  NFC_TOTALICMSUFREMET, NFC_TOTALIPI, NFC_TOTALIS, '
+      '  NFC_TOTALPIS, NFC_TOTALPISST, NFC_TOTALPRODUTOS, '
+      
+        '  NFC_TOTALTRIBUTOS, NFC_TOTALTRIBUTOSEST, NFC_TOTALTRIBUTOSFED,' +
+        ' '
+      '  NFC_TOTALTRIBUTOSIMP, NFC_TOTALTRIBUTOSMUN, NFC_USUARIO, '
+      '  NFC_VALORFRETE, NFC_VALORRECEBIDO, NFC_VALORTOTAL, '
+      '  NFC_VALORTOTALRTC, NFC_VALORTROCO, NFC_VENDA, '
+      '  NFC_VENDEDOR)'
+      
+        'VALUES (:NEW_NFC_ACREPORC, :NEW_NFC_ACREVALOR, :NEW_NFC_ALIQICMS' +
+        'CREDSN, '
+      '  :NEW_NFC_BAIRRO, :NEW_NFC_BASECOFINS, :NEW_NFC_BASECOFINSST, '
+      '  :NEW_NFC_BASEIBSCBS, :NEW_NFC_BASEICMS, :NEW_NFC_BASEICMSST, '
+      
+        '  :NEW_NFC_BASEIPI, :NEW_NFC_BASEIS, :NEW_NFC_BASEPIS, :NEW_NFC_' +
+        'BASEPISST, '
+      
+        '  :NEW_NFC_CBSCREDPRES, :NEW_NFC_CBSCREDPRESSUS, :NEW_NFC_CBSDEV' +
+        'OLUCAO, '
+      
+        '  :NEW_NFC_CBSDIFERIMENTO, :NEW_NFC_CBSMONO, :NEW_NFC_CBSMONORET' +
+        'ENCAO, '
+      '  :NEW_NFC_CBSMONORETIDO, :NEW_NFC_CBSVALOR, :NEW_NFC_CEP, '
+      
+        '  :NEW_NFC_CFOP, :NEW_NFC_CHAVEACESSO, :NEW_NFC_CIDADE, :NEW_NFC' +
+        '_CIDADECODIGO, '
+      
+        '  :NEW_NFC_CLIENTE, :NEW_NFC_CNPJ, gen_id(GEN_NFCE,1), :NEW_NFC_' +
+        'CODIGONFCE, '
+      
+        '  :NEW_NFC_CODIGONUMERICO, :NEW_NFC_COMISSAO, :NEW_NFC_COMISSAOP' +
+        'OR, '
+      '  :NEW_NFC_COMPLEMENTO, :NEW_NFC_CONDICAO, :NEW_NFC_CONTATO, '
+      '  :NEW_NFC_CONTINGENCIA, :NEW_NFC_CPF, :NEW_NFC_CUSTOTOTAL, '
+      
+        '  :NEW_NFC_DESCPORC, :NEW_NFC_DESCVALOR, :NEW_NFC_DTATUALIZACAO,' +
+        ' '
+      '  :NEW_NFC_DTCADASTRO, :NEW_NFC_DTEMISSAO, :NEW_NFC_ENDERECO, '
+      '  :NEW_NFC_ESTADO, :NEW_NFC_ESTADOCODIGO, :NEW_NFC_FINALIDADE, '
+      '  :NEW_NFC_FONE1, :NEW_NFC_FORMAPAGTO, :NEW_NFC_GOVERNAMENTAL, '
+      '  :NEW_NFC_GOVERNAMENTALALIQRED, :NEW_NFC_GOVERNAMENTALOP, '
+      
+        '  :NEW_NFC_HRATUALIZACAO, :NEW_NFC_HRCADASTRO, :NEW_NFC_IBSCREDP' +
+        'RES, '
+      
+        '  :NEW_NFC_IBSCREDPRESSUS, :NEW_NFC_IBSMONO, :NEW_NFC_IBSMONORET' +
+        'ENCAO, '
+      
+        '  :NEW_NFC_IBSMONORETIDO, :NEW_NFC_IBSMUNDEVOLUCAO, :NEW_NFC_IBS' +
+        'MUNDIFERIMENTO, '
+      
+        '  :NEW_NFC_IBSMUNVALOR, :NEW_NFC_IBSUFDEVOLUCAO, :NEW_NFC_IBSUFD' +
+        'IFERIMENTO, '
+      
+        '  :NEW_NFC_IBSUFVALOR, :NEW_NFC_IBSVALOR, :NEW_NFC_IE, :NEW_NFC_' +
+        'INFOADICFISCO, '
+      '  :NEW_NFC_LUCROPORC, :NEW_NFC_LUCROVALOR, :NEW_NFC_MODELO, '
+      '  :NEW_NFC_MOTIVOCANCELAMENTO, :NEW_NFC_MOTIVOINUTILIZACAO, '
+      '  :NEW_NFC_MOVIMENTAESTOQUE, :NEW_NFC_MOVIMENTAFINANCEIRO, '
+      '  :NEW_NFC_NOME, :NEW_NFC_NOTACREDITO, :NEW_NFC_NOTADEBITO, '
+      '  :NEW_NFC_NUMERO, :NEW_NFC_OBSERVACOES, :NEW_NFC_PESOBRUTO, '
+      '  :NEW_NFC_PESOLIQ, :NEW_NFC_PROTOCOLO, :NEW_NFC_PROTOCOLOCANC, '
+      
+        '  :NEW_NFC_PROTOCOLOCANCDH, :NEW_NFC_PROTOCOLODH, :NEW_NFC_PROTO' +
+        'COLOINUT, '
+      
+        '  :NEW_NFC_PROTOCOLOINUTDH, :NEW_NFC_QRCODE, :NEW_NFC_SEQUENCIAI' +
+        'TEM, '
+      
+        '  :NEW_NFC_SERIE, :NEW_NFC_STATUS, :NEW_NFC_TABELAPRECO, :NEW_NF' +
+        'C_TIPOATENDIMENTO, '
+      
+        '  :NEW_NFC_TIPOCONSUMIDOR, :NEW_NFC_TIPOEMISSAO, :NEW_NFC_TIPOOP' +
+        'ERACAO, '
+      
+        '  :NEW_NFC_TOTALCOFINS, :NEW_NFC_TOTALCOFINSST, :NEW_NFC_TOTALCO' +
+        'MISSAO, '
+      '  :NEW_NFC_TOTALFCP, :NEW_NFC_TOTALFCPST, :NEW_NFC_TOTALICMS, '
+      
+        '  :NEW_NFC_TOTALICMSCREDSN, :NEW_NFC_TOTALICMSST, :NEW_NFC_TOTAL' +
+        'ICMSUFDEST, '
+      
+        '  :NEW_NFC_TOTALICMSUFREMET, :NEW_NFC_TOTALIPI, :NEW_NFC_TOTALIS' +
+        ', '
+      
+        '  :NEW_NFC_TOTALPIS, :NEW_NFC_TOTALPISST, :NEW_NFC_TOTALPRODUTOS' +
+        ', '
+      
+        '  :NEW_NFC_TOTALTRIBUTOS, :NEW_NFC_TOTALTRIBUTOSEST, :NEW_NFC_TO' +
+        'TALTRIBUTOSFED, '
+      
+        '  :NEW_NFC_TOTALTRIBUTOSIMP, :NEW_NFC_TOTALTRIBUTOSMUN, :NEW_NFC' +
+        '_USUARIO, '
+      
+        '  :NEW_NFC_VALORFRETE, :NEW_NFC_VALORRECEBIDO, :NEW_NFC_VALORTOT' +
+        'AL, '
+      '  :NEW_NFC_VALORTOTALRTC, :NEW_NFC_VALORTROCO, :NEW_NFC_VENDA, '
+      '  :NEW_NFC_VENDEDOR)'
+      
+        'RETURNING NFC_ACREPORC, NFC_ACREVALOR, NFC_ALIQICMSCREDSN, NFC_B' +
+        'AIRRO, NFC_BASECOFINS, NFC_BASECOFINSST, NFC_BASEIBSCBS, NFC_BAS' +
+        'EICMS, NFC_BASEICMSST, NFC_BASEIPI, NFC_BASEIS, NFC_BASEPIS, NFC' +
+        '_BASEPISST, NFC_CBSCREDPRES, NFC_CBSCREDPRESSUS, NFC_CBSDEVOLUCA' +
+        'O, NFC_CBSDIFERIMENTO, NFC_CBSMONO, NFC_CBSMONORETENCAO, NFC_CBS' +
+        'MONORETIDO, NFC_CBSVALOR, NFC_CEP, NFC_CFOP, NFC_CHAVEACESSO, NF' +
+        'C_CIDADE, NFC_CIDADECODIGO, NFC_CLIENTE, NFC_CNPJ, NFC_CODIGO, N' +
+        'FC_CODIGONFCE, NFC_CODIGONUMERICO, NFC_COMISSAO, NFC_COMISSAOPOR' +
+        ', NFC_COMPLEMENTO, NFC_CONDICAO, NFC_CONTATO, NFC_CONTINGENCIA, ' +
+        'NFC_CPF, NFC_CUSTOTOTAL, NFC_DESCPORC, NFC_DESCVALOR, NFC_DTATUA' +
+        'LIZACAO, NFC_DTCADASTRO, NFC_DTEMISSAO, NFC_ENDERECO, NFC_ESTADO' +
+        ', NFC_ESTADOCODIGO, NFC_FINALIDADE, NFC_FONE1, NFC_FORMAPAGTO, N' +
+        'FC_GOVERNAMENTAL, NFC_GOVERNAMENTALALIQRED, NFC_GOVERNAMENTALOP,' +
+        ' NFC_HRATUALIZACAO, NFC_HRCADASTRO, NFC_IBSCREDPRES, NFC_IBSCRED' +
+        'PRESSUS, NFC_IBSMONO, NFC_IBSMONORETENCAO, NFC_IBSMONORETIDO, NF' +
+        'C_IBSMUNDEVOLUCAO, NFC_IBSMUNDIFERIMENTO, NFC_IBSMUNVALOR, NFC_I' +
+        'BSUFDEVOLUCAO, NFC_IBSUFDIFERIMENTO, NFC_IBSUFVALOR, NFC_IBSVALO' +
+        'R, NFC_IE, NFC_INFOADICFISCO, NFC_LUCROPORC, NFC_LUCROVALOR, NFC' +
+        '_MODELO, NFC_MOTIVOCANCELAMENTO, NFC_MOTIVOINUTILIZACAO, NFC_MOV' +
+        'IMENTAESTOQUE, NFC_MOVIMENTAFINANCEIRO, NFC_NOME, NFC_NOTACREDIT' +
+        'O, NFC_NOTADEBITO, NFC_NUMERO, NFC_OBSERVACOES, NFC_PESOBRUTO, N' +
+        'FC_PESOLIQ, NFC_PROTOCOLO, NFC_PROTOCOLOCANC, NFC_PROTOCOLOCANCD' +
+        'H, NFC_PROTOCOLODH, NFC_PROTOCOLOINUT, NFC_PROTOCOLOINUTDH, NFC_' +
+        'QRCODE, NFC_SEQUENCIAITEM, NFC_SERIE, NFC_STATUS, NFC_TABELAPREC' +
+        'O, NFC_TIPOATENDIMENTO, NFC_TIPOCONSUMIDOR, NFC_TIPOEMISSAO, NFC' +
+        '_TIPOOPERACAO, NFC_TOTALCOFINS, NFC_TOTALCOFINSST, NFC_TOTALCOMI' +
+        'SSAO, NFC_TOTALFCP, NFC_TOTALFCPST, NFC_TOTALICMS, NFC_TOTALICMS' +
+        'CREDSN, NFC_TOTALICMSST, NFC_TOTALICMSUFDEST, NFC_TOTALICMSUFREM' +
+        'ET, NFC_TOTALIPI, NFC_TOTALIS, NFC_TOTALPIS, NFC_TOTALPISST, NFC' +
+        '_TOTALPRODUTOS, NFC_TOTALTRIBUTOS, NFC_TOTALTRIBUTOSEST, NFC_TOT' +
+        'ALTRIBUTOSFED, NFC_TOTALTRIBUTOSIMP, NFC_TOTALTRIBUTOSMUN, NFC_U' +
+        'SUARIO, NFC_VALORFRETE, NFC_VALORRECEBIDO, NFC_VALORTOTAL, NFC_V' +
+        'ALORTOTALRTC, NFC_VALORTROCO, NFC_VENDA, NFC_VENDEDOR')
+    ModifySQL.Strings = (
+      'UPDATE NFCE'
+      
+        'SET NFC_ACREPORC = :NEW_NFC_ACREPORC, NFC_ACREVALOR = :NEW_NFC_A' +
+        'CREVALOR, '
+      
+        '  NFC_ALIQICMSCREDSN = :NEW_NFC_ALIQICMSCREDSN, NFC_BAIRRO = :NE' +
+        'W_NFC_BAIRRO, '
+      
+        '  NFC_BASECOFINS = :NEW_NFC_BASECOFINS, NFC_BASECOFINSST = :NEW_' +
+        'NFC_BASECOFINSST, '
+      
+        '  NFC_BASEIBSCBS = :NEW_NFC_BASEIBSCBS, NFC_BASEICMS = :NEW_NFC_' +
+        'BASEICMS, '
+      
+        '  NFC_BASEICMSST = :NEW_NFC_BASEICMSST, NFC_BASEIPI = :NEW_NFC_B' +
+        'ASEIPI, '
+      '  NFC_BASEIS = :NEW_NFC_BASEIS, NFC_BASEPIS = :NEW_NFC_BASEPIS, '
+      
+        '  NFC_BASEPISST = :NEW_NFC_BASEPISST, NFC_CBSCREDPRES = :NEW_NFC' +
+        '_CBSCREDPRES, '
+      
+        '  NFC_CBSCREDPRESSUS = :NEW_NFC_CBSCREDPRESSUS, NFC_CBSDEVOLUCAO' +
+        ' = :NEW_NFC_CBSDEVOLUCAO, '
+      
+        '  NFC_CBSDIFERIMENTO = :NEW_NFC_CBSDIFERIMENTO, NFC_CBSMONO = :N' +
+        'EW_NFC_CBSMONO, '
+      
+        '  NFC_CBSMONORETENCAO = :NEW_NFC_CBSMONORETENCAO, NFC_CBSMONORET' +
+        'IDO = :NEW_NFC_CBSMONORETIDO, '
+      '  NFC_CBSVALOR = :NEW_NFC_CBSVALOR, NFC_CEP = :NEW_NFC_CEP, '
+      
+        '  NFC_CFOP = :NEW_NFC_CFOP, NFC_CHAVEACESSO = :NEW_NFC_CHAVEACES' +
+        'SO, '
+      
+        '  NFC_CIDADE = :NEW_NFC_CIDADE, NFC_CIDADECODIGO = :NEW_NFC_CIDA' +
+        'DECODIGO, '
+      '  NFC_CLIENTE = :NEW_NFC_CLIENTE, NFC_CNPJ = :NEW_NFC_CNPJ, '
+      
+        '  NFC_CODIGO = :NEW_NFC_CODIGO, NFC_CODIGONFCE = :NEW_NFC_CODIGO' +
+        'NFCE, '
+      
+        '  NFC_CODIGONUMERICO = :NEW_NFC_CODIGONUMERICO, NFC_COMISSAO = :' +
+        'NEW_NFC_COMISSAO, '
+      
+        '  NFC_COMISSAOPOR = :NEW_NFC_COMISSAOPOR, NFC_COMPLEMENTO = :NEW' +
+        '_NFC_COMPLEMENTO, '
+      
+        '  NFC_CONDICAO = :NEW_NFC_CONDICAO, NFC_CONTATO = :NEW_NFC_CONTA' +
+        'TO, '
+      
+        '  NFC_CONTINGENCIA = :NEW_NFC_CONTINGENCIA, NFC_CPF = :NEW_NFC_C' +
+        'PF, '
+      
+        '  NFC_CUSTOTOTAL = :NEW_NFC_CUSTOTOTAL, NFC_DESCPORC = :NEW_NFC_' +
+        'DESCPORC, '
+      
+        '  NFC_DESCVALOR = :NEW_NFC_DESCVALOR, NFC_DTATUALIZACAO = :NEW_N' +
+        'FC_DTATUALIZACAO, '
+      
+        '  NFC_DTCADASTRO = :NEW_NFC_DTCADASTRO, NFC_DTEMISSAO = :NEW_NFC' +
+        '_DTEMISSAO, '
+      
+        '  NFC_ENDERECO = :NEW_NFC_ENDERECO, NFC_ESTADO = :NEW_NFC_ESTADO' +
+        ', '
+      
+        '  NFC_ESTADOCODIGO = :NEW_NFC_ESTADOCODIGO, NFC_FINALIDADE = :NE' +
+        'W_NFC_FINALIDADE, '
+      
+        '  NFC_FONE1 = :NEW_NFC_FONE1, NFC_FORMAPAGTO = :NEW_NFC_FORMAPAG' +
+        'TO, '
+      
+        '  NFC_GOVERNAMENTAL = :NEW_NFC_GOVERNAMENTAL, NFC_GOVERNAMENTALA' +
+        'LIQRED = :NEW_NFC_GOVERNAMENTALALIQRED, '
+      
+        '  NFC_GOVERNAMENTALOP = :NEW_NFC_GOVERNAMENTALOP, NFC_HRATUALIZA' +
+        'CAO = :NEW_NFC_HRATUALIZACAO, '
+      
+        '  NFC_HRCADASTRO = :NEW_NFC_HRCADASTRO, NFC_IBSCREDPRES = :NEW_N' +
+        'FC_IBSCREDPRES, '
+      
+        '  NFC_IBSCREDPRESSUS = :NEW_NFC_IBSCREDPRESSUS, NFC_IBSMONO = :N' +
+        'EW_NFC_IBSMONO, '
+      
+        '  NFC_IBSMONORETENCAO = :NEW_NFC_IBSMONORETENCAO, NFC_IBSMONORET' +
+        'IDO = :NEW_NFC_IBSMONORETIDO, '
+      
+        '  NFC_IBSMUNDEVOLUCAO = :NEW_NFC_IBSMUNDEVOLUCAO, NFC_IBSMUNDIFE' +
+        'RIMENTO = :NEW_NFC_IBSMUNDIFERIMENTO, '
+      
+        '  NFC_IBSMUNVALOR = :NEW_NFC_IBSMUNVALOR, NFC_IBSUFDEVOLUCAO = :' +
+        'NEW_NFC_IBSUFDEVOLUCAO, '
+      
+        '  NFC_IBSUFDIFERIMENTO = :NEW_NFC_IBSUFDIFERIMENTO, NFC_IBSUFVAL' +
+        'OR = :NEW_NFC_IBSUFVALOR, '
+      '  NFC_IBSVALOR = :NEW_NFC_IBSVALOR, NFC_IE = :NEW_NFC_IE, '
+      
+        '  NFC_INFOADICFISCO = :NEW_NFC_INFOADICFISCO, NFC_LUCROPORC = :N' +
+        'EW_NFC_LUCROPORC, '
+      
+        '  NFC_LUCROVALOR = :NEW_NFC_LUCROVALOR, NFC_MODELO = :NEW_NFC_MO' +
+        'DELO, '
+      
+        '  NFC_MOTIVOCANCELAMENTO = :NEW_NFC_MOTIVOCANCELAMENTO, NFC_MOTI' +
+        'VOINUTILIZACAO = :NEW_NFC_MOTIVOINUTILIZACAO, '
+      
+        '  NFC_MOVIMENTAESTOQUE = :NEW_NFC_MOVIMENTAESTOQUE, NFC_MOVIMENT' +
+        'AFINANCEIRO = :NEW_NFC_MOVIMENTAFINANCEIRO, '
+      
+        '  NFC_NOME = :NEW_NFC_NOME, NFC_NOTACREDITO = :NEW_NFC_NOTACREDI' +
+        'TO, '
+      
+        '  NFC_NOTADEBITO = :NEW_NFC_NOTADEBITO, NFC_NUMERO = :NEW_NFC_NU' +
+        'MERO, '
+      
+        '  NFC_OBSERVACOES = :NEW_NFC_OBSERVACOES, NFC_PESOBRUTO = :NEW_N' +
+        'FC_PESOBRUTO, '
+      
+        '  NFC_PESOLIQ = :NEW_NFC_PESOLIQ, NFC_PROTOCOLO = :NEW_NFC_PROTO' +
+        'COLO, '
+      
+        '  NFC_PROTOCOLOCANC = :NEW_NFC_PROTOCOLOCANC, NFC_PROTOCOLOCANCD' +
+        'H = :NEW_NFC_PROTOCOLOCANCDH, '
+      
+        '  NFC_PROTOCOLODH = :NEW_NFC_PROTOCOLODH, NFC_PROTOCOLOINUT = :N' +
+        'EW_NFC_PROTOCOLOINUT, '
+      
+        '  NFC_PROTOCOLOINUTDH = :NEW_NFC_PROTOCOLOINUTDH, NFC_QRCODE = :' +
+        'NEW_NFC_QRCODE, '
+      
+        '  NFC_SEQUENCIAITEM = :NEW_NFC_SEQUENCIAITEM, NFC_SERIE = :NEW_N' +
+        'FC_SERIE, '
+      
+        '  NFC_STATUS = :NEW_NFC_STATUS, NFC_TABELAPRECO = :NEW_NFC_TABEL' +
+        'APRECO, '
+      
+        '  NFC_TIPOATENDIMENTO = :NEW_NFC_TIPOATENDIMENTO, NFC_TIPOCONSUM' +
+        'IDOR = :NEW_NFC_TIPOCONSUMIDOR, '
+      
+        '  NFC_TIPOEMISSAO = :NEW_NFC_TIPOEMISSAO, NFC_TIPOOPERACAO = :NE' +
+        'W_NFC_TIPOOPERACAO, '
+      
+        '  NFC_TOTALCOFINS = :NEW_NFC_TOTALCOFINS, NFC_TOTALCOFINSST = :N' +
+        'EW_NFC_TOTALCOFINSST, '
+      
+        '  NFC_TOTALCOMISSAO = :NEW_NFC_TOTALCOMISSAO, NFC_TOTALFCP = :NE' +
+        'W_NFC_TOTALFCP, '
+      
+        '  NFC_TOTALFCPST = :NEW_NFC_TOTALFCPST, NFC_TOTALICMS = :NEW_NFC' +
+        '_TOTALICMS, '
+      
+        '  NFC_TOTALICMSCREDSN = :NEW_NFC_TOTALICMSCREDSN, NFC_TOTALICMSS' +
+        'T = :NEW_NFC_TOTALICMSST, '
+      
+        '  NFC_TOTALICMSUFDEST = :NEW_NFC_TOTALICMSUFDEST, NFC_TOTALICMSU' +
+        'FREMET = :NEW_NFC_TOTALICMSUFREMET, '
+      
+        '  NFC_TOTALIPI = :NEW_NFC_TOTALIPI, NFC_TOTALIS = :NEW_NFC_TOTAL' +
+        'IS, '
+      
+        '  NFC_TOTALPIS = :NEW_NFC_TOTALPIS, NFC_TOTALPISST = :NEW_NFC_TO' +
+        'TALPISST, '
+      
+        '  NFC_TOTALPRODUTOS = :NEW_NFC_TOTALPRODUTOS, NFC_TOTALTRIBUTOS ' +
+        '= :NEW_NFC_TOTALTRIBUTOS, '
+      
+        '  NFC_TOTALTRIBUTOSEST = :NEW_NFC_TOTALTRIBUTOSEST, NFC_TOTALTRI' +
+        'BUTOSFED = :NEW_NFC_TOTALTRIBUTOSFED, '
+      
+        '  NFC_TOTALTRIBUTOSIMP = :NEW_NFC_TOTALTRIBUTOSIMP, NFC_TOTALTRI' +
+        'BUTOSMUN = :NEW_NFC_TOTALTRIBUTOSMUN, '
+      
+        '  NFC_USUARIO = :NEW_NFC_USUARIO, NFC_VALORFRETE = :NEW_NFC_VALO' +
+        'RFRETE, '
+      
+        '  NFC_VALORRECEBIDO = :NEW_NFC_VALORRECEBIDO, NFC_VALORTOTAL = :' +
+        'NEW_NFC_VALORTOTAL, '
+      
+        '  NFC_VALORTOTALRTC = :NEW_NFC_VALORTOTALRTC, NFC_VALORTROCO = :' +
+        'NEW_NFC_VALORTROCO, '
+      '  NFC_VENDA = :NEW_NFC_VENDA, NFC_VENDEDOR = :NEW_NFC_VENDEDOR'
+      'WHERE NFC_CODIGO = :OLD_NFC_CODIGO'
+      
+        'RETURNING NFC_ACREPORC, NFC_ACREVALOR, NFC_ALIQICMSCREDSN, NFC_B' +
+        'AIRRO, NFC_BASECOFINS, NFC_BASECOFINSST, NFC_BASEIBSCBS, NFC_BAS' +
+        'EICMS, NFC_BASEICMSST, NFC_BASEIPI, NFC_BASEIS, NFC_BASEPIS, NFC' +
+        '_BASEPISST, NFC_CBSCREDPRES, NFC_CBSCREDPRESSUS, NFC_CBSDEVOLUCA' +
+        'O, NFC_CBSDIFERIMENTO, NFC_CBSMONO, NFC_CBSMONORETENCAO, NFC_CBS' +
+        'MONORETIDO, NFC_CBSVALOR, NFC_CEP, NFC_CFOP, NFC_CHAVEACESSO, NF' +
+        'C_CIDADE, NFC_CIDADECODIGO, NFC_CLIENTE, NFC_CNPJ, NFC_CODIGO, N' +
+        'FC_CODIGONFCE, NFC_CODIGONUMERICO, NFC_COMISSAO, NFC_COMISSAOPOR' +
+        ', NFC_COMPLEMENTO, NFC_CONDICAO, NFC_CONTATO, NFC_CONTINGENCIA, ' +
+        'NFC_CPF, NFC_CUSTOTOTAL, NFC_DESCPORC, NFC_DESCVALOR, NFC_DTATUA' +
+        'LIZACAO, NFC_DTCADASTRO, NFC_DTEMISSAO, NFC_ENDERECO, NFC_ESTADO' +
+        ', NFC_ESTADOCODIGO, NFC_FINALIDADE, NFC_FONE1, NFC_FORMAPAGTO, N' +
+        'FC_GOVERNAMENTAL, NFC_GOVERNAMENTALALIQRED, NFC_GOVERNAMENTALOP,' +
+        ' NFC_HRATUALIZACAO, NFC_HRCADASTRO, NFC_IBSCREDPRES, NFC_IBSCRED' +
+        'PRESSUS, NFC_IBSMONO, NFC_IBSMONORETENCAO, NFC_IBSMONORETIDO, NF' +
+        'C_IBSMUNDEVOLUCAO, NFC_IBSMUNDIFERIMENTO, NFC_IBSMUNVALOR, NFC_I' +
+        'BSUFDEVOLUCAO, NFC_IBSUFDIFERIMENTO, NFC_IBSUFVALOR, NFC_IBSVALO' +
+        'R, NFC_IE, NFC_INFOADICFISCO, NFC_LUCROPORC, NFC_LUCROVALOR, NFC' +
+        '_MODELO, NFC_MOTIVOCANCELAMENTO, NFC_MOTIVOINUTILIZACAO, NFC_MOV' +
+        'IMENTAESTOQUE, NFC_MOVIMENTAFINANCEIRO, NFC_NOME, NFC_NOTACREDIT' +
+        'O, NFC_NOTADEBITO, NFC_NUMERO, NFC_OBSERVACOES, NFC_PESOBRUTO, N' +
+        'FC_PESOLIQ, NFC_PROTOCOLO, NFC_PROTOCOLOCANC, NFC_PROTOCOLOCANCD' +
+        'H, NFC_PROTOCOLODH, NFC_PROTOCOLOINUT, NFC_PROTOCOLOINUTDH, NFC_' +
+        'QRCODE, NFC_SEQUENCIAITEM, NFC_SERIE, NFC_STATUS, NFC_TABELAPREC' +
+        'O, NFC_TIPOATENDIMENTO, NFC_TIPOCONSUMIDOR, NFC_TIPOEMISSAO, NFC' +
+        '_TIPOOPERACAO, NFC_TOTALCOFINS, NFC_TOTALCOFINSST, NFC_TOTALCOMI' +
+        'SSAO, NFC_TOTALFCP, NFC_TOTALFCPST, NFC_TOTALICMS, NFC_TOTALICMS' +
+        'CREDSN, NFC_TOTALICMSST, NFC_TOTALICMSUFDEST, NFC_TOTALICMSUFREM' +
+        'ET, NFC_TOTALIPI, NFC_TOTALIS, NFC_TOTALPIS, NFC_TOTALPISST, NFC' +
+        '_TOTALPRODUTOS, NFC_TOTALTRIBUTOS, NFC_TOTALTRIBUTOSEST, NFC_TOT' +
+        'ALTRIBUTOSFED, NFC_TOTALTRIBUTOSIMP, NFC_TOTALTRIBUTOSMUN, NFC_U' +
+        'SUARIO, NFC_VALORFRETE, NFC_VALORRECEBIDO, NFC_VALORTOTAL, NFC_V' +
+        'ALORTOTALRTC, NFC_VALORTROCO, NFC_VENDA, NFC_VENDEDOR')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFCE'
+      'WHERE NFC_CODIGO = :OLD_NFC_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NFC_ACREPORC, NFC_ACREVALOR, NFC_ALIQICMSCREDSN, NFC_BAIR' +
+        'RO, '
+      
+        '  NFC_BASECOFINS, NFC_BASECOFINSST, NFC_BASEIBSCBS, NFC_BASEICMS' +
+        ', '
+      
+        '  NFC_BASEICMSST, NFC_BASEIPI, NFC_BASEIS, NFC_BASEPIS, NFC_BASE' +
+        'PISST, '
+      
+        '  NFC_CBSCREDPRES, NFC_CBSCREDPRESSUS, NFC_CBSDEVOLUCAO, NFC_CBS' +
+        'DIFERIMENTO, '
+      
+        '  NFC_CBSMONO, NFC_CBSMONORETENCAO, NFC_CBSMONORETIDO, NFC_CBSVA' +
+        'LOR, '
+      
+        '  NFC_CEP, NFC_CFOP, NFC_CHAVEACESSO, NFC_CIDADE, NFC_CIDADECODI' +
+        'GO, '
+      
+        '  NFC_CLIENTE, NFC_CNPJ, NFC_CODIGO, NFC_CODIGONFCE, NFC_CODIGON' +
+        'UMERICO, '
+      '  NFC_COMISSAO, NFC_COMISSAOPOR, NFC_COMPLEMENTO, NFC_CONDICAO, '
+      '  NFC_CONTATO, NFC_CONTINGENCIA, NFC_CPF, NFC_CUSTOTOTAL, '
+      
+        '  NFC_DESCPORC, NFC_DESCVALOR, NFC_DTATUALIZACAO, NFC_DTCADASTRO' +
+        ', '
+      '  NFC_DTEMISSAO, NFC_ENDERECO, NFC_ESTADO, NFC_ESTADOCODIGO, '
+      '  NFC_FINALIDADE, NFC_FONE1, NFC_FORMAPAGTO, NFC_GOVERNAMENTAL, '
+      
+        '  NFC_GOVERNAMENTALALIQRED, NFC_GOVERNAMENTALOP, NFC_HRATUALIZAC' +
+        'AO, '
+      
+        '  NFC_HRCADASTRO, NFC_IBSCREDPRES, NFC_IBSCREDPRESSUS, NFC_IBSMO' +
+        'NO, '
+      '  NFC_IBSMONORETENCAO, NFC_IBSMONORETIDO, NFC_IBSMUNDEVOLUCAO, '
+      '  NFC_IBSMUNDIFERIMENTO, NFC_IBSMUNVALOR, NFC_IBSUFDEVOLUCAO, '
+      '  NFC_IBSUFDIFERIMENTO, NFC_IBSUFVALOR, NFC_IBSVALOR, NFC_IE, '
+      '  NFC_INFOADICFISCO, NFC_LUCROPORC, NFC_LUCROVALOR, NFC_MODELO, '
+      
+        '  NFC_MOTIVOCANCELAMENTO, NFC_MOTIVOINUTILIZACAO, NFC_MOVIMENTAE' +
+        'STOQUE, '
+      
+        '  NFC_MOVIMENTAFINANCEIRO, NFC_NOME, NFC_NOTACREDITO, NFC_NOTADE' +
+        'BITO, '
+      '  NFC_NUMERO, NFC_OBSERVACOES, NFC_PESOBRUTO, NFC_PESOLIQ, '
+      
+        '  NFC_PROTOCOLO, NFC_PROTOCOLOCANC, NFC_PROTOCOLOCANCDH, NFC_PRO' +
+        'TOCOLODH, '
+      
+        '  NFC_PROTOCOLOINUT, NFC_PROTOCOLOINUTDH, NFC_QRCODE, NFC_SEQUEN' +
+        'CIAITEM, '
+      '  NFC_SERIE, NFC_STATUS, NFC_TABELAPRECO, NFC_TIPOATENDIMENTO, '
+      
+        '  NFC_TIPOCONSUMIDOR, NFC_TIPOEMISSAO, NFC_TIPOOPERACAO, NFC_TOT' +
+        'ALCOFINS, '
+      
+        '  NFC_TOTALCOFINSST, NFC_TOTALCOMISSAO, NFC_TOTALFCP, NFC_TOTALF' +
+        'CPST, '
+      
+        '  NFC_TOTALICMS, NFC_TOTALICMSCREDSN, NFC_TOTALICMSST, NFC_TOTAL' +
+        'ICMSUFDEST, '
+      
+        '  NFC_TOTALICMSUFREMET, NFC_TOTALIPI, NFC_TOTALIS, NFC_TOTALPIS,' +
+        ' '
+      
+        '  NFC_TOTALPISST, NFC_TOTALPRODUTOS, NFC_TOTALTRIBUTOS, NFC_TOTA' +
+        'LTRIBUTOSEST, '
+      
+        '  NFC_TOTALTRIBUTOSFED, NFC_TOTALTRIBUTOSIMP, NFC_TOTALTRIBUTOSM' +
+        'UN, '
+      
+        '  NFC_USUARIO, NFC_VALORFRETE, NFC_VALORRECEBIDO, NFC_VALORTOTAL' +
+        ', '
+      '  NFC_VALORTOTALRTC, NFC_VALORTROCO, NFC_VENDA, NFC_VENDEDOR'
+      'FROM NFCE'
+      'WHERE NFC_CODIGO = :OLD_NFC_CODIGO')
+    Left = 680
+    Top = 592
+  end
+  object TBNfce: TFDQuery
+    AfterInsert = TBNfceAfterInsert
+    Connection = FDConnection1
+    Transaction = TRNfce
+    UpdateOptions.AssignedValues = [uvFetchGeneratorsPoint]
+    UpdateOptions.FetchGeneratorsPoint = gpNone
+    UpdateObject = UPNfce
+    SQL.Strings = (
+      'select'
+      'NFC_ACREPORC,'
+      'NFC_ACREVALOR,'
+      'NFC_ALIQICMSCREDSN,'
+      'NFC_BAIRRO,'
+      'NFC_BASECOFINS,'
+      'NFC_BASECOFINSST,'
+      'NFC_BASEIBSCBS,'
+      'NFC_BASEICMS,'
+      'NFC_BASEICMSST,'
+      'NFC_BASEIPI,'
+      'NFC_BASEIS,'
+      'NFC_BASEPIS,'
+      'NFC_BASEPISST,'
+      'NFC_CBSCREDPRES,'
+      'NFC_CBSCREDPRESSUS,'
+      'NFC_CBSDEVOLUCAO,'
+      'NFC_CBSDIFERIMENTO,'
+      'NFC_CBSMONO,'
+      'NFC_CBSMONORETENCAO,'
+      'NFC_CBSMONORETIDO,'
+      'NFC_CBSVALOR,'
+      'NFC_CEP,'
+      'NFC_CFOP,'
+      'NFC_CHAVEACESSO,'
+      'NFC_CIDADE,'
+      'NFC_CIDADECODIGO,'
+      'NFC_CLIENTE,'
+      'NFC_CNPJ,'
+      'NFC_CODIGO,'
+      'NFC_CODIGONFCE,'
+      'NFC_CODIGONUMERICO,'
+      'NFC_COMISSAO,'
+      'NFC_COMISSAOPOR,'
+      'NFC_COMPLEMENTO,'
+      'NFC_CONDICAO,'
+      'NFC_CONTATO,'
+      'NFC_CONTINGENCIA,'
+      'NFC_CPF,'
+      'NFC_CUSTOTOTAL,'
+      'NFC_DESCPORC,'
+      'NFC_DESCVALOR,'
+      'NFC_DTATUALIZACAO,'
+      'NFC_DTCADASTRO,'
+      'NFC_DTEMISSAO,'
+      'NFC_ENDERECO,'
+      'NFC_ESTADO,'
+      'NFC_ESTADOCODIGO,'
+      'NFC_FINALIDADE,'
+      'NFC_FONE1,'
+      'NFC_FORMAPAGTO,'
+      'NFC_GOVERNAMENTAL,'
+      'NFC_GOVERNAMENTALALIQRED,'
+      'NFC_GOVERNAMENTALOP,'
+      'NFC_HRATUALIZACAO,'
+      'NFC_HRCADASTRO,'
+      'NFC_IBSCREDPRES,'
+      'NFC_IBSCREDPRESSUS,'
+      'NFC_IBSMONO,'
+      'NFC_IBSMONORETENCAO,'
+      'NFC_IBSMONORETIDO,'
+      'NFC_IBSMUNDEVOLUCAO,'
+      'NFC_IBSMUNDIFERIMENTO,'
+      'NFC_IBSMUNVALOR,'
+      'NFC_IBSUFDEVOLUCAO,'
+      'NFC_IBSUFDIFERIMENTO,'
+      'NFC_IBSUFVALOR,'
+      'NFC_IBSVALOR,'
+      'NFC_IE,'
+      'NFC_INFOADICFISCO,'
+      'NFC_LUCROPORC,'
+      'NFC_LUCROVALOR,'
+      'NFC_MODELO,'
+      'NFC_MOTIVOCANCELAMENTO,'
+      'NFC_MOTIVOINUTILIZACAO,'
+      'NFC_MOVIMENTAESTOQUE,'
+      'NFC_MOVIMENTAFINANCEIRO,'
+      'NFC_NOME,'
+      'NFC_NOTACREDITO,'
+      'NFC_NOTADEBITO,'
+      'NFC_NUMERO,'
+      'NFC_OBSERVACOES,'
+      'NFC_PESOBRUTO,'
+      'NFC_PESOLIQ,'
+      'NFC_PROTOCOLO,'
+      'NFC_PROTOCOLOCANC,'
+      'NFC_PROTOCOLOCANCDH,'
+      'NFC_PROTOCOLODH,'
+      'NFC_PROTOCOLOINUT,'
+      'NFC_PROTOCOLOINUTDH,'
+      'NFC_QRCODE,'
+      'NFC_SEQUENCIAITEM,'
+      'NFC_SERIE,'
+      'NFC_STATUS,'
+      'NFC_TABELAPRECO,'
+      'NFC_TIPOATENDIMENTO,'
+      'NFC_TIPOCONSUMIDOR,'
+      'NFC_TIPOEMISSAO,'
+      'NFC_TIPOOPERACAO,'
+      'NFC_TOTALCOFINS,'
+      'NFC_TOTALCOFINSST,'
+      'NFC_TOTALCOMISSAO,'
+      'NFC_TOTALFCP,'
+      'NFC_TOTALFCPST,'
+      'NFC_TOTALICMS,'
+      'NFC_TOTALICMSCREDSN,'
+      'NFC_TOTALICMSST,'
+      'NFC_TOTALICMSUFDEST,'
+      'NFC_TOTALICMSUFREMET,'
+      'NFC_TOTALIPI,'
+      'NFC_TOTALIS,'
+      'NFC_TOTALPIS,'
+      'NFC_TOTALPISST,'
+      'NFC_TOTALPRODUTOS,'
+      'NFC_TOTALTRIBUTOS,'
+      'NFC_TOTALTRIBUTOSEST,'
+      'NFC_TOTALTRIBUTOSFED,'
+      'NFC_TOTALTRIBUTOSIMP,'
+      'NFC_TOTALTRIBUTOSMUN,'
+      'NFC_USUARIO,'
+      'NFC_VALORFRETE,'
+      'NFC_VALORRECEBIDO,'
+      'NFC_VALORTOTAL,'
+      'NFC_VALORTOTALRTC,'
+      'NFC_VALORTROCO,'
+      'NFC_VENDA,'
+      'NFC_VENDEDOR,'
+      'CPG_DESCRICAO,'
+      'NAT_CALCULACOMISSAO,'
+      'NAT_CALCULACREDITOSN,'
+      'NAT_DESCRICAO,'
+      'VEN_NOME'
+      'from NFCE '
+      'left join VENDEDORES as vendedores on NFC_VENDEDOR=VEN_CODIGO'
+      'left join CONDICOES on NFC_CONDICAO=CPG_CODIGO'
+      'left join NATUREZAS on NFC_CFOP=NAT_CODIGO'
+      'where NFC_CODIGO=:codigo'
+      '')
+    Left = 680
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBNfceNFC_ACREPORC: TFMTBCDField
+      FieldName = 'NFC_ACREPORC'
+      Origin = 'NFC_ACREPORC'
+      Precision = 18
+    end
+    object TBNfceNFC_ACREVALOR: TFMTBCDField
+      FieldName = 'NFC_ACREVALOR'
+      Origin = 'NFC_ACREVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_ALIQICMSCREDSN: TFMTBCDField
+      FieldName = 'NFC_ALIQICMSCREDSN'
+      Origin = 'NFC_ALIQICMSCREDSN'
+      Precision = 18
+    end
+    object TBNfceNFC_BAIRRO: TStringField
+      FieldName = 'NFC_BAIRRO'
+      Origin = 'NFC_BAIRRO'
+      Size = 50
+    end
+    object TBNfceNFC_BASECOFINS: TFMTBCDField
+      FieldName = 'NFC_BASECOFINS'
+      Origin = 'NFC_BASECOFINS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_BASECOFINSST: TFMTBCDField
+      FieldName = 'NFC_BASECOFINSST'
+      Origin = 'NFC_BASECOFINSST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_BASEIBSCBS: TFMTBCDField
+      FieldName = 'NFC_BASEIBSCBS'
+      Origin = 'NFC_BASEIBSCBS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_BASEICMS: TFMTBCDField
+      FieldName = 'NFC_BASEICMS'
+      Origin = 'NFC_BASEICMS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_BASEICMSST: TFMTBCDField
+      FieldName = 'NFC_BASEICMSST'
+      Origin = 'NFC_BASEICMSST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_BASEIPI: TFMTBCDField
+      FieldName = 'NFC_BASEIPI'
+      Origin = 'NFC_BASEIPI'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_BASEIS: TFMTBCDField
+      FieldName = 'NFC_BASEIS'
+      Origin = 'NFC_BASEIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_BASEPIS: TFMTBCDField
+      FieldName = 'NFC_BASEPIS'
+      Origin = 'NFC_BASEPIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_BASEPISST: TFMTBCDField
+      FieldName = 'NFC_BASEPISST'
+      Origin = 'NFC_BASEPISST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_CBSCREDPRES: TFMTBCDField
+      FieldName = 'NFC_CBSCREDPRES'
+      Origin = 'NFC_CBSCREDPRES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_CBSCREDPRESSUS: TFMTBCDField
+      FieldName = 'NFC_CBSCREDPRESSUS'
+      Origin = 'NFC_CBSCREDPRESSUS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_CBSDEVOLUCAO: TFMTBCDField
+      FieldName = 'NFC_CBSDEVOLUCAO'
+      Origin = 'NFC_CBSDEVOLUCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_CBSDIFERIMENTO: TFMTBCDField
+      FieldName = 'NFC_CBSDIFERIMENTO'
+      Origin = 'NFC_CBSDIFERIMENTO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_CBSMONO: TFMTBCDField
+      FieldName = 'NFC_CBSMONO'
+      Origin = 'NFC_CBSMONO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_CBSMONORETENCAO: TFMTBCDField
+      FieldName = 'NFC_CBSMONORETENCAO'
+      Origin = 'NFC_CBSMONORETENCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_CBSMONORETIDO: TFMTBCDField
+      FieldName = 'NFC_CBSMONORETIDO'
+      Origin = 'NFC_CBSMONORETIDO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_CBSVALOR: TFMTBCDField
+      FieldName = 'NFC_CBSVALOR'
+      Origin = 'NFC_CBSVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_CEP: TStringField
+      FieldName = 'NFC_CEP'
+      Origin = 'NFC_CEP'
+      Size = 10
+    end
+    object TBNfceNFC_CFOP: TIntegerField
+      FieldName = 'NFC_CFOP'
+      Origin = 'NFC_CFOP'
+    end
+    object TBNfceNFC_CHAVEACESSO: TStringField
+      FieldName = 'NFC_CHAVEACESSO'
+      Origin = 'NFC_CHAVEACESSO'
+      Size = 50
+    end
+    object TBNfceNFC_CIDADE: TStringField
+      FieldName = 'NFC_CIDADE'
+      Origin = 'NFC_CIDADE'
+      Size = 50
+    end
+    object TBNfceNFC_CIDADECODIGO: TIntegerField
+      FieldName = 'NFC_CIDADECODIGO'
+      Origin = 'NFC_CIDADECODIGO'
+    end
+    object TBNfceNFC_CLIENTE: TIntegerField
+      FieldName = 'NFC_CLIENTE'
+      Origin = 'NFC_CLIENTE'
+      Required = True
+    end
+    object TBNfceNFC_CNPJ: TStringField
+      FieldName = 'NFC_CNPJ'
+      Origin = 'NFC_CNPJ'
+    end
+    object TBNfceNFC_CODIGO: TIntegerField
+      FieldName = 'NFC_CODIGO'
+      Origin = 'NFC_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfceNFC_CODIGONFCE: TIntegerField
+      FieldName = 'NFC_CODIGONFCE'
+      Origin = 'NFC_CODIGONFCE'
+    end
+    object TBNfceNFC_CODIGONUMERICO: TStringField
+      FieldName = 'NFC_CODIGONUMERICO'
+      Origin = 'NFC_CODIGONUMERICO'
+      Size = 10
+    end
+    object TBNfceNFC_COMISSAO: TFMTBCDField
+      FieldName = 'NFC_COMISSAO'
+      Origin = 'NFC_COMISSAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_COMISSAOPOR: TStringField
+      FieldName = 'NFC_COMISSAOPOR'
+      Origin = 'NFC_COMISSAOPOR'
+      Size = 1
+    end
+    object TBNfceNFC_COMPLEMENTO: TStringField
+      FieldName = 'NFC_COMPLEMENTO'
+      Origin = 'NFC_COMPLEMENTO'
+      Size = 80
+    end
+    object TBNfceNFC_CONDICAO: TIntegerField
+      FieldName = 'NFC_CONDICAO'
+      Origin = 'NFC_CONDICAO'
+      Required = True
+    end
+    object TBNfceNFC_CONTATO: TStringField
+      FieldName = 'NFC_CONTATO'
+      Origin = 'NFC_CONTATO'
+      Size = 80
+    end
+    object TBNfceNFC_CONTINGENCIA: TStringField
+      FieldName = 'NFC_CONTINGENCIA'
+      Origin = 'NFC_CONTINGENCIA'
+      Size = 1
+    end
+    object TBNfceNFC_CPF: TStringField
+      FieldName = 'NFC_CPF'
+      Origin = 'NFC_CPF'
+    end
+    object TBNfceNFC_CUSTOTOTAL: TFMTBCDField
+      FieldName = 'NFC_CUSTOTOTAL'
+      Origin = 'NFC_CUSTOTOTAL'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_DESCPORC: TFMTBCDField
+      FieldName = 'NFC_DESCPORC'
+      Origin = 'NFC_DESCPORC'
+      Precision = 18
+    end
+    object TBNfceNFC_DESCVALOR: TFMTBCDField
+      FieldName = 'NFC_DESCVALOR'
+      Origin = 'NFC_DESCVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_DTATUALIZACAO: TDateField
+      FieldName = 'NFC_DTATUALIZACAO'
+      Origin = 'NFC_DTATUALIZACAO'
+    end
+    object TBNfceNFC_DTCADASTRO: TDateField
+      FieldName = 'NFC_DTCADASTRO'
+      Origin = 'NFC_DTCADASTRO'
+    end
+    object TBNfceNFC_DTEMISSAO: TDateField
+      FieldName = 'NFC_DTEMISSAO'
+      Origin = 'NFC_DTEMISSAO'
+    end
+    object TBNfceNFC_ENDERECO: TStringField
+      FieldName = 'NFC_ENDERECO'
+      Origin = 'NFC_ENDERECO'
+      Size = 100
+    end
+    object TBNfceNFC_ESTADO: TStringField
+      FieldName = 'NFC_ESTADO'
+      Origin = 'NFC_ESTADO'
+      Size = 2
+    end
+    object TBNfceNFC_ESTADOCODIGO: TIntegerField
+      FieldName = 'NFC_ESTADOCODIGO'
+      Origin = 'NFC_ESTADOCODIGO'
+    end
+    object TBNfceNFC_FINALIDADE: TStringField
+      FieldName = 'NFC_FINALIDADE'
+      Origin = 'NFC_FINALIDADE'
+      Size = 30
+    end
+    object TBNfceNFC_FONE1: TStringField
+      FieldName = 'NFC_FONE1'
+      Origin = 'NFC_FONE1'
+    end
+    object TBNfceNFC_FORMAPAGTO: TStringField
+      FieldName = 'NFC_FORMAPAGTO'
+      Origin = 'NFC_FORMAPAGTO'
+      Size = 15
+    end
+    object TBNfceNFC_GOVERNAMENTAL: TStringField
+      FieldName = 'NFC_GOVERNAMENTAL'
+      Origin = 'NFC_GOVERNAMENTAL'
+    end
+    object TBNfceNFC_GOVERNAMENTALALIQRED: TFMTBCDField
+      FieldName = 'NFC_GOVERNAMENTALALIQRED'
+      Origin = 'NFC_GOVERNAMENTALALIQRED'
+      Precision = 18
+    end
+    object TBNfceNFC_GOVERNAMENTALOP: TStringField
+      FieldName = 'NFC_GOVERNAMENTALOP'
+      Origin = 'NFC_GOVERNAMENTALOP'
+      Size = 30
+    end
+    object TBNfceNFC_HRATUALIZACAO: TTimeField
+      FieldName = 'NFC_HRATUALIZACAO'
+      Origin = 'NFC_HRATUALIZACAO'
+    end
+    object TBNfceNFC_HRCADASTRO: TTimeField
+      FieldName = 'NFC_HRCADASTRO'
+      Origin = 'NFC_HRCADASTRO'
+    end
+    object TBNfceNFC_IBSCREDPRES: TFMTBCDField
+      FieldName = 'NFC_IBSCREDPRES'
+      Origin = 'NFC_IBSCREDPRES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSCREDPRESSUS: TFMTBCDField
+      FieldName = 'NFC_IBSCREDPRESSUS'
+      Origin = 'NFC_IBSCREDPRESSUS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSMONO: TFMTBCDField
+      FieldName = 'NFC_IBSMONO'
+      Origin = 'NFC_IBSMONO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSMONORETENCAO: TFMTBCDField
+      FieldName = 'NFC_IBSMONORETENCAO'
+      Origin = 'NFC_IBSMONORETENCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSMONORETIDO: TFMTBCDField
+      FieldName = 'NFC_IBSMONORETIDO'
+      Origin = 'NFC_IBSMONORETIDO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSMUNDEVOLUCAO: TFMTBCDField
+      FieldName = 'NFC_IBSMUNDEVOLUCAO'
+      Origin = 'NFC_IBSMUNDEVOLUCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSMUNDIFERIMENTO: TFMTBCDField
+      FieldName = 'NFC_IBSMUNDIFERIMENTO'
+      Origin = 'NFC_IBSMUNDIFERIMENTO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSMUNVALOR: TFMTBCDField
+      FieldName = 'NFC_IBSMUNVALOR'
+      Origin = 'NFC_IBSMUNVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSUFDEVOLUCAO: TFMTBCDField
+      FieldName = 'NFC_IBSUFDEVOLUCAO'
+      Origin = 'NFC_IBSUFDEVOLUCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSUFDIFERIMENTO: TFMTBCDField
+      FieldName = 'NFC_IBSUFDIFERIMENTO'
+      Origin = 'NFC_IBSUFDIFERIMENTO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSUFVALOR: TFMTBCDField
+      FieldName = 'NFC_IBSUFVALOR'
+      Origin = 'NFC_IBSUFVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IBSVALOR: TFMTBCDField
+      FieldName = 'NFC_IBSVALOR'
+      Origin = 'NFC_IBSVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_IE: TStringField
+      FieldName = 'NFC_IE'
+      Origin = 'NFC_IE'
+    end
+    object TBNfceNFC_INFOADICFISCO: TMemoField
+      FieldName = 'NFC_INFOADICFISCO'
+      Origin = 'NFC_INFOADICFISCO'
+      BlobType = ftMemo
+    end
+    object TBNfceNFC_LUCROPORC: TFMTBCDField
+      FieldName = 'NFC_LUCROPORC'
+      Origin = 'NFC_LUCROPORC'
+      Precision = 18
+    end
+    object TBNfceNFC_LUCROVALOR: TFMTBCDField
+      FieldName = 'NFC_LUCROVALOR'
+      Origin = 'NFC_LUCROVALOR'
+      Precision = 18
+    end
+    object TBNfceNFC_MODELO: TIntegerField
+      FieldName = 'NFC_MODELO'
+      Origin = 'NFC_MODELO'
+    end
+    object TBNfceNFC_MOTIVOCANCELAMENTO: TStringField
+      FieldName = 'NFC_MOTIVOCANCELAMENTO'
+      Origin = 'NFC_MOTIVOCANCELAMENTO'
+      Size = 120
+    end
+    object TBNfceNFC_MOTIVOINUTILIZACAO: TStringField
+      FieldName = 'NFC_MOTIVOINUTILIZACAO'
+      Origin = 'NFC_MOTIVOINUTILIZACAO'
+      Size = 120
+    end
+    object TBNfceNFC_MOVIMENTAESTOQUE: TStringField
+      FieldName = 'NFC_MOVIMENTAESTOQUE'
+      Origin = 'NFC_MOVIMENTAESTOQUE'
+      Size = 1
+    end
+    object TBNfceNFC_MOVIMENTAFINANCEIRO: TStringField
+      FieldName = 'NFC_MOVIMENTAFINANCEIRO'
+      Origin = 'NFC_MOVIMENTAFINANCEIRO'
+      Size = 1
+    end
+    object TBNfceNFC_NOME: TStringField
+      FieldName = 'NFC_NOME'
+      Origin = 'NFC_NOME'
+      Size = 80
+    end
+    object TBNfceNFC_NOTACREDITO: TStringField
+      FieldName = 'NFC_NOTACREDITO'
+      Origin = 'NFC_NOTACREDITO'
+      Size = 100
+    end
+    object TBNfceNFC_NOTADEBITO: TStringField
+      FieldName = 'NFC_NOTADEBITO'
+      Origin = 'NFC_NOTADEBITO'
+      Size = 100
+    end
+    object TBNfceNFC_NUMERO: TStringField
+      FieldName = 'NFC_NUMERO'
+      Origin = 'NFC_NUMERO'
+      Size = 15
+    end
+    object TBNfceNFC_OBSERVACOES: TMemoField
+      FieldName = 'NFC_OBSERVACOES'
+      Origin = 'NFC_OBSERVACOES'
+      BlobType = ftMemo
+    end
+    object TBNfceNFC_PESOBRUTO: TFMTBCDField
+      FieldName = 'NFC_PESOBRUTO'
+      Origin = 'NFC_PESOBRUTO'
+      Precision = 18
+      Size = 3
+    end
+    object TBNfceNFC_PESOLIQ: TFMTBCDField
+      FieldName = 'NFC_PESOLIQ'
+      Origin = 'NFC_PESOLIQ'
+      Precision = 18
+      Size = 3
+    end
+    object TBNfceNFC_PROTOCOLO: TStringField
+      FieldName = 'NFC_PROTOCOLO'
+      Origin = 'NFC_PROTOCOLO'
+      Size = 40
+    end
+    object TBNfceNFC_PROTOCOLOCANC: TStringField
+      FieldName = 'NFC_PROTOCOLOCANC'
+      Origin = 'NFC_PROTOCOLOCANC'
+      Size = 40
+    end
+    object TBNfceNFC_PROTOCOLOCANCDH: TStringField
+      FieldName = 'NFC_PROTOCOLOCANCDH'
+      Origin = 'NFC_PROTOCOLOCANCDH'
+      Size = 30
+    end
+    object TBNfceNFC_PROTOCOLODH: TStringField
+      FieldName = 'NFC_PROTOCOLODH'
+      Origin = 'NFC_PROTOCOLODH'
+      Size = 30
+    end
+    object TBNfceNFC_PROTOCOLOINUT: TStringField
+      FieldName = 'NFC_PROTOCOLOINUT'
+      Origin = 'NFC_PROTOCOLOINUT'
+      Size = 40
+    end
+    object TBNfceNFC_PROTOCOLOINUTDH: TStringField
+      FieldName = 'NFC_PROTOCOLOINUTDH'
+      Origin = 'NFC_PROTOCOLOINUTDH'
+      Size = 30
+    end
+    object TBNfceNFC_QRCODE: TStringField
+      FieldName = 'NFC_QRCODE'
+      Origin = 'NFC_QRCODE'
+      Size = 250
+    end
+    object TBNfceNFC_SEQUENCIAITEM: TIntegerField
+      FieldName = 'NFC_SEQUENCIAITEM'
+      Origin = 'NFC_SEQUENCIAITEM'
+    end
+    object TBNfceNFC_SERIE: TIntegerField
+      FieldName = 'NFC_SERIE'
+      Origin = 'NFC_SERIE'
+    end
+    object TBNfceNFC_STATUS: TStringField
+      FieldName = 'NFC_STATUS'
+      Origin = 'NFC_STATUS'
+      Size = 1
+    end
+    object TBNfceNFC_TABELAPRECO: TStringField
+      FieldName = 'NFC_TABELAPRECO'
+      Origin = 'NFC_TABELAPRECO'
+      Size = 1
+    end
+    object TBNfceNFC_TIPOATENDIMENTO: TStringField
+      FieldName = 'NFC_TIPOATENDIMENTO'
+      Origin = 'NFC_TIPOATENDIMENTO'
+      Size = 50
+    end
+    object TBNfceNFC_TIPOCONSUMIDOR: TStringField
+      FieldName = 'NFC_TIPOCONSUMIDOR'
+      Origin = 'NFC_TIPOCONSUMIDOR'
+      Size = 30
+    end
+    object TBNfceNFC_TIPOEMISSAO: TStringField
+      FieldName = 'NFC_TIPOEMISSAO'
+      Origin = 'NFC_TIPOEMISSAO'
+      Size = 40
+    end
+    object TBNfceNFC_TIPOOPERACAO: TStringField
+      FieldName = 'NFC_TIPOOPERACAO'
+      Origin = 'NFC_TIPOOPERACAO'
+      Size = 30
+    end
+    object TBNfceNFC_TOTALCOFINS: TFMTBCDField
+      FieldName = 'NFC_TOTALCOFINS'
+      Origin = 'NFC_TOTALCOFINS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALCOFINSST: TFMTBCDField
+      FieldName = 'NFC_TOTALCOFINSST'
+      Origin = 'NFC_TOTALCOFINSST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALCOMISSAO: TFMTBCDField
+      FieldName = 'NFC_TOTALCOMISSAO'
+      Origin = 'NFC_TOTALCOMISSAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALFCP: TFMTBCDField
+      FieldName = 'NFC_TOTALFCP'
+      Origin = 'NFC_TOTALFCP'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALFCPST: TFMTBCDField
+      FieldName = 'NFC_TOTALFCPST'
+      Origin = 'NFC_TOTALFCPST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALICMS: TFMTBCDField
+      FieldName = 'NFC_TOTALICMS'
+      Origin = 'NFC_TOTALICMS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALICMSCREDSN: TFMTBCDField
+      FieldName = 'NFC_TOTALICMSCREDSN'
+      Origin = 'NFC_TOTALICMSCREDSN'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALICMSST: TFMTBCDField
+      FieldName = 'NFC_TOTALICMSST'
+      Origin = 'NFC_TOTALICMSST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALICMSUFDEST: TFMTBCDField
+      FieldName = 'NFC_TOTALICMSUFDEST'
+      Origin = 'NFC_TOTALICMSUFDEST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALICMSUFREMET: TFMTBCDField
+      FieldName = 'NFC_TOTALICMSUFREMET'
+      Origin = 'NFC_TOTALICMSUFREMET'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALIPI: TFMTBCDField
+      FieldName = 'NFC_TOTALIPI'
+      Origin = 'NFC_TOTALIPI'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALIS: TFMTBCDField
+      FieldName = 'NFC_TOTALIS'
+      Origin = 'NFC_TOTALIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALPIS: TFMTBCDField
+      FieldName = 'NFC_TOTALPIS'
+      Origin = 'NFC_TOTALPIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALPISST: TFMTBCDField
+      FieldName = 'NFC_TOTALPISST'
+      Origin = 'NFC_TOTALPISST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALPRODUTOS: TFMTBCDField
+      FieldName = 'NFC_TOTALPRODUTOS'
+      Origin = 'NFC_TOTALPRODUTOS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALTRIBUTOS: TFMTBCDField
+      FieldName = 'NFC_TOTALTRIBUTOS'
+      Origin = 'NFC_TOTALTRIBUTOS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALTRIBUTOSEST: TFMTBCDField
+      FieldName = 'NFC_TOTALTRIBUTOSEST'
+      Origin = 'NFC_TOTALTRIBUTOSEST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALTRIBUTOSFED: TFMTBCDField
+      FieldName = 'NFC_TOTALTRIBUTOSFED'
+      Origin = 'NFC_TOTALTRIBUTOSFED'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALTRIBUTOSIMP: TFMTBCDField
+      FieldName = 'NFC_TOTALTRIBUTOSIMP'
+      Origin = 'NFC_TOTALTRIBUTOSIMP'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_TOTALTRIBUTOSMUN: TFMTBCDField
+      FieldName = 'NFC_TOTALTRIBUTOSMUN'
+      Origin = 'NFC_TOTALTRIBUTOSMUN'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_USUARIO: TStringField
+      FieldName = 'NFC_USUARIO'
+      Origin = 'NFC_USUARIO'
+    end
+    object TBNfceNFC_VALORFRETE: TFMTBCDField
+      FieldName = 'NFC_VALORFRETE'
+      Origin = 'NFC_VALORFRETE'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_VALORRECEBIDO: TFMTBCDField
+      FieldName = 'NFC_VALORRECEBIDO'
+      Origin = 'NFC_VALORRECEBIDO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_VALORTOTAL: TFMTBCDField
+      FieldName = 'NFC_VALORTOTAL'
+      Origin = 'NFC_VALORTOTAL'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_VALORTOTALRTC: TFMTBCDField
+      FieldName = 'NFC_VALORTOTALRTC'
+      Origin = 'NFC_VALORTOTALRTC'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_VALORTROCO: TFMTBCDField
+      FieldName = 'NFC_VALORTROCO'
+      Origin = 'NFC_VALORTROCO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceNFC_VENDA: TIntegerField
+      FieldName = 'NFC_VENDA'
+      Origin = 'NFC_VENDA'
+    end
+    object TBNfceNFC_VENDEDOR: TIntegerField
+      FieldName = 'NFC_VENDEDOR'
+      Origin = 'NFC_VENDEDOR'
+      Required = True
+    end
+    object TBNfceCPG_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPG_DESCRICAO'
+      Origin = 'CPG_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 50
+    end
+    object TBNfceNAT_CALCULACOMISSAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NAT_CALCULACOMISSAO'
+      Origin = 'NAT_CALCULACOMISSAO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBNfceNAT_CALCULACREDITOSN: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NAT_CALCULACREDITOSN'
+      Origin = 'NAT_CALCULACREDITOSN'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBNfceNAT_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NAT_DESCRICAO'
+      Origin = 'NAT_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 120
+    end
+    object TBNfceVEN_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'VEN_NOME'
+      Origin = 'VEN_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 80
+    end
+  end
+  object TRNfceInutilizadas: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 712
+    Top = 624
+  end
+  object UPNfceInutilizadas: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFCEINUTILIZADAS'
+      '(FCI_ANO, FCI_CODIGO, FCI_DTATUALIZACAO, FCI_DTCADASTRO, '
+      '  FCI_HRATUALIZACAO, FCI_HRCADASTRO, FCI_JUSTIFICATIVA, '
+      '  FCI_MODELO, FCI_NUMFINAL, FCI_NUMINICIAL, '
+      '  FCI_PROTOCOLO, FCI_PROTOCOLODH, FCI_SERIE, '
+      '  FCI_USUARIO)'
+      
+        'VALUES (:NEW_FCI_ANO, gen_id(GEN_NFCEINUTILIZADAS,1), :NEW_FCI_D' +
+        'TATUALIZACAO, :NEW_FCI_DTCADASTRO, '
+      
+        '  :NEW_FCI_HRATUALIZACAO, :NEW_FCI_HRCADASTRO, :NEW_FCI_JUSTIFIC' +
+        'ATIVA, '
+      '  :NEW_FCI_MODELO, :NEW_FCI_NUMFINAL, :NEW_FCI_NUMINICIAL, '
+      '  :NEW_FCI_PROTOCOLO, :NEW_FCI_PROTOCOLODH, :NEW_FCI_SERIE, '
+      '  :NEW_FCI_USUARIO)'
+      
+        'RETURNING FCI_ANO, FCI_CODIGO, FCI_DTATUALIZACAO, FCI_DTCADASTRO' +
+        ', FCI_HRATUALIZACAO, FCI_HRCADASTRO, FCI_JUSTIFICATIVA, FCI_MODE' +
+        'LO, FCI_NUMFINAL, FCI_NUMINICIAL, FCI_PROTOCOLO, FCI_PROTOCOLODH' +
+        ', FCI_SERIE, FCI_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE NFCEINUTILIZADAS'
+      
+        'SET FCI_ANO = :NEW_FCI_ANO, FCI_CODIGO = :NEW_FCI_CODIGO, FCI_DT' +
+        'ATUALIZACAO = :NEW_FCI_DTATUALIZACAO, '
+      
+        '  FCI_DTCADASTRO = :NEW_FCI_DTCADASTRO, FCI_HRATUALIZACAO = :NEW' +
+        '_FCI_HRATUALIZACAO, '
+      
+        '  FCI_HRCADASTRO = :NEW_FCI_HRCADASTRO, FCI_JUSTIFICATIVA = :NEW' +
+        '_FCI_JUSTIFICATIVA, '
+      
+        '  FCI_MODELO = :NEW_FCI_MODELO, FCI_NUMFINAL = :NEW_FCI_NUMFINAL' +
+        ', '
+      
+        '  FCI_NUMINICIAL = :NEW_FCI_NUMINICIAL, FCI_PROTOCOLO = :NEW_FCI' +
+        '_PROTOCOLO, '
+      
+        '  FCI_PROTOCOLODH = :NEW_FCI_PROTOCOLODH, FCI_SERIE = :NEW_FCI_S' +
+        'ERIE, '
+      '  FCI_USUARIO = :NEW_FCI_USUARIO'
+      'WHERE FCI_CODIGO = :OLD_FCI_CODIGO'
+      
+        'RETURNING FCI_ANO, FCI_CODIGO, FCI_DTATUALIZACAO, FCI_DTCADASTRO' +
+        ', FCI_HRATUALIZACAO, FCI_HRCADASTRO, FCI_JUSTIFICATIVA, FCI_MODE' +
+        'LO, FCI_NUMFINAL, FCI_NUMINICIAL, FCI_PROTOCOLO, FCI_PROTOCOLODH' +
+        ', FCI_SERIE, FCI_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFCEINUTILIZADAS'
+      'WHERE FCI_CODIGO = :OLD_FCI_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT FCI_ANO, FCI_CODIGO, FCI_DTATUALIZACAO, FCI_DTCADASTRO, F' +
+        'CI_HRATUALIZACAO, '
+      '  FCI_HRCADASTRO, FCI_JUSTIFICATIVA, FCI_MODELO, FCI_NUMFINAL, '
+      '  FCI_NUMINICIAL, FCI_PROTOCOLO, FCI_PROTOCOLODH, FCI_SERIE, '
+      '  FCI_USUARIO'
+      'FROM NFCEINUTILIZADAS'
+      'WHERE FCI_CODIGO = :OLD_FCI_CODIGO')
+    Left = 712
+    Top = 592
+  end
+  object TBNfceInutilizadas: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRNfceInutilizadas
+    UpdateObject = UPNfceInutilizadas
+    SQL.Strings = (
+      'select'
+      'FCI_CODIGO,'
+      'FCI_ANO,'
+      'FCI_DTATUALIZACAO,'
+      'FCI_DTCADASTRO,'
+      'FCI_HRATUALIZACAO,'
+      'FCI_HRCADASTRO,'
+      'FCI_JUSTIFICATIVA,'
+      'FCI_MODELO,'
+      'FCI_NUMFINAL,'
+      'FCI_NUMINICIAL,'
+      'FCI_PROTOCOLO,'
+      'FCI_PROTOCOLODH,'
+      'FCI_SERIE,'
+      'FCI_USUARIO'
+      'from NFCEINUTILIZADAS'
+      'where FCI_CODIGO=:codigo'
+      '')
+    Left = 712
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBNfceInutilizadasFCI_CODIGO: TIntegerField
+      FieldName = 'FCI_CODIGO'
+      Origin = 'FCI_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfceInutilizadasFCI_ANO: TStringField
+      FieldName = 'FCI_ANO'
+      Origin = 'FCI_ANO'
+      Size = 4
+    end
+    object TBNfceInutilizadasFCI_DTATUALIZACAO: TDateField
+      FieldName = 'FCI_DTATUALIZACAO'
+      Origin = 'FCI_DTATUALIZACAO'
+    end
+    object TBNfceInutilizadasFCI_DTCADASTRO: TDateField
+      FieldName = 'FCI_DTCADASTRO'
+      Origin = 'FCI_DTCADASTRO'
+    end
+    object TBNfceInutilizadasFCI_HRATUALIZACAO: TTimeField
+      FieldName = 'FCI_HRATUALIZACAO'
+      Origin = 'FCI_HRATUALIZACAO'
+    end
+    object TBNfceInutilizadasFCI_HRCADASTRO: TTimeField
+      FieldName = 'FCI_HRCADASTRO'
+      Origin = 'FCI_HRCADASTRO'
+    end
+    object TBNfceInutilizadasFCI_JUSTIFICATIVA: TStringField
+      FieldName = 'FCI_JUSTIFICATIVA'
+      Origin = 'FCI_JUSTIFICATIVA'
+      Size = 120
+    end
+    object TBNfceInutilizadasFCI_MODELO: TIntegerField
+      FieldName = 'FCI_MODELO'
+      Origin = 'FCI_MODELO'
+    end
+    object TBNfceInutilizadasFCI_NUMFINAL: TIntegerField
+      FieldName = 'FCI_NUMFINAL'
+      Origin = 'FCI_NUMFINAL'
+    end
+    object TBNfceInutilizadasFCI_NUMINICIAL: TIntegerField
+      FieldName = 'FCI_NUMINICIAL'
+      Origin = 'FCI_NUMINICIAL'
+    end
+    object TBNfceInutilizadasFCI_PROTOCOLO: TStringField
+      FieldName = 'FCI_PROTOCOLO'
+      Origin = 'FCI_PROTOCOLO'
+      Size = 40
+    end
+    object TBNfceInutilizadasFCI_PROTOCOLODH: TStringField
+      FieldName = 'FCI_PROTOCOLODH'
+      Origin = 'FCI_PROTOCOLODH'
+      Size = 30
+    end
+    object TBNfceInutilizadasFCI_SERIE: TIntegerField
+      FieldName = 'FCI_SERIE'
+      Origin = 'FCI_SERIE'
+    end
+    object TBNfceInutilizadasFCI_USUARIO: TStringField
+      FieldName = 'FCI_USUARIO'
+      Origin = 'FCI_USUARIO'
+    end
+  end
+  object TRNfceItens: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 744
+    Top = 624
+  end
+  object UPNfceItens: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFCEITENS'
+      '(NCI_ALIQCBS, NCI_ALIQCBSCREDPRES, NCI_ALIQCBSDIF, '
+      '  NCI_ALIQCBSEFE, NCI_ALIQCBSRED, NCI_ALIQCOFINS, '
+      '  NCI_ALIQCOFINSST, NCI_ALIQFCP, NCI_ALIQFCPST, '
+      '  NCI_ALIQIBSCREDPRES, NCI_ALIQIBSMUN, NCI_ALIQIBSMUNDIF, '
+      '  NCI_ALIQIBSMUNEFE, NCI_ALIQIBSMUNRED, NCI_ALIQIBSUF, '
+      '  NCI_ALIQIBSUFDIF, NCI_ALIQIBSUFEFE, NCI_ALIQIBSUFRED, '
+      '  NCI_ALIQICMS, NCI_ALIQICMSADICST, NCI_ALIQICMSINTER, '
+      '  NCI_ALIQICMSINTERPART, NCI_ALIQICMSRED, NCI_ALIQICMSST, '
+      '  NCI_ALIQIPI, NCI_ALIQIS, NCI_ALIQISESP, NCI_ALIQPIS, '
+      '  NCI_ALIQPISST, NCI_ALMOXARIFADO, NCI_BASECOFINS, '
+      '  NCI_BASECOFINSST, NCI_BASEIBSCBS, NCI_BASEICMS, '
+      '  NCI_BASEICMSRED, NCI_BASEICMSST, NCI_BASEIPI, '
+      '  NCI_BASEIS, NCI_BASEPIS, NCI_BASEPISST, NCI_BENEFICIO, '
+      '  NCI_CBSCREDITOPRES, NCI_CEST, NCI_CFOP, NCI_CLASSFISCAL, '
+      '  NCI_CLASSTRIBIBSCBS, NCI_CLASSTRIBIS, NCI_CODIGO, '
+      '  NCI_CODIGOBARRAS, NCI_COMISSAO, NCI_COMPLEMENTO, '
+      '  NCI_COMPOEBASEICMS, NCI_COMPOEBASEICMSST, NCI_CONVERSAO, '
+      '  NCI_CSTCOFINS, NCI_CSTIBSCBS, NCI_CSTICMS, '
+      '  NCI_CSTIPI, NCI_CSTIS, NCI_CSTPIS, NCI_DESCPORC, '
+      '  NCI_DESCRICAO, NCI_DESCVALOR, NCI_EXCECAO, '
+      '  NCI_IBSCREDITOPRES, NCI_LUCROPORC, NCI_LUCROVALOR, '
+      '  NCI_MODICMS, NCI_MODICMSST, NCI_NOTA, NCI_ORIGEM, '
+      '  NCI_PESO, NCI_PESOTOTAL, NCI_PRECOCUSTO, '
+      '  NCI_PRECOCUSTOTOTAL, NCI_PRODUTO, NCI_PRODUTOREAL, '
+      '  NCI_QUANTIDADE, NCI_SEQUENCIA, NCI_SOMACOFINSST, '
+      '  NCI_SOMAPISST, NCI_TIPO, NCI_UNIDADE, NCI_VALORACESSORIAS, '
+      '  NCI_VALORCBS, NCI_VALORCBSCREDPRES, NCI_VALORCBSCREDPRESSUS, '
+      '  NCI_VALORCBSDEV, NCI_VALORCBSDIF, NCI_VALORCOFINS, '
+      '  NCI_VALORCOFINSST, NCI_VALORCOMISSAO, NCI_VALORFCP, '
+      '  NCI_VALORFCPST, NCI_VALORFRETE, NCI_VALORIBS, '
+      '  NCI_VALORIBSCREDPRES, NCI_VALORIBSCREDPRESSUS, '
+      '  NCI_VALORIBSMUN, NCI_VALORIBSMUNDEV, NCI_VALORIBSMUNDIF, '
+      '  NCI_VALORIBSUF, NCI_VALORIBSUFDEV, NCI_VALORIBSUFDIF, '
+      '  NCI_VALORICMS, NCI_VALORICMSCREDSN, NCI_VALORICMSST, '
+      '  NCI_VALORICMSUFDEST, NCI_VALORICMSUFREMET, NCI_VALORIPI, '
+      '  NCI_VALORIS, NCI_VALORPIS, NCI_VALORPISST, '
+      '  NCI_VALORTOTAL, NCI_VALORTOTALBRUTO, NCI_VALORTRIBUTOS, '
+      
+        '  NCI_VALORTRIBUTOSEST, NCI_VALORTRIBUTOSFED, NCI_VALORTRIBUTOSI' +
+        'MP, '
+      '  NCI_VALORTRIBUTOSMUN, NCI_VALORUNIT)'
+      
+        'VALUES (:NEW_NCI_ALIQCBS, :NEW_NCI_ALIQCBSCREDPRES, :NEW_NCI_ALI' +
+        'QCBSDIF, '
+      
+        '  :NEW_NCI_ALIQCBSEFE, :NEW_NCI_ALIQCBSRED, :NEW_NCI_ALIQCOFINS,' +
+        ' '
+      '  :NEW_NCI_ALIQCOFINSST, :NEW_NCI_ALIQFCP, :NEW_NCI_ALIQFCPST, '
+      
+        '  :NEW_NCI_ALIQIBSCREDPRES, :NEW_NCI_ALIQIBSMUN, :NEW_NCI_ALIQIB' +
+        'SMUNDIF, '
+      
+        '  :NEW_NCI_ALIQIBSMUNEFE, :NEW_NCI_ALIQIBSMUNRED, :NEW_NCI_ALIQI' +
+        'BSUF, '
+      
+        '  :NEW_NCI_ALIQIBSUFDIF, :NEW_NCI_ALIQIBSUFEFE, :NEW_NCI_ALIQIBS' +
+        'UFRED, '
+      
+        '  :NEW_NCI_ALIQICMS, :NEW_NCI_ALIQICMSADICST, :NEW_NCI_ALIQICMSI' +
+        'NTER, '
+      
+        '  :NEW_NCI_ALIQICMSINTERPART, :NEW_NCI_ALIQICMSRED, :NEW_NCI_ALI' +
+        'QICMSST, '
+      
+        '  :NEW_NCI_ALIQIPI, :NEW_NCI_ALIQIS, :NEW_NCI_ALIQISESP, :NEW_NC' +
+        'I_ALIQPIS, '
+      
+        '  :NEW_NCI_ALIQPISST, :NEW_NCI_ALMOXARIFADO, :NEW_NCI_BASECOFINS' +
+        ', '
+      
+        '  :NEW_NCI_BASECOFINSST, :NEW_NCI_BASEIBSCBS, :NEW_NCI_BASEICMS,' +
+        ' '
+      '  :NEW_NCI_BASEICMSRED, :NEW_NCI_BASEICMSST, :NEW_NCI_BASEIPI, '
+      
+        '  :NEW_NCI_BASEIS, :NEW_NCI_BASEPIS, :NEW_NCI_BASEPISST, :NEW_NC' +
+        'I_BENEFICIO, '
+      
+        '  :NEW_NCI_CBSCREDITOPRES, :NEW_NCI_CEST, :NEW_NCI_CFOP, :NEW_NC' +
+        'I_CLASSFISCAL, '
+      
+        '  :NEW_NCI_CLASSTRIBIBSCBS, :NEW_NCI_CLASSTRIBIS, gen_id(GEN_NFC' +
+        'EITENS,1), '
+      
+        '  :NEW_NCI_CODIGOBARRAS, :NEW_NCI_COMISSAO, :NEW_NCI_COMPLEMENTO' +
+        ', '
+      
+        '  :NEW_NCI_COMPOEBASEICMS, :NEW_NCI_COMPOEBASEICMSST, :NEW_NCI_C' +
+        'ONVERSAO, '
+      '  :NEW_NCI_CSTCOFINS, :NEW_NCI_CSTIBSCBS, :NEW_NCI_CSTICMS, '
+      
+        '  :NEW_NCI_CSTIPI, :NEW_NCI_CSTIS, :NEW_NCI_CSTPIS, :NEW_NCI_DES' +
+        'CPORC, '
+      '  :NEW_NCI_DESCRICAO, :NEW_NCI_DESCVALOR, :NEW_NCI_EXCECAO, '
+      
+        '  :NEW_NCI_IBSCREDITOPRES, :NEW_NCI_LUCROPORC, :NEW_NCI_LUCROVAL' +
+        'OR, '
+      
+        '  :NEW_NCI_MODICMS, :NEW_NCI_MODICMSST, :NEW_NCI_NOTA, :NEW_NCI_' +
+        'ORIGEM, '
+      '  :NEW_NCI_PESO, :NEW_NCI_PESOTOTAL, :NEW_NCI_PRECOCUSTO, '
+      
+        '  :NEW_NCI_PRECOCUSTOTOTAL, :NEW_NCI_PRODUTO, :NEW_NCI_PRODUTORE' +
+        'AL, '
+      
+        '  :NEW_NCI_QUANTIDADE, :NEW_NCI_SEQUENCIA, :NEW_NCI_SOMACOFINSST' +
+        ', '
+      
+        '  :NEW_NCI_SOMAPISST, :NEW_NCI_TIPO, :NEW_NCI_UNIDADE, :NEW_NCI_' +
+        'VALORACESSORIAS, '
+      
+        '  :NEW_NCI_VALORCBS, :NEW_NCI_VALORCBSCREDPRES, :NEW_NCI_VALORCB' +
+        'SCREDPRESSUS, '
+      
+        '  :NEW_NCI_VALORCBSDEV, :NEW_NCI_VALORCBSDIF, :NEW_NCI_VALORCOFI' +
+        'NS, '
+      
+        '  :NEW_NCI_VALORCOFINSST, :NEW_NCI_VALORCOMISSAO, :NEW_NCI_VALOR' +
+        'FCP, '
+      '  :NEW_NCI_VALORFCPST, :NEW_NCI_VALORFRETE, :NEW_NCI_VALORIBS, '
+      '  :NEW_NCI_VALORIBSCREDPRES, :NEW_NCI_VALORIBSCREDPRESSUS, '
+      
+        '  :NEW_NCI_VALORIBSMUN, :NEW_NCI_VALORIBSMUNDEV, :NEW_NCI_VALORI' +
+        'BSMUNDIF, '
+      
+        '  :NEW_NCI_VALORIBSUF, :NEW_NCI_VALORIBSUFDEV, :NEW_NCI_VALORIBS' +
+        'UFDIF, '
+      
+        '  :NEW_NCI_VALORICMS, :NEW_NCI_VALORICMSCREDSN, :NEW_NCI_VALORIC' +
+        'MSST, '
+      
+        '  :NEW_NCI_VALORICMSUFDEST, :NEW_NCI_VALORICMSUFREMET, :NEW_NCI_' +
+        'VALORIPI, '
+      '  :NEW_NCI_VALORIS, :NEW_NCI_VALORPIS, :NEW_NCI_VALORPISST, '
+      
+        '  :NEW_NCI_VALORTOTAL, :NEW_NCI_VALORTOTALBRUTO, :NEW_NCI_VALORT' +
+        'RIBUTOS, '
+      
+        '  :NEW_NCI_VALORTRIBUTOSEST, :NEW_NCI_VALORTRIBUTOSFED, :NEW_NCI' +
+        '_VALORTRIBUTOSIMP, '
+      '  :NEW_NCI_VALORTRIBUTOSMUN, :NEW_NCI_VALORUNIT)'
+      
+        'RETURNING NCI_ALIQCBS, NCI_ALIQCBSCREDPRES, NCI_ALIQCBSDIF, NCI_' +
+        'ALIQCBSEFE, NCI_ALIQCBSRED, NCI_ALIQCOFINS, NCI_ALIQCOFINSST, NC' +
+        'I_ALIQFCP, NCI_ALIQFCPST, NCI_ALIQIBSCREDPRES, NCI_ALIQIBSMUN, N' +
+        'CI_ALIQIBSMUNDIF, NCI_ALIQIBSMUNEFE, NCI_ALIQIBSMUNRED, NCI_ALIQ' +
+        'IBSUF, NCI_ALIQIBSUFDIF, NCI_ALIQIBSUFEFE, NCI_ALIQIBSUFRED, NCI' +
+        '_ALIQICMS, NCI_ALIQICMSADICST, NCI_ALIQICMSINTER, NCI_ALIQICMSIN' +
+        'TERPART, NCI_ALIQICMSRED, NCI_ALIQICMSST, NCI_ALIQIPI, NCI_ALIQI' +
+        'S, NCI_ALIQISESP, NCI_ALIQPIS, NCI_ALIQPISST, NCI_ALMOXARIFADO, ' +
+        'NCI_BASECOFINS, NCI_BASECOFINSST, NCI_BASEIBSCBS, NCI_BASEICMS, ' +
+        'NCI_BASEICMSRED, NCI_BASEICMSST, NCI_BASEIPI, NCI_BASEIS, NCI_BA' +
+        'SEPIS, NCI_BASEPISST, NCI_BENEFICIO, NCI_CBSCREDITOPRES, NCI_CES' +
+        'T, NCI_CFOP, NCI_CLASSFISCAL, NCI_CLASSTRIBIBSCBS, NCI_CLASSTRIB' +
+        'IS, NCI_CODIGO, NCI_CODIGOBARRAS, NCI_COMISSAO, NCI_COMPLEMENTO,' +
+        ' NCI_COMPOEBASEICMS, NCI_COMPOEBASEICMSST, NCI_CONVERSAO, NCI_CS' +
+        'TCOFINS, NCI_CSTIBSCBS, NCI_CSTICMS, NCI_CSTIPI, NCI_CSTIS, NCI_' +
+        'CSTPIS, NCI_DESCPORC, NCI_DESCRICAO, NCI_DESCVALOR, NCI_EXCECAO,' +
+        ' NCI_IBSCREDITOPRES, NCI_LUCROPORC, NCI_LUCROVALOR, NCI_MODICMS,' +
+        ' NCI_MODICMSST, NCI_NOTA, NCI_ORIGEM, NCI_PESO, NCI_PESOTOTAL, N' +
+        'CI_PRECOCUSTO, NCI_PRECOCUSTOTOTAL, NCI_PRODUTO, NCI_PRODUTOREAL' +
+        ', NCI_QUANTIDADE, NCI_SEQUENCIA, NCI_SOMACOFINSST, NCI_SOMAPISST' +
+        ', NCI_TIPO, NCI_UNIDADE, NCI_VALORACESSORIAS, NCI_VALORCBS, NCI_' +
+        'VALORCBSCREDPRES, NCI_VALORCBSCREDPRESSUS, NCI_VALORCBSDEV, NCI_' +
+        'VALORCBSDIF, NCI_VALORCOFINS, NCI_VALORCOFINSST, NCI_VALORCOMISS' +
+        'AO, NCI_VALORFCP, NCI_VALORFCPST, NCI_VALORFRETE, NCI_VALORIBS, ' +
+        'NCI_VALORIBSCREDPRES, NCI_VALORIBSCREDPRESSUS, NCI_VALORIBSMUN, ' +
+        'NCI_VALORIBSMUNDEV, NCI_VALORIBSMUNDIF, NCI_VALORIBSUF, NCI_VALO' +
+        'RIBSUFDEV, NCI_VALORIBSUFDIF, NCI_VALORICMS, NCI_VALORICMSCREDSN' +
+        ', NCI_VALORICMSST, NCI_VALORICMSUFDEST, NCI_VALORICMSUFREMET, NC' +
+        'I_VALORIPI, NCI_VALORIS, NCI_VALORPIS, NCI_VALORPISST, NCI_VALOR' +
+        'TOTAL, NCI_VALORTOTALBRUTO, NCI_VALORTRIBUTOS, NCI_VALORTRIBUTOS' +
+        'EST, NCI_VALORTRIBUTOSFED, NCI_VALORTRIBUTOSIMP, NCI_VALORTRIBUT' +
+        'OSMUN, NCI_VALORUNIT')
+    ModifySQL.Strings = (
+      'UPDATE NFCEITENS'
+      
+        'SET NCI_ALIQCBS = :NEW_NCI_ALIQCBS, NCI_ALIQCBSCREDPRES = :NEW_N' +
+        'CI_ALIQCBSCREDPRES, '
+      
+        '  NCI_ALIQCBSDIF = :NEW_NCI_ALIQCBSDIF, NCI_ALIQCBSEFE = :NEW_NC' +
+        'I_ALIQCBSEFE, '
+      
+        '  NCI_ALIQCBSRED = :NEW_NCI_ALIQCBSRED, NCI_ALIQCOFINS = :NEW_NC' +
+        'I_ALIQCOFINS, '
+      
+        '  NCI_ALIQCOFINSST = :NEW_NCI_ALIQCOFINSST, NCI_ALIQFCP = :NEW_N' +
+        'CI_ALIQFCP, '
+      
+        '  NCI_ALIQFCPST = :NEW_NCI_ALIQFCPST, NCI_ALIQIBSCREDPRES = :NEW' +
+        '_NCI_ALIQIBSCREDPRES, '
+      
+        '  NCI_ALIQIBSMUN = :NEW_NCI_ALIQIBSMUN, NCI_ALIQIBSMUNDIF = :NEW' +
+        '_NCI_ALIQIBSMUNDIF, '
+      
+        '  NCI_ALIQIBSMUNEFE = :NEW_NCI_ALIQIBSMUNEFE, NCI_ALIQIBSMUNRED ' +
+        '= :NEW_NCI_ALIQIBSMUNRED, '
+      
+        '  NCI_ALIQIBSUF = :NEW_NCI_ALIQIBSUF, NCI_ALIQIBSUFDIF = :NEW_NC' +
+        'I_ALIQIBSUFDIF, '
+      
+        '  NCI_ALIQIBSUFEFE = :NEW_NCI_ALIQIBSUFEFE, NCI_ALIQIBSUFRED = :' +
+        'NEW_NCI_ALIQIBSUFRED, '
+      
+        '  NCI_ALIQICMS = :NEW_NCI_ALIQICMS, NCI_ALIQICMSADICST = :NEW_NC' +
+        'I_ALIQICMSADICST, '
+      
+        '  NCI_ALIQICMSINTER = :NEW_NCI_ALIQICMSINTER, NCI_ALIQICMSINTERP' +
+        'ART = :NEW_NCI_ALIQICMSINTERPART, '
+      
+        '  NCI_ALIQICMSRED = :NEW_NCI_ALIQICMSRED, NCI_ALIQICMSST = :NEW_' +
+        'NCI_ALIQICMSST, '
+      '  NCI_ALIQIPI = :NEW_NCI_ALIQIPI, NCI_ALIQIS = :NEW_NCI_ALIQIS, '
+      
+        '  NCI_ALIQISESP = :NEW_NCI_ALIQISESP, NCI_ALIQPIS = :NEW_NCI_ALI' +
+        'QPIS, '
+      
+        '  NCI_ALIQPISST = :NEW_NCI_ALIQPISST, NCI_ALMOXARIFADO = :NEW_NC' +
+        'I_ALMOXARIFADO, '
+      
+        '  NCI_BASECOFINS = :NEW_NCI_BASECOFINS, NCI_BASECOFINSST = :NEW_' +
+        'NCI_BASECOFINSST, '
+      
+        '  NCI_BASEIBSCBS = :NEW_NCI_BASEIBSCBS, NCI_BASEICMS = :NEW_NCI_' +
+        'BASEICMS, '
+      
+        '  NCI_BASEICMSRED = :NEW_NCI_BASEICMSRED, NCI_BASEICMSST = :NEW_' +
+        'NCI_BASEICMSST, '
+      '  NCI_BASEIPI = :NEW_NCI_BASEIPI, NCI_BASEIS = :NEW_NCI_BASEIS, '
+      
+        '  NCI_BASEPIS = :NEW_NCI_BASEPIS, NCI_BASEPISST = :NEW_NCI_BASEP' +
+        'ISST, '
+      
+        '  NCI_BENEFICIO = :NEW_NCI_BENEFICIO, NCI_CBSCREDITOPRES = :NEW_' +
+        'NCI_CBSCREDITOPRES, '
+      
+        '  NCI_CEST = :NEW_NCI_CEST, NCI_CFOP = :NEW_NCI_CFOP, NCI_CLASSF' +
+        'ISCAL = :NEW_NCI_CLASSFISCAL, '
+      
+        '  NCI_CLASSTRIBIBSCBS = :NEW_NCI_CLASSTRIBIBSCBS, NCI_CLASSTRIBI' +
+        'S = :NEW_NCI_CLASSTRIBIS, '
+      
+        '  NCI_CODIGO = :NEW_NCI_CODIGO, NCI_CODIGOBARRAS = :NEW_NCI_CODI' +
+        'GOBARRAS, '
+      
+        '  NCI_COMISSAO = :NEW_NCI_COMISSAO, NCI_COMPLEMENTO = :NEW_NCI_C' +
+        'OMPLEMENTO, '
+      
+        '  NCI_COMPOEBASEICMS = :NEW_NCI_COMPOEBASEICMS, NCI_COMPOEBASEIC' +
+        'MSST = :NEW_NCI_COMPOEBASEICMSST, '
+      
+        '  NCI_CONVERSAO = :NEW_NCI_CONVERSAO, NCI_CSTCOFINS = :NEW_NCI_C' +
+        'STCOFINS, '
+      
+        '  NCI_CSTIBSCBS = :NEW_NCI_CSTIBSCBS, NCI_CSTICMS = :NEW_NCI_CST' +
+        'ICMS, '
+      '  NCI_CSTIPI = :NEW_NCI_CSTIPI, NCI_CSTIS = :NEW_NCI_CSTIS, '
+      
+        '  NCI_CSTPIS = :NEW_NCI_CSTPIS, NCI_DESCPORC = :NEW_NCI_DESCPORC' +
+        ', '
+      
+        '  NCI_DESCRICAO = :NEW_NCI_DESCRICAO, NCI_DESCVALOR = :NEW_NCI_D' +
+        'ESCVALOR, '
+      
+        '  NCI_EXCECAO = :NEW_NCI_EXCECAO, NCI_IBSCREDITOPRES = :NEW_NCI_' +
+        'IBSCREDITOPRES, '
+      
+        '  NCI_LUCROPORC = :NEW_NCI_LUCROPORC, NCI_LUCROVALOR = :NEW_NCI_' +
+        'LUCROVALOR, '
+      
+        '  NCI_MODICMS = :NEW_NCI_MODICMS, NCI_MODICMSST = :NEW_NCI_MODIC' +
+        'MSST, '
+      '  NCI_NOTA = :NEW_NCI_NOTA, NCI_ORIGEM = :NEW_NCI_ORIGEM, '
+      '  NCI_PESO = :NEW_NCI_PESO, NCI_PESOTOTAL = :NEW_NCI_PESOTOTAL, '
+      
+        '  NCI_PRECOCUSTO = :NEW_NCI_PRECOCUSTO, NCI_PRECOCUSTOTOTAL = :N' +
+        'EW_NCI_PRECOCUSTOTOTAL, '
+      
+        '  NCI_PRODUTO = :NEW_NCI_PRODUTO, NCI_PRODUTOREAL = :NEW_NCI_PRO' +
+        'DUTOREAL, '
+      
+        '  NCI_QUANTIDADE = :NEW_NCI_QUANTIDADE, NCI_SEQUENCIA = :NEW_NCI' +
+        '_SEQUENCIA, '
+      
+        '  NCI_SOMACOFINSST = :NEW_NCI_SOMACOFINSST, NCI_SOMAPISST = :NEW' +
+        '_NCI_SOMAPISST, '
+      '  NCI_TIPO = :NEW_NCI_TIPO, NCI_UNIDADE = :NEW_NCI_UNIDADE, '
+      
+        '  NCI_VALORACESSORIAS = :NEW_NCI_VALORACESSORIAS, NCI_VALORCBS =' +
+        ' :NEW_NCI_VALORCBS, '
+      
+        '  NCI_VALORCBSCREDPRES = :NEW_NCI_VALORCBSCREDPRES, NCI_VALORCBS' +
+        'CREDPRESSUS = :NEW_NCI_VALORCBSCREDPRESSUS, '
+      
+        '  NCI_VALORCBSDEV = :NEW_NCI_VALORCBSDEV, NCI_VALORCBSDIF = :NEW' +
+        '_NCI_VALORCBSDIF, '
+      
+        '  NCI_VALORCOFINS = :NEW_NCI_VALORCOFINS, NCI_VALORCOFINSST = :N' +
+        'EW_NCI_VALORCOFINSST, '
+      
+        '  NCI_VALORCOMISSAO = :NEW_NCI_VALORCOMISSAO, NCI_VALORFCP = :NE' +
+        'W_NCI_VALORFCP, '
+      
+        '  NCI_VALORFCPST = :NEW_NCI_VALORFCPST, NCI_VALORFRETE = :NEW_NC' +
+        'I_VALORFRETE, '
+      
+        '  NCI_VALORIBS = :NEW_NCI_VALORIBS, NCI_VALORIBSCREDPRES = :NEW_' +
+        'NCI_VALORIBSCREDPRES, '
+      '  NCI_VALORIBSCREDPRESSUS = :NEW_NCI_VALORIBSCREDPRESSUS, '
+      
+        '  NCI_VALORIBSMUN = :NEW_NCI_VALORIBSMUN, NCI_VALORIBSMUNDEV = :' +
+        'NEW_NCI_VALORIBSMUNDEV, '
+      
+        '  NCI_VALORIBSMUNDIF = :NEW_NCI_VALORIBSMUNDIF, NCI_VALORIBSUF =' +
+        ' :NEW_NCI_VALORIBSUF, '
+      
+        '  NCI_VALORIBSUFDEV = :NEW_NCI_VALORIBSUFDEV, NCI_VALORIBSUFDIF ' +
+        '= :NEW_NCI_VALORIBSUFDIF, '
+      
+        '  NCI_VALORICMS = :NEW_NCI_VALORICMS, NCI_VALORICMSCREDSN = :NEW' +
+        '_NCI_VALORICMSCREDSN, '
+      
+        '  NCI_VALORICMSST = :NEW_NCI_VALORICMSST, NCI_VALORICMSUFDEST = ' +
+        ':NEW_NCI_VALORICMSUFDEST, '
+      
+        '  NCI_VALORICMSUFREMET = :NEW_NCI_VALORICMSUFREMET, NCI_VALORIPI' +
+        ' = :NEW_NCI_VALORIPI, '
+      
+        '  NCI_VALORIS = :NEW_NCI_VALORIS, NCI_VALORPIS = :NEW_NCI_VALORP' +
+        'IS, '
+      
+        '  NCI_VALORPISST = :NEW_NCI_VALORPISST, NCI_VALORTOTAL = :NEW_NC' +
+        'I_VALORTOTAL, '
+      
+        '  NCI_VALORTOTALBRUTO = :NEW_NCI_VALORTOTALBRUTO, NCI_VALORTRIBU' +
+        'TOS = :NEW_NCI_VALORTRIBUTOS, '
+      
+        '  NCI_VALORTRIBUTOSEST = :NEW_NCI_VALORTRIBUTOSEST, NCI_VALORTRI' +
+        'BUTOSFED = :NEW_NCI_VALORTRIBUTOSFED, '
+      
+        '  NCI_VALORTRIBUTOSIMP = :NEW_NCI_VALORTRIBUTOSIMP, NCI_VALORTRI' +
+        'BUTOSMUN = :NEW_NCI_VALORTRIBUTOSMUN, '
+      '  NCI_VALORUNIT = :NEW_NCI_VALORUNIT'
+      'WHERE NCI_CODIGO = :OLD_NCI_CODIGO'
+      
+        'RETURNING NCI_ALIQCBS, NCI_ALIQCBSCREDPRES, NCI_ALIQCBSDIF, NCI_' +
+        'ALIQCBSEFE, NCI_ALIQCBSRED, NCI_ALIQCOFINS, NCI_ALIQCOFINSST, NC' +
+        'I_ALIQFCP, NCI_ALIQFCPST, NCI_ALIQIBSCREDPRES, NCI_ALIQIBSMUN, N' +
+        'CI_ALIQIBSMUNDIF, NCI_ALIQIBSMUNEFE, NCI_ALIQIBSMUNRED, NCI_ALIQ' +
+        'IBSUF, NCI_ALIQIBSUFDIF, NCI_ALIQIBSUFEFE, NCI_ALIQIBSUFRED, NCI' +
+        '_ALIQICMS, NCI_ALIQICMSADICST, NCI_ALIQICMSINTER, NCI_ALIQICMSIN' +
+        'TERPART, NCI_ALIQICMSRED, NCI_ALIQICMSST, NCI_ALIQIPI, NCI_ALIQI' +
+        'S, NCI_ALIQISESP, NCI_ALIQPIS, NCI_ALIQPISST, NCI_ALMOXARIFADO, ' +
+        'NCI_BASECOFINS, NCI_BASECOFINSST, NCI_BASEIBSCBS, NCI_BASEICMS, ' +
+        'NCI_BASEICMSRED, NCI_BASEICMSST, NCI_BASEIPI, NCI_BASEIS, NCI_BA' +
+        'SEPIS, NCI_BASEPISST, NCI_BENEFICIO, NCI_CBSCREDITOPRES, NCI_CES' +
+        'T, NCI_CFOP, NCI_CLASSFISCAL, NCI_CLASSTRIBIBSCBS, NCI_CLASSTRIB' +
+        'IS, NCI_CODIGO, NCI_CODIGOBARRAS, NCI_COMISSAO, NCI_COMPLEMENTO,' +
+        ' NCI_COMPOEBASEICMS, NCI_COMPOEBASEICMSST, NCI_CONVERSAO, NCI_CS' +
+        'TCOFINS, NCI_CSTIBSCBS, NCI_CSTICMS, NCI_CSTIPI, NCI_CSTIS, NCI_' +
+        'CSTPIS, NCI_DESCPORC, NCI_DESCRICAO, NCI_DESCVALOR, NCI_EXCECAO,' +
+        ' NCI_IBSCREDITOPRES, NCI_LUCROPORC, NCI_LUCROVALOR, NCI_MODICMS,' +
+        ' NCI_MODICMSST, NCI_NOTA, NCI_ORIGEM, NCI_PESO, NCI_PESOTOTAL, N' +
+        'CI_PRECOCUSTO, NCI_PRECOCUSTOTOTAL, NCI_PRODUTO, NCI_PRODUTOREAL' +
+        ', NCI_QUANTIDADE, NCI_SEQUENCIA, NCI_SOMACOFINSST, NCI_SOMAPISST' +
+        ', NCI_TIPO, NCI_UNIDADE, NCI_VALORACESSORIAS, NCI_VALORCBS, NCI_' +
+        'VALORCBSCREDPRES, NCI_VALORCBSCREDPRESSUS, NCI_VALORCBSDEV, NCI_' +
+        'VALORCBSDIF, NCI_VALORCOFINS, NCI_VALORCOFINSST, NCI_VALORCOMISS' +
+        'AO, NCI_VALORFCP, NCI_VALORFCPST, NCI_VALORFRETE, NCI_VALORIBS, ' +
+        'NCI_VALORIBSCREDPRES, NCI_VALORIBSCREDPRESSUS, NCI_VALORIBSMUN, ' +
+        'NCI_VALORIBSMUNDEV, NCI_VALORIBSMUNDIF, NCI_VALORIBSUF, NCI_VALO' +
+        'RIBSUFDEV, NCI_VALORIBSUFDIF, NCI_VALORICMS, NCI_VALORICMSCREDSN' +
+        ', NCI_VALORICMSST, NCI_VALORICMSUFDEST, NCI_VALORICMSUFREMET, NC' +
+        'I_VALORIPI, NCI_VALORIS, NCI_VALORPIS, NCI_VALORPISST, NCI_VALOR' +
+        'TOTAL, NCI_VALORTOTALBRUTO, NCI_VALORTRIBUTOS, NCI_VALORTRIBUTOS' +
+        'EST, NCI_VALORTRIBUTOSFED, NCI_VALORTRIBUTOSIMP, NCI_VALORTRIBUT' +
+        'OSMUN, NCI_VALORUNIT')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFCEITENS'
+      'WHERE NCI_CODIGO = :OLD_NCI_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NCI_ALIQCBS, NCI_ALIQCBSCREDPRES, NCI_ALIQCBSDIF, NCI_ALI' +
+        'QCBSEFE, '
+      
+        '  NCI_ALIQCBSRED, NCI_ALIQCOFINS, NCI_ALIQCOFINSST, NCI_ALIQFCP,' +
+        ' '
+      
+        '  NCI_ALIQFCPST, NCI_ALIQIBSCREDPRES, NCI_ALIQIBSMUN, NCI_ALIQIB' +
+        'SMUNDIF, '
+      
+        '  NCI_ALIQIBSMUNEFE, NCI_ALIQIBSMUNRED, NCI_ALIQIBSUF, NCI_ALIQI' +
+        'BSUFDIF, '
+      
+        '  NCI_ALIQIBSUFEFE, NCI_ALIQIBSUFRED, NCI_ALIQICMS, NCI_ALIQICMS' +
+        'ADICST, '
+      '  NCI_ALIQICMSINTER, NCI_ALIQICMSINTERPART, NCI_ALIQICMSRED, '
+      '  NCI_ALIQICMSST, NCI_ALIQIPI, NCI_ALIQIS, NCI_ALIQISESP, '
+      '  NCI_ALIQPIS, NCI_ALIQPISST, NCI_ALMOXARIFADO, NCI_BASECOFINS, '
+      
+        '  NCI_BASECOFINSST, NCI_BASEIBSCBS, NCI_BASEICMS, NCI_BASEICMSRE' +
+        'D, '
+      
+        '  NCI_BASEICMSST, NCI_BASEIPI, NCI_BASEIS, NCI_BASEPIS, NCI_BASE' +
+        'PISST, '
+      
+        '  NCI_BENEFICIO, NCI_CBSCREDITOPRES, NCI_CEST, NCI_CFOP, NCI_CLA' +
+        'SSFISCAL, '
+      
+        '  NCI_CLASSTRIBIBSCBS, NCI_CLASSTRIBIS, NCI_CODIGO, NCI_CODIGOBA' +
+        'RRAS, '
+      
+        '  NCI_COMISSAO, NCI_COMPLEMENTO, NCI_COMPOEBASEICMS, NCI_COMPOEB' +
+        'ASEICMSST, '
+      '  NCI_CONVERSAO, NCI_CSTCOFINS, NCI_CSTIBSCBS, NCI_CSTICMS, '
+      
+        '  NCI_CSTIPI, NCI_CSTIS, NCI_CSTPIS, NCI_DESCPORC, NCI_DESCRICAO' +
+        ', '
+      
+        '  NCI_DESCVALOR, NCI_EXCECAO, NCI_IBSCREDITOPRES, NCI_LUCROPORC,' +
+        ' '
+      
+        '  NCI_LUCROVALOR, NCI_MODICMS, NCI_MODICMSST, NCI_NOTA, NCI_ORIG' +
+        'EM, '
+      '  NCI_PESO, NCI_PESOTOTAL, NCI_PRECOCUSTO, NCI_PRECOCUSTOTOTAL, '
+      '  NCI_PRODUTO, NCI_PRODUTOREAL, NCI_QUANTIDADE, NCI_SEQUENCIA, '
+      '  NCI_SOMACOFINSST, NCI_SOMAPISST, NCI_TIPO, NCI_UNIDADE, '
+      '  NCI_VALORACESSORIAS, NCI_VALORCBS, NCI_VALORCBSCREDPRES, '
+      '  NCI_VALORCBSCREDPRESSUS, NCI_VALORCBSDEV, NCI_VALORCBSDIF, '
+      
+        '  NCI_VALORCOFINS, NCI_VALORCOFINSST, NCI_VALORCOMISSAO, NCI_VAL' +
+        'ORFCP, '
+      
+        '  NCI_VALORFCPST, NCI_VALORFRETE, NCI_VALORIBS, NCI_VALORIBSCRED' +
+        'PRES, '
+      '  NCI_VALORIBSCREDPRESSUS, NCI_VALORIBSMUN, NCI_VALORIBSMUNDEV, '
+      
+        '  NCI_VALORIBSMUNDIF, NCI_VALORIBSUF, NCI_VALORIBSUFDEV, NCI_VAL' +
+        'ORIBSUFDIF, '
+      
+        '  NCI_VALORICMS, NCI_VALORICMSCREDSN, NCI_VALORICMSST, NCI_VALOR' +
+        'ICMSUFDEST, '
+      
+        '  NCI_VALORICMSUFREMET, NCI_VALORIPI, NCI_VALORIS, NCI_VALORPIS,' +
+        ' '
+      
+        '  NCI_VALORPISST, NCI_VALORTOTAL, NCI_VALORTOTALBRUTO, NCI_VALOR' +
+        'TRIBUTOS, '
+      
+        '  NCI_VALORTRIBUTOSEST, NCI_VALORTRIBUTOSFED, NCI_VALORTRIBUTOSI' +
+        'MP, '
+      '  NCI_VALORTRIBUTOSMUN, NCI_VALORUNIT'
+      'FROM NFCEITENS'
+      'WHERE NCI_CODIGO = :OLD_NCI_CODIGO')
+    Left = 744
+    Top = 592
+  end
+  object TBNfceItens: TFDQuery
+    AfterInsert = TBNfceItensAfterInsert
+    BeforePost = TBNfceItensBeforePost
+    MasterFields = 'NFC_CODIGO'
+    Connection = FDConnection1
+    Transaction = TRNfceItens
+    UpdateObject = UPNfceItens
+    SQL.Strings = (
+      'select'
+      'NCI_ALIQCBS,'
+      'NCI_ALIQCBSCREDPRES,'
+      'NCI_ALIQCBSDIF,'
+      'NCI_ALIQCBSEFE,'
+      'NCI_ALIQCBSRED,'
+      'NCI_ALIQCOFINS,'
+      'NCI_ALIQCOFINSST,'
+      'NCI_ALIQFCP,'
+      'NCI_ALIQFCPST,'
+      'NCI_ALIQIBSCREDPRES,'
+      'NCI_ALIQIBSMUN,'
+      'NCI_ALIQIBSMUNDIF,'
+      'NCI_ALIQIBSMUNEFE,'
+      'NCI_ALIQIBSMUNRED,'
+      'NCI_ALIQIBSUF,'
+      'NCI_ALIQIBSUFDIF,'
+      'NCI_ALIQIBSUFEFE,'
+      'NCI_ALIQIBSUFRED,'
+      'NCI_ALIQICMS,'
+      'NCI_ALIQICMSADICST,'
+      'NCI_ALIQICMSINTER,'
+      'NCI_ALIQICMSINTERPART,'
+      'NCI_ALIQICMSRED,'
+      'NCI_ALIQICMSST,'
+      'NCI_ALIQIPI,'
+      'NCI_ALIQIS,'
+      'NCI_ALIQISESP,'
+      'NCI_ALIQPIS,'
+      'NCI_ALIQPISST,'
+      'NCI_ALMOXARIFADO,'
+      'NCI_BASECOFINS,'
+      'NCI_BASECOFINSST,'
+      'NCI_BASEIBSCBS,'
+      'NCI_BASEICMS,'
+      'NCI_BASEICMSRED,'
+      'NCI_BASEICMSST,'
+      'NCI_BASEIPI,'
+      'NCI_BASEIS,'
+      'NCI_BASEPIS,'
+      'NCI_BASEPISST,'
+      'NCI_BENEFICIO,'
+      'NCI_CBSCREDITOPRES,'
+      'NCI_CEST,'
+      'NCI_CFOP,'
+      'NCI_CLASSFISCAL,'
+      'NCI_CLASSTRIBIBSCBS,'
+      'NCI_CLASSTRIBIS,'
+      'NCI_CODIGO,'
+      'NCI_CODIGOBARRAS,'
+      'NCI_COMISSAO,'
+      'NCI_COMPLEMENTO,'
+      'NCI_COMPOEBASEICMS,'
+      'NCI_COMPOEBASEICMSST,'
+      'NCI_CONVERSAO,'
+      'NCI_CSTCOFINS,'
+      'NCI_CSTIBSCBS,'
+      'NCI_CSTICMS,'
+      'NCI_CSTIPI,'
+      'NCI_CSTIS,'
+      'NCI_CSTPIS,'
+      'NCI_DESCPORC,'
+      'NCI_DESCRICAO,'
+      'NCI_DESCVALOR,'
+      'NCI_EXCECAO,'
+      'NCI_IBSCREDITOPRES,'
+      'NCI_LUCROPORC,'
+      'NCI_LUCROVALOR,'
+      'NCI_MODICMS,'
+      'NCI_MODICMSST,'
+      'NCI_NOTA,'
+      'NCI_ORIGEM,'
+      'NCI_PESO,'
+      'NCI_PESOTOTAL,'
+      'NCI_PRECOCUSTO,'
+      'NCI_PRECOCUSTOTOTAL,'
+      'NCI_PRODUTO,'
+      'NCI_PRODUTOREAL,'
+      'NCI_QUANTIDADE,'
+      'NCI_SEQUENCIA,'
+      'NCI_SOMACOFINSST,'
+      'NCI_SOMAPISST,'
+      'NCI_TIPO,'
+      'NCI_UNIDADE,'
+      'NCI_VALORACESSORIAS,'
+      'NCI_VALORCBS,'
+      'NCI_VALORCBSCREDPRES,'
+      'NCI_VALORCBSCREDPRESSUS,'
+      'NCI_VALORCBSDEV,'
+      'NCI_VALORCBSDIF,'
+      'NCI_VALORCOFINS,'
+      'NCI_VALORCOFINSST,'
+      'NCI_VALORCOMISSAO,'
+      'NCI_VALORFCP,'
+      'NCI_VALORFCPST,'
+      'NCI_VALORFRETE,'
+      'NCI_VALORIBS,'
+      'NCI_VALORIBSCREDPRES,'
+      'NCI_VALORIBSCREDPRESSUS,'
+      'NCI_VALORIBSMUN,'
+      'NCI_VALORIBSMUNDEV,'
+      'NCI_VALORIBSMUNDIF,'
+      'NCI_VALORIBSUF,'
+      'NCI_VALORIBSUFDEV,'
+      'NCI_VALORIBSUFDIF,'
+      'NCI_VALORICMS,'
+      'NCI_VALORICMSCREDSN,'
+      'NCI_VALORICMSST,'
+      'NCI_VALORICMSUFDEST,'
+      'NCI_VALORICMSUFREMET,'
+      'NCI_VALORIPI,'
+      'NCI_VALORIS,'
+      'NCI_VALORPIS,'
+      'NCI_VALORPISST,'
+      'NCI_VALORTOTAL,'
+      'NCI_VALORTOTALBRUTO,'
+      'NCI_VALORTRIBUTOS,'
+      'NCI_VALORTRIBUTOSEST,'
+      'NCI_VALORTRIBUTOSFED,'
+      'NCI_VALORTRIBUTOSIMP,'
+      'NCI_VALORTRIBUTOSMUN,'
+      'NCI_VALORUNIT,'
+      'ALM_DESCRICAO,'
+      'CLF_DESCRICAO,'
+      'ICM_CALCULACREDITOSN,'
+      'ICM_DESCRICAO,'
+      'IPI_DESCRICAO,'
+      'pis.PIS_DESCRICAO as PIS_DESCRICAOPIS,'
+      'cofins.PIS_DESCRICAO as PIS_DESCRICAOCOFINS,'
+      'NAT_CALCULACOMISSAO,'
+      'NAT_CALCULACREDITOSN,'
+      'NAT_DESCRICAO'
+      'from NFCEITENS'
+      'left join ALMOXARIFADOS on NCI_ALMOXARIFADO=ALM_CODIGO'
+      
+        'left join CLASSFISCAL on NCI_CLASSFISCAL=CLF_CODIGO and NCI_EXCE' +
+        'CAO=CLF_EXCECAO '
+      'left join ICMS on NCI_CSTICMS=ICM_CODIGO'
+      'left join IPI on NCI_CSTIPI=IPI_CODIGO'
+      'left join NATUREZAS on NCI_CFOP=NAT_CODIGO'
+      'left join PISCOFINS pis on NCI_CSTPIS=pis.PIS_CODIGO'
+      'left join PISCOFINS cofins on NCI_CSTCOFINS=cofins.PIS_CODIGO'
+      'where NCI_NOTA=:NFC_CODIGO'
+      'order by NCI_SEQUENCIA'
+      '')
+    Left = 744
+    Top = 560
+    ParamData = <
+      item
+        Name = 'NFC_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object TBNfceItensNCI_ALIQCBS: TFMTBCDField
+      FieldName = 'NCI_ALIQCBS'
+      Origin = 'NCI_ALIQCBS'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQCBSCREDPRES: TFMTBCDField
+      FieldName = 'NCI_ALIQCBSCREDPRES'
+      Origin = 'NCI_ALIQCBSCREDPRES'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQCBSDIF: TFMTBCDField
+      FieldName = 'NCI_ALIQCBSDIF'
+      Origin = 'NCI_ALIQCBSDIF'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQCBSEFE: TFMTBCDField
+      FieldName = 'NCI_ALIQCBSEFE'
+      Origin = 'NCI_ALIQCBSEFE'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQCBSRED: TFMTBCDField
+      FieldName = 'NCI_ALIQCBSRED'
+      Origin = 'NCI_ALIQCBSRED'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQCOFINS: TFMTBCDField
+      FieldName = 'NCI_ALIQCOFINS'
+      Origin = 'NCI_ALIQCOFINS'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQCOFINSST: TFMTBCDField
+      FieldName = 'NCI_ALIQCOFINSST'
+      Origin = 'NCI_ALIQCOFINSST'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQFCP: TFMTBCDField
+      FieldName = 'NCI_ALIQFCP'
+      Origin = 'NCI_ALIQFCP'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQFCPST: TFMTBCDField
+      FieldName = 'NCI_ALIQFCPST'
+      Origin = 'NCI_ALIQFCPST'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIBSCREDPRES: TFMTBCDField
+      FieldName = 'NCI_ALIQIBSCREDPRES'
+      Origin = 'NCI_ALIQIBSCREDPRES'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIBSMUN: TFMTBCDField
+      FieldName = 'NCI_ALIQIBSMUN'
+      Origin = 'NCI_ALIQIBSMUN'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIBSMUNDIF: TFMTBCDField
+      FieldName = 'NCI_ALIQIBSMUNDIF'
+      Origin = 'NCI_ALIQIBSMUNDIF'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIBSMUNEFE: TFMTBCDField
+      FieldName = 'NCI_ALIQIBSMUNEFE'
+      Origin = 'NCI_ALIQIBSMUNEFE'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIBSMUNRED: TFMTBCDField
+      FieldName = 'NCI_ALIQIBSMUNRED'
+      Origin = 'NCI_ALIQIBSMUNRED'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIBSUF: TFMTBCDField
+      FieldName = 'NCI_ALIQIBSUF'
+      Origin = 'NCI_ALIQIBSUF'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIBSUFDIF: TFMTBCDField
+      FieldName = 'NCI_ALIQIBSUFDIF'
+      Origin = 'NCI_ALIQIBSUFDIF'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIBSUFEFE: TFMTBCDField
+      FieldName = 'NCI_ALIQIBSUFEFE'
+      Origin = 'NCI_ALIQIBSUFEFE'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIBSUFRED: TFMTBCDField
+      FieldName = 'NCI_ALIQIBSUFRED'
+      Origin = 'NCI_ALIQIBSUFRED'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQICMS: TFMTBCDField
+      FieldName = 'NCI_ALIQICMS'
+      Origin = 'NCI_ALIQICMS'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQICMSADICST: TFMTBCDField
+      FieldName = 'NCI_ALIQICMSADICST'
+      Origin = 'NCI_ALIQICMSADICST'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQICMSINTER: TFMTBCDField
+      FieldName = 'NCI_ALIQICMSINTER'
+      Origin = 'NCI_ALIQICMSINTER'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQICMSINTERPART: TFMTBCDField
+      FieldName = 'NCI_ALIQICMSINTERPART'
+      Origin = 'NCI_ALIQICMSINTERPART'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQICMSRED: TFMTBCDField
+      FieldName = 'NCI_ALIQICMSRED'
+      Origin = 'NCI_ALIQICMSRED'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQICMSST: TFMTBCDField
+      FieldName = 'NCI_ALIQICMSST'
+      Origin = 'NCI_ALIQICMSST'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIPI: TFMTBCDField
+      FieldName = 'NCI_ALIQIPI'
+      Origin = 'NCI_ALIQIPI'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQISESP: TFMTBCDField
+      FieldName = 'NCI_ALIQISESP'
+      Origin = 'NCI_ALIQISESP'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQIS: TFMTBCDField
+      FieldName = 'NCI_ALIQIS'
+      Origin = 'NCI_ALIQIS'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQPIS: TFMTBCDField
+      FieldName = 'NCI_ALIQPIS'
+      Origin = 'NCI_ALIQPIS'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALIQPISST: TFMTBCDField
+      FieldName = 'NCI_ALIQPISST'
+      Origin = 'NCI_ALIQPISST'
+      Precision = 18
+    end
+    object TBNfceItensNCI_ALMOXARIFADO: TIntegerField
+      FieldName = 'NCI_ALMOXARIFADO'
+      Origin = 'NCI_ALMOXARIFADO'
+      Required = True
+    end
+    object TBNfceItensNCI_BASECOFINS: TFMTBCDField
+      FieldName = 'NCI_BASECOFINS'
+      Origin = 'NCI_BASECOFINS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BASECOFINSST: TFMTBCDField
+      FieldName = 'NCI_BASECOFINSST'
+      Origin = 'NCI_BASECOFINSST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BASEIBSCBS: TFMTBCDField
+      FieldName = 'NCI_BASEIBSCBS'
+      Origin = 'NCI_BASEIBSCBS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BASEICMS: TFMTBCDField
+      FieldName = 'NCI_BASEICMS'
+      Origin = 'NCI_BASEICMS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BASEICMSRED: TFMTBCDField
+      FieldName = 'NCI_BASEICMSRED'
+      Origin = 'NCI_BASEICMSRED'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BASEICMSST: TFMTBCDField
+      FieldName = 'NCI_BASEICMSST'
+      Origin = 'NCI_BASEICMSST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BASEIPI: TFMTBCDField
+      FieldName = 'NCI_BASEIPI'
+      Origin = 'NCI_BASEIPI'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BASEIS: TFMTBCDField
+      FieldName = 'NCI_BASEIS'
+      Origin = 'NCI_BASEIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BASEPIS: TFMTBCDField
+      FieldName = 'NCI_BASEPIS'
+      Origin = 'NCI_BASEPIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BASEPISST: TFMTBCDField
+      FieldName = 'NCI_BASEPISST'
+      Origin = 'NCI_BASEPISST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_BENEFICIO: TStringField
+      FieldName = 'NCI_BENEFICIO'
+      Origin = 'NCI_BENEFICIO'
+    end
+    object TBNfceItensNCI_CBSCREDITOPRES: TIntegerField
+      FieldName = 'NCI_CBSCREDITOPRES'
+      Origin = 'NCI_CBSCREDITOPRES'
+    end
+    object TBNfceItensNCI_CEST: TStringField
+      FieldName = 'NCI_CEST'
+      Origin = 'NCI_CEST'
+    end
+    object TBNfceItensNCI_CFOP: TIntegerField
+      FieldName = 'NCI_CFOP'
+      Origin = 'NCI_CFOP'
+    end
+    object TBNfceItensNCI_CLASSFISCAL: TStringField
+      FieldName = 'NCI_CLASSFISCAL'
+      Origin = 'NCI_CLASSFISCAL'
+    end
+    object TBNfceItensNCI_CLASSTRIBIBSCBS: TStringField
+      FieldName = 'NCI_CLASSTRIBIBSCBS'
+      Origin = 'NCI_CLASSTRIBIBSCBS'
+      Size = 15
+    end
+    object TBNfceItensNCI_CLASSTRIBIS: TStringField
+      FieldName = 'NCI_CLASSTRIBIS'
+      Origin = 'NCI_CLASSTRIBIS'
+      Size = 15
+    end
+    object TBNfceItensNCI_CODIGO: TIntegerField
+      FieldName = 'NCI_CODIGO'
+      Origin = 'NCI_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfceItensNCI_CODIGOBARRAS: TStringField
+      FieldName = 'NCI_CODIGOBARRAS'
+      Origin = 'NCI_CODIGOBARRAS'
+      Size = 60
+    end
+    object TBNfceItensNCI_COMISSAO: TFMTBCDField
+      FieldName = 'NCI_COMISSAO'
+      Origin = 'NCI_COMISSAO'
+      Precision = 18
+    end
+    object TBNfceItensNCI_COMPLEMENTO: TStringField
+      FieldName = 'NCI_COMPLEMENTO'
+      Origin = 'NCI_COMPLEMENTO'
+      Size = 50
+    end
+    object TBNfceItensNCI_COMPOEBASEICMS: TStringField
+      FieldName = 'NCI_COMPOEBASEICMS'
+      Origin = 'NCI_COMPOEBASEICMS'
+      Size = 1
+    end
+    object TBNfceItensNCI_COMPOEBASEICMSST: TStringField
+      FieldName = 'NCI_COMPOEBASEICMSST'
+      Origin = 'NCI_COMPOEBASEICMSST'
+      Size = 1
+    end
+    object TBNfceItensNCI_CONVERSAO: TFMTBCDField
+      FieldName = 'NCI_CONVERSAO'
+      Origin = 'NCI_CONVERSAO'
+      Precision = 18
+    end
+    object TBNfceItensNCI_CSTCOFINS: TIntegerField
+      FieldName = 'NCI_CSTCOFINS'
+      Origin = 'NCI_CSTCOFINS'
+    end
+    object TBNfceItensNCI_CSTIBSCBS: TStringField
+      FieldName = 'NCI_CSTIBSCBS'
+      Origin = 'NCI_CSTIBSCBS'
+      Size = 15
+    end
+    object TBNfceItensNCI_CSTICMS: TIntegerField
+      FieldName = 'NCI_CSTICMS'
+      Origin = 'NCI_CSTICMS'
+    end
+    object TBNfceItensNCI_CSTIPI: TIntegerField
+      FieldName = 'NCI_CSTIPI'
+      Origin = 'NCI_CSTIPI'
+    end
+    object TBNfceItensNCI_CSTIS: TStringField
+      FieldName = 'NCI_CSTIS'
+      Origin = 'NCI_CSTIS'
+      Size = 15
+    end
+    object TBNfceItensNCI_CSTPIS: TIntegerField
+      FieldName = 'NCI_CSTPIS'
+      Origin = 'NCI_CSTPIS'
+    end
+    object TBNfceItensNCI_DESCPORC: TFMTBCDField
+      FieldName = 'NCI_DESCPORC'
+      Origin = 'NCI_DESCPORC'
+      Precision = 18
+    end
+    object TBNfceItensNCI_DESCRICAO: TStringField
+      FieldName = 'NCI_DESCRICAO'
+      Origin = 'NCI_DESCRICAO'
+      Size = 100
+    end
+    object TBNfceItensNCI_DESCVALOR: TFMTBCDField
+      FieldName = 'NCI_DESCVALOR'
+      Origin = 'NCI_DESCVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_EXCECAO: TIntegerField
+      FieldName = 'NCI_EXCECAO'
+      Origin = 'NCI_EXCECAO'
+    end
+    object TBNfceItensNCI_IBSCREDITOPRES: TIntegerField
+      FieldName = 'NCI_IBSCREDITOPRES'
+      Origin = 'NCI_IBSCREDITOPRES'
+    end
+    object TBNfceItensNCI_LUCROPORC: TFMTBCDField
+      FieldName = 'NCI_LUCROPORC'
+      Origin = 'NCI_LUCROPORC'
+      Precision = 18
+    end
+    object TBNfceItensNCI_LUCROVALOR: TFMTBCDField
+      FieldName = 'NCI_LUCROVALOR'
+      Origin = 'NCI_LUCROVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_MODICMS: TStringField
+      FieldName = 'NCI_MODICMS'
+      Origin = 'NCI_MODICMS'
+      Size = 40
+    end
+    object TBNfceItensNCI_MODICMSST: TStringField
+      FieldName = 'NCI_MODICMSST'
+      Origin = 'NCI_MODICMSST'
+      Size = 40
+    end
+    object TBNfceItensNCI_NOTA: TIntegerField
+      FieldName = 'NCI_NOTA'
+      Origin = 'NCI_NOTA'
+      Required = True
+    end
+    object TBNfceItensNCI_ORIGEM: TStringField
+      FieldName = 'NCI_ORIGEM'
+      Origin = 'NCI_ORIGEM'
+      Size = 120
+    end
+    object TBNfceItensNCI_PESO: TFMTBCDField
+      FieldName = 'NCI_PESO'
+      Origin = 'NCI_PESO'
+      Precision = 18
+      Size = 3
+    end
+    object TBNfceItensNCI_PESOTOTAL: TFMTBCDField
+      FieldName = 'NCI_PESOTOTAL'
+      Origin = 'NCI_PESOTOTAL'
+      Precision = 18
+      Size = 3
+    end
+    object TBNfceItensNCI_PRECOCUSTO: TFMTBCDField
+      FieldName = 'NCI_PRECOCUSTO'
+      Origin = 'NCI_PRECOCUSTO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_PRECOCUSTOTOTAL: TFMTBCDField
+      FieldName = 'NCI_PRECOCUSTOTOTAL'
+      Origin = 'NCI_PRECOCUSTOTOTAL'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_PRODUTO: TIntegerField
+      FieldName = 'NCI_PRODUTO'
+      Origin = 'NCI_PRODUTO'
+      Required = True
+    end
+    object TBNfceItensNCI_PRODUTOREAL: TIntegerField
+      FieldName = 'NCI_PRODUTOREAL'
+      Origin = 'NCI_PRODUTOREAL'
+    end
+    object TBNfceItensNCI_QUANTIDADE: TFMTBCDField
+      FieldName = 'NCI_QUANTIDADE'
+      Origin = 'NCI_QUANTIDADE'
+      Precision = 18
+    end
+    object TBNfceItensNCI_SEQUENCIA: TIntegerField
+      FieldName = 'NCI_SEQUENCIA'
+      Origin = 'NCI_SEQUENCIA'
+    end
+    object TBNfceItensNCI_SOMACOFINSST: TStringField
+      FieldName = 'NCI_SOMACOFINSST'
+      Origin = 'NCI_SOMACOFINSST'
+      Size = 1
+    end
+    object TBNfceItensNCI_SOMAPISST: TStringField
+      FieldName = 'NCI_SOMAPISST'
+      Origin = 'NCI_SOMAPISST'
+      Size = 1
+    end
+    object TBNfceItensNCI_TIPO: TStringField
+      FieldName = 'NCI_TIPO'
+      Origin = 'NCI_TIPO'
+      Size = 1
+    end
+    object TBNfceItensNCI_UNIDADE: TStringField
+      FieldName = 'NCI_UNIDADE'
+      Origin = 'NCI_UNIDADE'
+      Size = 3
+    end
+    object TBNfceItensNCI_VALORACESSORIAS: TFMTBCDField
+      FieldName = 'NCI_VALORACESSORIAS'
+      Origin = 'NCI_VALORACESSORIAS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORCBS: TFMTBCDField
+      FieldName = 'NCI_VALORCBS'
+      Origin = 'NCI_VALORCBS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORCBSCREDPRES: TFMTBCDField
+      FieldName = 'NCI_VALORCBSCREDPRES'
+      Origin = 'NCI_VALORCBSCREDPRES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORCBSCREDPRESSUS: TFMTBCDField
+      FieldName = 'NCI_VALORCBSCREDPRESSUS'
+      Origin = 'NCI_VALORCBSCREDPRESSUS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORCBSDEV: TFMTBCDField
+      FieldName = 'NCI_VALORCBSDEV'
+      Origin = 'NCI_VALORCBSDEV'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORCBSDIF: TFMTBCDField
+      FieldName = 'NCI_VALORCBSDIF'
+      Origin = 'NCI_VALORCBSDIF'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORCOFINS: TFMTBCDField
+      FieldName = 'NCI_VALORCOFINS'
+      Origin = 'NCI_VALORCOFINS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORCOFINSST: TFMTBCDField
+      FieldName = 'NCI_VALORCOFINSST'
+      Origin = 'NCI_VALORCOFINSST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORCOMISSAO: TFMTBCDField
+      FieldName = 'NCI_VALORCOMISSAO'
+      Origin = 'NCI_VALORCOMISSAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORFCP: TFMTBCDField
+      FieldName = 'NCI_VALORFCP'
+      Origin = 'NCI_VALORFCP'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORFCPST: TFMTBCDField
+      FieldName = 'NCI_VALORFCPST'
+      Origin = 'NCI_VALORFCPST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORFRETE: TFMTBCDField
+      FieldName = 'NCI_VALORFRETE'
+      Origin = 'NCI_VALORFRETE'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIBS: TFMTBCDField
+      FieldName = 'NCI_VALORIBS'
+      Origin = 'NCI_VALORIBS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIBSCREDPRES: TFMTBCDField
+      FieldName = 'NCI_VALORIBSCREDPRES'
+      Origin = 'NCI_VALORIBSCREDPRES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIBSCREDPRESSUS: TFMTBCDField
+      FieldName = 'NCI_VALORIBSCREDPRESSUS'
+      Origin = 'NCI_VALORIBSCREDPRESSUS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIBSMUN: TFMTBCDField
+      FieldName = 'NCI_VALORIBSMUN'
+      Origin = 'NCI_VALORIBSMUN'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIBSMUNDEV: TFMTBCDField
+      FieldName = 'NCI_VALORIBSMUNDEV'
+      Origin = 'NCI_VALORIBSMUNDEV'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIBSMUNDIF: TFMTBCDField
+      FieldName = 'NCI_VALORIBSMUNDIF'
+      Origin = 'NCI_VALORIBSMUNDIF'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIBSUF: TFMTBCDField
+      FieldName = 'NCI_VALORIBSUF'
+      Origin = 'NCI_VALORIBSUF'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIBSUFDEV: TFMTBCDField
+      FieldName = 'NCI_VALORIBSUFDEV'
+      Origin = 'NCI_VALORIBSUFDEV'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIBSUFDIF: TFMTBCDField
+      FieldName = 'NCI_VALORIBSUFDIF'
+      Origin = 'NCI_VALORIBSUFDIF'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORICMS: TFMTBCDField
+      FieldName = 'NCI_VALORICMS'
+      Origin = 'NCI_VALORICMS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORICMSCREDSN: TFMTBCDField
+      FieldName = 'NCI_VALORICMSCREDSN'
+      Origin = 'NCI_VALORICMSCREDSN'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORICMSST: TFMTBCDField
+      FieldName = 'NCI_VALORICMSST'
+      Origin = 'NCI_VALORICMSST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORICMSUFDEST: TFMTBCDField
+      FieldName = 'NCI_VALORICMSUFDEST'
+      Origin = 'NCI_VALORICMSUFDEST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORICMSUFREMET: TFMTBCDField
+      FieldName = 'NCI_VALORICMSUFREMET'
+      Origin = 'NCI_VALORICMSUFREMET'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIPI: TFMTBCDField
+      FieldName = 'NCI_VALORIPI'
+      Origin = 'NCI_VALORIPI'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORIS: TFMTBCDField
+      FieldName = 'NCI_VALORIS'
+      Origin = 'NCI_VALORIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORPIS: TFMTBCDField
+      FieldName = 'NCI_VALORPIS'
+      Origin = 'NCI_VALORPIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORPISST: TFMTBCDField
+      FieldName = 'NCI_VALORPISST'
+      Origin = 'NCI_VALORPISST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORTOTAL: TFMTBCDField
+      FieldName = 'NCI_VALORTOTAL'
+      Origin = 'NCI_VALORTOTAL'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORTOTALBRUTO: TFMTBCDField
+      FieldName = 'NCI_VALORTOTALBRUTO'
+      Origin = 'NCI_VALORTOTALBRUTO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORTRIBUTOS: TFMTBCDField
+      FieldName = 'NCI_VALORTRIBUTOS'
+      Origin = 'NCI_VALORTRIBUTOS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORTRIBUTOSEST: TFMTBCDField
+      FieldName = 'NCI_VALORTRIBUTOSEST'
+      Origin = 'NCI_VALORTRIBUTOSEST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORTRIBUTOSFED: TFMTBCDField
+      FieldName = 'NCI_VALORTRIBUTOSFED'
+      Origin = 'NCI_VALORTRIBUTOSFED'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORTRIBUTOSIMP: TFMTBCDField
+      FieldName = 'NCI_VALORTRIBUTOSIMP'
+      Origin = 'NCI_VALORTRIBUTOSIMP'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORTRIBUTOSMUN: TFMTBCDField
+      FieldName = 'NCI_VALORTRIBUTOSMUN'
+      Origin = 'NCI_VALORTRIBUTOSMUN'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensNCI_VALORUNIT: TFMTBCDField
+      FieldName = 'NCI_VALORUNIT'
+      Origin = 'NCI_VALORUNIT'
+      currency = True
+      Precision = 18
+    end
+    object TBNfceItensALM_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'ALM_DESCRICAO'
+      Origin = 'ALM_DESCRICAO'
+      ProviderFlags = []
+      Size = 50
+    end
+    object TBNfceItensCLF_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLF_DESCRICAO'
+      Origin = 'CLF_DESCRICAO'
+      ProviderFlags = []
+      Size = 120
+    end
+    object TBNfceItensICM_CALCULACREDITOSN: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'ICM_CALCULACREDITOSN'
+      Origin = 'ICM_CALCULACREDITOSN'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBNfceItensICM_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'ICM_DESCRICAO'
+      Origin = 'ICM_DESCRICAO'
+      ProviderFlags = []
+      Size = 120
+    end
+    object TBNfceItensIPI_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'IPI_DESCRICAO'
+      Origin = 'IPI_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 120
+    end
+    object TBNfceItensNAT_CALCULACOMISSAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NAT_CALCULACOMISSAO'
+      Origin = 'NAT_CALCULACOMISSAO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBNfceItensNAT_CALCULACREDITOSN: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NAT_CALCULACREDITOSN'
+      Origin = 'NAT_CALCULACREDITOSN'
+      ProviderFlags = []
+      Size = 1
+    end
+    object TBNfceItensNAT_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NAT_DESCRICAO'
+      Origin = 'NAT_DESCRICAO'
+      ProviderFlags = []
+      Size = 120
+    end
+    object TBNfceItensPIS_DESCRICAOCOFINS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'PIS_DESCRICAOCOFINS'
+      Origin = 'PIS_DESCRICAO'
+      ProviderFlags = []
+      Size = 120
+    end
+    object TBNfceItensPIS_DESCRICAOPIS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'PIS_DESCRICAOPIS'
+      Origin = 'PIS_DESCRICAO'
+      ProviderFlags = []
+      Size = 120
+    end
+  end
+  object TRNfcePagamentos: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 808
+    Top = 624
+  end
+  object UPNfcePagamentos: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFCEPAGAMENTOS'
+      '(NCP_CODIGO, NCP_CONDICAO, NCP_NFCE, NCP_VALOR)'
+      
+        'VALUES (gen_id(GEN_NFCEPAGAMENTOS,1), :NEW_NCP_CONDICAO, :NEW_NC' +
+        'P_NFCE, :NEW_NCP_VALOR)'
+      'RETURNING NCP_CODIGO, NCP_CONDICAO, NCP_NFCE, NCP_VALOR')
+    ModifySQL.Strings = (
+      'UPDATE NFCEPAGAMENTOS'
+      
+        'SET NCP_CODIGO = :NEW_NCP_CODIGO, NCP_CONDICAO = :NEW_NCP_CONDIC' +
+        'AO, '
+      '  NCP_NFCE = :NEW_NCP_NFCE, NCP_VALOR = :NEW_NCP_VALOR'
+      'WHERE NCP_CODIGO = :OLD_NCP_CODIGO'
+      'RETURNING NCP_CODIGO, NCP_CONDICAO, NCP_NFCE, NCP_VALOR')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFCEPAGAMENTOS'
+      'WHERE NCP_CODIGO = :OLD_NCP_CODIGO')
+    FetchRowSQL.Strings = (
+      'SELECT NCP_CODIGO, NCP_CONDICAO, NCP_NFCE, NCP_VALOR'
+      'FROM NFCEPAGAMENTOS'
+      'WHERE NCP_CODIGO = :OLD_NCP_CODIGO')
+    Left = 808
+    Top = 592
+  end
+  object TBNfcePagamentos: TFDQuery
+    MasterFields = 'NFC_CODIGO'
+    Connection = FDConnection1
+    Transaction = TRNfcePagamentos
+    UpdateObject = UPNfcePagamentos
+    SQL.Strings = (
+      'select'
+      'NCP_CODIGO,'
+      'NCP_CONDICAO,'
+      'NCP_NFCE,'
+      'NCP_VALOR,'
+      'CPG_DESCRICAO,'
+      'CPG_MEIOPAGAMENTO,'
+      'CPG_TIPOINTEGRACAO,'
+      'CPG_TOTALPARCELAS'
+      'from NFCEPAGAMENTOS '
+      'left join CONDICOES on NCP_CONDICAO=CPG_CODIGO'
+      'where NCP_NFCE=:NFC_CODIGO'
+      'order by CPG_DESCRICAO'
+      '')
+    Left = 808
+    Top = 560
+    ParamData = <
+      item
+        Name = 'NFC_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBNfcePagamentosNCP_CODIGO: TIntegerField
+      FieldName = 'NCP_CODIGO'
+      Origin = 'NCP_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfcePagamentosNCP_CONDICAO: TIntegerField
+      FieldName = 'NCP_CONDICAO'
+      Origin = 'NCP_CONDICAO'
+      Required = True
+    end
+    object TBNfcePagamentosNCP_NFCE: TIntegerField
+      FieldName = 'NCP_NFCE'
+      Origin = 'NCP_NFCE'
+      Required = True
+    end
+    object TBNfcePagamentosNCP_VALOR: TFMTBCDField
+      FieldName = 'NCP_VALOR'
+      Origin = 'NCP_VALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfcePagamentosCPG_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPG_DESCRICAO'
+      Origin = 'CPG_DESCRICAO'
+      ProviderFlags = []
+      Size = 50
+    end
+    object TBNfcePagamentosCPG_MEIOPAGAMENTO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPG_MEIOPAGAMENTO'
+      Origin = 'CPG_MEIOPAGAMENTO'
+      ProviderFlags = []
+      Size = 50
+    end
+    object TBNfcePagamentosCPG_TIPOINTEGRACAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPG_TIPOINTEGRACAO'
+      Origin = 'CPG_TIPOINTEGRACAO'
+      ProviderFlags = []
+      Size = 30
+    end
+    object TBNfcePagamentosCPG_TOTALPARCELAS: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPG_TOTALPARCELAS'
+      Origin = 'CPG_TOTALPARCELAS'
+      ProviderFlags = []
+    end
+  end
+  object TRNfceLogs: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 776
+    Top = 624
+  end
+  object UPNfceLogs: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFCELOGS'
+      '(NCL_CODIGO, NCL_DATA, NCL_DESCRICAO, NCL_HORA, '
+      '  NCL_NFCE, NCL_NOME, NCL_USUARIO)'
+      
+        'VALUES (gen_id(GEN_NFCELOGS,1), :NEW_NCL_DATA, :NEW_NCL_DESCRICA' +
+        'O, :NEW_NCL_HORA, '
+      '  :NEW_NCL_NFCE, :NEW_NCL_NOME, :NEW_NCL_USUARIO)'
+      
+        'RETURNING NCL_CODIGO, NCL_DATA, NCL_DESCRICAO, NCL_HORA, NCL_NFC' +
+        'E, NCL_NOME, NCL_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE NFCELOGS'
+      
+        'SET NCL_CODIGO = :NEW_NCL_CODIGO, NCL_DATA = :NEW_NCL_DATA, NCL_' +
+        'DESCRICAO = :NEW_NCL_DESCRICAO, '
+      
+        '  NCL_HORA = :NEW_NCL_HORA, NCL_NFCE = :NEW_NCL_NFCE, NCL_NOME =' +
+        ' :NEW_NCL_NOME, '
+      '  NCL_USUARIO = :NEW_NCL_USUARIO'
+      'WHERE NCL_CODIGO = :OLD_NCL_CODIGO'
+      
+        'RETURNING NCL_CODIGO, NCL_DATA, NCL_DESCRICAO, NCL_HORA, NCL_NFC' +
+        'E, NCL_NOME, NCL_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFCELOGS'
+      'WHERE NCL_CODIGO = :OLD_NCL_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NCL_CODIGO, NCL_DATA, NCL_DESCRICAO, NCL_HORA, NCL_NFCE, ' +
+        'NCL_NOME, '
+      '  NCL_USUARIO'
+      'FROM NFCELOGS'
+      'WHERE NCL_CODIGO = :OLD_NCL_CODIGO')
+    Left = 776
+    Top = 592
+  end
+  object TBNfceLogs: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRNfceLogs
+    UpdateObject = UPNfceLogs
+    SQL.Strings = (
+      'select'
+      'NCL_CODIGO,'
+      'NCL_DATA,'
+      'NCL_DESCRICAO,'
+      'NCL_HORA,'
+      'NCL_NFCE,'
+      'NCL_NOME,'
+      'NCL_USUARIO'
+      'from NFCELOGS '
+      'where NCL_CODIGO=:codigo'
+      'order by NCL_CODIGO'
+      '')
+    Left = 776
+    Top = 560
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBNfceLogsNCL_CODIGO: TIntegerField
+      FieldName = 'NCL_CODIGO'
+      Origin = 'NCL_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfceLogsNCL_DATA: TDateField
+      FieldName = 'NCL_DATA'
+      Origin = 'NCL_DATA'
+    end
+    object TBNfceLogsNCL_DESCRICAO: TMemoField
+      FieldName = 'NCL_DESCRICAO'
+      Origin = 'NCL_DESCRICAO'
+      BlobType = ftMemo
+    end
+    object TBNfceLogsNCL_HORA: TTimeField
+      FieldName = 'NCL_HORA'
+      Origin = 'NCL_HORA'
+    end
+    object TBNfceLogsNCL_NFCE: TIntegerField
+      FieldName = 'NCL_NFCE'
+      Origin = 'NCL_NFCE'
+    end
+    object TBNfceLogsNCL_NOME: TStringField
+      FieldName = 'NCL_NOME'
+      Origin = 'NCL_NOME'
+      Size = 80
+    end
+    object TBNfceLogsNCL_USUARIO: TStringField
+      FieldName = 'NCL_USUARIO'
+      Origin = 'NCL_USUARIO'
+    end
+  end
+  object TRNbs: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 256
+    Top = 392
+  end
+  object UPNbs: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NBS'
+      '(NBS_CODIGO, NBS_DESCRICAO, NBS_DTATUALIZACAO, '
+      '  NBS_DTCADASTRO, NBS_HRATUALIZACAO, NBS_HRCADASTRO, '
+      '  NBS_USUARIO)'
+      
+        'VALUES (:NEW_NBS_CODIGO, :NEW_NBS_DESCRICAO, :NEW_NBS_DTATUALIZA' +
+        'CAO, '
+      
+        '  :NEW_NBS_DTCADASTRO, :NEW_NBS_HRATUALIZACAO, :NEW_NBS_HRCADAST' +
+        'RO, '
+      '  :NEW_NBS_USUARIO)'
+      
+        'RETURNING NBS_CODIGO, NBS_DESCRICAO, NBS_DTATUALIZACAO, NBS_DTCA' +
+        'DASTRO, NBS_HRATUALIZACAO, NBS_HRCADASTRO, NBS_USUARIO')
+    ModifySQL.Strings = (
+      'UPDATE NBS'
+      
+        'SET NBS_CODIGO = :NEW_NBS_CODIGO, NBS_DESCRICAO = :NEW_NBS_DESCR' +
+        'ICAO, '
+      
+        '  NBS_DTATUALIZACAO = :NEW_NBS_DTATUALIZACAO, NBS_DTCADASTRO = :' +
+        'NEW_NBS_DTCADASTRO, '
+      
+        '  NBS_HRATUALIZACAO = :NEW_NBS_HRATUALIZACAO, NBS_HRCADASTRO = :' +
+        'NEW_NBS_HRCADASTRO, '
+      '  NBS_USUARIO = :NEW_NBS_USUARIO'
+      'WHERE NBS_CODIGO = :OLD_NBS_CODIGO'
+      
+        'RETURNING NBS_CODIGO, NBS_DESCRICAO, NBS_DTATUALIZACAO, NBS_DTCA' +
+        'DASTRO, NBS_HRATUALIZACAO, NBS_HRCADASTRO, NBS_USUARIO')
+    DeleteSQL.Strings = (
+      'DELETE FROM NBS'
+      'WHERE NBS_CODIGO = :OLD_NBS_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NBS_CODIGO, NBS_DESCRICAO, NBS_DTATUALIZACAO, NBS_DTCADAS' +
+        'TRO, '
+      '  NBS_HRATUALIZACAO, NBS_HRCADASTRO, NBS_USUARIO'
+      'FROM NBS'
+      'WHERE NBS_CODIGO = :OLD_NBS_CODIGO')
+    Left = 256
+    Top = 344
+  end
+  object TBNbs: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRNbs
+    UpdateObject = UPNbs
+    SQL.Strings = (
+      'select'
+      'NBS_CODIGO,'
+      'NBS_DESCRICAO, '
+      'NBS_DTATUALIZACAO,'
+      'NBS_DTCADASTRO,'
+      'NBS_HRATUALIZACAO,'
+      'NBS_HRCADASTRO,'
+      'NBS_USUARIO'
+      'from NBS'
+      'where NBS_CODIGO=:codigo'
+      '')
+    Left = 256
+    Top = 296
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object TBNbsNBS_CODIGO: TStringField
+      FieldName = 'NBS_CODIGO'
+      Origin = 'NBS_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+      Size = 15
+    end
+    object TBNbsNBS_DESCRICAO: TStringField
+      FieldName = 'NBS_DESCRICAO'
+      Origin = 'NBS_DESCRICAO'
+      Required = True
+      Size = 1000
+    end
+    object TBNbsNBS_DTATUALIZACAO: TDateField
+      FieldName = 'NBS_DTATUALIZACAO'
+      Origin = 'NBS_DTATUALIZACAO'
+    end
+    object TBNbsNBS_DTCADASTRO: TDateField
+      FieldName = 'NBS_DTCADASTRO'
+      Origin = 'NBS_DTCADASTRO'
+    end
+    object TBNbsNBS_HRATUALIZACAO: TTimeField
+      FieldName = 'NBS_HRATUALIZACAO'
+      Origin = 'NBS_HRATUALIZACAO'
+    end
+    object TBNbsNBS_HRCADASTRO: TTimeField
+      FieldName = 'NBS_HRCADASTRO'
+      Origin = 'NBS_HRCADASTRO'
+    end
+    object TBNbsNBS_USUARIO: TStringField
+      FieldName = 'NBS_USUARIO'
+      Origin = 'NBS_USUARIO'
+    end
+  end
+  object TRNfse: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 896
+    Top = 528
+  end
+  object UPNfse: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFSE'
+      '(NFS_BAIXADATA, NFS_BAIXAPOR, NFS_BASEIBSCBS, '
+      '  NFS_BASEIS, NFS_BASEISS, NFS_CANCELAMENTOCODIGO, '
+      
+        '  NFS_CANCELAMENTODATA, NFS_CANCELAMENTOHORA, NFS_CANCELAMENTOMO' +
+        'TIVO, '
+      '  NFS_CBSCREDPRES, NFS_CBSCREDPRESSUS, NFS_CBSDEVOLUCAO, '
+      '  NFS_CBSDIFERIMENTO, NFS_CBSMONO, NFS_CBSMONORETENCAO, '
+      '  NFS_CBSMONORETIDO, NFS_CBSVALOR, NFS_CHAVEACESSO, '
+      '  NFS_CLIENTE, NFS_CODIGO, NFS_CONDICAO, NFS_CONDICAOMEMO, '
+      '  NFS_CONSULTADA, NFS_CSTISS, NFS_DIAPREFERENCIAL, '
+      '  NFS_DTATUALIZACAO, NFS_DTCADASTRO, NFS_DTEMISSAO, '
+      '  NFS_FINALIDADE, NFS_FORMAPAGTO, NFS_GOVERNAMENTAL, '
+      '  NFS_GOVERNAMENTALALIQRED, NFS_GOVERNAMENTALOP, '
+      '  NFS_HRATUALIZACAO, NFS_HRCADASTRO, NFS_IBSCREDPRES, '
+      '  NFS_IBSCREDPRESSUS, NFS_IBSMONO, NFS_IBSMONORETENCAO, '
+      
+        '  NFS_IBSMONORETIDO, NFS_IBSMUNDEVOLUCAO, NFS_IBSMUNDIFERIMENTO,' +
+        ' '
+      '  NFS_IBSMUNVALOR, NFS_IBSUFDEVOLUCAO, NFS_IBSUFDIFERIMENTO, '
+      '  NFS_IBSUFVALOR, NFS_IBSVALOR, NFS_IDDPS, '
+      '  NFS_INFOADICIONAIS, NFS_INTERMEDIARIOCPFCNPJ, '
+      '  NFS_INTERMEDIARIOIM, NFS_INTERMEDIARIONOME, NFS_LINK, '
+      '  NFS_LOTE, NFS_MOVIMENTAFINANCEIRO, NFS_NUMERONOTA, '
+      '  NFS_OBRAART, NFS_OBRACODIGO, NFS_OBSERVACOES, '
+      '  NFS_PROTOCOLO, NFS_PROTOCOLODH, NFS_RECIBO, '
+      '  NFS_RECIBODH, NFS_RETENCAO, NFS_RETENCAORESP, '
+      '  NFS_SERIE, NFS_SIMPLESNACIONAL, NFS_STATUS, '
+      '  NFS_TOMBAIRRO, NFS_TOMCEP, NFS_TOMCIDADE, '
+      '  NFS_TOMCIDADECODIGO, NFS_TOMCNPJ, NFS_TOMCOMPLEMENTO, '
+      '  NFS_TOMCONTATO, NFS_TOMCPF, NFS_TOMEMAIL, '
+      '  NFS_TOMENDERECO, NFS_TOMESTADO, NFS_TOMESTADOCODIGO, '
+      '  NFS_TOMFONE1, NFS_TOMFONE2, NFS_TOMIE, NFS_TOMIM, '
+      '  NFS_TOMNOME, NFS_TOMNUMERO, NFS_TOMPAIS, '
+      '  NFS_TOMPAISCODIGO, NFS_TOMSITE, NFS_TOMTIPOPESSOA, '
+      '  NFS_TOTALDEDUCOES, NFS_TOTALDESCCOND, NFS_TOTALDESCINCOND, '
+      '  NFS_TOTALIS, NFS_TOTALISS, NFS_TOTALSERVICOS, '
+      
+        '  NFS_TOTALTRIBUTOS, NFS_TOTALTRIBUTOSEST, NFS_TOTALTRIBUTOSFED,' +
+        ' '
+      '  NFS_TOTALTRIBUTOSIMP, NFS_TOTALTRIBUTOSMUN, NFS_USUARIO, '
+      '  NFS_VALORCOFINS, NFS_VALORCREDITO, NFS_VALORCSLL, '
+      '  NFS_VALORINSS, NFS_VALORIR, NFS_VALORISSRETIDO, '
+      '  NFS_VALORLIQUIDO, NFS_VALOROUTRASRET, NFS_VALORPIS, '
+      '  NFS_VALORTOTALRTC, NFS_VENDA, NFS_VENDEDOR)'
+      
+        'VALUES (:NEW_NFS_BAIXADATA, :NEW_NFS_BAIXAPOR, :NEW_NFS_BASEIBSC' +
+        'BS, '
+      
+        '  :NEW_NFS_BASEIS, :NEW_NFS_BASEISS, :NEW_NFS_CANCELAMENTOCODIGO' +
+        ', '
+      
+        '  :NEW_NFS_CANCELAMENTODATA, :NEW_NFS_CANCELAMENTOHORA, :NEW_NFS' +
+        '_CANCELAMENTOMOTIVO, '
+      
+        '  :NEW_NFS_CBSCREDPRES, :NEW_NFS_CBSCREDPRESSUS, :NEW_NFS_CBSDEV' +
+        'OLUCAO, '
+      
+        '  :NEW_NFS_CBSDIFERIMENTO, :NEW_NFS_CBSMONO, :NEW_NFS_CBSMONORET' +
+        'ENCAO, '
+      
+        '  :NEW_NFS_CBSMONORETIDO, :NEW_NFS_CBSVALOR, :NEW_NFS_CHAVEACESS' +
+        'O, '
+      
+        '  :NEW_NFS_CLIENTE, gen_id(GEN_NFSE,1), :NEW_NFS_CONDICAO, :NEW_' +
+        'NFS_CONDICAOMEMO, '
+      
+        '  :NEW_NFS_CONSULTADA, :NEW_NFS_CSTISS, :NEW_NFS_DIAPREFERENCIAL' +
+        ', '
+      
+        '  :NEW_NFS_DTATUALIZACAO, :NEW_NFS_DTCADASTRO, :NEW_NFS_DTEMISSA' +
+        'O, '
+      
+        '  :NEW_NFS_FINALIDADE, :NEW_NFS_FORMAPAGTO, :NEW_NFS_GOVERNAMENT' +
+        'AL, '
+      '  :NEW_NFS_GOVERNAMENTALALIQRED, :NEW_NFS_GOVERNAMENTALOP, '
+      
+        '  :NEW_NFS_HRATUALIZACAO, :NEW_NFS_HRCADASTRO, :NEW_NFS_IBSCREDP' +
+        'RES, '
+      
+        '  :NEW_NFS_IBSCREDPRESSUS, :NEW_NFS_IBSMONO, :NEW_NFS_IBSMONORET' +
+        'ENCAO, '
+      
+        '  :NEW_NFS_IBSMONORETIDO, :NEW_NFS_IBSMUNDEVOLUCAO, :NEW_NFS_IBS' +
+        'MUNDIFERIMENTO, '
+      
+        '  :NEW_NFS_IBSMUNVALOR, :NEW_NFS_IBSUFDEVOLUCAO, :NEW_NFS_IBSUFD' +
+        'IFERIMENTO, '
+      '  :NEW_NFS_IBSUFVALOR, :NEW_NFS_IBSVALOR, :NEW_NFS_IDDPS, '
+      '  :NEW_NFS_INFOADICIONAIS, :NEW_NFS_INTERMEDIARIOCPFCNPJ, '
+      
+        '  :NEW_NFS_INTERMEDIARIOIM, :NEW_NFS_INTERMEDIARIONOME, :NEW_NFS' +
+        '_LINK, '
+      
+        '  :NEW_NFS_LOTE, :NEW_NFS_MOVIMENTAFINANCEIRO, :NEW_NFS_NUMERONO' +
+        'TA, '
+      '  :NEW_NFS_OBRAART, :NEW_NFS_OBRACODIGO, :NEW_NFS_OBSERVACOES, '
+      '  :NEW_NFS_PROTOCOLO, :NEW_NFS_PROTOCOLODH, :NEW_NFS_RECIBO, '
+      '  :NEW_NFS_RECIBODH, :NEW_NFS_RETENCAO, :NEW_NFS_RETENCAORESP, '
+      '  :NEW_NFS_SERIE, :NEW_NFS_SIMPLESNACIONAL, :NEW_NFS_STATUS, '
+      '  :NEW_NFS_TOMBAIRRO, :NEW_NFS_TOMCEP, :NEW_NFS_TOMCIDADE, '
+      
+        '  :NEW_NFS_TOMCIDADECODIGO, :NEW_NFS_TOMCNPJ, :NEW_NFS_TOMCOMPLE' +
+        'MENTO, '
+      '  :NEW_NFS_TOMCONTATO, :NEW_NFS_TOMCPF, :NEW_NFS_TOMEMAIL, '
+      
+        '  :NEW_NFS_TOMENDERECO, :NEW_NFS_TOMESTADO, :NEW_NFS_TOMESTADOCO' +
+        'DIGO, '
+      
+        '  :NEW_NFS_TOMFONE1, :NEW_NFS_TOMFONE2, :NEW_NFS_TOMIE, :NEW_NFS' +
+        '_TOMIM, '
+      '  :NEW_NFS_TOMNOME, :NEW_NFS_TOMNUMERO, :NEW_NFS_TOMPAIS, '
+      
+        '  :NEW_NFS_TOMPAISCODIGO, :NEW_NFS_TOMSITE, :NEW_NFS_TOMTIPOPESS' +
+        'OA, '
+      
+        '  :NEW_NFS_TOTALDEDUCOES, :NEW_NFS_TOTALDESCCOND, :NEW_NFS_TOTAL' +
+        'DESCINCOND, '
+      '  :NEW_NFS_TOTALIS, :NEW_NFS_TOTALISS, :NEW_NFS_TOTALSERVICOS, '
+      
+        '  :NEW_NFS_TOTALTRIBUTOS, :NEW_NFS_TOTALTRIBUTOSEST, :NEW_NFS_TO' +
+        'TALTRIBUTOSFED, '
+      
+        '  :NEW_NFS_TOTALTRIBUTOSIMP, :NEW_NFS_TOTALTRIBUTOSMUN, :NEW_NFS' +
+        '_USUARIO, '
+      
+        '  :NEW_NFS_VALORCOFINS, :NEW_NFS_VALORCREDITO, :NEW_NFS_VALORCSL' +
+        'L, '
+      
+        '  :NEW_NFS_VALORINSS, :NEW_NFS_VALORIR, :NEW_NFS_VALORISSRETIDO,' +
+        ' '
+      
+        '  :NEW_NFS_VALORLIQUIDO, :NEW_NFS_VALOROUTRASRET, :NEW_NFS_VALOR' +
+        'PIS, '
+      '  :NEW_NFS_VALORTOTALRTC, :NEW_NFS_VENDA, :NEW_NFS_VENDEDOR)'
+      
+        'RETURNING NFS_BAIXADATA, NFS_BAIXAPOR, NFS_BASEIBSCBS, NFS_BASEI' +
+        'S, NFS_BASEISS, NFS_CANCELAMENTOCODIGO, NFS_CANCELAMENTODATA, NF' +
+        'S_CANCELAMENTOHORA, NFS_CANCELAMENTOMOTIVO, NFS_CBSCREDPRES, NFS' +
+        '_CBSCREDPRESSUS, NFS_CBSDEVOLUCAO, NFS_CBSDIFERIMENTO, NFS_CBSMO' +
+        'NO, NFS_CBSMONORETENCAO, NFS_CBSMONORETIDO, NFS_CBSVALOR, NFS_CH' +
+        'AVEACESSO, NFS_CLIENTE, NFS_CODIGO, NFS_CONDICAO, NFS_CONDICAOME' +
+        'MO, NFS_CONSULTADA, NFS_CSTISS, NFS_DIAPREFERENCIAL, NFS_DTATUAL' +
+        'IZACAO, NFS_DTCADASTRO, NFS_DTEMISSAO, NFS_FINALIDADE, NFS_FORMA' +
+        'PAGTO, NFS_GOVERNAMENTAL, NFS_GOVERNAMENTALALIQRED, NFS_GOVERNAM' +
+        'ENTALOP, NFS_HRATUALIZACAO, NFS_HRCADASTRO, NFS_IBSCREDPRES, NFS' +
+        '_IBSCREDPRESSUS, NFS_IBSMONO, NFS_IBSMONORETENCAO, NFS_IBSMONORE' +
+        'TIDO, NFS_IBSMUNDEVOLUCAO, NFS_IBSMUNDIFERIMENTO, NFS_IBSMUNVALO' +
+        'R, NFS_IBSUFDEVOLUCAO, NFS_IBSUFDIFERIMENTO, NFS_IBSUFVALOR, NFS' +
+        '_IBSVALOR, NFS_IDDPS, NFS_INFOADICIONAIS, NFS_INTERMEDIARIOCPFCN' +
+        'PJ, NFS_INTERMEDIARIOIM, NFS_INTERMEDIARIONOME, NFS_LINK, NFS_LO' +
+        'TE, NFS_MOVIMENTAFINANCEIRO, NFS_NUMERONOTA, NFS_OBRAART, NFS_OB' +
+        'RACODIGO, NFS_OBSERVACOES, NFS_PROTOCOLO, NFS_PROTOCOLODH, NFS_R' +
+        'ECIBO, NFS_RECIBODH, NFS_RETENCAO, NFS_RETENCAORESP, NFS_SERIE, ' +
+        'NFS_SIMPLESNACIONAL, NFS_STATUS, NFS_TOMBAIRRO, NFS_TOMCEP, NFS_' +
+        'TOMCIDADE, NFS_TOMCIDADECODIGO, NFS_TOMCNPJ, NFS_TOMCOMPLEMENTO,' +
+        ' NFS_TOMCONTATO, NFS_TOMCPF, NFS_TOMEMAIL, NFS_TOMENDERECO, NFS_' +
+        'TOMESTADO, NFS_TOMESTADOCODIGO, NFS_TOMFONE1, NFS_TOMFONE2, NFS_' +
+        'TOMIE, NFS_TOMIM, NFS_TOMNOME, NFS_TOMNUMERO, NFS_TOMPAIS, NFS_T' +
+        'OMPAISCODIGO, NFS_TOMSITE, NFS_TOMTIPOPESSOA, NFS_TOTALDEDUCOES,' +
+        ' NFS_TOTALDESCCOND, NFS_TOTALDESCINCOND, NFS_TOTALIS, NFS_TOTALI' +
+        'SS, NFS_TOTALSERVICOS, NFS_TOTALTRIBUTOS, NFS_TOTALTRIBUTOSEST, ' +
+        'NFS_TOTALTRIBUTOSFED, NFS_TOTALTRIBUTOSIMP, NFS_TOTALTRIBUTOSMUN' +
+        ', NFS_USUARIO, NFS_VALORCOFINS, NFS_VALORCREDITO, NFS_VALORCSLL,' +
+        ' NFS_VALORINSS, NFS_VALORIR, NFS_VALORISSRETIDO, NFS_VALORLIQUID' +
+        'O, NFS_VALOROUTRASRET, NFS_VALORPIS, NFS_VALORTOTALRTC, NFS_VEND' +
+        'A, NFS_VENDEDOR')
+    ModifySQL.Strings = (
+      'UPDATE NFSE'
+      
+        'SET NFS_BAIXADATA = :NEW_NFS_BAIXADATA, NFS_BAIXAPOR = :NEW_NFS_' +
+        'BAIXAPOR, '
+      
+        '  NFS_BASEIBSCBS = :NEW_NFS_BASEIBSCBS, NFS_BASEIS = :NEW_NFS_BA' +
+        'SEIS, '
+      
+        '  NFS_BASEISS = :NEW_NFS_BASEISS, NFS_CANCELAMENTOCODIGO = :NEW_' +
+        'NFS_CANCELAMENTOCODIGO, '
+      
+        '  NFS_CANCELAMENTODATA = :NEW_NFS_CANCELAMENTODATA, NFS_CANCELAM' +
+        'ENTOHORA = :NEW_NFS_CANCELAMENTOHORA, '
+      
+        '  NFS_CANCELAMENTOMOTIVO = :NEW_NFS_CANCELAMENTOMOTIVO, NFS_CBSC' +
+        'REDPRES = :NEW_NFS_CBSCREDPRES, '
+      
+        '  NFS_CBSCREDPRESSUS = :NEW_NFS_CBSCREDPRESSUS, NFS_CBSDEVOLUCAO' +
+        ' = :NEW_NFS_CBSDEVOLUCAO, '
+      
+        '  NFS_CBSDIFERIMENTO = :NEW_NFS_CBSDIFERIMENTO, NFS_CBSMONO = :N' +
+        'EW_NFS_CBSMONO, '
+      
+        '  NFS_CBSMONORETENCAO = :NEW_NFS_CBSMONORETENCAO, NFS_CBSMONORET' +
+        'IDO = :NEW_NFS_CBSMONORETIDO, '
+      
+        '  NFS_CBSVALOR = :NEW_NFS_CBSVALOR, NFS_CHAVEACESSO = :NEW_NFS_C' +
+        'HAVEACESSO, '
+      '  NFS_CLIENTE = :NEW_NFS_CLIENTE, NFS_CODIGO = :NEW_NFS_CODIGO, '
+      
+        '  NFS_CONDICAO = :NEW_NFS_CONDICAO, NFS_CONDICAOMEMO = :NEW_NFS_' +
+        'CONDICAOMEMO, '
+      
+        '  NFS_CONSULTADA = :NEW_NFS_CONSULTADA, NFS_CSTISS = :NEW_NFS_CS' +
+        'TISS, '
+      
+        '  NFS_DIAPREFERENCIAL = :NEW_NFS_DIAPREFERENCIAL, NFS_DTATUALIZA' +
+        'CAO = :NEW_NFS_DTATUALIZACAO, '
+      
+        '  NFS_DTCADASTRO = :NEW_NFS_DTCADASTRO, NFS_DTEMISSAO = :NEW_NFS' +
+        '_DTEMISSAO, '
+      
+        '  NFS_FINALIDADE = :NEW_NFS_FINALIDADE, NFS_FORMAPAGTO = :NEW_NF' +
+        'S_FORMAPAGTO, '
+      
+        '  NFS_GOVERNAMENTAL = :NEW_NFS_GOVERNAMENTAL, NFS_GOVERNAMENTALA' +
+        'LIQRED = :NEW_NFS_GOVERNAMENTALALIQRED, '
+      
+        '  NFS_GOVERNAMENTALOP = :NEW_NFS_GOVERNAMENTALOP, NFS_HRATUALIZA' +
+        'CAO = :NEW_NFS_HRATUALIZACAO, '
+      
+        '  NFS_HRCADASTRO = :NEW_NFS_HRCADASTRO, NFS_IBSCREDPRES = :NEW_N' +
+        'FS_IBSCREDPRES, '
+      
+        '  NFS_IBSCREDPRESSUS = :NEW_NFS_IBSCREDPRESSUS, NFS_IBSMONO = :N' +
+        'EW_NFS_IBSMONO, '
+      
+        '  NFS_IBSMONORETENCAO = :NEW_NFS_IBSMONORETENCAO, NFS_IBSMONORET' +
+        'IDO = :NEW_NFS_IBSMONORETIDO, '
+      
+        '  NFS_IBSMUNDEVOLUCAO = :NEW_NFS_IBSMUNDEVOLUCAO, NFS_IBSMUNDIFE' +
+        'RIMENTO = :NEW_NFS_IBSMUNDIFERIMENTO, '
+      
+        '  NFS_IBSMUNVALOR = :NEW_NFS_IBSMUNVALOR, NFS_IBSUFDEVOLUCAO = :' +
+        'NEW_NFS_IBSUFDEVOLUCAO, '
+      
+        '  NFS_IBSUFDIFERIMENTO = :NEW_NFS_IBSUFDIFERIMENTO, NFS_IBSUFVAL' +
+        'OR = :NEW_NFS_IBSUFVALOR, '
+      '  NFS_IBSVALOR = :NEW_NFS_IBSVALOR, NFS_IDDPS = :NEW_NFS_IDDPS, '
+      
+        '  NFS_INFOADICIONAIS = :NEW_NFS_INFOADICIONAIS, NFS_INTERMEDIARI' +
+        'OCPFCNPJ = :NEW_NFS_INTERMEDIARIOCPFCNPJ, '
+      
+        '  NFS_INTERMEDIARIOIM = :NEW_NFS_INTERMEDIARIOIM, NFS_INTERMEDIA' +
+        'RIONOME = :NEW_NFS_INTERMEDIARIONOME, '
+      
+        '  NFS_LINK = :NEW_NFS_LINK, NFS_LOTE = :NEW_NFS_LOTE, NFS_MOVIME' +
+        'NTAFINANCEIRO = :NEW_NFS_MOVIMENTAFINANCEIRO, '
+      
+        '  NFS_NUMERONOTA = :NEW_NFS_NUMERONOTA, NFS_OBRAART = :NEW_NFS_O' +
+        'BRAART, '
+      
+        '  NFS_OBRACODIGO = :NEW_NFS_OBRACODIGO, NFS_OBSERVACOES = :NEW_N' +
+        'FS_OBSERVACOES, '
+      
+        '  NFS_PROTOCOLO = :NEW_NFS_PROTOCOLO, NFS_PROTOCOLODH = :NEW_NFS' +
+        '_PROTOCOLODH, '
+      
+        '  NFS_RECIBO = :NEW_NFS_RECIBO, NFS_RECIBODH = :NEW_NFS_RECIBODH' +
+        ', '
+      
+        '  NFS_RETENCAO = :NEW_NFS_RETENCAO, NFS_RETENCAORESP = :NEW_NFS_' +
+        'RETENCAORESP, '
+      
+        '  NFS_SERIE = :NEW_NFS_SERIE, NFS_SIMPLESNACIONAL = :NEW_NFS_SIM' +
+        'PLESNACIONAL, '
+      
+        '  NFS_STATUS = :NEW_NFS_STATUS, NFS_TOMBAIRRO = :NEW_NFS_TOMBAIR' +
+        'RO, '
+      
+        '  NFS_TOMCEP = :NEW_NFS_TOMCEP, NFS_TOMCIDADE = :NEW_NFS_TOMCIDA' +
+        'DE, '
+      
+        '  NFS_TOMCIDADECODIGO = :NEW_NFS_TOMCIDADECODIGO, NFS_TOMCNPJ = ' +
+        ':NEW_NFS_TOMCNPJ, '
+      
+        '  NFS_TOMCOMPLEMENTO = :NEW_NFS_TOMCOMPLEMENTO, NFS_TOMCONTATO =' +
+        ' :NEW_NFS_TOMCONTATO, '
+      
+        '  NFS_TOMCPF = :NEW_NFS_TOMCPF, NFS_TOMEMAIL = :NEW_NFS_TOMEMAIL' +
+        ', '
+      
+        '  NFS_TOMENDERECO = :NEW_NFS_TOMENDERECO, NFS_TOMESTADO = :NEW_N' +
+        'FS_TOMESTADO, '
+      
+        '  NFS_TOMESTADOCODIGO = :NEW_NFS_TOMESTADOCODIGO, NFS_TOMFONE1 =' +
+        ' :NEW_NFS_TOMFONE1, '
+      '  NFS_TOMFONE2 = :NEW_NFS_TOMFONE2, NFS_TOMIE = :NEW_NFS_TOMIE, '
+      '  NFS_TOMIM = :NEW_NFS_TOMIM, NFS_TOMNOME = :NEW_NFS_TOMNOME, '
+      
+        '  NFS_TOMNUMERO = :NEW_NFS_TOMNUMERO, NFS_TOMPAIS = :NEW_NFS_TOM' +
+        'PAIS, '
+      
+        '  NFS_TOMPAISCODIGO = :NEW_NFS_TOMPAISCODIGO, NFS_TOMSITE = :NEW' +
+        '_NFS_TOMSITE, '
+      
+        '  NFS_TOMTIPOPESSOA = :NEW_NFS_TOMTIPOPESSOA, NFS_TOTALDEDUCOES ' +
+        '= :NEW_NFS_TOTALDEDUCOES, '
+      
+        '  NFS_TOTALDESCCOND = :NEW_NFS_TOTALDESCCOND, NFS_TOTALDESCINCON' +
+        'D = :NEW_NFS_TOTALDESCINCOND, '
+      
+        '  NFS_TOTALIS = :NEW_NFS_TOTALIS, NFS_TOTALISS = :NEW_NFS_TOTALI' +
+        'SS, '
+      
+        '  NFS_TOTALSERVICOS = :NEW_NFS_TOTALSERVICOS, NFS_TOTALTRIBUTOS ' +
+        '= :NEW_NFS_TOTALTRIBUTOS, '
+      
+        '  NFS_TOTALTRIBUTOSEST = :NEW_NFS_TOTALTRIBUTOSEST, NFS_TOTALTRI' +
+        'BUTOSFED = :NEW_NFS_TOTALTRIBUTOSFED, '
+      
+        '  NFS_TOTALTRIBUTOSIMP = :NEW_NFS_TOTALTRIBUTOSIMP, NFS_TOTALTRI' +
+        'BUTOSMUN = :NEW_NFS_TOTALTRIBUTOSMUN, '
+      
+        '  NFS_USUARIO = :NEW_NFS_USUARIO, NFS_VALORCOFINS = :NEW_NFS_VAL' +
+        'ORCOFINS, '
+      
+        '  NFS_VALORCREDITO = :NEW_NFS_VALORCREDITO, NFS_VALORCSLL = :NEW' +
+        '_NFS_VALORCSLL, '
+      
+        '  NFS_VALORINSS = :NEW_NFS_VALORINSS, NFS_VALORIR = :NEW_NFS_VAL' +
+        'ORIR, '
+      
+        '  NFS_VALORISSRETIDO = :NEW_NFS_VALORISSRETIDO, NFS_VALORLIQUIDO' +
+        ' = :NEW_NFS_VALORLIQUIDO, '
+      
+        '  NFS_VALOROUTRASRET = :NEW_NFS_VALOROUTRASRET, NFS_VALORPIS = :' +
+        'NEW_NFS_VALORPIS, '
+      
+        '  NFS_VALORTOTALRTC = :NEW_NFS_VALORTOTALRTC, NFS_VENDA = :NEW_N' +
+        'FS_VENDA, '
+      '  NFS_VENDEDOR = :NEW_NFS_VENDEDOR'
+      'WHERE NFS_CODIGO = :OLD_NFS_CODIGO'
+      
+        'RETURNING NFS_BAIXADATA, NFS_BAIXAPOR, NFS_BASEIBSCBS, NFS_BASEI' +
+        'S, NFS_BASEISS, NFS_CANCELAMENTOCODIGO, NFS_CANCELAMENTODATA, NF' +
+        'S_CANCELAMENTOHORA, NFS_CANCELAMENTOMOTIVO, NFS_CBSCREDPRES, NFS' +
+        '_CBSCREDPRESSUS, NFS_CBSDEVOLUCAO, NFS_CBSDIFERIMENTO, NFS_CBSMO' +
+        'NO, NFS_CBSMONORETENCAO, NFS_CBSMONORETIDO, NFS_CBSVALOR, NFS_CH' +
+        'AVEACESSO, NFS_CLIENTE, NFS_CODIGO, NFS_CONDICAO, NFS_CONDICAOME' +
+        'MO, NFS_CONSULTADA, NFS_CSTISS, NFS_DIAPREFERENCIAL, NFS_DTATUAL' +
+        'IZACAO, NFS_DTCADASTRO, NFS_DTEMISSAO, NFS_FINALIDADE, NFS_FORMA' +
+        'PAGTO, NFS_GOVERNAMENTAL, NFS_GOVERNAMENTALALIQRED, NFS_GOVERNAM' +
+        'ENTALOP, NFS_HRATUALIZACAO, NFS_HRCADASTRO, NFS_IBSCREDPRES, NFS' +
+        '_IBSCREDPRESSUS, NFS_IBSMONO, NFS_IBSMONORETENCAO, NFS_IBSMONORE' +
+        'TIDO, NFS_IBSMUNDEVOLUCAO, NFS_IBSMUNDIFERIMENTO, NFS_IBSMUNVALO' +
+        'R, NFS_IBSUFDEVOLUCAO, NFS_IBSUFDIFERIMENTO, NFS_IBSUFVALOR, NFS' +
+        '_IBSVALOR, NFS_IDDPS, NFS_INFOADICIONAIS, NFS_INTERMEDIARIOCPFCN' +
+        'PJ, NFS_INTERMEDIARIOIM, NFS_INTERMEDIARIONOME, NFS_LINK, NFS_LO' +
+        'TE, NFS_MOVIMENTAFINANCEIRO, NFS_NUMERONOTA, NFS_OBRAART, NFS_OB' +
+        'RACODIGO, NFS_OBSERVACOES, NFS_PROTOCOLO, NFS_PROTOCOLODH, NFS_R' +
+        'ECIBO, NFS_RECIBODH, NFS_RETENCAO, NFS_RETENCAORESP, NFS_SERIE, ' +
+        'NFS_SIMPLESNACIONAL, NFS_STATUS, NFS_TOMBAIRRO, NFS_TOMCEP, NFS_' +
+        'TOMCIDADE, NFS_TOMCIDADECODIGO, NFS_TOMCNPJ, NFS_TOMCOMPLEMENTO,' +
+        ' NFS_TOMCONTATO, NFS_TOMCPF, NFS_TOMEMAIL, NFS_TOMENDERECO, NFS_' +
+        'TOMESTADO, NFS_TOMESTADOCODIGO, NFS_TOMFONE1, NFS_TOMFONE2, NFS_' +
+        'TOMIE, NFS_TOMIM, NFS_TOMNOME, NFS_TOMNUMERO, NFS_TOMPAIS, NFS_T' +
+        'OMPAISCODIGO, NFS_TOMSITE, NFS_TOMTIPOPESSOA, NFS_TOTALDEDUCOES,' +
+        ' NFS_TOTALDESCCOND, NFS_TOTALDESCINCOND, NFS_TOTALIS, NFS_TOTALI' +
+        'SS, NFS_TOTALSERVICOS, NFS_TOTALTRIBUTOS, NFS_TOTALTRIBUTOSEST, ' +
+        'NFS_TOTALTRIBUTOSFED, NFS_TOTALTRIBUTOSIMP, NFS_TOTALTRIBUTOSMUN' +
+        ', NFS_USUARIO, NFS_VALORCOFINS, NFS_VALORCREDITO, NFS_VALORCSLL,' +
+        ' NFS_VALORINSS, NFS_VALORIR, NFS_VALORISSRETIDO, NFS_VALORLIQUID' +
+        'O, NFS_VALOROUTRASRET, NFS_VALORPIS, NFS_VALORTOTALRTC, NFS_VEND' +
+        'A, NFS_VENDEDOR')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFSE'
+      'WHERE NFS_CODIGO = :OLD_NFS_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NFS_BAIXADATA, NFS_BAIXAPOR, NFS_BASEIBSCBS, NFS_BASEIS, ' +
+        'NFS_BASEISS, '
+      
+        '  NFS_CANCELAMENTOCODIGO, NFS_CANCELAMENTODATA, NFS_CANCELAMENTO' +
+        'HORA, '
+      '  NFS_CANCELAMENTOMOTIVO, NFS_CBSCREDPRES, NFS_CBSCREDPRESSUS, '
+      
+        '  NFS_CBSDEVOLUCAO, NFS_CBSDIFERIMENTO, NFS_CBSMONO, NFS_CBSMONO' +
+        'RETENCAO, '
+      
+        '  NFS_CBSMONORETIDO, NFS_CBSVALOR, NFS_CHAVEACESSO, NFS_CLIENTE,' +
+        ' '
+      '  NFS_CODIGO, NFS_CONDICAO, NFS_CONDICAOMEMO, NFS_CONSULTADA, '
+      
+        '  NFS_CSTISS, NFS_DIAPREFERENCIAL, NFS_DTATUALIZACAO, NFS_DTCADA' +
+        'STRO, '
+      
+        '  NFS_DTEMISSAO, NFS_FINALIDADE, NFS_FORMAPAGTO, NFS_GOVERNAMENT' +
+        'AL, '
+      
+        '  NFS_GOVERNAMENTALALIQRED, NFS_GOVERNAMENTALOP, NFS_HRATUALIZAC' +
+        'AO, '
+      
+        '  NFS_HRCADASTRO, NFS_IBSCREDPRES, NFS_IBSCREDPRESSUS, NFS_IBSMO' +
+        'NO, '
+      '  NFS_IBSMONORETENCAO, NFS_IBSMONORETIDO, NFS_IBSMUNDEVOLUCAO, '
+      '  NFS_IBSMUNDIFERIMENTO, NFS_IBSMUNVALOR, NFS_IBSUFDEVOLUCAO, '
+      
+        '  NFS_IBSUFDIFERIMENTO, NFS_IBSUFVALOR, NFS_IBSVALOR, NFS_IDDPS,' +
+        ' '
+      
+        '  NFS_INFOADICIONAIS, NFS_INTERMEDIARIOCPFCNPJ, NFS_INTERMEDIARI' +
+        'OIM, '
+      
+        '  NFS_INTERMEDIARIONOME, NFS_LINK, NFS_LOTE, NFS_MOVIMENTAFINANC' +
+        'EIRO, '
+      '  NFS_NUMERONOTA, NFS_OBRAART, NFS_OBRACODIGO, NFS_OBSERVACOES, '
+      '  NFS_PROTOCOLO, NFS_PROTOCOLODH, NFS_RECIBO, NFS_RECIBODH, '
+      
+        '  NFS_RETENCAO, NFS_RETENCAORESP, NFS_SERIE, NFS_SIMPLESNACIONAL' +
+        ', '
+      
+        '  NFS_STATUS, NFS_TOMBAIRRO, NFS_TOMCEP, NFS_TOMCIDADE, NFS_TOMC' +
+        'IDADECODIGO, '
+      '  NFS_TOMCNPJ, NFS_TOMCOMPLEMENTO, NFS_TOMCONTATO, NFS_TOMCPF, '
+      
+        '  NFS_TOMEMAIL, NFS_TOMENDERECO, NFS_TOMESTADO, NFS_TOMESTADOCOD' +
+        'IGO, '
+      
+        '  NFS_TOMFONE1, NFS_TOMFONE2, NFS_TOMIE, NFS_TOMIM, NFS_TOMNOME,' +
+        ' '
+      '  NFS_TOMNUMERO, NFS_TOMPAIS, NFS_TOMPAISCODIGO, NFS_TOMSITE, '
+      '  NFS_TOMTIPOPESSOA, NFS_TOTALDEDUCOES, NFS_TOTALDESCCOND, '
+      
+        '  NFS_TOTALDESCINCOND, NFS_TOTALIS, NFS_TOTALISS, NFS_TOTALSERVI' +
+        'COS, '
+      
+        '  NFS_TOTALTRIBUTOS, NFS_TOTALTRIBUTOSEST, NFS_TOTALTRIBUTOSFED,' +
+        ' '
+      '  NFS_TOTALTRIBUTOSIMP, NFS_TOTALTRIBUTOSMUN, NFS_USUARIO, '
+      
+        '  NFS_VALORCOFINS, NFS_VALORCREDITO, NFS_VALORCSLL, NFS_VALORINS' +
+        'S, '
+      
+        '  NFS_VALORIR, NFS_VALORISSRETIDO, NFS_VALORLIQUIDO, NFS_VALOROU' +
+        'TRASRET, '
+      '  NFS_VALORPIS, NFS_VALORTOTALRTC, NFS_VENDA, NFS_VENDEDOR'
+      'FROM NFSE'
+      'WHERE NFS_CODIGO = :OLD_NFS_CODIGO')
+    Left = 896
+    Top = 496
+  end
+  object TBNfse: TFDQuery
+    AfterInsert = TBNfseAfterInsert
+    Connection = FDConnection1
+    Transaction = TRNfse
+    UpdateObject = UPNfse
+    SQL.Strings = (
+      'select '
+      'NFS_BAIXADATA,'
+      'NFS_BAIXAPOR,'
+      'NFS_BASEIBSCBS,'
+      'NFS_BASEIS,'
+      'NFS_BASEISS,'
+      'NFS_CANCELAMENTOCODIGO,'
+      'NFS_CANCELAMENTODATA,'
+      'NFS_CANCELAMENTOHORA,'
+      'NFS_CANCELAMENTOMOTIVO,'
+      'NFS_CBSCREDPRES,'
+      'NFS_CBSCREDPRESSUS,'
+      'NFS_CBSDEVOLUCAO,'
+      'NFS_CBSDIFERIMENTO,'
+      'NFS_CBSMONO,'
+      'NFS_CBSMONORETENCAO,'
+      'NFS_CBSMONORETIDO,'
+      'NFS_CBSVALOR,'
+      'NFS_CHAVEACESSO,'
+      'NFS_CLIENTE,'
+      'NFS_CODIGO,'
+      'NFS_CONDICAO,'
+      'NFS_CONDICAOMEMO,'
+      'NFS_CONSULTADA,'
+      'NFS_CSTISS,'
+      'NFS_DIAPREFERENCIAL,'
+      'NFS_DTATUALIZACAO,'
+      'NFS_DTCADASTRO,'
+      'NFS_DTEMISSAO,'
+      'NFS_FINALIDADE,'
+      'NFS_FORMAPAGTO,'
+      'NFS_GOVERNAMENTAL,'
+      'NFS_GOVERNAMENTALALIQRED,'
+      'NFS_GOVERNAMENTALOP,'
+      'NFS_HRATUALIZACAO,'
+      'NFS_HRCADASTRO,'
+      'NFS_IBSCREDPRES,'
+      'NFS_IBSCREDPRESSUS,'
+      'NFS_IBSMONO,'
+      'NFS_IBSMONORETENCAO,'
+      'NFS_IBSMONORETIDO,'
+      'NFS_IBSMUNDEVOLUCAO,'
+      'NFS_IBSMUNDIFERIMENTO,'
+      'NFS_IBSMUNVALOR,'
+      'NFS_IBSUFDEVOLUCAO,'
+      'NFS_IBSUFDIFERIMENTO,'
+      'NFS_IBSUFVALOR,'
+      'NFS_IBSVALOR,'
+      'NFS_IDDPS,'
+      'NFS_INFOADICIONAIS,'
+      'NFS_INTERMEDIARIOCPFCNPJ,'
+      'NFS_INTERMEDIARIOIM,'
+      'NFS_INTERMEDIARIONOME,'
+      'NFS_LINK,'
+      'NFS_LOTE,'
+      'NFS_MOVIMENTAFINANCEIRO,'
+      'NFS_NUMERONOTA,'
+      'NFS_OBRAART,'
+      'NFS_OBRACODIGO,'
+      'NFS_OBSERVACOES,'
+      'NFS_PROTOCOLO,'
+      'NFS_PROTOCOLODH,'
+      'NFS_RECIBO,'
+      'NFS_RECIBODH,'
+      'NFS_RETENCAO,'
+      'NFS_RETENCAORESP,'
+      'NFS_SERIE,'
+      'NFS_SIMPLESNACIONAL,'
+      'NFS_STATUS,'
+      'NFS_TOMBAIRRO,'
+      'NFS_TOMCEP,'
+      'NFS_TOMCIDADE,'
+      'NFS_TOMCIDADECODIGO,'
+      'NFS_TOMCNPJ,'
+      'NFS_TOMCOMPLEMENTO,'
+      'NFS_TOMCONTATO,'
+      'NFS_TOMCPF,'
+      'NFS_TOMEMAIL,'
+      'NFS_TOMENDERECO,'
+      'NFS_TOMESTADO,'
+      'NFS_TOMESTADOCODIGO,'
+      'NFS_TOMFONE1,'
+      'NFS_TOMFONE2,'
+      'NFS_TOMIE,'
+      'NFS_TOMIM,'
+      'NFS_TOMNOME,'
+      'NFS_TOMNUMERO,'
+      'NFS_TOMPAIS,'
+      'NFS_TOMPAISCODIGO,'
+      'NFS_TOMSITE,'
+      'NFS_TOMTIPOPESSOA,'
+      'NFS_TOTALDEDUCOES,'
+      'NFS_TOTALDESCCOND,'
+      'NFS_TOTALDESCINCOND,'
+      'NFS_TOTALIS,'
+      'NFS_TOTALISS,'
+      'NFS_TOTALSERVICOS,'
+      'NFS_TOTALTRIBUTOS,'
+      'NFS_TOTALTRIBUTOSEST,'
+      'NFS_TOTALTRIBUTOSFED,'
+      'NFS_TOTALTRIBUTOSIMP,'
+      'NFS_TOTALTRIBUTOSMUN,'
+      'NFS_USUARIO,'
+      'NFS_VALORCOFINS,'
+      'NFS_VALORCREDITO,'
+      'NFS_VALORCSLL,'
+      'NFS_VALORINSS,'
+      'NFS_VALORIR,'
+      'NFS_VALORISSRETIDO,'
+      'NFS_VALORLIQUIDO,'
+      'NFS_VALOROUTRASRET,'
+      'NFS_VALORPIS,'
+      'NFS_VALORTOTALRTC,'
+      'NFS_VENDA,'
+      'NFS_VENDEDOR,'
+      'CPG_DESCRICAO,'
+      'VEN_NOME'
+      'from NFSE'
+      'left join CONDICOES on NFS_CONDICAO=CPG_CODIGO'
+      'left join VENDEDORES on NFS_VENDEDOR=VEN_CODIGO'
+      'where NFS_CODIGO=:codigo')
+    Left = 896
+    Top = 464
+    ParamData = <
+      item
+        Name = 'CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object TBNfseNFS_BAIXADATA: TDateField
+      FieldName = 'NFS_BAIXADATA'
+      Origin = 'NFS_BAIXADATA'
+    end
+    object TBNfseNFS_BAIXAPOR: TStringField
+      FieldName = 'NFS_BAIXAPOR'
+      Origin = 'NFS_BAIXAPOR'
+    end
+    object TBNfseNFS_BASEIBSCBS: TFMTBCDField
+      FieldName = 'NFS_BASEIBSCBS'
+      Origin = 'NFS_BASEIBSCBS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_BASEIS: TFMTBCDField
+      FieldName = 'NFS_BASEIS'
+      Origin = 'NFS_BASEIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_BASEISS: TFMTBCDField
+      FieldName = 'NFS_BASEISS'
+      Origin = 'NFS_BASEISS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_CANCELAMENTOCODIGO: TStringField
+      FieldName = 'NFS_CANCELAMENTOCODIGO'
+      Origin = 'NFS_CANCELAMENTOCODIGO'
+      Size = 15
+    end
+    object TBNfseNFS_CANCELAMENTODATA: TDateField
+      FieldName = 'NFS_CANCELAMENTODATA'
+      Origin = 'NFS_CANCELAMENTODATA'
+    end
+    object TBNfseNFS_CANCELAMENTOHORA: TTimeField
+      FieldName = 'NFS_CANCELAMENTOHORA'
+      Origin = 'NFS_CANCELAMENTOHORA'
+    end
+    object TBNfseNFS_CANCELAMENTOMOTIVO: TStringField
+      FieldName = 'NFS_CANCELAMENTOMOTIVO'
+      Origin = 'NFS_CANCELAMENTOMOTIVO'
+      Size = 50
+    end
+    object TBNfseNFS_CBSCREDPRES: TFMTBCDField
+      FieldName = 'NFS_CBSCREDPRES'
+      Origin = 'NFS_CBSCREDPRES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_CBSCREDPRESSUS: TFMTBCDField
+      FieldName = 'NFS_CBSCREDPRESSUS'
+      Origin = 'NFS_CBSCREDPRESSUS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_CBSDEVOLUCAO: TFMTBCDField
+      FieldName = 'NFS_CBSDEVOLUCAO'
+      Origin = 'NFS_CBSDEVOLUCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_CBSDIFERIMENTO: TFMTBCDField
+      FieldName = 'NFS_CBSDIFERIMENTO'
+      Origin = 'NFS_CBSDIFERIMENTO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_CBSMONO: TFMTBCDField
+      FieldName = 'NFS_CBSMONO'
+      Origin = 'NFS_CBSMONO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_CBSMONORETENCAO: TFMTBCDField
+      FieldName = 'NFS_CBSMONORETENCAO'
+      Origin = 'NFS_CBSMONORETENCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_CBSMONORETIDO: TFMTBCDField
+      FieldName = 'NFS_CBSMONORETIDO'
+      Origin = 'NFS_CBSMONORETIDO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_CBSVALOR: TFMTBCDField
+      FieldName = 'NFS_CBSVALOR'
+      Origin = 'NFS_CBSVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_CHAVEACESSO: TStringField
+      FieldName = 'NFS_CHAVEACESSO'
+      Origin = 'NFS_CHAVEACESSO'
+      Size = 50
+    end
+    object TBNfseNFS_CLIENTE: TIntegerField
+      FieldName = 'NFS_CLIENTE'
+      Origin = 'NFS_CLIENTE'
+      Required = True
+    end
+    object TBNfseNFS_CODIGO: TIntegerField
+      FieldName = 'NFS_CODIGO'
+      Origin = 'NFS_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfseNFS_CONDICAO: TIntegerField
+      FieldName = 'NFS_CONDICAO'
+      Origin = 'NFS_CONDICAO'
+      Required = True
+    end
+    object TBNfseNFS_CONDICAOMEMO: TMemoField
+      FieldName = 'NFS_CONDICAOMEMO'
+      Origin = 'NFS_CONDICAOMEMO'
+      BlobType = ftMemo
+    end
+    object TBNfseNFS_CONSULTADA: TStringField
+      FieldName = 'NFS_CONSULTADA'
+      Origin = 'NFS_CONSULTADA'
+      Size = 1
+    end
+    object TBNfseNFS_CSTISS: TStringField
+      FieldName = 'NFS_CSTISS'
+      Origin = 'NFS_CSTISS'
+      Size = 50
+    end
+    object TBNfseNFS_DIAPREFERENCIAL: TIntegerField
+      FieldName = 'NFS_DIAPREFERENCIAL'
+      Origin = 'NFS_DIAPREFERENCIAL'
+    end
+    object TBNfseNFS_DTATUALIZACAO: TDateField
+      FieldName = 'NFS_DTATUALIZACAO'
+      Origin = 'NFS_DTATUALIZACAO'
+    end
+    object TBNfseNFS_DTCADASTRO: TDateField
+      FieldName = 'NFS_DTCADASTRO'
+      Origin = 'NFS_DTCADASTRO'
+    end
+    object TBNfseNFS_DTEMISSAO: TDateField
+      FieldName = 'NFS_DTEMISSAO'
+      Origin = 'NFS_DTEMISSAO'
+      EditMask = '!99/99/9999;1;_'
+    end
+    object TBNfseNFS_FINALIDADE: TStringField
+      FieldName = 'NFS_FINALIDADE'
+      Origin = 'NFS_FINALIDADE'
+      Size = 30
+    end
+    object TBNfseNFS_FORMAPAGTO: TStringField
+      FieldName = 'NFS_FORMAPAGTO'
+      Origin = 'NFS_FORMAPAGTO'
+      Size = 15
+    end
+    object TBNfseNFS_GOVERNAMENTAL: TStringField
+      FieldName = 'NFS_GOVERNAMENTAL'
+      Origin = 'NFS_GOVERNAMENTAL'
+    end
+    object TBNfseNFS_GOVERNAMENTALALIQRED: TFMTBCDField
+      FieldName = 'NFS_GOVERNAMENTALALIQRED'
+      Origin = 'NFS_GOVERNAMENTALALIQRED'
+      Precision = 18
+    end
+    object TBNfseNFS_GOVERNAMENTALOP: TStringField
+      FieldName = 'NFS_GOVERNAMENTALOP'
+      Origin = 'NFS_GOVERNAMENTALOP'
+      Size = 70
+    end
+    object TBNfseNFS_HRATUALIZACAO: TTimeField
+      FieldName = 'NFS_HRATUALIZACAO'
+      Origin = 'NFS_HRATUALIZACAO'
+    end
+    object TBNfseNFS_HRCADASTRO: TTimeField
+      FieldName = 'NFS_HRCADASTRO'
+      Origin = 'NFS_HRCADASTRO'
+    end
+    object TBNfseNFS_IBSCREDPRES: TFMTBCDField
+      FieldName = 'NFS_IBSCREDPRES'
+      Origin = 'NFS_IBSCREDPRES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSCREDPRESSUS: TFMTBCDField
+      FieldName = 'NFS_IBSCREDPRESSUS'
+      Origin = 'NFS_IBSCREDPRESSUS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSMONO: TFMTBCDField
+      FieldName = 'NFS_IBSMONO'
+      Origin = 'NFS_IBSMONO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSMONORETENCAO: TFMTBCDField
+      FieldName = 'NFS_IBSMONORETENCAO'
+      Origin = 'NFS_IBSMONORETENCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSMONORETIDO: TFMTBCDField
+      FieldName = 'NFS_IBSMONORETIDO'
+      Origin = 'NFS_IBSMONORETIDO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSMUNDEVOLUCAO: TFMTBCDField
+      FieldName = 'NFS_IBSMUNDEVOLUCAO'
+      Origin = 'NFS_IBSMUNDEVOLUCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSMUNDIFERIMENTO: TFMTBCDField
+      FieldName = 'NFS_IBSMUNDIFERIMENTO'
+      Origin = 'NFS_IBSMUNDIFERIMENTO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSMUNVALOR: TFMTBCDField
+      FieldName = 'NFS_IBSMUNVALOR'
+      Origin = 'NFS_IBSMUNVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSUFDEVOLUCAO: TFMTBCDField
+      FieldName = 'NFS_IBSUFDEVOLUCAO'
+      Origin = 'NFS_IBSUFDEVOLUCAO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSUFDIFERIMENTO: TFMTBCDField
+      FieldName = 'NFS_IBSUFDIFERIMENTO'
+      Origin = 'NFS_IBSUFDIFERIMENTO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSUFVALOR: TFMTBCDField
+      FieldName = 'NFS_IBSUFVALOR'
+      Origin = 'NFS_IBSUFVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IBSVALOR: TFMTBCDField
+      FieldName = 'NFS_IBSVALOR'
+      Origin = 'NFS_IBSVALOR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_IDDPS: TStringField
+      FieldName = 'NFS_IDDPS'
+      Origin = 'NFS_IDDPS'
+      Size = 50
+    end
+    object TBNfseNFS_INFOADICIONAIS: TMemoField
+      FieldName = 'NFS_INFOADICIONAIS'
+      Origin = 'NFS_INFOADICIONAIS'
+      BlobType = ftMemo
+    end
+    object TBNfseNFS_INTERMEDIARIOCPFCNPJ: TStringField
+      FieldName = 'NFS_INTERMEDIARIOCPFCNPJ'
+      Origin = 'NFS_INTERMEDIARIOCPFCNPJ'
+    end
+    object TBNfseNFS_INTERMEDIARIOIM: TIntegerField
+      FieldName = 'NFS_INTERMEDIARIOIM'
+      Origin = 'NFS_INTERMEDIARIOIM'
+    end
+    object TBNfseNFS_INTERMEDIARIONOME: TStringField
+      FieldName = 'NFS_INTERMEDIARIONOME'
+      Origin = 'NFS_INTERMEDIARIONOME'
+      Size = 80
+    end
+    object TBNfseNFS_LINK: TStringField
+      FieldName = 'NFS_LINK'
+      Origin = 'NFS_LINK'
+      Size = 300
+    end
+    object TBNfseNFS_LOTE: TIntegerField
+      FieldName = 'NFS_LOTE'
+      Origin = 'NFS_LOTE'
+    end
+    object TBNfseNFS_MOVIMENTAFINANCEIRO: TStringField
+      FieldName = 'NFS_MOVIMENTAFINANCEIRO'
+      Origin = 'NFS_MOVIMENTAFINANCEIRO'
+      Size = 1
+    end
+    object TBNfseNFS_NUMERONOTA: TIntegerField
+      FieldName = 'NFS_NUMERONOTA'
+      Origin = 'NFS_NUMERONOTA'
+    end
+    object TBNfseNFS_OBRAART: TIntegerField
+      FieldName = 'NFS_OBRAART'
+      Origin = 'NFS_OBRAART'
+    end
+    object TBNfseNFS_OBRACODIGO: TIntegerField
+      FieldName = 'NFS_OBRACODIGO'
+      Origin = 'NFS_OBRACODIGO'
+    end
+    object TBNfseNFS_OBSERVACOES: TMemoField
+      FieldName = 'NFS_OBSERVACOES'
+      Origin = 'NFS_OBSERVACOES'
+      BlobType = ftMemo
+    end
+    object TBNfseNFS_PROTOCOLO: TStringField
+      FieldName = 'NFS_PROTOCOLO'
+      Origin = 'NFS_PROTOCOLO'
+      Size = 40
+    end
+    object TBNfseNFS_PROTOCOLODH: TStringField
+      FieldName = 'NFS_PROTOCOLODH'
+      Origin = 'NFS_PROTOCOLODH'
+      Size = 30
+    end
+    object TBNfseNFS_RECIBO: TStringField
+      FieldName = 'NFS_RECIBO'
+      Origin = 'NFS_RECIBO'
+      Size = 40
+    end
+    object TBNfseNFS_RECIBODH: TStringField
+      FieldName = 'NFS_RECIBODH'
+      Origin = 'NFS_RECIBODH'
+      Size = 30
+    end
+    object TBNfseNFS_RETENCAO: TStringField
+      FieldName = 'NFS_RETENCAO'
+      Origin = 'NFS_RETENCAO'
+      Size = 50
+    end
+    object TBNfseNFS_RETENCAORESP: TStringField
+      FieldName = 'NFS_RETENCAORESP'
+      Origin = 'NFS_RETENCAORESP'
+      Size = 15
+    end
+    object TBNfseNFS_SERIE: TStringField
+      FieldName = 'NFS_SERIE'
+      Origin = 'NFS_SERIE'
+      Size = 40
+    end
+    object TBNfseNFS_SIMPLESNACIONAL: TStringField
+      FieldName = 'NFS_SIMPLESNACIONAL'
+      Origin = 'NFS_SIMPLESNACIONAL'
+      Size = 1
+    end
+    object TBNfseNFS_STATUS: TStringField
+      FieldName = 'NFS_STATUS'
+      Origin = 'NFS_STATUS'
+      Size = 1
+    end
+    object TBNfseNFS_TOMBAIRRO: TStringField
+      FieldName = 'NFS_TOMBAIRRO'
+      Origin = 'NFS_TOMBAIRRO'
+      Size = 50
+    end
+    object TBNfseNFS_TOMCEP: TStringField
+      FieldName = 'NFS_TOMCEP'
+      Origin = 'NFS_TOMCEP'
+      Size = 10
+    end
+    object TBNfseNFS_TOMCIDADE: TStringField
+      FieldName = 'NFS_TOMCIDADE'
+      Origin = 'NFS_TOMCIDADE'
+      Size = 50
+    end
+    object TBNfseNFS_TOMCIDADECODIGO: TIntegerField
+      FieldName = 'NFS_TOMCIDADECODIGO'
+      Origin = 'NFS_TOMCIDADECODIGO'
+    end
+    object TBNfseNFS_TOMCNPJ: TStringField
+      FieldName = 'NFS_TOMCNPJ'
+      Origin = 'NFS_TOMCNPJ'
+    end
+    object TBNfseNFS_TOMCOMPLEMENTO: TStringField
+      FieldName = 'NFS_TOMCOMPLEMENTO'
+      Origin = 'NFS_TOMCOMPLEMENTO'
+      Size = 80
+    end
+    object TBNfseNFS_TOMCONTATO: TStringField
+      FieldName = 'NFS_TOMCONTATO'
+      Origin = 'NFS_TOMCONTATO'
+      Size = 80
+    end
+    object TBNfseNFS_TOMCPF: TStringField
+      FieldName = 'NFS_TOMCPF'
+      Origin = 'NFS_TOMCPF'
+    end
+    object TBNfseNFS_TOMEMAIL: TStringField
+      FieldName = 'NFS_TOMEMAIL'
+      Origin = 'NFS_TOMEMAIL'
+      Size = 100
+    end
+    object TBNfseNFS_TOMENDERECO: TStringField
+      FieldName = 'NFS_TOMENDERECO'
+      Origin = 'NFS_TOMENDERECO'
+      Size = 100
+    end
+    object TBNfseNFS_TOMESTADO: TStringField
+      FieldName = 'NFS_TOMESTADO'
+      Origin = 'NFS_TOMESTADO'
+      Size = 2
+    end
+    object TBNfseNFS_TOMESTADOCODIGO: TIntegerField
+      FieldName = 'NFS_TOMESTADOCODIGO'
+      Origin = 'NFS_TOMESTADOCODIGO'
+    end
+    object TBNfseNFS_TOMFONE1: TStringField
+      FieldName = 'NFS_TOMFONE1'
+      Origin = 'NFS_TOMFONE1'
+    end
+    object TBNfseNFS_TOMFONE2: TStringField
+      FieldName = 'NFS_TOMFONE2'
+      Origin = 'NFS_TOMFONE2'
+    end
+    object TBNfseNFS_TOMIE: TStringField
+      FieldName = 'NFS_TOMIE'
+      Origin = 'NFS_TOMIE'
+    end
+    object TBNfseNFS_TOMIM: TIntegerField
+      FieldName = 'NFS_TOMIM'
+      Origin = 'NFS_TOMIM'
+    end
+    object TBNfseNFS_TOMNOME: TStringField
+      FieldName = 'NFS_TOMNOME'
+      Origin = 'NFS_TOMNOME'
+      Size = 80
+    end
+    object TBNfseNFS_TOMNUMERO: TStringField
+      FieldName = 'NFS_TOMNUMERO'
+      Origin = 'NFS_TOMNUMERO'
+      Size = 15
+    end
+    object TBNfseNFS_TOMPAIS: TStringField
+      FieldName = 'NFS_TOMPAIS'
+      Origin = 'NFS_TOMPAIS'
+      Size = 80
+    end
+    object TBNfseNFS_TOMPAISCODIGO: TIntegerField
+      FieldName = 'NFS_TOMPAISCODIGO'
+      Origin = 'NFS_TOMPAISCODIGO'
+    end
+    object TBNfseNFS_TOMSITE: TStringField
+      FieldName = 'NFS_TOMSITE'
+      Origin = 'NFS_TOMSITE'
+      Size = 100
+    end
+    object TBNfseNFS_TOMTIPOPESSOA: TStringField
+      FieldName = 'NFS_TOMTIPOPESSOA'
+      Origin = 'NFS_TOMTIPOPESSOA'
+      Size = 1
+    end
+    object TBNfseNFS_TOTALDEDUCOES: TFMTBCDField
+      FieldName = 'NFS_TOTALDEDUCOES'
+      Origin = 'NFS_TOTALDEDUCOES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALDESCCOND: TFMTBCDField
+      FieldName = 'NFS_TOTALDESCCOND'
+      Origin = 'NFS_TOTALDESCCOND'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALDESCINCOND: TFMTBCDField
+      FieldName = 'NFS_TOTALDESCINCOND'
+      Origin = 'NFS_TOTALDESCINCOND'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALIS: TFMTBCDField
+      FieldName = 'NFS_TOTALIS'
+      Origin = 'NFS_TOTALIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALISS: TFMTBCDField
+      FieldName = 'NFS_TOTALISS'
+      Origin = 'NFS_TOTALISS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALSERVICOS: TFMTBCDField
+      FieldName = 'NFS_TOTALSERVICOS'
+      Origin = 'NFS_TOTALSERVICOS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALTRIBUTOS: TFMTBCDField
+      FieldName = 'NFS_TOTALTRIBUTOS'
+      Origin = 'NFS_TOTALTRIBUTOS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALTRIBUTOSEST: TFMTBCDField
+      FieldName = 'NFS_TOTALTRIBUTOSEST'
+      Origin = 'NFS_TOTALTRIBUTOSEST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALTRIBUTOSFED: TFMTBCDField
+      FieldName = 'NFS_TOTALTRIBUTOSFED'
+      Origin = 'NFS_TOTALTRIBUTOSFED'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALTRIBUTOSIMP: TFMTBCDField
+      FieldName = 'NFS_TOTALTRIBUTOSIMP'
+      Origin = 'NFS_TOTALTRIBUTOSIMP'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_TOTALTRIBUTOSMUN: TFMTBCDField
+      FieldName = 'NFS_TOTALTRIBUTOSMUN'
+      Origin = 'NFS_TOTALTRIBUTOSMUN'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_USUARIO: TStringField
+      FieldName = 'NFS_USUARIO'
+      Origin = 'NFS_USUARIO'
+    end
+    object TBNfseNFS_VALORCOFINS: TFMTBCDField
+      FieldName = 'NFS_VALORCOFINS'
+      Origin = 'NFS_VALORCOFINS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VALORCREDITO: TFMTBCDField
+      FieldName = 'NFS_VALORCREDITO'
+      Origin = 'NFS_VALORCREDITO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VALORCSLL: TFMTBCDField
+      FieldName = 'NFS_VALORCSLL'
+      Origin = 'NFS_VALORCSLL'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VALORINSS: TFMTBCDField
+      FieldName = 'NFS_VALORINSS'
+      Origin = 'NFS_VALORINSS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VALORIR: TFMTBCDField
+      FieldName = 'NFS_VALORIR'
+      Origin = 'NFS_VALORIR'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VALORISSRETIDO: TFMTBCDField
+      FieldName = 'NFS_VALORISSRETIDO'
+      Origin = 'NFS_VALORISSRETIDO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VALORLIQUIDO: TFMTBCDField
+      FieldName = 'NFS_VALORLIQUIDO'
+      Origin = 'NFS_VALORLIQUIDO'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VALOROUTRASRET: TFMTBCDField
+      FieldName = 'NFS_VALOROUTRASRET'
+      Origin = 'NFS_VALOROUTRASRET'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VALORPIS: TFMTBCDField
+      FieldName = 'NFS_VALORPIS'
+      Origin = 'NFS_VALORPIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VALORTOTALRTC: TFMTBCDField
+      FieldName = 'NFS_VALORTOTALRTC'
+      Origin = 'NFS_VALORTOTALRTC'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseNFS_VENDA: TIntegerField
+      FieldName = 'NFS_VENDA'
+      Origin = 'NFS_VENDA'
+    end
+    object TBNfseNFS_VENDEDOR: TIntegerField
+      FieldName = 'NFS_VENDEDOR'
+      Origin = 'NFS_VENDEDOR'
+      Required = True
+    end
+    object TBNfseCPG_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CPG_DESCRICAO'
+      Origin = 'CPG_DESCRICAO'
+      ProviderFlags = []
+      Size = 50
+    end
+    object TBNfseVEN_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'VEN_NOME'
+      Origin = 'VEN_NOME'
+      ProviderFlags = []
+      Size = 80
+    end
+  end
+  object TRNfseCodigo: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 928
+    Top = 528
+  end
+  object UPNfseCodigo: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFSECODIGO'
+      '(NFS_CODIGO)'
+      'VALUES (:NEW_NFS_CODIGO)'
+      'RETURNING NFS_CODIGO')
+    ModifySQL.Strings = (
+      'UPDATE NFSECODIGO'
+      'SET NFS_CODIGO = :NEW_NFS_CODIGO'
+      'WHERE NFS_CODIGO = :OLD_NFS_CODIGO'
+      'RETURNING NFS_CODIGO')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFSECODIGO'
+      'WHERE NFS_CODIGO = :OLD_NFS_CODIGO')
+    FetchRowSQL.Strings = (
+      'SELECT NFS_CODIGO'
+      'FROM NFSECODIGO'
+      'WHERE NFS_CODIGO = :OLD_NFS_CODIGO')
+    Left = 928
+    Top = 496
+  end
+  object TBNfseCodigo: TFDQuery
+    Connection = FDConnection1
+    Transaction = TRNfseCodigo
+    UpdateObject = UPNfseCodigo
+    SQL.Strings = (
+      'select * from NFSECODIGO'
+      '')
+    Left = 928
+    Top = 464
+    object TBNfseCodigoNFS_CODIGO: TIntegerField
+      FieldName = 'NFS_CODIGO'
+      Origin = 'NFS_CODIGO'
+      Required = True
+    end
+  end
+  object TRNfseItens: TFDTransaction
+    Options.Isolation = xiReadCommitted
+    Connection = FDConnection1
+    Left = 960
+    Top = 528
+  end
+  object UPNfseItens: TFDUpdateSQL
+    Connection = FDConnection1
+    InsertSQL.Strings = (
+      'INSERT INTO NFSEITENS'
+      '(NSI_ALIQCBS, NSI_ALIQCBSCREDPRES, NSI_ALIQCBSDIF, '
+      '  NSI_ALIQCBSEFE, NSI_ALIQCBSRED, NSI_ALIQIBSCREDPRES, '
+      '  NSI_ALIQIBSMUN, NSI_ALIQIBSMUNDIF, NSI_ALIQIBSMUNEFE, '
+      '  NSI_ALIQIBSMUNRED, NSI_ALIQIBSUF, NSI_ALIQIBSUFDIF, '
+      '  NSI_ALIQIBSUFEFE, NSI_ALIQIBSUFRED, NSI_ALIQIS, '
+      '  NSI_ALIQISESP, NSI_ALIQUOTA, NSI_BASEIBSCBS, '
+      '  NSI_BASEIS, NSI_BASEISS, NSI_CBSCREDITOPRES, '
+      '  NSI_CIDADE, NSI_CIDADECODIGO, NSI_CLASSTRIBIBSCBS, '
+      '  NSI_CLASSTRIBIS, NSI_CODIGO, NSI_CSTIBSCBS, '
+      '  NSI_CSTIS, NSI_DESCRICAO, NSI_IBSCREDITOPRES, '
+      '  NSI_NBS, NSI_NFSE, NSI_PAIS, NSI_PRESTADONOPAIS, '
+      '  NSI_PRODUTO, NSI_QUANTIDADE, NSI_SERVICO, '
+      '  NSI_VALORCBS, NSI_VALORCBSCREDPRES, NSI_VALORCBSCREDPRESSUS, '
+      '  NSI_VALORCBSDEV, NSI_VALORCBSDIF, NSI_VALORDEDUCOES, '
+      '  NSI_VALORDESCCOND, NSI_VALORDESCINCOND, NSI_VALORIBS, '
+      '  NSI_VALORIBSCREDPRES, NSI_VALORIBSCREDPRESSUS, '
+      '  NSI_VALORIBSMUN, NSI_VALORIBSMUNDEV, NSI_VALORIBSMUNDIF, '
+      '  NSI_VALORIBSUF, NSI_VALORIBSUFDEV, NSI_VALORIBSUFDIF, '
+      '  NSI_VALORIS, NSI_VALORISS, NSI_VALORTOTAL, '
+      
+        '  NSI_VALORTRIBUTOS, NSI_VALORTRIBUTOSEST, NSI_VALORTRIBUTOSFED,' +
+        ' '
+      '  NSI_VALORTRIBUTOSIMP, NSI_VALORTRIBUTOSMUN, NSI_VALORUNIT)'
+      
+        'VALUES (:NEW_NSI_ALIQCBS, :NEW_NSI_ALIQCBSCREDPRES, :NEW_NSI_ALI' +
+        'QCBSDIF, '
+      
+        '  :NEW_NSI_ALIQCBSEFE, :NEW_NSI_ALIQCBSRED, :NEW_NSI_ALIQIBSCRED' +
+        'PRES, '
+      
+        '  :NEW_NSI_ALIQIBSMUN, :NEW_NSI_ALIQIBSMUNDIF, :NEW_NSI_ALIQIBSM' +
+        'UNEFE, '
+      
+        '  :NEW_NSI_ALIQIBSMUNRED, :NEW_NSI_ALIQIBSUF, :NEW_NSI_ALIQIBSUF' +
+        'DIF, '
+      
+        '  :NEW_NSI_ALIQIBSUFEFE, :NEW_NSI_ALIQIBSUFRED, :NEW_NSI_ALIQIS,' +
+        ' '
+      '  :NEW_NSI_ALIQISESP, :NEW_NSI_ALIQUOTA, :NEW_NSI_BASEIBSCBS, '
+      '  :NEW_NSI_BASEIS, :NEW_NSI_BASEISS, :NEW_NSI_CBSCREDITOPRES, '
+      
+        '  :NEW_NSI_CIDADE, :NEW_NSI_CIDADECODIGO, :NEW_NSI_CLASSTRIBIBSC' +
+        'BS, '
+      
+        '  :NEW_NSI_CLASSTRIBIS, gen_id(GEN_NFSEITENS,1), :NEW_NSI_CSTIBS' +
+        'CBS, '
+      '  :NEW_NSI_CSTIS, :NEW_NSI_DESCRICAO, :NEW_NSI_IBSCREDITOPRES, '
+      
+        '  :NEW_NSI_NBS, :NEW_NSI_NFSE, :NEW_NSI_PAIS, :NEW_NSI_PRESTADON' +
+        'OPAIS, '
+      '  :NEW_NSI_PRODUTO, :NEW_NSI_QUANTIDADE, :NEW_NSI_SERVICO, '
+      
+        '  :NEW_NSI_VALORCBS, :NEW_NSI_VALORCBSCREDPRES, :NEW_NSI_VALORCB' +
+        'SCREDPRESSUS, '
+      
+        '  :NEW_NSI_VALORCBSDEV, :NEW_NSI_VALORCBSDIF, :NEW_NSI_VALORDEDU' +
+        'COES, '
+      
+        '  :NEW_NSI_VALORDESCCOND, :NEW_NSI_VALORDESCINCOND, :NEW_NSI_VAL' +
+        'ORIBS, '
+      '  :NEW_NSI_VALORIBSCREDPRES, :NEW_NSI_VALORIBSCREDPRESSUS, '
+      
+        '  :NEW_NSI_VALORIBSMUN, :NEW_NSI_VALORIBSMUNDEV, :NEW_NSI_VALORI' +
+        'BSMUNDIF, '
+      
+        '  :NEW_NSI_VALORIBSUF, :NEW_NSI_VALORIBSUFDEV, :NEW_NSI_VALORIBS' +
+        'UFDIF, '
+      '  :NEW_NSI_VALORIS, :NEW_NSI_VALORISS, :NEW_NSI_VALORTOTAL, '
+      
+        '  :NEW_NSI_VALORTRIBUTOS, :NEW_NSI_VALORTRIBUTOSEST, :NEW_NSI_VA' +
+        'LORTRIBUTOSFED, '
+      
+        '  :NEW_NSI_VALORTRIBUTOSIMP, :NEW_NSI_VALORTRIBUTOSMUN, :NEW_NSI' +
+        '_VALORUNIT)'
+      
+        'RETURNING NSI_ALIQCBS, NSI_ALIQCBSCREDPRES, NSI_ALIQCBSDIF, NSI_' +
+        'ALIQCBSEFE, NSI_ALIQCBSRED, NSI_ALIQIBSCREDPRES, NSI_ALIQIBSMUN,' +
+        ' NSI_ALIQIBSMUNDIF, NSI_ALIQIBSMUNEFE, NSI_ALIQIBSMUNRED, NSI_AL' +
+        'IQIBSUF, NSI_ALIQIBSUFDIF, NSI_ALIQIBSUFEFE, NSI_ALIQIBSUFRED, N' +
+        'SI_ALIQIS, NSI_ALIQISESP, NSI_ALIQUOTA, NSI_BASEIBSCBS, NSI_BASE' +
+        'IS, NSI_BASEISS, NSI_CBSCREDITOPRES, NSI_CIDADE, NSI_CIDADECODIG' +
+        'O, NSI_CLASSTRIBIBSCBS, NSI_CLASSTRIBIS, NSI_CODIGO, NSI_CSTIBSC' +
+        'BS, NSI_CSTIS, NSI_DESCRICAO, NSI_IBSCREDITOPRES, NSI_NBS, NSI_N' +
+        'FSE, NSI_PAIS, NSI_PRESTADONOPAIS, NSI_PRODUTO, NSI_QUANTIDADE, ' +
+        'NSI_SERVICO, NSI_VALORCBS, NSI_VALORCBSCREDPRES, NSI_VALORCBSCRE' +
+        'DPRESSUS, NSI_VALORCBSDEV, NSI_VALORCBSDIF, NSI_VALORDEDUCOES, N' +
+        'SI_VALORDESCCOND, NSI_VALORDESCINCOND, NSI_VALORIBS, NSI_VALORIB' +
+        'SCREDPRES, NSI_VALORIBSCREDPRESSUS, NSI_VALORIBSMUN, NSI_VALORIB' +
+        'SMUNDEV, NSI_VALORIBSMUNDIF, NSI_VALORIBSUF, NSI_VALORIBSUFDEV, ' +
+        'NSI_VALORIBSUFDIF, NSI_VALORIS, NSI_VALORISS, NSI_VALORTOTAL, NS' +
+        'I_VALORTRIBUTOS, NSI_VALORTRIBUTOSEST, NSI_VALORTRIBUTOSFED, NSI' +
+        '_VALORTRIBUTOSIMP, NSI_VALORTRIBUTOSMUN, NSI_VALORUNIT')
+    ModifySQL.Strings = (
+      'UPDATE NFSEITENS'
+      
+        'SET NSI_ALIQCBS = :NEW_NSI_ALIQCBS, NSI_ALIQCBSCREDPRES = :NEW_N' +
+        'SI_ALIQCBSCREDPRES, '
+      
+        '  NSI_ALIQCBSDIF = :NEW_NSI_ALIQCBSDIF, NSI_ALIQCBSEFE = :NEW_NS' +
+        'I_ALIQCBSEFE, '
+      
+        '  NSI_ALIQCBSRED = :NEW_NSI_ALIQCBSRED, NSI_ALIQIBSCREDPRES = :N' +
+        'EW_NSI_ALIQIBSCREDPRES, '
+      
+        '  NSI_ALIQIBSMUN = :NEW_NSI_ALIQIBSMUN, NSI_ALIQIBSMUNDIF = :NEW' +
+        '_NSI_ALIQIBSMUNDIF, '
+      
+        '  NSI_ALIQIBSMUNEFE = :NEW_NSI_ALIQIBSMUNEFE, NSI_ALIQIBSMUNRED ' +
+        '= :NEW_NSI_ALIQIBSMUNRED, '
+      
+        '  NSI_ALIQIBSUF = :NEW_NSI_ALIQIBSUF, NSI_ALIQIBSUFDIF = :NEW_NS' +
+        'I_ALIQIBSUFDIF, '
+      
+        '  NSI_ALIQIBSUFEFE = :NEW_NSI_ALIQIBSUFEFE, NSI_ALIQIBSUFRED = :' +
+        'NEW_NSI_ALIQIBSUFRED, '
+      
+        '  NSI_ALIQIS = :NEW_NSI_ALIQIS, NSI_ALIQISESP = :NEW_NSI_ALIQISE' +
+        'SP, '
+      
+        '  NSI_ALIQUOTA = :NEW_NSI_ALIQUOTA, NSI_BASEIBSCBS = :NEW_NSI_BA' +
+        'SEIBSCBS, '
+      '  NSI_BASEIS = :NEW_NSI_BASEIS, NSI_BASEISS = :NEW_NSI_BASEISS, '
+      
+        '  NSI_CBSCREDITOPRES = :NEW_NSI_CBSCREDITOPRES, NSI_CIDADE = :NE' +
+        'W_NSI_CIDADE, '
+      
+        '  NSI_CIDADECODIGO = :NEW_NSI_CIDADECODIGO, NSI_CLASSTRIBIBSCBS ' +
+        '= :NEW_NSI_CLASSTRIBIBSCBS, '
+      
+        '  NSI_CLASSTRIBIS = :NEW_NSI_CLASSTRIBIS, NSI_CODIGO = :NEW_NSI_' +
+        'CODIGO, '
+      
+        '  NSI_CSTIBSCBS = :NEW_NSI_CSTIBSCBS, NSI_CSTIS = :NEW_NSI_CSTIS' +
+        ', '
+      
+        '  NSI_DESCRICAO = :NEW_NSI_DESCRICAO, NSI_IBSCREDITOPRES = :NEW_' +
+        'NSI_IBSCREDITOPRES, '
+      
+        '  NSI_NBS = :NEW_NSI_NBS, NSI_NFSE = :NEW_NSI_NFSE, NSI_PAIS = :' +
+        'NEW_NSI_PAIS, '
+      
+        '  NSI_PRESTADONOPAIS = :NEW_NSI_PRESTADONOPAIS, NSI_PRODUTO = :N' +
+        'EW_NSI_PRODUTO, '
+      
+        '  NSI_QUANTIDADE = :NEW_NSI_QUANTIDADE, NSI_SERVICO = :NEW_NSI_S' +
+        'ERVICO, '
+      
+        '  NSI_VALORCBS = :NEW_NSI_VALORCBS, NSI_VALORCBSCREDPRES = :NEW_' +
+        'NSI_VALORCBSCREDPRES, '
+      '  NSI_VALORCBSCREDPRESSUS = :NEW_NSI_VALORCBSCREDPRESSUS, '
+      
+        '  NSI_VALORCBSDEV = :NEW_NSI_VALORCBSDEV, NSI_VALORCBSDIF = :NEW' +
+        '_NSI_VALORCBSDIF, '
+      
+        '  NSI_VALORDEDUCOES = :NEW_NSI_VALORDEDUCOES, NSI_VALORDESCCOND ' +
+        '= :NEW_NSI_VALORDESCCOND, '
+      
+        '  NSI_VALORDESCINCOND = :NEW_NSI_VALORDESCINCOND, NSI_VALORIBS =' +
+        ' :NEW_NSI_VALORIBS, '
+      
+        '  NSI_VALORIBSCREDPRES = :NEW_NSI_VALORIBSCREDPRES, NSI_VALORIBS' +
+        'CREDPRESSUS = :NEW_NSI_VALORIBSCREDPRESSUS, '
+      
+        '  NSI_VALORIBSMUN = :NEW_NSI_VALORIBSMUN, NSI_VALORIBSMUNDEV = :' +
+        'NEW_NSI_VALORIBSMUNDEV, '
+      
+        '  NSI_VALORIBSMUNDIF = :NEW_NSI_VALORIBSMUNDIF, NSI_VALORIBSUF =' +
+        ' :NEW_NSI_VALORIBSUF, '
+      
+        '  NSI_VALORIBSUFDEV = :NEW_NSI_VALORIBSUFDEV, NSI_VALORIBSUFDIF ' +
+        '= :NEW_NSI_VALORIBSUFDIF, '
+      
+        '  NSI_VALORIS = :NEW_NSI_VALORIS, NSI_VALORISS = :NEW_NSI_VALORI' +
+        'SS, '
+      
+        '  NSI_VALORTOTAL = :NEW_NSI_VALORTOTAL, NSI_VALORTRIBUTOS = :NEW' +
+        '_NSI_VALORTRIBUTOS, '
+      
+        '  NSI_VALORTRIBUTOSEST = :NEW_NSI_VALORTRIBUTOSEST, NSI_VALORTRI' +
+        'BUTOSFED = :NEW_NSI_VALORTRIBUTOSFED, '
+      
+        '  NSI_VALORTRIBUTOSIMP = :NEW_NSI_VALORTRIBUTOSIMP, NSI_VALORTRI' +
+        'BUTOSMUN = :NEW_NSI_VALORTRIBUTOSMUN, '
+      '  NSI_VALORUNIT = :NEW_NSI_VALORUNIT'
+      'WHERE NSI_CODIGO = :OLD_NSI_CODIGO'
+      
+        'RETURNING NSI_ALIQCBS, NSI_ALIQCBSCREDPRES, NSI_ALIQCBSDIF, NSI_' +
+        'ALIQCBSEFE, NSI_ALIQCBSRED, NSI_ALIQIBSCREDPRES, NSI_ALIQIBSMUN,' +
+        ' NSI_ALIQIBSMUNDIF, NSI_ALIQIBSMUNEFE, NSI_ALIQIBSMUNRED, NSI_AL' +
+        'IQIBSUF, NSI_ALIQIBSUFDIF, NSI_ALIQIBSUFEFE, NSI_ALIQIBSUFRED, N' +
+        'SI_ALIQIS, NSI_ALIQISESP, NSI_ALIQUOTA, NSI_BASEIBSCBS, NSI_BASE' +
+        'IS, NSI_BASEISS, NSI_CBSCREDITOPRES, NSI_CIDADE, NSI_CIDADECODIG' +
+        'O, NSI_CLASSTRIBIBSCBS, NSI_CLASSTRIBIS, NSI_CODIGO, NSI_CSTIBSC' +
+        'BS, NSI_CSTIS, NSI_DESCRICAO, NSI_IBSCREDITOPRES, NSI_NBS, NSI_N' +
+        'FSE, NSI_PAIS, NSI_PRESTADONOPAIS, NSI_PRODUTO, NSI_QUANTIDADE, ' +
+        'NSI_SERVICO, NSI_VALORCBS, NSI_VALORCBSCREDPRES, NSI_VALORCBSCRE' +
+        'DPRESSUS, NSI_VALORCBSDEV, NSI_VALORCBSDIF, NSI_VALORDEDUCOES, N' +
+        'SI_VALORDESCCOND, NSI_VALORDESCINCOND, NSI_VALORIBS, NSI_VALORIB' +
+        'SCREDPRES, NSI_VALORIBSCREDPRESSUS, NSI_VALORIBSMUN, NSI_VALORIB' +
+        'SMUNDEV, NSI_VALORIBSMUNDIF, NSI_VALORIBSUF, NSI_VALORIBSUFDEV, ' +
+        'NSI_VALORIBSUFDIF, NSI_VALORIS, NSI_VALORISS, NSI_VALORTOTAL, NS' +
+        'I_VALORTRIBUTOS, NSI_VALORTRIBUTOSEST, NSI_VALORTRIBUTOSFED, NSI' +
+        '_VALORTRIBUTOSIMP, NSI_VALORTRIBUTOSMUN, NSI_VALORUNIT')
+    DeleteSQL.Strings = (
+      'DELETE FROM NFSEITENS'
+      'WHERE NSI_CODIGO = :OLD_NSI_CODIGO')
+    FetchRowSQL.Strings = (
+      
+        'SELECT NSI_ALIQCBS, NSI_ALIQCBSCREDPRES, NSI_ALIQCBSDIF, NSI_ALI' +
+        'QCBSEFE, '
+      
+        '  NSI_ALIQCBSRED, NSI_ALIQIBSCREDPRES, NSI_ALIQIBSMUN, NSI_ALIQI' +
+        'BSMUNDIF, '
+      
+        '  NSI_ALIQIBSMUNEFE, NSI_ALIQIBSMUNRED, NSI_ALIQIBSUF, NSI_ALIQI' +
+        'BSUFDIF, '
+      
+        '  NSI_ALIQIBSUFEFE, NSI_ALIQIBSUFRED, NSI_ALIQIS, NSI_ALIQISESP,' +
+        ' '
+      
+        '  NSI_ALIQUOTA, NSI_BASEIBSCBS, NSI_BASEIS, NSI_BASEISS, NSI_CBS' +
+        'CREDITOPRES, '
+      
+        '  NSI_CIDADE, NSI_CIDADECODIGO, NSI_CLASSTRIBIBSCBS, NSI_CLASSTR' +
+        'IBIS, '
+      
+        '  NSI_CODIGO, NSI_CSTIBSCBS, NSI_CSTIS, NSI_DESCRICAO, NSI_IBSCR' +
+        'EDITOPRES, '
+      '  NSI_NBS, NSI_NFSE, NSI_PAIS, NSI_PRESTADONOPAIS, NSI_PRODUTO, '
+      
+        '  NSI_QUANTIDADE, NSI_SERVICO, NSI_VALORCBS, NSI_VALORCBSCREDPRE' +
+        'S, '
+      '  NSI_VALORCBSCREDPRESSUS, NSI_VALORCBSDEV, NSI_VALORCBSDIF, '
+      '  NSI_VALORDEDUCOES, NSI_VALORDESCCOND, NSI_VALORDESCINCOND, '
+      '  NSI_VALORIBS, NSI_VALORIBSCREDPRES, NSI_VALORIBSCREDPRESSUS, '
+      '  NSI_VALORIBSMUN, NSI_VALORIBSMUNDEV, NSI_VALORIBSMUNDIF, '
+      
+        '  NSI_VALORIBSUF, NSI_VALORIBSUFDEV, NSI_VALORIBSUFDIF, NSI_VALO' +
+        'RIS, '
+      
+        '  NSI_VALORISS, NSI_VALORTOTAL, NSI_VALORTRIBUTOS, NSI_VALORTRIB' +
+        'UTOSEST, '
+      
+        '  NSI_VALORTRIBUTOSFED, NSI_VALORTRIBUTOSIMP, NSI_VALORTRIBUTOSM' +
+        'UN, '
+      '  NSI_VALORUNIT'
+      'FROM NFSEITENS'
+      'WHERE NSI_CODIGO = :OLD_NSI_CODIGO')
+    Left = 960
+    Top = 496
+  end
+  object TBNfseItens: TFDQuery
+    AfterInsert = TBNfseItensAfterInsert
+    BeforePost = TBNfseItensBeforePost
+    MasterFields = 'NFS_CODIGO'
+    Connection = FDConnection1
+    Transaction = TRNfseItens
+    UpdateObject = UPNfseItens
+    SQL.Strings = (
+      'select'
+      'NSI_ALIQCBS,'
+      'NSI_ALIQCBSCREDPRES,'
+      'NSI_ALIQCBSDIF,'
+      'NSI_ALIQCBSEFE,'
+      'NSI_ALIQCBSRED,'
+      'NSI_ALIQIBSCREDPRES,'
+      'NSI_ALIQIBSMUN,'
+      'NSI_ALIQIBSMUNDIF,'
+      'NSI_ALIQIBSMUNEFE,'
+      'NSI_ALIQIBSMUNRED,'
+      'NSI_ALIQIBSUF,'
+      'NSI_ALIQIBSUFDIF,'
+      'NSI_ALIQIBSUFEFE,'
+      'NSI_ALIQIBSUFRED,'
+      'NSI_ALIQIS,'
+      'NSI_ALIQISESP,'
+      'NSI_ALIQUOTA,'
+      'NSI_BASEIBSCBS,'
+      'NSI_BASEIS,'
+      'NSI_BASEISS,'
+      'NSI_CBSCREDITOPRES,'
+      'NSI_CIDADE,'
+      'NSI_CIDADECODIGO,'
+      'NSI_CLASSTRIBIBSCBS,'
+      'NSI_CLASSTRIBIS,'
+      'NSI_CODIGO,'
+      'NSI_CSTIBSCBS,'
+      'NSI_CSTIS,'
+      'NSI_DESCRICAO,'
+      'NSI_IBSCREDITOPRES,'
+      'NSI_NBS,'
+      'NSI_NFSE,'
+      'NSI_PAIS,'
+      'NSI_PRESTADONOPAIS,'
+      'NSI_PRODUTO,'
+      'NSI_QUANTIDADE,'
+      'NSI_SERVICO,'
+      'NSI_VALORCBS,'
+      'NSI_VALORCBSCREDPRES,'
+      'NSI_VALORCBSCREDPRESSUS,'
+      'NSI_VALORCBSDEV,'
+      'NSI_VALORCBSDIF,'
+      'NSI_VALORDEDUCOES,'
+      'NSI_VALORDESCCOND,'
+      'NSI_VALORDESCINCOND,'
+      'NSI_VALORIBS,'
+      'NSI_VALORIBSCREDPRES,'
+      'NSI_VALORIBSCREDPRESSUS,'
+      'NSI_VALORIBSMUN,'
+      'NSI_VALORIBSMUNDEV,'
+      'NSI_VALORIBSMUNDIF,'
+      'NSI_VALORIBSUF,'
+      'NSI_VALORIBSUFDEV,'
+      'NSI_VALORIBSUFDIF,'
+      'NSI_VALORIS,'
+      'NSI_VALORISS,'
+      'NSI_VALORTOTAL,'
+      'NSI_VALORTRIBUTOS,'
+      'NSI_VALORTRIBUTOSEST,'
+      'NSI_VALORTRIBUTOSFED,'
+      'NSI_VALORTRIBUTOSIMP,'
+      'NSI_VALORTRIBUTOSMUN,'
+      'NSI_VALORUNIT,'
+      'ISS_DESCRICAO,'
+      'NBS_DESCRICAO,'
+      'PRO_NOME'
+      'from NFSEITENS'
+      'left join PRODUTOS on NSI_PRODUTO=PRO_CODIGO'
+      'left join ISS on NSI_SERVICO=ISS_CODIGO'
+      'left join NBS on NSI_NBS=NBS_CODIGO'
+      'where NSI_NFSE=:NFS_CODIGO'
+      'order by NSI_CODIGO')
+    Left = 960
+    Top = 464
+    ParamData = <
+      item
+        Name = 'NFS_CODIGO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object TBNfseItensNSI_ALIQCBS: TFMTBCDField
+      FieldName = 'NSI_ALIQCBS'
+      Origin = 'NSI_ALIQCBS'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQCBSCREDPRES: TFMTBCDField
+      FieldName = 'NSI_ALIQCBSCREDPRES'
+      Origin = 'NSI_ALIQCBSCREDPRES'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQCBSDIF: TFMTBCDField
+      FieldName = 'NSI_ALIQCBSDIF'
+      Origin = 'NSI_ALIQCBSDIF'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQCBSEFE: TFMTBCDField
+      FieldName = 'NSI_ALIQCBSEFE'
+      Origin = 'NSI_ALIQCBSEFE'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQCBSRED: TFMTBCDField
+      FieldName = 'NSI_ALIQCBSRED'
+      Origin = 'NSI_ALIQCBSRED'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIBSCREDPRES: TFMTBCDField
+      FieldName = 'NSI_ALIQIBSCREDPRES'
+      Origin = 'NSI_ALIQIBSCREDPRES'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIBSMUN: TFMTBCDField
+      FieldName = 'NSI_ALIQIBSMUN'
+      Origin = 'NSI_ALIQIBSMUN'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIBSMUNDIF: TFMTBCDField
+      FieldName = 'NSI_ALIQIBSMUNDIF'
+      Origin = 'NSI_ALIQIBSMUNDIF'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIBSMUNEFE: TFMTBCDField
+      FieldName = 'NSI_ALIQIBSMUNEFE'
+      Origin = 'NSI_ALIQIBSMUNEFE'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIBSMUNRED: TFMTBCDField
+      FieldName = 'NSI_ALIQIBSMUNRED'
+      Origin = 'NSI_ALIQIBSMUNRED'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIBSUF: TFMTBCDField
+      FieldName = 'NSI_ALIQIBSUF'
+      Origin = 'NSI_ALIQIBSUF'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIBSUFDIF: TFMTBCDField
+      FieldName = 'NSI_ALIQIBSUFDIF'
+      Origin = 'NSI_ALIQIBSUFDIF'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIBSUFEFE: TFMTBCDField
+      FieldName = 'NSI_ALIQIBSUFEFE'
+      Origin = 'NSI_ALIQIBSUFEFE'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIBSUFRED: TFMTBCDField
+      FieldName = 'NSI_ALIQIBSUFRED'
+      Origin = 'NSI_ALIQIBSUFRED'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQIS: TFMTBCDField
+      FieldName = 'NSI_ALIQIS'
+      Origin = 'NSI_ALIQIS'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQISESP: TFMTBCDField
+      FieldName = 'NSI_ALIQISESP'
+      Origin = 'NSI_ALIQISESP'
+      Precision = 18
+    end
+    object TBNfseItensNSI_ALIQUOTA: TFMTBCDField
+      FieldName = 'NSI_ALIQUOTA'
+      Origin = 'NSI_ALIQUOTA'
+      Precision = 18
+    end
+    object TBNfseItensNSI_BASEIBSCBS: TFMTBCDField
+      FieldName = 'NSI_BASEIBSCBS'
+      Origin = 'NSI_BASEIBSCBS'
+      Precision = 18
+    end
+    object TBNfseItensNSI_BASEIS: TFMTBCDField
+      FieldName = 'NSI_BASEIS'
+      Origin = 'NSI_BASEIS'
+      Precision = 18
+    end
+    object TBNfseItensNSI_BASEISS: TFMTBCDField
+      FieldName = 'NSI_BASEISS'
+      Origin = 'NSI_BASEISS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_CBSCREDITOPRES: TIntegerField
+      FieldName = 'NSI_CBSCREDITOPRES'
+      Origin = 'NSI_CBSCREDITOPRES'
+    end
+    object TBNfseItensNSI_CIDADE: TStringField
+      FieldName = 'NSI_CIDADE'
+      Origin = 'NSI_CIDADE'
+      Size = 50
+    end
+    object TBNfseItensNSI_CIDADECODIGO: TIntegerField
+      FieldName = 'NSI_CIDADECODIGO'
+      Origin = 'NSI_CIDADECODIGO'
+    end
+    object TBNfseItensNSI_CLASSTRIBIBSCBS: TStringField
+      FieldName = 'NSI_CLASSTRIBIBSCBS'
+      Origin = 'NSI_CLASSTRIBIBSCBS'
+      Size = 15
+    end
+    object TBNfseItensNSI_CLASSTRIBIS: TStringField
+      FieldName = 'NSI_CLASSTRIBIS'
+      Origin = 'NSI_CLASSTRIBIS'
+      Size = 15
+    end
+    object TBNfseItensNSI_CODIGO: TIntegerField
+      FieldName = 'NSI_CODIGO'
+      Origin = 'NSI_CODIGO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+    end
+    object TBNfseItensNSI_CSTIBSCBS: TStringField
+      FieldName = 'NSI_CSTIBSCBS'
+      Origin = 'NSI_CSTIBSCBS'
+      Size = 15
+    end
+    object TBNfseItensNSI_CSTIS: TStringField
+      FieldName = 'NSI_CSTIS'
+      Origin = 'NSI_CSTIS'
+      Size = 15
+    end
+    object TBNfseItensNSI_DESCRICAO: TMemoField
+      FieldName = 'NSI_DESCRICAO'
+      Origin = 'NSI_DESCRICAO'
+      BlobType = ftMemo
+    end
+    object TBNfseItensNSI_IBSCREDITOPRES: TIntegerField
+      FieldName = 'NSI_IBSCREDITOPRES'
+      Origin = 'NSI_IBSCREDITOPRES'
+    end
+    object TBNfseItensNSI_NBS: TStringField
+      FieldName = 'NSI_NBS'
+      Origin = 'NSI_NBS'
+      Size = 15
+    end
+    object TBNfseItensNSI_NFSE: TIntegerField
+      FieldName = 'NSI_NFSE'
+      Origin = 'NSI_NFSE'
+      Required = True
+    end
+    object TBNfseItensNSI_PAIS: TIntegerField
+      FieldName = 'NSI_PAIS'
+      Origin = 'NSI_PAIS'
+    end
+    object TBNfseItensNSI_PRESTADONOPAIS: TStringField
+      FieldName = 'NSI_PRESTADONOPAIS'
+      Origin = 'NSI_PRESTADONOPAIS'
+      Size = 1
+    end
+    object TBNfseItensNSI_PRODUTO: TIntegerField
+      FieldName = 'NSI_PRODUTO'
+      Origin = 'NSI_PRODUTO'
+      Required = True
+    end
+    object TBNfseItensNSI_QUANTIDADE: TFMTBCDField
+      FieldName = 'NSI_QUANTIDADE'
+      Origin = 'NSI_QUANTIDADE'
+      Precision = 18
+    end
+    object TBNfseItensNSI_SERVICO: TStringField
+      FieldName = 'NSI_SERVICO'
+      Origin = 'NSI_SERVICO'
+      Size = 10
+    end
+    object TBNfseItensNSI_VALORCBS: TFMTBCDField
+      FieldName = 'NSI_VALORCBS'
+      Origin = 'NSI_VALORCBS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORCBSCREDPRES: TFMTBCDField
+      FieldName = 'NSI_VALORCBSCREDPRES'
+      Origin = 'NSI_VALORCBSCREDPRES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORCBSCREDPRESSUS: TFMTBCDField
+      FieldName = 'NSI_VALORCBSCREDPRESSUS'
+      Origin = 'NSI_VALORCBSCREDPRESSUS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORCBSDEV: TFMTBCDField
+      FieldName = 'NSI_VALORCBSDEV'
+      Origin = 'NSI_VALORCBSDEV'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORCBSDIF: TFMTBCDField
+      FieldName = 'NSI_VALORCBSDIF'
+      Origin = 'NSI_VALORCBSDIF'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORDEDUCOES: TFMTBCDField
+      FieldName = 'NSI_VALORDEDUCOES'
+      Origin = 'NSI_VALORDEDUCOES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORDESCCOND: TFMTBCDField
+      FieldName = 'NSI_VALORDESCCOND'
+      Origin = 'NSI_VALORDESCCOND'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORDESCINCOND: TFMTBCDField
+      FieldName = 'NSI_VALORDESCINCOND'
+      Origin = 'NSI_VALORDESCINCOND'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIBS: TFMTBCDField
+      FieldName = 'NSI_VALORIBS'
+      Origin = 'NSI_VALORIBS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIBSCREDPRES: TFMTBCDField
+      FieldName = 'NSI_VALORIBSCREDPRES'
+      Origin = 'NSI_VALORIBSCREDPRES'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIBSCREDPRESSUS: TFMTBCDField
+      FieldName = 'NSI_VALORIBSCREDPRESSUS'
+      Origin = 'NSI_VALORIBSCREDPRESSUS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIBSMUN: TFMTBCDField
+      FieldName = 'NSI_VALORIBSMUN'
+      Origin = 'NSI_VALORIBSMUN'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIBSMUNDEV: TFMTBCDField
+      FieldName = 'NSI_VALORIBSMUNDEV'
+      Origin = 'NSI_VALORIBSMUNDEV'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIBSMUNDIF: TFMTBCDField
+      FieldName = 'NSI_VALORIBSMUNDIF'
+      Origin = 'NSI_VALORIBSMUNDIF'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIBSUF: TFMTBCDField
+      FieldName = 'NSI_VALORIBSUF'
+      Origin = 'NSI_VALORIBSUF'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIBSUFDEV: TFMTBCDField
+      FieldName = 'NSI_VALORIBSUFDEV'
+      Origin = 'NSI_VALORIBSUFDEV'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIBSUFDIF: TFMTBCDField
+      FieldName = 'NSI_VALORIBSUFDIF'
+      Origin = 'NSI_VALORIBSUFDIF'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORIS: TFMTBCDField
+      FieldName = 'NSI_VALORIS'
+      Origin = 'NSI_VALORIS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORISS: TFMTBCDField
+      FieldName = 'NSI_VALORISS'
+      Origin = 'NSI_VALORISS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORTOTAL: TFMTBCDField
+      FieldName = 'NSI_VALORTOTAL'
+      Origin = 'NSI_VALORTOTAL'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORTRIBUTOS: TFMTBCDField
+      FieldName = 'NSI_VALORTRIBUTOS'
+      Origin = 'NSI_VALORTRIBUTOS'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORTRIBUTOSEST: TFMTBCDField
+      FieldName = 'NSI_VALORTRIBUTOSEST'
+      Origin = 'NSI_VALORTRIBUTOSEST'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORTRIBUTOSFED: TFMTBCDField
+      FieldName = 'NSI_VALORTRIBUTOSFED'
+      Origin = 'NSI_VALORTRIBUTOSFED'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORTRIBUTOSIMP: TFMTBCDField
+      FieldName = 'NSI_VALORTRIBUTOSIMP'
+      Origin = 'NSI_VALORTRIBUTOSIMP'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORTRIBUTOSMUN: TFMTBCDField
+      FieldName = 'NSI_VALORTRIBUTOSMUN'
+      Origin = 'NSI_VALORTRIBUTOSMUN'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensNSI_VALORUNIT: TFMTBCDField
+      FieldName = 'NSI_VALORUNIT'
+      Origin = 'NSI_VALORUNIT'
+      currency = True
+      Precision = 18
+    end
+    object TBNfseItensISS_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'ISS_DESCRICAO'
+      Origin = 'ISS_DESCRICAO'
+      ProviderFlags = []
+      Size = 1000
+    end
+    object TBNfseItensNBS_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NBS_DESCRICAO'
+      Origin = 'NBS_DESCRICAO'
+      ProviderFlags = []
+      Size = 1000
+    end
+    object TBNfseItensPRO_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRO_NOME'
+      Origin = 'PRO_NOME'
+      ProviderFlags = []
+      Size = 100
+    end
   end
 end

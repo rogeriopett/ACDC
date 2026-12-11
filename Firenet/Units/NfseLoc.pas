@@ -124,10 +124,10 @@ begin
     QYNfse.Active:=False;
     QYNfse.SQL.Clear;
     Where:='';
-    if ComboBox1.Text='ABERTAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('A');
-    if ComboBox1.Text='FINALIZADAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('F');
-    if ComboBox1.Text='CANCELADAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('C');
-    if ComboBox1.Text='INUTILIZADAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('I');
+    if ComboBox1.Text='ABERTAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('A');
+    if ComboBox1.Text='FINALIZADAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('F');
+    if ComboBox1.Text='CANCELADAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('C');
+    if ComboBox1.Text='INUTILIZADAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('I');
     QYNfse.SQL.Add(
       'select '+Campos+' from NFSE '+
       'left join CLIENTES on NFS_CLIENTE=CLI_CODIGO '+
@@ -150,10 +150,10 @@ begin
     QYNfse.Active:=False;
     QYNfse.SQL.Clear;
     Where:='';
-    if ComboBox1.Text='ABERTAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('A');
-    if ComboBox1.Text='FINALIZADAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('F');
-    if ComboBox1.Text='CANCELADAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('C');
-    if ComboBox1.Text='INUTILIZADAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('I');
+    if ComboBox1.Text='ABERTAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('A');
+    if ComboBox1.Text='FINALIZADAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('F');
+    if ComboBox1.Text='CANCELADAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('C');
+    if ComboBox1.Text='INUTILIZADAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('I');
     QYNfse.SQL.Add(
       'select '+Campos+' from NFSE '+
       'left join CLIENTES on NFS_CLIENTE=CLI_CODIGO '+
@@ -244,9 +244,9 @@ begin
     QYNfse.Active:=False;
     QYNfse.SQL.Clear;
     Where:=QuotedStr(DateToFBDate(StrToDate(MaskEdit1.Text,FS)))+' and '+QuotedStr(DateToFBDate(StrToDate(MaskEdit2.Text,FS)));
-    if ComboBox1.Text='ABERTAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('A');
-    if ComboBox1.Text='FINALIZADAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('F');
-    if ComboBox1.Text='CANCELADAS' then Where:=Where+' and NFE_STATUS='+QuotedStr('C');
+    if ComboBox1.Text='ABERTAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('A');
+    if ComboBox1.Text='FINALIZADAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('F');
+    if ComboBox1.Text='CANCELADAS' then Where:=Where+' and NFS_STATUS='+QuotedStr('C');
     QYNfse.SQL.Add(
       'select '+Campos+' from NFSE '+
       'left join CLIENTES on NFS_CLIENTE=CLI_CODIGO '+

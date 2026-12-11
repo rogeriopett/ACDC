@@ -1,14 +1,19 @@
+//Atualizacoes:
+//2026.12.02 - VendedorUsuario: vendedor do usuario logado na empresa (USUEMP.USE_VENDEDOR), no lugar do DM.UsuarioVendedor do Firenet.
 unit FuncoesFirenet;
 
 interface
 
-uses System.SysUtils, DataModFirenet;
+uses System.SysUtils, Horse, DataModFirenet;
 
 function AtualizarSaldoVendedor(DM: TDMFirenet; Vendedor: Integer; Transacao: String; Valor: Extended): Boolean;
 function LancarFluxoCaixa(DM: TDMFirenet; Valor: Extended; Conta, Vendedor, Cliente, Fornecedor: Integer; CliNome, ForNome, Transacao, Descricao, Origem, TipoDocto, NumDocto, Usuario: String): Boolean;
+function VendedorUsuario(DM: TDMFirenet; Req: THorseRequest): Integer; overload;
+function VendedorUsuario(DM: TDMFirenet; Req: THorseRequest; out Nome: String): Integer; overload;
 //procedure GerarFluxoCaixa(DM: TDMFirenet; TipoDocto, NumDocto, Descricao, ES, Origem, ClienteNome, FornecedorNome: String; Vendedor, Conta, Cliente, Fornecedor: Integer; Data: TDate; Valor: Currency);
 
 implementation
+uses Acessos;
 
 //procedure GerarFluxoCaixa(DM: TDMFirenet; TipoDocto, NumDocto, Descricao, ES, Origem, ClienteNome, FornecedorNome: String; Vendedor, Conta, Cliente, Fornecedor: Integer; Data: TDate; Valor: Currency);
 //begin
@@ -100,5 +105,31 @@ begin
   end;
 end;
 
+
+function VendedorUsuario(DM: TDMFirenet; Req: THorseRequest): Integer;
+var Nome: String;
+begin
+  Result:=VendedorUsuario(DM,Req,Nome);
+end;
+
+function VendedorUsuario(DM: TDMFirenet; Req: THorseRequest; out Nome: String): Integer;
+//DM.UsuarioVendedor do Firenet: vendedor do usuario logado na empresa da requisicao (USUEMP.USE_VENDEDOR, no angus.fdb).
+//Conferido na base da empresa (nao ha FK): 0 se o usuario nao for vendedor ou se o vendedor nao existir ou estiver inativo.
+begin
+  Nome:='';
+  Result:=VendedorDoUsuario(Req);
+  if Result=0 then
+  Exit;
+
+  DM.Query2.Close;
+  DM.Query2.SQL.Clear;
+  DM.Query2.SQL.Add('select VEN_NOME, VEN_STATUS from VENDEDORES where VEN_CODIGO=:codigo');
+  DM.Query2.ParamByName('codigo').AsInteger:=Result;
+  DM.Query2.Open;
+  if DM.Query2.IsEmpty or (DM.Query2.FieldByName('VEN_STATUS').AsString='I') then
+  Result:=0 else
+  Nome:=DM.Query2.FieldByName('VEN_NOME').AsString;
+  DM.Query2.Close;
+end;
 
 end.

@@ -1502,6 +1502,11 @@ begin
           if ComboBox6.Text='NAO' then Where:=Where+' and VED_VIAINTERNET='+QuotedStr('N');
           if ComboBox7.Text='SIM' then Where:=Where+' and VED_ENTREGUE='+QuotedStr('S');
           if ComboBox7.Text='NAO' then Where:=Where+' and VED_ENTREGUE='+QuotedStr('N');
+          if ComboBox8.Text='ENTRADA' then Where:=Where+' and VED_ENTRADASAIDA='+QuotedStr('E');
+          if ComboBox8.Text='SAIDA' then Where:=Where+' and VED_ENTRADASAIDA='+QuotedStr('S');
+          if ComboBox9.Text='SIM' then Where:=Where+' and NAT_DEVOLUCAO='+QuotedStr('S');
+          if ComboBox9.Text='NAO' then Where:=Where+' and NAT_DEVOLUCAO='+QuotedStr('N');
+
           Application.CreateForm(TFormVendasFast, FormVendasFast);
           FormVendasFast.QY06.Close;
           FormVendasFast.QY06.SQL.Clear;
@@ -1511,6 +1516,7 @@ begin
             'left join VENDAS on VEI_VENDA=VED_CODIGO '+
             'left join PRODUTOS on VEI_PRODUTO=PRO_CODIGO '+
             'left join FAMILIAS on PRO_FAMILIA=FAM_CODIGO '+
+            'left join NATUREZAS on VED_CFOP=NAT_CODIGO '+
             'where VED_DTEMISSAO between :datainicial and :datafinal '+Where+' '+
             'order by FAM_DESCRICAO, VEI_DESCRICAO, VED_NOME, VED_CODIGO desc');
           FormVendasFast.QY06.ParamByName('datainicial').AsDate:=StrToDate(MaskEdit1.Text,FS);
@@ -1534,6 +1540,8 @@ begin
           FormVendasFast.frxReport6.Variables['PRO_NOME']:=QuotedStr(Edit9.Text);
           FormVendasFast.frxReport6.Variables['VEN_CODIGO']:=QuotedStr(Edit1.Text);
           FormVendasFast.frxReport6.Variables['VEN_NOME']:=QuotedStr(Edit2.Text);
+          FormVendasFast.frxReport6.Variables['VED_ENTRADASAIDA']:=QuotedStr(ComboBox8.Text);
+          FormVendasFast.frxReport6.Variables['NAT_DEVOLUCAO']:=QuotedStr(ComboBox9.Text);
           FormVendasFast.frxReport6.ShowReport;
           FormVendasFast.Free;
           FormVendasFast:=nil;
@@ -1555,6 +1563,11 @@ begin
           if ComboBox6.Text='NAO' then Where:=Where+' and VED_VIAINTERNET='+QuotedStr('N');
           if ComboBox7.Text='SIM' then Where:=Where+' and VED_ENTREGUE='+QuotedStr('S');
           if ComboBox7.Text='NAO' then Where:=Where+' and VED_ENTREGUE='+QuotedStr('N');
+          if ComboBox8.Text='ENTRADA' then Where:=Where+' and VED_ENTRADASAIDA='+QuotedStr('E');
+          if ComboBox8.Text='SAIDA' then Where:=Where+' and VED_ENTRADASAIDA='+QuotedStr('S');
+          if ComboBox9.Text='SIM' then Where:=Where+' and NAT_DEVOLUCAO='+QuotedStr('S');
+          if ComboBox9.Text='NAO' then Where:=Where+' and NAT_DEVOLUCAO='+QuotedStr('N');
+
           Application.CreateForm(TFormVendasFast, FormVendasFast);
           FormVendasFast.QY05.Close;
           FormVendasFast.QY05.SQL.Clear;
@@ -1564,6 +1577,7 @@ begin
             'left join VENDAS on VEI_VENDA=VED_CODIGO '+
             'left join PRODUTOS on VEI_PRODUTO=PRO_CODIGO '+
             'left join GRUPOS on PRO_GRUPO=GRU_CODIGO '+
+            'left join NATUREZAS on VED_CFOP=NAT_CODIGO '+
             'where VED_DTEMISSAO between :datainicial and :datafinal '+Where+' '+
             'order by GRU_DESCRICAO, VEI_DESCRICAO, VED_NOME, VED_CODIGO desc');
           FormVendasFast.QY05.ParamByName('datainicial').AsDate:=StrToDate(MaskEdit1.Text,FS);
@@ -1589,6 +1603,8 @@ begin
           FormVendasFast.frxReport5.Variables['VEN_NOME']:=QuotedStr(Edit2.Text);
           FormVendasFast.frxReport5.Variables['ESD_CODIGO']:=QuotedStr(Edit19.Text);
           FormVendasFast.frxReport5.Variables['ESD_NOME']:=QuotedStr(Edit20.Text);
+          FormVendasFast.frxReport5.Variables['VED_ENTRADASAIDA']:=QuotedStr(ComboBox8.Text);
+          FormVendasFast.frxReport5.Variables['NAT_DEVOLUCAO']:=QuotedStr(ComboBox9.Text);
           FormVendasFast.frxReport5.ShowReport;
           FormVendasFast.Free;
           FormVendasFast:=nil;
@@ -1609,6 +1625,11 @@ begin
           if ComboBox6.Text='NAO' then Where:=Where+' and VED_VIAINTERNET='+QuotedStr('N');
           if ComboBox7.Text='SIM' then Where:=Where+' and VED_ENTREGUE='+QuotedStr('S');
           if ComboBox7.Text='NAO' then Where:=Where+' and VED_ENTREGUE='+QuotedStr('N');
+          if ComboBox8.Text='ENTRADA' then Where:=Where+' and VED_ENTRADASAIDA='+QuotedStr('E');
+          if ComboBox8.Text='SAIDA' then Where:=Where+' and VED_ENTRADASAIDA='+QuotedStr('S');
+          if ComboBox9.Text='SIM' then Where:=Where+' and NAT_DEVOLUCAO='+QuotedStr('S');
+          if ComboBox9.Text='NAO' then Where:=Where+' and NAT_DEVOLUCAO='+QuotedStr('N');
+
           Application.CreateForm(TFormVendasFast, FormVendasFast);
           FormVendasFast.QY07.Close;
           FormVendasFast.QY07.SQL.Clear;
@@ -1618,6 +1639,7 @@ begin
             'left join VENDAS on VEI_VENDA=VED_CODIGO '+
             'left join PRODUTOS on VEI_PRODUTO=PRO_CODIGO '+
             'left join MARCAS on PRO_MARCA=MAR_CODIGO '+
+            'left join NATUREZAS on VED_CFOP=NAT_CODIGO '+
             'where VED_DTEMISSAO between :datainicial and :datafinal '+Where+' '+
             'order by MAR_DESCRICAO, VEI_DESCRICAO, VED_NOME, VED_CODIGO desc');
           FormVendasFast.QY07.ParamByName('datainicial').AsDate:=StrToDate(MaskEdit1.Text,FS);
@@ -1641,6 +1663,8 @@ begin
           FormVendasFast.frxReport7.Variables['PRO_NOME']:=QuotedStr(Edit9.Text);
           FormVendasFast.frxReport7.Variables['VEN_CODIGO']:=QuotedStr(Edit1.Text);
           FormVendasFast.frxReport7.Variables['VEN_NOME']:=QuotedStr(Edit2.Text);
+          FormVendasFast.frxReport7.Variables['VED_ENTRADASAIDA']:=QuotedStr(ComboBox8.Text);
+          FormVendasFast.frxReport7.Variables['NAT_DEVOLUCAO']:=QuotedStr(ComboBox9.Text);
           FormVendasFast.frxReport7.ShowReport;
           FormVendasFast.Free;
           FormVendasFast:=nil;
@@ -2778,8 +2802,8 @@ begin
           ComboBox5.Enabled:=False;
           ComboBox6.Enabled:=True;
           ComboBox7.Enabled:=True;
-          ComboBox8.Enabled:=False;
-          ComboBox9.Enabled:=False;
+          ComboBox8.Enabled:=True;
+          ComboBox9.Enabled:=True;
           Edit1.Enabled:=True;   SpeedButton1.Enabled:=True;
           Edit3.Enabled:=True;   SpeedButton2.Enabled:=True;
           Edit5.Enabled:=False;  SpeedButton3.Enabled:=False;
@@ -2806,8 +2830,8 @@ begin
           ComboBox5.Enabled:=False;
           ComboBox6.Enabled:=True;
           ComboBox7.Enabled:=True;
-          ComboBox8.Enabled:=False;
-          ComboBox9.Enabled:=False;
+          ComboBox8.Enabled:=True;
+          ComboBox9.Enabled:=True;
           Edit1.Enabled:=True;  SpeedButton1.Enabled:=True;
           Edit3.Enabled:=True;   SpeedButton2.Enabled:=True;
           Edit5.Enabled:=True;   SpeedButton3.Enabled:=True;
@@ -2834,8 +2858,8 @@ begin
           ComboBox5.Enabled:=False;
           ComboBox6.Enabled:=True;
           ComboBox7.Enabled:=True;
-          ComboBox8.Enabled:=False;
-          ComboBox9.Enabled:=False;
+          ComboBox8.Enabled:=True;
+          ComboBox9.Enabled:=True;
           Edit1.Enabled:=True;   SpeedButton1.Enabled:=True;
           Edit3.Enabled:=True;   SpeedButton2.Enabled:=True;
           Edit5.Enabled:=False;  SpeedButton3.Enabled:=False;

@@ -25,7 +25,7 @@ object FormNotas: TFormNotas
     Top = 31
     Width = 819
     Height = 434
-    ActivePage = TabSheet1
+    ActivePage = TabSheet5
     Align = alClient
     TabOrder = 0
     OnChange = PageControl1Change
@@ -2830,7 +2830,7 @@ object FormNotas: TFormNotas
         Tag = 10
         Left = 112
         Top = 8
-        Width = 129
+        Width = 185
         Height = 21
         Style = csDropDownList
         DataField = 'NOT_FRETE'
@@ -2840,6 +2840,8 @@ object FormNotas: TFormNotas
           '0 - EMITENTE'
           '1 - DEST/REM'
           '2 - TERCEIROS'
+          '3 - REMETENTE (PROPRIO)'
+          '4 - DESTINATARIO (PROPRIO)'
           '9 - SEM FRETE')
         TabOrder = 0
       end

@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.29 - Relatorios do AgrupadoresRel do Firenet (rel01..rel03, AgrupadoresFast), em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Agrupadores;
 
 interface
@@ -172,6 +173,7 @@ var
   AGR_CODIGO: Integer;
   AGR_DESCRICAO: String;
 begin
+  Usuario:=nil;
   try
     AGR_CODIGO:=SoNumeros(Req.ContentFields.Field('AGR_CODIGO').AsString);
     AGR_DESCRICAO:=San(Req.ContentFields.Field('AGR_DESCRICAO').AsString);
@@ -211,6 +213,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -218,6 +221,7 @@ var
   AGR_DESCRICAO: String;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     AGR_DESCRICAO:=San(Req.ContentFields.Field('AGR_DESCRICAO').AsString);
 
@@ -254,6 +258,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

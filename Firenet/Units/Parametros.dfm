@@ -63,7 +63,7 @@ object FormParametros: TFormParametros
     Top = 8
     Width = 721
     Height = 561
-    ActivePage = TabSheet10
+    ActivePage = TabSheet5
     TabOrder = 1
     object TabSheet11: TTabSheet
       Caption = 'Bot'#245'es'
@@ -1743,7 +1743,7 @@ object FormParametros: TFormParametros
       object DBComboBox6: TDBComboBox
         Left = 265
         Top = 304
-        Width = 120
+        Width = 185
         Height = 21
         Style = csDropDownList
         CharCase = ecUpperCase
@@ -1754,6 +1754,8 @@ object FormParametros: TFormParametros
           '0 - EMITENTE'
           '1 - DEST/REM'
           '2 - TERCEIROS'
+          '3 - REMETENTE (PROPRIO)'
+          '4 - DESTINATARIO (PROPRIO)'
           '9 - SEM FRETE')
         TabOrder = 12
       end

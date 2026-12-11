@@ -1,0 +1,117 @@
+/* Atualizacoes:
+   2026.12.11 - Criado: layout da frente de caixa da NFC-e (CaixaNfce.jsx), so com as variaveis --pett-* dos temas. */
+
+.caixa {
+    min-height: 100vh;
+    padding: 10px 16px;
+    background: var(--pett-page-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+.caixa-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.caixa-titulo {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.caixa-topo-botoes {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.caixa-corpo {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    gap: 12px;
+}
+
+.caixa-itens,
+.caixa-painel > div {
+    background: var(--pett-color-bg);
+    border: 1px solid var(--pett-color-border);
+    border-radius: var(--pett-radius);
+    padding: 10px;
+}
+
+.caixa-itens {
+    overflow: auto;
+    max-height: calc(100vh - 110px);
+}
+
+.caixa-painel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.caixa-livre {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--pett-color-text-muted);
+    padding: 60px 0;
+}
+
+.caixa-rotulo {
+    color: var(--pett-color-text-muted);
+    font-size: 0.85rem;
+}
+
+.caixa-ultimo-nome {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.caixa-total-valor {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.caixa-teclas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.caixa-teclas > :last-child {
+    grid-column: 1 / -1;
+}
+
+.caixa-pagamento-total {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.caixa-troco {
+    font-size: 1.3rem;
+}
+
+/* o PDF do DANFCE e carregado aqui so para imprimir. */
+.caixa-impressao {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 0;
+}
+
+@media (max-width: 900px) {
+    .caixa-corpo {
+        grid-template-columns: 1fr;
+    }
+    .caixa-itens {
+        max-height: none;
+    }
+}

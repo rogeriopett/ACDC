@@ -26,6 +26,7 @@ type
     DSBeneficios: TDataSource;
     DSCaixa: TDataSource;
     DSCaixaSaldo: TDataSource;
+    DSCertificados: TDataSource;
     DSChecklists: TDataSource;
     DSChecklistsItens: TDataSource;
     DSCidades: TDataSource;
@@ -227,6 +228,19 @@ type
     TBCaixaSaldoCAS_CODIGO: TIntegerField;
     TBCaixaSaldoCAS_SALDOATUAL: TFMTBCDField;
     TBCaixaVEN_NOME: TStringField;
+    TBCertificados: TFDQuery;
+    TBCertificadosCER_ARQUIVO: TBlobField;
+    TBCertificadosCER_ARQUIVONOME: TStringField;
+    TBCertificadosCER_CERTIFICADORA: TStringField;
+    TBCertificadosCER_CNPJ: TStringField;
+    TBCertificadosCER_CODIGO: TIntegerField;
+    TBCertificadosCER_DTCADASTRO: TDateField;
+    TBCertificadosCER_DTVALIDADE: TDateField;
+    TBCertificadosCER_HRCADASTRO: TTimeField;
+    TBCertificadosCER_NUMEROSERIE: TStringField;
+    TBCertificadosCER_SENHA: TStringField;
+    TBCertificadosCER_TITULAR: TStringField;
+    TBCertificadosCER_USUARIO: TStringField;
     TBChecklists: TFDQuery;
     TBChecklistsCHK_CODIGO: TIntegerField;
     TBChecklistsCHK_DESCRICAO: TStringField;
@@ -897,6 +911,7 @@ type
     TBEmpresaEMP_LIBERADO: TStringField;
     TBEmpresaEMP_LIMITEUSUARIOS: TStringField;
     TBEmpresaEMP_LOGO: TStringField;
+    TBEmpresaEMP_LOGOSVG: TMemoField;
     TBEmpresaEMP_NOME: TStringField;
     TBEmpresaEMP_NOMEFANTASIA: TStringField;
     TBEmpresaEMP_NOSSOBAIRRO: TStringField;
@@ -1227,6 +1242,7 @@ type
     TBMetasMET_HRCADASTRO: TTimeField;
     TBMetasMET_METAATINGIDA: TFMTBCDField;
     TBMetasMET_METAVALOR: TFMTBCDField;
+    TBMetasMET_REPRESENTANTE: TStringField;
     TBMetasMET_SALARIOBASE: TFMTBCDField;
     TBMetasMET_STATUS: TStringField;
     TBMetasMET_TOTALCOMISSAO: TFMTBCDField;
@@ -1679,6 +1695,7 @@ type
     TBNfeItensNFI_CODIGOBARRAS: TStringField;
     TBNfeItensNFI_CODIGOFAB: TStringField;
     TBNfeItensNFI_COMISSAO: TFMTBCDField;
+    TBNfeItensNFI_COMISSAOREP: TFMTBCDField;
     TBNfeItensNFI_COMPLEMENTO: TStringField;
     TBNfeItensNFI_COMPOEBASEICMS: TStringField;
     TBNfeItensNFI_COMPOEBASEICMSST: TStringField;
@@ -1756,6 +1773,7 @@ type
     TBNfeItensNFI_VALORCOFINS: TFMTBCDField;
     TBNfeItensNFI_VALORCOFINSST: TFMTBCDField;
     TBNfeItensNFI_VALORCOMISSAO: TFMTBCDField;
+    TBNfeItensNFI_VALORCOMISSAOREP: TFMTBCDField;
     TBNfeItensNFI_VALORFCP: TFMTBCDField;
     TBNfeItensNFI_VALORFCPST: TFMTBCDField;
     TBNfeItensNFI_VALORFRETE: TFMTBCDField;
@@ -1846,6 +1864,7 @@ type
     TBNfeNFE_CODIGONUMERICO: TStringField;
     TBNfeNFE_COMISSAO: TFMTBCDField;
     TBNfeNFE_COMISSAOPOR: TStringField;
+    TBNfeNFE_COMISSAOREP: TFMTBCDField;
     TBNfeNFE_COMPLEMENTO: TStringField;
     TBNfeNFE_CONDICAO: TIntegerField;
     TBNfeNFE_CONDICAOMEMO: TMemoField;
@@ -1935,6 +1954,7 @@ type
     TBNfeNFE_REBOQUERNTC: TStringField;
     TBNfeNFE_RECIBO: TStringField;
     TBNfeNFE_RECIBODH: TStringField;
+    TBNfeNFE_REPRESENTANTE: TIntegerField;
     TBNfeNFE_RG: TStringField;
     TBNfeNFE_SEQUENCIAITEM: TIntegerField;
     TBNfeNFE_SERIE: TIntegerField;
@@ -1951,6 +1971,7 @@ type
     TBNfeNFE_TOTALCOFINS: TFMTBCDField;
     TBNfeNFE_TOTALCOFINSST: TFMTBCDField;
     TBNfeNFE_TOTALCOMISSAO: TFMTBCDField;
+    TBNfeNFE_TOTALCOMISSAOREP: TFMTBCDField;
     TBNfeNFE_TOTALFCP: TFMTBCDField;
     TBNfeNFE_TOTALFCPST: TFMTBCDField;
     TBNfeNFE_TOTALICMS: TFMTBCDField;
@@ -2018,6 +2039,7 @@ type
     TBNfeRefNFR_TIPO: TStringField;
     TBNfeVEN_NOME: TStringField;
     TBNfeVEN_NOME1: TStringField;
+    TBNfeVEN_NOME2: TStringField;
     TBNfse: TFDQuery;
     TBNfseCodigo: TFDQuery;
     TBNfseCodigoNFS_CODIGO: TIntegerField;
@@ -3231,6 +3253,7 @@ type
     TBReceberREE_PARCELAQTDE: TIntegerField;
     TBReceberREE_PORCJUROS: TFMTBCDField;
     TBReceberREE_RECEITA: TIntegerField;
+    TBReceberREE_REPRESENTANTE: TIntegerField;
     TBReceberREE_STATUS: TStringField;
     TBReceberREE_TIPOBAIXA: TStringField;
     TBReceberREE_TIPODOCTO: TStringField;
@@ -3245,6 +3268,7 @@ type
     TBReceberREE_VENDA: TIntegerField;
     TBReceberREE_VENDEDOR: TIntegerField;
     TBReceberVEN_NOME: TStringField;
+    TBReceberVEN_NOME1: TStringField;
     TBReceitas: TFDQuery;
     TBReceitasAGR_DESCRICAO: TStringField;
     TBReceitasREC_AGRUPADOR: TIntegerField;
@@ -3726,6 +3750,7 @@ type
     TBVendasVED_CODIMPORTACAO: TStringField;
     TBVendasVED_COMISSAO: TFMTBCDField;
     TBVendasVED_COMISSAOPOR: TStringField;
+    TBVendasVED_COMISSAOREP: TFMTBCDField;
     TBVendasVED_COMPLEMENTO: TStringField;
     TBVendasVED_CONDICAO: TIntegerField;
     TBVendasVED_CONDICAOMEMO: TMemoField;
@@ -3805,6 +3830,7 @@ type
     TBVendasVED_REBOQUEPLACA: TStringField;
     TBVendasVED_REBOQUEPLACAUF: TStringField;
     TBVendasVED_REBOQUERNTC: TStringField;
+    TBVendasVED_REPRESENTANTE: TIntegerField;
     TBVendasVED_RG: TStringField;
     TBVendasVED_SEQUENCIAITEM: TIntegerField;
     TBVendasVED_STATUS: TStringField;
@@ -3818,6 +3844,7 @@ type
     TBVendasVED_TOTALCOFINS: TFMTBCDField;
     TBVendasVED_TOTALCOFINSST: TFMTBCDField;
     TBVendasVED_TOTALCOMISSAO: TFMTBCDField;
+    TBVendasVED_TOTALCOMISSAOREP: TFMTBCDField;
     TBVendasVED_TOTALFCP: TFMTBCDField;
     TBVendasVED_TOTALFCPST: TFMTBCDField;
     TBVendasVED_TOTALICMS: TFMTBCDField;
@@ -3871,6 +3898,7 @@ type
     TBVendasVED_VOLUMESNUM: TStringField;
     TBVendasVEN_NOME: TStringField;
     TBVendasVEN_NOME1: TStringField;
+    TBVendasVEN_NOME2: TStringField;
     TBVendasItens: TFDQuery;
     TBVendasItensALM_DESCRICAO: TStringField;
     TBVendasItensCLF_DESCRICAO: TStringField;
@@ -3950,6 +3978,7 @@ type
     TBVendasItensVEI_CODIGOBARRAS: TStringField;
     TBVendasItensVEI_CODIGOFAB: TStringField;
     TBVendasItensVEI_COMISSAO: TFMTBCDField;
+    TBVendasItensVEI_COMISSAOREP: TFMTBCDField;
     TBVendasItensVEI_COMPLEMENTO: TStringField;
     TBVendasItensVEI_COMPOEBASEICMS: TStringField;
     TBVendasItensVEI_COMPOEBASEICMSST: TStringField;
@@ -4027,6 +4056,7 @@ type
     TBVendasItensVEI_VALORCOFINS: TFMTBCDField;
     TBVendasItensVEI_VALORCOFINSST: TFMTBCDField;
     TBVendasItensVEI_VALORCOMISSAO: TFMTBCDField;
+    TBVendasItensVEI_VALORCOMISSAOREP: TFMTBCDField;
     TBVendasItensVEI_VALORFCP: TFMTBCDField;
     TBVendasItensVEI_VALORFCPST: TFMTBCDField;
     TBVendasItensVEI_VALORFRETE: TFMTBCDField;
@@ -4133,8 +4163,6 @@ type
     TBVendedoresVEN_STATUS: TStringField;
     TBVendedoresVEN_TIPOPESSOA: TStringField;
     TBVendedoresVEN_USUARIO: TStringField;
-    TBVendedoresVEN_ZAPINSTANCIA: TIntegerField;
-    TBVendedoresZIN_NOME: TStringField;
     TBVersao: TFDQuery;
     TBVersaoVER_VERSAOBASE: TStringField;
     TBVias: TFDQuery;
@@ -4159,6 +4187,7 @@ type
     TRBeneficios: TFDTransaction;
     TRCaixa: TFDTransaction;
     TRCaixaSaldo: TFDTransaction;
+    TRCertificados: TFDTransaction;
     TRChecklists: TFDTransaction;
     TRChecklistsItens: TFDTransaction;
     TRCidades: TFDTransaction;
@@ -4267,6 +4296,7 @@ type
     UPBeneficios: TFDUpdateSQL;
     UPCaixa: TFDUpdateSQL;
     UPCaixaSaldo: TFDUpdateSQL;
+    UPCertificados: TFDUpdateSQL;
     UPChecklists: TFDUpdateSQL;
     UPChecklistsItens: TFDUpdateSQL;
     UPCidades: TFDUpdateSQL;
@@ -4366,22 +4396,8 @@ type
     UPVias: TFDUpdateSQL;
     ACBrPAFNFCe1: TACBrPAFNFCe;
     ACBrNFe1: TACBrNFe;
-    TBVendasVED_REPRESENTANTE: TIntegerField;
-    TBVendasVEN_NOME2: TStringField;
-    TBNfeNFE_REPRESENTANTE: TIntegerField;
-    TBNfeVEN_NOME2: TStringField;
-    TBMetasMET_REPRESENTANTE: TStringField;
-    TBVendasItensVEI_COMISSAOREP: TFMTBCDField;
-    TBVendasItensVEI_VALORCOMISSAOREP: TFMTBCDField;
-    TBVendasVED_COMISSAOREP: TFMTBCDField;
-    TBVendasVED_TOTALCOMISSAOREP: TFMTBCDField;
-    TBNfeNFE_COMISSAOREP: TFMTBCDField;
-    TBNfeNFE_TOTALCOMISSAOREP: TFMTBCDField;
-    TBNfeItensNFI_COMISSAOREP: TFMTBCDField;
-    TBNfeItensNFI_VALORCOMISSAOREP: TFMTBCDField;
-    TBReceberREE_REPRESENTANTE: TIntegerField;
-    TBReceberVEN_NOME1: TStringField;
-    TBEmpresaEMP_LOGOSVG: TMemoField;
+    TBContasCON_CERTIFICADOCRT: TBlobField;
+    TBContasCON_CERTIFICADOKEY: TBlobField;
     procedure DataModuleCreate(Sender: TObject);
     procedure DataModuleDestroy(Sender: TObject);
     procedure DSAcessosStateChange(Sender: TObject);
@@ -4958,7 +4974,7 @@ const
   ParamFile='Parametros.ini';
   ChaveSenha=240;
   ChaveSenhaNEW=12;
-  VersaoBase=407;
+  VersaoBase=420;
   CodigoSegurancaNFE=2412;  //codigo de seguranca que vai compor a chave de acesso da NFe.
   CodigoSegurancaCTE=2412;  //codigo de seguranca que vai compor a chave de acesso da CTe.
   CodigoSegurancaMDFE=2412; //codigo de seguranca que vai compor a chave de acesso da MDFe.
@@ -5210,8 +5226,9 @@ begin
   DM2.TBTeleVendas.Open;
   DM2.TBTurmas.Open;
   DM2.TBUnidades.Open;
-  DM2.TBZapInstancias.Open;
-  DM2.TBZapMensagens.Open;
+//  DM2.TBZapConversas.Open;
+//  DM2.TBZapMensagens.Open;
+//  DM2.TBZapRespostas.Open;
 end;
 
 procedure TDM.Variaveis(Acao: String);
@@ -10172,7 +10189,7 @@ begin
   TBNfceNFC_TABELAPRECO.Value:=TBParametrosPAR_TABELAPRECO.Value;
   TBNfceNFC_TIPOATENDIMENTO.Value:=TBParametrosPAR_NFETIPOATENDIMENTO.Value;
   TBNfceNFC_TIPOCONSUMIDOR.Value:=TBParametrosPAR_NFETIPOCONSUMIDOR.Value;
-  TBNfceNFC_TIPOEMISSAO.Value:=TBParametrosPAR_NFETIPOEMISSAO.Value;
+  TBNfceNFC_TIPOEMISSAO.Value:=TBParametrosPAR_NFCETIPOEMISSAO.Value;
   TBNfceNFC_TIPOOPERACAO.Value:='1 - OPERACAO INTERNA';
   TBNfceNFC_TOTALCOFINS.Value:=0;
   TBNfceNFC_TOTALCOFINSST.Value:=0;
@@ -12607,7 +12624,7 @@ begin
   if TBNfseNFS_STATUS.Value='C' then
   begin
     MessageDlg('Não é possível alterar uma nota cancelada.',mtWarning,[mbOk],0);
-    TBNfe.Cancel;
+    TBNfse.Cancel;
   end;
   if TBNfseNFS_STATUS.Value='I' then
   begin
@@ -17617,10 +17634,8 @@ begin
   TBVendedoresVEN_SALDOATUAL.Value:=0;
   TBVendedoresVEN_STATUS.Value:='A';
   TBVendedoresVEN_TIPOPESSOA.Value:='F';
-  TBVendedoresVEN_ZAPINSTANCIA.Value:=1;
   //campos derivados.
   TBVendedoresEMC_NOME.Value:=GetRegistro('EMAILSCONTAS','EMC_CODIGO',1).FieldByName('EMC_NOME').AsString;
-  TBVendedoresZIN_NOME.Value:=GetRegistro('ZAPINSTANCIAS','ZIN_CODIGO',1).FieldByName('ZIN_NOME').AsString;
 end;
 
 procedure TDM.TBVendedoresBeforeEdit(DataSet: TDataSet);

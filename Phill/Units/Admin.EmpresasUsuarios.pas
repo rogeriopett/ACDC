@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.12.02 - Vendedor do usuario na empresa (USE_VENDEDOR): gravado no inserir, ops atualizar e vendedores (as do
+//             Admin.UsuariosEmpresas) e VEN_NOME na listagem.
 unit Admin.EmpresasUsuarios;
 
 interface
@@ -14,10 +17,10 @@ function Acesso(DM: TDMAngus; Req: THorseRequest): TJSONObject;
 
 const
   PrefixLog='ADMIN.EMPRESASUSUARIOS: ';
-  Campos='USE_ACESSO, USE_EMPRESA, USE_FIRENET, USE_USUARIO, EMP_FONE1, EMP_NOME, EMP_STATUS, USU_EMAIL, USU_NOME';
+  Campos='USE_ACESSO, USE_EMPRESA, USE_FIRENET, USE_USUARIO, USE_VENDEDOR, EMP_FONE1, EMP_NOME, EMP_STATUS, USU_EMAIL, USU_NOME';
 
 implementation
-uses Funcoes;
+uses Funcoes, Admin.UsuariosEmpresas;
 
 procedure RegistrarRotas;
 begin
@@ -41,6 +44,8 @@ begin
     if Operacao='inserir' then Res.Send( Inserir(DM,Req) ).Status(200) else
     if Operacao='excluir' then Res.Send( Excluir(DM,Req) ).Status(200) else
     if Operacao='acesso'  then Res.Send( Acesso(DM,Req)  ).Status(200) else
+    if Operacao='atualizar'  then Res.Send( Admin.UsuariosEmpresas.Atualizar(DM,Req)  ).Status(200) else
+    if Operacao='vendedores' then Res.Send( Admin.UsuariosEmpresas.Vendedores(DM,Req) ).Status(200) else
     begin
       FormMain.Logar(PrefixLog+'sem op.');
       Retorno:=TJSONObject.Create;
@@ -58,6 +63,7 @@ end;
 function Listar(DM: TDMAngus; Req: THorseRequest): TJSONObject;
 var
   Retorno: TJSONObject;
+  Lista: TJSONArray;
   USE_EMPRESA: Integer;
 begin
   try
@@ -77,11 +83,13 @@ begin
     DM.Query1.ParamByName('empresa').AsInteger:=USE_EMPRESA;
     DM.Query1.Open;
 
+    Lista:=DM.Query1.ToJSONArray;
+    DM.Query1.Close;
+    PreencherVendedores(DM,Lista);
+
     Retorno:=TJSONObject.Create;
     Retorno.AddPair('erro','N');
-    Retorno.AddPair('msg',DM.Query1.ToJSONArray);
-
-    DM.Query1.Close;
+    Retorno.AddPair('msg',Lista);
     Result:=Retorno;
   except on ex:exception do
     begin
@@ -114,6 +122,7 @@ begin
     DM.TBUsuempUSE_ACESSO.Value:='S';
     DM.TBUsuempUSE_EMPRESA.Value:=USE_EMPRESA;
     DM.TBUsuempUSE_FIRENET.Value:=San(Req.ContentFields.Field('USE_FIRENET').AsString);
+    SetarVendedorUsuemp(DM,USE_EMPRESA,SoNumeros(Req.ContentFields.Field('USE_VENDEDOR').AsString));
     DM.TBUsuempUSE_USUARIO.Value:=USE_USUARIO;
     DM.TBUsuemp.Post;
 

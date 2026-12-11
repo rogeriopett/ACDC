@@ -1,0 +1,68 @@
+/* Atualizacoes:
+   2026.12.10 - Criado: cartoes do Dashboard (graficos, numeros e meta). So variaveis do tema do pett-componentes. */
+
+.dash-card {
+    height: 100%;
+    padding: 12px 14px 14px;
+    border: 1px solid var(--pett-color-border);
+    border-radius: var(--pett-radius, 8px);
+}
+
+.dash-titulo {
+    margin: 0 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(var(--pett-accent-rgb), .35);
+    color: var(--pett-color-accent);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+/* numeros da aba do vendedor */
+.dash-numero {
+    height: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--pett-color-border);
+    border-radius: var(--pett-radius, 8px);
+}
+
+.dash-numero-rotulo {
+    font-size: .75rem;
+    opacity: .75;
+}
+
+.dash-numero-valor {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* linhas rotulo / valor (totais e meta) */
+.dash-linha {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.dash-linha + .dash-linha {
+    border-top: 1px dashed var(--pett-color-border);
+}
+
+/* barra de progresso da meta */
+.dash-progresso {
+    height: 10px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: rgba(var(--pett-accent-rgb), .15);
+}
+
+.dash-progresso > div {
+    height: 100%;
+    border-radius: 5px;
+    background: var(--pett-color-accent);
+}

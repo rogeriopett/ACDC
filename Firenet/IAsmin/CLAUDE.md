@@ -28,7 +28,7 @@ Tela do ERP Firenet em que o usuário faz uma pergunta em português, a IA gera 
 | `..\Units\IasminProvedores.pas` | Chamadas HTTP aos provedores: `IAGerar(Cfg, Sistema, Mensagens)` |
 | `..\Units\IasminMotor.pas` | `TIAContexto`, que lê os .md, e `TIAMotor`, que faz `Perguntar`, `Corrigir` e `TestarConexao` |
 | `..\Units\IasminValidadorSQL.pas` | `ValidarSQL` e `LimparSQL` |
-| `sql\criar_usuario_leitura.sql` | Cria o usuário `IA_LEITURA`, só com SELECT |
+| `sql\criar_usuario_leitura.sql` | Cria o usuário `IASMIN`, só com SELECT |
 | `ferramentas\gerar_contexto.ps1` | Regera `02` e `03` a partir do `DDL_Banco.sql` |
 | `ferramentas\levantar_dominios.sql` | Um `EXECUTE BLOCK` que devolve numa grade só os valores das flags `VARCHAR(1)`. Roda no SQL Editor do IBExpert, porque o Script Executive não mostra o resultado. Cada SELECT usa `EXECUTE STATEMENT` por causa do limite de 256 contextos por comando. O `levantar_dominios_isql.sql` é a mesma coisa com `SET TERM`, para o isql. |
 | `ferramentas\teste\TesteIA.dpr` | Teste de console: carga dos forms, validador, contexto e DPAPI |
@@ -59,19 +59,21 @@ Tela do ERP Firenet em que o usuário faz uma pergunta em português, a IA gera 
   - **Caixa "gravar log":** foi removida, porque não há coluna para ela. O log é sempre gravado.
 - **Pasta dos `.md`:** é sempre `<pasta do exe>\IAsmin` (função `PastaContexto`) e não é configurável, por decisão do usuário. A coluna `IAS_PASTACONTEXTO` existe, mas não é usada.
 - **Criptografia:** AES-256-CBC via `bcrypt.dll`, no formato `'A1:' + base64(IV + cifra)`. A chave AES é derivada de `SEGREDO_APP`, que fica no executável. A DPAPI foi abandonada porque prende o valor a uma máquina. É ofuscação contra leitura direta da tabela; a proteção real é o usuário de leitura não ter acesso a `IASMIN`.
+- **Uso pelo Phill (desde 30/11/2026):** a API do Angus compila `IasminConfigDados`, `IasminProvedores`, `IasminMotor` e `IasminValidadorSQL` direto desta pasta (rota `/firenet/iasmin`, `Phill\Units\Firenet.Iasmin.pas`). Essas quatro units não podem usar VCL, `DM`/`DM2` nem tela. O Phill lê os `.md` de `<pasta do Phill.exe>\IAsmin`.
 - **Banco fora da thread de fundo:** a conexão do ERP não é usada na thread de fundo. O motor só preenche `TIAResultado.Log`, e a tela grava.
 
 ### Segurança em camadas
 
-1. Usuário `IA_LEITURA`.
+1. Usuário `IASMIN`.
 2. Transação ReadOnly e `SET STATEMENT TIMEOUT`.
 3. Validador.
 4. Tabelas e colunas sensíveis fora do contexto.
 
 ### Listas de bloqueio
 
-Precisam ficar **iguais** em três lugares: `gerar_contexto.ps1` (`$tabelasExcluidas`, `$bloqueadas`), `IasminValidadorSQL.pas` e `criar_usuario_leitura.sql`.
-- **Tabelas (9):** PARAMETROS, EMPRESA, EMAILSCONTAS, ZAPINSTANCIAS, USUARIOS, ACESSOS, SQLS, IASMIN, IASMINLOGS.
+A lista de tabelas precisa ficar **igual** em cinco lugares: `gerar_contexto.ps1` (`$tabelasExcluidas`), `IasminValidadorSQL.pas` (`TABELAS_BLOQUEADAS`), `criar_usuario_leitura.sql`, `CriarUsuarioDaIAsmin1Click` do `FormSQLEditor` do Firenet e `CriarUsuario` do `Phill\Units\Firenet.Iasmin.pas`. A de colunas fica no `gerar_contexto.ps1` (`$bloqueadas`) e no validador (`COLUNAS_BLOQUEADAS`).
+- **Usuário de leitura:** sempre `IASMIN` (senha `RUNTIMEIASMIN`), nas constantes `USUARIO_LEITURA`/`SENHA_LEITURA` do `IasminConfigDados`, nos três criadores (script, Firenet e Phill) e no `ConfigPadrao`. O Phill usa só as constantes. A tela de configuração do Firenet ainda tem os campos de usuário e senha (`IAS_USER`/`IAS_PASSWORD`).
+- **Tabelas (11):** PARAMETROS, EMPRESA, EMAILSCONTAS, ZAPINSTANCIAS, USUARIOS, ACESSOS, SQLS, IASMIN, IASMINLOGS, TELAS, COMPONENTES. Desde 30/11/2026, `TELAS` e `COMPONENTES` também ficam fora do `02`/`03` (regerados).
 - **Colunas (21):** senhas, tokens e licenças, como CLI_PASSWORD, USU_PASSWORD, PAR_SENHACERTIFICADO e ZIN_CLIENTTOKEN. A lista completa está no script.
 
 ## Restrições

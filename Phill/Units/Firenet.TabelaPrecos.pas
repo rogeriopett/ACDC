@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.TabelaPrecos;
 
 interface
@@ -105,6 +106,7 @@ var
   Retorno, Registro, Usuario: TJSONObject;
   Listagem: TJSONArray;
 begin
+  Usuario:=nil;
   try
     Obrigatorio(San(Req.ContentFields.Field('TAB_DESCRICAO1').AsString),'Descrição 01');
     Obrigatorio(San(Req.ContentFields.Field('TAB_DESCRICAO2').AsString),'Descrição 02');
@@ -157,6 +159,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 end.

@@ -6398,6 +6398,8 @@ object FormClientes: TFormClientes
           '0 - EMITENTE'
           '1 - DEST/REM'
           '2 - TERCEIROS'
+          '3 - REMETENTE (PROPRIO)'
+          '4 - DESTINATARIO (PROPRIO)'
           '9 - SEM FRETE')
         TabOrder = 22
       end

@@ -972,7 +972,7 @@ var
   FormParametros: TFormParametros;
 
 implementation
-uses DataMod, DataMod2, IniFiles, Main, NFe_Util_2G_TLB, Funcoes1, ShellAPI, Certificados;
+uses DataMod, DataMod2, IniFiles, Main, NFe_Util_2G_TLB, Funcoes1, ShellAPI, CertificadosSelecionar;
 {$R *.dfm}
 
 procedure TFormParametros.RetornarGenProdutos;
@@ -1672,15 +1672,15 @@ procedure TFormParametros.PngSpeedButton3Click(Sender: TObject);
 begin
 //  DM.TBParametros.Edit;
 //  DM.TBParametrosPAR_SERIALCERTIFICADO.Value:=ACBrCTe1.SSL.SelecionarCertificado;
-  Application.CreateForm(TFormCertificados, FormCertificados);
-  FormCertificados.ShowModal;
-  if Certificados.Procurar then
+  Application.CreateForm(TFormCertificadosSelecionar, FormCertificadosSelecionar);
+  FormCertificadosSelecionar.ShowModal;
+  if CertificadosSelecionar.Procurar then
   begin
     DM.TBParametros.Edit;
-    DM.TBParametrosPAR_SERIALCERTIFICADO.Value:=FormCertificados.TBCertificadosCER_NUMEROSERIE.Value;
+    DM.TBParametrosPAR_SERIALCERTIFICADO.Value:=FormCertificadosSelecionar.TBCertificadosCER_NUMEROSERIE.Value;
   end;
-  FormCertificados.Free;
-  FormCertificados:=nil;
+  FormCertificadosSelecionar.Free;
+  FormCertificadosSelecionar:=nil;
 end;
 
 procedure TFormParametros.PngSpeedButton4Click(Sender: TObject);

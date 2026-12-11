@@ -45,8 +45,9 @@ object FormMain: TFormMain
     Height = 503
     Align = alBottom
     Anchors = [akLeft, akTop, akRight, akBottom]
+    Color = 1908005
     Font.Charset = ANSI_CHARSET
-    Font.Color = clWindowText
+    Font.Color = clLime
     Font.Height = -12
     Font.Name = 'Courier New'
     Font.Style = []
@@ -94,15 +95,6 @@ object FormMain: TFormMain
     State = cbChecked
     TabOrder = 5
   end
-  object BitBtn6: TBitBtn
-    Left = 656
-    Top = 37
-    Width = 75
-    Height = 25
-    Caption = 'BitBtn6'
-    TabOrder = 6
-    OnClick = BitBtn6Click
-  end
   object Panel1: TPanel
     Left = 0
     Top = 0
@@ -110,7 +102,7 @@ object FormMain: TFormMain
     Height = 31
     Align = alTop
     BevelOuter = bvLowered
-    TabOrder = 7
+    TabOrder = 6
     object PngSpeedButton1: TPngSpeedButton
       Left = 101
       Top = 2
@@ -578,7 +570,7 @@ object FormMain: TFormMain
       PngOptions = [pngBlendOnDisabled, pngGrayscaleOnDisabled]
     end
     object PngSpeedButton5: TPngSpeedButton
-      Left = 461
+      Left = 549
       Top = 2
       Width = 90
       Height = 27
@@ -691,6 +683,34 @@ object FormMain: TFormMain
         000049454E44AE426082}
       PngOptions = [pngBlendOnDisabled, pngGrayscaleOnDisabled]
     end
+    object PngSpeedButton6: TPngSpeedButton
+      Left = 461
+      Top = 2
+      Width = 90
+      Height = 27
+      Caption = 'Testar SSL'
+      Flat = True
+      Spacing = -20
+      OnClick = TestarSSL1Click
+      PngImage.Data = {
+        89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+        6100000006624B474400FF00FF00FFA0BDA793000001984944415478DA6364A0
+        1030E293745EE8EE0854F2636FFC8EE32419E030DF81838989AD9CF13F630D90
+        FB07884B84B8F866AC0E5BFD17AF01CEB39DC5FFB3B0043232325402B972A84A
+        FF5FFECFC0D4CEFAE7FFCE9D293BDF6118E0B4D02390F1FFFF754479FCFFFFC0
+        BD89BB36A018E0BAC0C3F91FC3FF3D44E9FFF7DF795FD2AE7D2806382C765761
+        FECB701B9B86204D5786279F5E309C7A7A1962000393CABE84ED7751C3E03F03
+        2330D4DF00594252BCE20CEC2CAC0CF7DF3F6108D5F660D0145166E83FBE80E1
+        F3AFAF2095EFF6C6EF1401EAFC8F19880BDCD703A9006D31158644C320861BAF
+        EF3188F388304C38B188E1EBAF6FB060DBBC3761871FD6587059E01E06347625
+        88AD2A2CCFE0AA6CCD30E7EC1A865F7F7F21A2ED3F43F49EC49DCBB01A10BA2A
+        94F9DDB74F17814C6D1CE177FBC3CF37DA67D3CFFEC66A00383AE7BBF9323232
+        6EC2AA9DF17FC4DEF85D2B5184B0A90306661330886AD1226FD2DE845DF91866
+        6233A0A1A181E990E2F11940FFA64295AD11E2E28D0626E55F44198070895B08
+        D010A13DF1BB66C3A28D240388010046EE8C118D5465DE0000000049454E44AE
+        426082}
+      PngOptions = [pngBlendOnDisabled, pngGrayscaleOnDisabled]
+    end
     object Panel2: TPanel
       Left = 1
       Top = 1
@@ -710,14 +730,13 @@ object FormMain: TFormMain
       TabOrder = 0
     end
   end
-  object Button1: TButton
-    Left = 776
-    Top = 40
-    Width = 75
-    Height = 25
-    Caption = 'Button1'
-    TabOrder = 8
-    OnClick = Button1Click
+  object CheckBox4: TCheckBox
+    Left = 408
+    Top = 66
+    Width = 163
+    Height = 17
+    Caption = 'Mostrar Log do User Token'
+    TabOrder = 7
   end
   object MainMenu1: TMainMenu
     Left = 472
@@ -747,6 +766,11 @@ object FormMain: TFormMain
         Hint = 'Par'#226'metros'
         ShortCut = 16464
         OnClick = Parametros1Click
+      end
+      object TestarSSL1: TMenuItem
+        Caption = 'Testar SSL'
+        Hint = 'Testar SSL'
+        OnClick = TestarSSL1Click
       end
       object Parmetros2: TMenuItem
         Caption = '-'

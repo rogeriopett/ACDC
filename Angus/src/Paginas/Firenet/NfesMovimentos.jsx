@@ -2,9 +2,12 @@
 //2026.12.04 - Criado: contas a receber (LocalizarNotanoContasaReceber1Click) e movimentacoes do estoque
 //             (LocalizarNotaNaMovimentacaoDoEstoque1Click) da NF-e, como no FormNfe do Firenet (ops receber e estoque); o clique na
 //             linha abre o registro (/receber/:id ou /estoque/:id).
+//2026.12.07 - Serve tambem a venda (props endpoint, chave e documento; ops receber e estoque de firenet/vendas).
+//2026.12.09 - Status das contas a receber em PettBadge (aberto azul, baixado verde, cancelado vermelho, pre-baixado laranja).
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettGrid } from 'pett-componentes';
@@ -15,11 +18,27 @@ import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { formatarDataStr2, formatarMoeda, tratarCatch } from '../../Funcoes';
 
-const statusReceber = { A: 'ABERTO', B: 'BAIXADO', C: 'CANCELADO', P: 'PRÉ-BAIXADO' };
+const statusReceber = {
+    A: { rotulo: 'ABERTO', cor: 'blue' },
+    B: { rotulo: 'BAIXADO', cor: 'green' },
+    C: { rotulo: 'CANCELADO', cor: 'red' },
+    P: { rotulo: 'PRÉ-BAIXADO', cor: 'orange' },
+};
 
-// props: showModal, onCloseModal(), nfe (NFE_CODIGO), tipo ('receber' | 'estoque').
+const badgeStatus = (row) => {
+    const s = statusReceber[row.REE_STATUS];
+    return s ? <PettBadge variant={s.cor} contador={false}>{s.rotulo}</PettBadge> : (row.REE_STATUS ?? '');
+};
+
+// props: showModal, onCloseModal(), tipo ('receber' | 'estoque') e o documento:
+//  NF-e: nfe (NFE_CODIGO);
+//  outros: endpoint (ex.: 'firenet/vendas'), chave (ex.: { VED_CODIGO: 1 }) e documento (texto do titulo, ex.: 'do pedido 1').
 function NfesMovimentos(props) {
     const { showModal, onCloseModal, nfe, tipo } = props;
+    const endpoint = props.endpoint ?? 'firenet/nfes';
+    const chave = props.chave ?? { NFE_CODIGO: nfe?.NFE_CODIGO };
+    const documento = props.documento ?? ('da NF-e ' + (nfe?.NFE_CODIGO ?? ''));
+    const codigo = Object.values(chave)[0];
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const navigate = useNavigate();
     const [ registros, setRegistros ] = useState([]);
@@ -27,7 +46,7 @@ function NfesMovimentos(props) {
     const receber = tipo === 'receber';
 
     useEffect(() => {
-        if (!showModal || !nfe?.NFE_CODIGO) return;
+        if (!showModal || !codigo) return;
         setRegistros([]);
         setCarregando(true);
         (async () => {
@@ -35,8 +54,8 @@ function NfesMovimentos(props) {
                 const formData = new FormData();
                 formData.set('op', tipo);
                 formData.set('empresa', empresaSelecionada.value);
-                formData.set('NFE_CODIGO', nfe.NFE_CODIGO);
-                const response = await Api.post('firenet/nfes', formData);
+                for (const c in chave) formData.set(c, chave[c] ?? '');
+                const response = await Api.post(endpoint, formData);
                 if (response.data.erro === 'S') throw response;
                 setRegistros(response.data.msg ?? []);
             } catch (error) {
@@ -46,7 +65,7 @@ function NfesMovimentos(props) {
             setCarregando(false);
         })();
         //eslint-disable-next-line
-    }, [showModal, nfe?.NFE_CODIGO, tipo]);
+    }, [showModal, endpoint, codigo, tipo]);
 
     function abrir(registro) {
         onCloseModal();
@@ -54,12 +73,12 @@ function NfesMovimentos(props) {
         else navigate('/estoque/' + registro.EST_CODIGO);
     }
 
-    const titulo = (receber ? 'Contas a receber da NF-e ' : 'Movimentações do estoque da NF-e ') + (nfe?.NFE_CODIGO ?? '');
+    const titulo = (receber ? 'Contas a receber ' : 'Movimentações do estoque ') + documento;
 
     return (
         <PettModal show={showModal} title={titulo} fechar={false} size="lg">
             <PettIf condicional={!carregando && registros.length === 0}>
-                <div className="p-3 text-center">{receber ? 'Nenhuma conta a receber desta NF-e.' : 'Nenhuma movimentação do estoque desta NF-e.'}</div>
+                <div className="p-3 text-center">{receber ? 'Nenhuma conta a receber encontrada.' : 'Nenhuma movimentação do estoque encontrada.'}</div>
             </PettIf>
             <PettIf condicional={receber && registros.length > 0}>
                 <PettGrid listagem={registros} rowSelect={abrir}>
@@ -69,7 +88,7 @@ function NfesMovimentos(props) {
                     <PettColumn field="REE_VALOR" header="Valor" body={(row) => formatarMoeda(row, 'REE_VALOR')} align="right" alignHeader="right"></PettColumn>
                     <PettColumn field="REE_DTPAGAMENTO" header="Pagamento" body={(row) => formatarDataStr2(row, 'REE_DTPAGAMENTO')} align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="REE_VALORPAGO" header="Valor Pago" body={(row) => formatarMoeda(row, 'REE_VALORPAGO')} align="right" alignHeader="right"></PettColumn>
-                    <PettColumn field="REE_STATUS" header="Status" body={(row) => statusReceber[row.REE_STATUS] ?? row.REE_STATUS} align="center" alignHeader="center"></PettColumn>
+                    <PettColumn field="REE_STATUS" header="Status" body={badgeStatus} align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="CLI_NOME" header="Cliente"></PettColumn>
                 </PettGrid>
             </PettIf>

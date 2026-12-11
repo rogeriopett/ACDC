@@ -1,0 +1,58 @@
+/* Atualizacoes:
+   2026.12.10 - Criado: lista da busca de telas (Ctrl+K). So variaveis do tema do pett-componentes. */
+
+.busca-telas-lista {
+    margin-top: 8px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.busca-telas-secao {
+    padding: 4px 8px;
+    color: var(--pett-color-label);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.busca-telas-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 8px;
+    border: 0;
+    border-radius: var(--pett-radius, 6px);
+    background: none;
+    color: var(--pett-color-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.busca-telas-item.ativo {
+    background: rgba(var(--pett-accent-rgb), .15);
+}
+
+.busca-telas-nome {
+    flex: 1;
+    min-width: 0;
+}
+
+.busca-telas-grupo {
+    color: var(--pett-color-text-muted);
+    font-size: .8rem;
+    white-space: nowrap;
+}
+
+.busca-telas-vazio {
+    padding: 12px 8px;
+    color: var(--pett-color-text-muted);
+}
+
+.busca-telas-dica {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--pett-color-border);
+    color: var(--pett-color-text-muted);
+    font-size: .75rem;
+}

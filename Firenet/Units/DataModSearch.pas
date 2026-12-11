@@ -622,10 +622,6 @@ type
     QYClientesCLI_PAIS: TStringField;
     QYClientesCLI_PAISCODIGO: TIntegerField;
     QYNaturezasNAT_DEVOLUCAO: TStringField;
-    QYZapInstancias: TFDQuery;
-    TRZapInstancias: TFDTransaction;
-    QYZapInstanciasZIN_CODIGO: TIntegerField;
-    QYZapInstanciasZIN_NOME: TStringField;
     TRLotes: TFDTransaction;
     QYLotes: TFDQuery;
     QYLotesLOT_CODIGO: TIntegerField;

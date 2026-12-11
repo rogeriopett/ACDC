@@ -5,8 +5,10 @@
 //             vencimento e valor podem ser alterados antes de gerar (clique na linha), como no grid do Firenet.
 //2026.12.01 - Sem o campo vendedor (como no Firenet): o Phill usa o vendedor do cliente da mensalidade.
 //2026.12.01 - Botao Pre-visualizar no rodape, do lado esquerdo.
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
 import { useContext, useState } from 'react';
 
+import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldCheck } from 'pett-componentes';
@@ -189,7 +191,7 @@ function MensalidadesGerar(props) {
         <PettIf condicional={edicao !== null}>
             <PettModal show={edicao !== null} title={'Mensalidade ' + (edicao?.MNS_CODIGO ?? '') + ' - ' + (edicao?.CLI_NOME ?? '')} fechar={false} size="md">
                 <PettIf condicional={edicao?.GERADA === true}>
-                    <div className="alert alert-info">Esta mensalidade já foi gerada: {edicao?.SITUACAO}</div>
+                    <PettAlert variant="blue" className="mb-3">Esta mensalidade já foi gerada: {edicao?.SITUACAO}</PettAlert>
                 </PettIf>
                 <div className="row g-1 mb-1">
                     <PettFieldText size="col-12" label="DESCRIÇÃO" name="MNS_DESCRICAO" value={edicao?.MNS_DESCRICAO ?? ''} set={setEdicao} upper disabled={edicao?.GERADA || gerando}/>

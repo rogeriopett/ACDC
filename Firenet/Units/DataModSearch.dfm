@@ -4502,39 +4502,6 @@ object DMS: TDMS
       Size = 1000
     end
   end
-  object QYZapInstancias: TFDQuery
-    Connection = DM.FDConnection1
-    Transaction = TRZapInstancias
-    SQL.Strings = (
-      'select ZIN_CODIGO, ZIN_NOME from ZAPINSTANCIAS'
-      'where ZIN_CODIGO=:codigo'
-      '')
-    Left = 944
-    Top = 376
-    ParamData = <
-      item
-        Name = 'CODIGO'
-        DataType = ftInteger
-        ParamType = ptInput
-      end>
-    object QYZapInstanciasZIN_CODIGO: TIntegerField
-      FieldName = 'ZIN_CODIGO'
-      Origin = 'ZIN_CODIGO'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object QYZapInstanciasZIN_NOME: TStringField
-      FieldName = 'ZIN_NOME'
-      Origin = 'ZIN_NOME'
-      Size = 80
-    end
-  end
-  object TRZapInstancias: TFDTransaction
-    Options.Isolation = xiReadCommitted
-    Connection = DM.FDConnection1
-    Left = 944
-    Top = 424
-  end
   object TRLotes: TFDTransaction
     Options.Isolation = xiReadCommitted
     Connection = DM.FDConnection1

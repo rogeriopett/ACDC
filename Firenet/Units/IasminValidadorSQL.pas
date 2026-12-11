@@ -29,7 +29,7 @@ const
   // Manter igual a $tabelasExcluidas de ferramentas\gerar_contexto.ps1 e à
   // lista do sql\criar_usuario_leitura.sql.
   TABELAS_BLOQUEADAS: array[0..10] of string = (
-    'PARAMETROS', 'EMPRESA', 'EMAILSCONTAS', 'ZAPINSTANCIAS', 'USUARIOS', 'ACESSOS', 'SQLS',
+    'PARAMETROS', 'EMPRESA', 'EMAILSCONTAS', 'ZAPCONVERSAS', 'USUARIOS', 'ACESSOS', 'SQLS',
     'IASMIN', 'IASMINLOGS', 'TELAS', 'COMPONENTES');
 
 implementation

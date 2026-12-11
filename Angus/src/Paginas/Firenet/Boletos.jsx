@@ -3,6 +3,9 @@
 //             multa e juros, impressao do boleto e relatorios. Remessa, retorno, API, e-mail, WhatsApp, EDI e Selecionar ficam para depois.
 //2026.12.01 - Botao API do Banco: abre a tela BoletosAPI (/boletosapi).
 //2026.12.01 - Botao WhatsApp: envia o PDF do boleto para o cliente pelo WhatsApp da empresa (WhatsAppEnviar, op enviarboleto).
+//2026.12.08 - Botao Enviar (menu): boleto por e-mail (op email: EmailsEnviar com o PDF anexado) e por WhatsApp (op whatsapp: mensagem do
+//             PAR_BOLETOSZAPASSUNTO), como o EnviarBoletoPorEmail1Click/EnviarBoletoPorWhatsApp1Click do FormBoletos do Firenet.
+//2026.12.08 - Botao Selecionar: abre o BoletosSelecionar (FormBoletosSelecionar do Firenet: imprimir e enviar varios boletos).
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -34,15 +37,17 @@ import BarraSuperior from '../../Componentes/BarraSuperior';
 import BoletosBaixar from './BoletosBaixar';
 import BoletosItens from './BoletosItens';
 import BoletosRel from './BoletosRel';
+import BoletosSelecionar from './BoletosSelecionar';
 import ClientesLoc from '../../Componentes/Localizadores/ClientesLoc';
 import ColunaCentral from '../../Componentes/ColunaCentral';
 import ContasLoc from '../../Componentes/Localizadores/ContasLoc';
+import EmailsEnviar from './EmailsEnviar';
 import Loading from '../../Componentes/Loading';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
 import WhatsAppEnviar from '../../Componentes/WhatsAppEnviar';
 import { selectAceite, selectDescontoBoleto, selectEspecieDoc, selectMoraTipo, selectMultaTipo, selectProtestoTipo, selectSimNao, selectStatusBoletos } from '../../Combox';
-import { formatarDataFb, formatarDataStr, formatarDataStr2, formatarMoeda, formatarMoedaStr, tratarCatch } from '../../Funcoes';
+import { base64ParaBytes, formatarDataFb, formatarDataStr, formatarDataStr2, formatarMoeda, formatarMoedaStr, tratarCatch } from '../../Funcoes';
 
 const mapaClientes = { BOL_CLIENTE: 'CLI_CODIGO', BOL_NOME: 'CLI_NOME' };
 
@@ -154,7 +159,9 @@ function Boletos() {
     const [ showItens, setShowItens ] = useState(false);
     const [ showBaixar, setShowBaixar ] = useState(false);
     const [ showRelatorios, setShowRelatorios ] = useState(false);
-    const [ showWhatsApp, setShowWhatsApp ] = useState(false);
+    const [ envioWhatsApp, setEnvioWhatsApp ] = useState(null); // { BOL_CLIENTE, MENSAGEM } do envio por WhatsApp aberto
+    const [ envioEmail, setEnvioEmail ] = useState(null);       // { inicial, anexos } do envio por e-mail aberto
+    const [ showSelecionar, setShowSelecionar ] = useState(false);
     const [ aba, setAba ] = useState(0);
     const [ contaAplicada, setContaAplicada ] = useState('');
 
@@ -283,6 +290,47 @@ function Boletos() {
         return texto;
     };
 
+    // ###### ENVIO POR E-MAIL E WHATSAPP ######
+    // EnviarBoletoPorEmail1Click/EnviarBoletoPorWhatsApp1Click do Firenet: o Phill monta o e-mail (conta do vendedor do usuario,
+    // PAR_BOLETOSEMAILASSUNTO, e-mails do cliente e o PDF do boleto) e a mensagem do WhatsApp (PAR_BOLETOSZAPASSUNTO).
+    async function chamarEnvio(op) {
+        const formData = new FormData();
+        formData.set('op', op);
+        formData.set('empresa', empresaSelecionada.value);
+        formData.set('BOL_CODIGO', boleto.BOL_CODIGO);
+        const response = await Api.post('firenet/boletos', formData);
+        if (response.data.erro === 'S') throw response;
+        return response.data.msg;
+    }
+
+    async function enviarEmail() {
+        PettMensagem.carregando('Processando...', 'Preparando o e-mail com o boleto...');
+        try {
+            const msg = await chamarEnvio('email');
+            PettMensagem.fechar();
+            const anexos = (msg.ANEXOS ?? []).map(a => new File([base64ParaBytes(a.ARQUIVO)], a.NOME, { type: a.TIPO }));
+            setEnvioEmail({ inicial: msg.EMAIL, anexos });
+        } catch (error) {
+            PettMensagem.fechar();
+            tratarCatch('Boletos email', error, logout);
+        }
+    }
+
+    async function enviarWhatsApp() {
+        try {
+            const msg = await chamarEnvio('whatsapp');
+            // sem o assunto padrao (PAR_BOLETOSZAPASSUNTO), a mensagem montada aqui (valor, vencimento, linha digitavel e Pix).
+            setEnvioWhatsApp({ BOL_CLIENTE: msg.BOL_CLIENTE ?? boleto.BOL_CLIENTE, MENSAGEM: msg.MENSAGEM || mensagemWhatsApp() });
+        } catch (error) {
+            tratarCatch('Boletos whatsapp', error, logout);
+        }
+    }
+
+    const menuEnviar = [
+        { rotulo: 'Boleto por e-mail', onClick: enviarEmail },
+        { rotulo: 'Boleto por WhatsApp', onClick: enviarWhatsApp },
+    ];
+
     const bodyExcluirItem = (rowData) => (
         <PettIf condicional={aberto && operacao==='visualizar'}>
             <span role="button" title="Eliminar item" onClick={(e) => { e.stopPropagation(); excluirItem(rowData); }}><PettIcon name="trash" size="18"/></span>
@@ -303,12 +351,13 @@ function Boletos() {
                 { rotulo: 'Boleto com recibo de entrega', onClick: () => imprimirBoleto('S') },
                 { rotulo: 'Boleto sem recibo de entrega', onClick: () => imprimirBoleto('N') },
             ]}/>
-            <PettButton caption="WhatsApp"      icone="paper_plane" click={() => setShowWhatsApp(true)}  condicional={operacao==="visualizar" && aberto}/>
+            <PettButton caption="Enviar"        icone="paper_plane" menu={menuEnviar}                    condicional={operacao==="visualizar" && aberto}/>
             <PettButton caption="Baixar"        icone="flash_green" click={() => setShowBaixar(true)}    condicional={operacao==="visualizar" && aberto}/>
             <PettButton caption="Estornar"      icone="undo"        click={estornar}                     condicional={operacao==="visualizar" && boleto.BOL_STATUS==='B'}/>
             <PettButton caption="Cancelar Boleto" icone="cancel"    click={cancelarBoleto}               condicional={operacao==="visualizar" && aberto}/>
             <PettButton caption="Multa e Juros" icone="reset"       click={calcularJuros}                condicional={operacao==="visualizar" && aberto}/>
             <PettButton caption="Relatórios"    icone="print"       click={() => setShowRelatorios(true)} condicional={operacao==="visualizar" || operacao==="listar"}/>
+            <PettButton caption="Selecionar"    icone="todo"        click={() => setShowSelecionar(true)} condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="API do Banco"  icone="paper_plane" click={() => navigate('/boletosapi')} condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"        icone="checkmark"   click={hSalvar}                      condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"      icone="cancel"      click={cancelarInsercao}             condicional={operacao==="inserir"}/>
@@ -496,16 +545,16 @@ function Boletos() {
                     <PettButton caption="Limpar" icone="reset" click={reset} />
                 </div>
 
-                <PettGrid className="mt-4" listagem={listagem} rowSelect={onRowSelect}>
+                <PettGrid className="my-4" listagem={listagem} rowSelect={onRowSelect}>
                     <PettColumn field="BOL_CODIGO" header="Código" sortable></PettColumn>
+                    <PettColumn field="BOL_STATUS" header="Status" body={bodyStatus} sortable align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="BOL_NOSSONUMERO" header="Nosso Número" sortable></PettColumn>
                     <PettColumn field="BOL_CLIENTE" header="Cliente" sortable></PettColumn>
                     <PettColumn field="BOL_NOME" header="Nome" sortable></PettColumn>
                     <PettColumn field="BOL_DTVENCIMENTO" header="Vencimento" body={(rowData) => formatarDataStr2(rowData,'BOL_DTVENCIMENTO')} sortable align="center" alignHeader="center"></PettColumn>
-                    <PettColumn field="BOL_VALORTOTAL" header="Valor Total" body={(rowData) => formatarMoeda(rowData,'BOL_VALORTOTAL')} sortable align="right" alignHeader="right"></PettColumn>
                     <PettColumn field="BOL_DTPAGAMENTO" header="Pagamento" body={(rowData) => formatarDataStr2(rowData,'BOL_DTPAGAMENTO')} sortable align="center" alignHeader="center"></PettColumn>
+                    <PettColumn field="BOL_VALORTOTAL" header="Valor Total" body={(rowData) => formatarMoeda(rowData,'BOL_VALORTOTAL')} sortable align="right" alignHeader="right"></PettColumn>
                     <PettColumn field="BOL_VALORPAGO" header="Valor Pago" body={(rowData) => formatarMoeda(rowData,'BOL_VALORPAGO')} sortable align="right" alignHeader="right"></PettColumn>
-                    <PettColumn field="BOL_STATUS" header="Status" body={bodyStatus} sortable align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="CON_NOME" header="Conta" sortable></PettColumn>
                 </PettGrid>
                 <Sentinela onIntersect={() => carregarMais(operacao, pesquisa)} carregando={carregando} final={final} length={listagem.length} erro={erro} />
@@ -524,10 +573,17 @@ function Boletos() {
         <PettIf condicional={showRelatorios}>
             <BoletosRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
         </PettIf>
-        <PettIf condicional={showWhatsApp}>
-            <WhatsAppEnviar showModal={showWhatsApp} titulo={'Enviar o boleto '+boleto.BOL_CODIGO+' por WhatsApp'} cliente={boleto.BOL_CLIENTE}
-                mensagem={mensagemWhatsApp()} op="enviarboleto" dados={{ BOL_CODIGO: boleto.BOL_CODIGO, RECIBO: '' }}
-                onCloseModal={() => setShowWhatsApp(false)}/>
+        <PettIf condicional={!!envioWhatsApp}>
+            <WhatsAppEnviar showModal={!!envioWhatsApp} titulo={'Enviar o boleto '+boleto.BOL_CODIGO+' por WhatsApp'} cliente={envioWhatsApp?.BOL_CLIENTE}
+                mensagem={envioWhatsApp?.MENSAGEM} op="enviarboleto" dados={{ BOL_CODIGO: boleto.BOL_CODIGO, RECIBO: '' }}
+                onCloseModal={() => setEnvioWhatsApp(null)}/>
+        </PettIf>
+        <PettIf condicional={!!envioEmail}>
+            <EmailsEnviar showModal={!!envioEmail} inicial={envioEmail?.inicial} anexosFixos={envioEmail?.anexos ?? []}
+                onCloseModal={() => setEnvioEmail(null)}/>
+        </PettIf>
+        <PettIf condicional={showSelecionar}>
+            <BoletosSelecionar showModal={showSelecionar} onCloseModal={() => setShowSelecionar(false)}/>
         </PettIf>
     </>
 }

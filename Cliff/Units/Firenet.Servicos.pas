@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.18 - Datas em aaaa-mm-dd (PettFieldDate do Brian): filtro do listar com .AsDate; SER_DTPREVISAO com SetData (vazio grava nulo) no inserir e no atualizar.
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Servicos;
 
 interface
@@ -189,6 +190,7 @@ var
   SER_CODIGO, SER_EQUIPAMENTO, SER_TECNICO: Integer;
   //: String;
 begin
+  Usuario:=nil;
   try
     SER_CODIGO     :=Req.ContentFields.Field('SER_CODIGO').AsInteger;
     SER_EQUIPAMENTO:=Req.ContentFields.Field('SER_EQUIPAMENTO').AsInteger;
@@ -242,6 +244,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -249,6 +252,7 @@ var
   Retorno, Usuario: TJSONObject;
   SER_CLIENTE, SER_TECNICO, SER_EQUIPAMENTO: Integer;
 begin
+  Usuario:=nil;
   try
     SER_CLIENTE    :=SoNumeros(Req.ContentFields.Field('SER_CLIENTE').AsString);
     SER_TECNICO    :=SoNumeros(Req.ContentFields.Field('SER_TECNICO').AsString);
@@ -290,6 +294,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 //function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -414,6 +419,7 @@ var
   SEI_CODIGO, SER_CODIGO: Integer;
   SEI_QUANTIDADE: Extended;
 begin
+  Usuario:=nil;
   try
     SEI_CODIGO    :=SoNumeros(Req.ContentFields.Field('SEI_CODIGO').AsString);
     SER_CODIGO    :=SoNumeros(Req.ContentFields.Field('SER_CODIGO').AsString);
@@ -459,6 +465,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function InserirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -467,6 +474,7 @@ var
   SEI_PRODUTO, SEI_SERVICO: Integer;
   SEI_QUANTIDADE: Extended;
 begin
+  Usuario:=nil;
   try
     SEI_PRODUTO   :=SoNumeros(Req.ContentFields.Field('SEI_PRODUTO').AsString);
     SEI_SERVICO   :=SoNumeros(Req.ContentFields.Field('SEI_SERVICO').AsString);
@@ -521,6 +529,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function ExcluirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

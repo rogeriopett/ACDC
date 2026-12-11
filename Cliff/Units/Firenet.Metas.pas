@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Metas;
 
 interface
@@ -77,6 +79,7 @@ var
   Listagem: TJSONArray;
   Retorno, Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     Pagina:=SoNumeros(Req.ContentFields.Field('pagina').AsString);
     Usuario:=GetUserFromToken(Req);
@@ -114,6 +117,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Visualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -121,6 +125,7 @@ var
   Retorno, Registro, Usuario: TJSONObject;
   TotalVendas, MetaAtingida: Extended;
 begin
+  Usuario:=nil;
   try
     Usuario:=GetUserFromToken(Req);
 
@@ -182,6 +187,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 //function Atualizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

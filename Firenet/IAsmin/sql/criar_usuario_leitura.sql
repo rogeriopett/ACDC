@@ -4,8 +4,11 @@
    Executar uma vez em cada cliente, conectado como SYSDBA ao banco do cliente
    (IBExpert > Script Executive, ou isql). Firebird 3/4/5.
 
-   1. Troque a senha abaixo antes de executar.
-   2. Informe usuário e senha em "Configurar IA..." na tela de consultas.
+   O mesmo que o "Criar usuário da IAsmin" do FormSQLEditor do Firenet e o botão
+   "Criar usuário de leitura" da configuração da IA no Angus (que também grava
+   usuário e senha na IASMIN). Manter usuário, senha e lista de tabelas iguais nos três.
+
+   Informe usuário e senha em "Configurar IA..." na tela de consultas.
 
    Firebird 4 não tem GRANT SELECT por coluna. Por isso:
    - tabelas que guardam só configuração/credenciais ficam SEM acesso (lista abaixo);
@@ -33,8 +36,8 @@ BEGIN
                'ACESSOS',        -- permissões de tela
                'SQLS',           -- SQLs salvos do sistema
                'IASMIN',         -- configuração da IA (chave da API)
-               'IASMINLOGS'      -- log das perguntas à IA
-               'TELAS'           -- telas do sistema
+               'IASMINLOGS',     -- log das perguntas à IA
+               'TELAS',          -- telas do sistema
                'COMPONENTES'     -- componentes das telas
              )
         INTO :TABELA

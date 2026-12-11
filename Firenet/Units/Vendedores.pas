@@ -127,10 +127,6 @@ type
     Historicos1Button: TPngSpeedButton;
     AnexosDoVendedor1: TMenuItem;
     AnexosDoVendedor1Button: TPngSpeedButton;
-    Label33: TLabel;
-    PngSpeedButton2: TPngSpeedButton;
-    DBEdit27: TDBEdit;
-    DBEdit28: TDBEdit;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormKeyPress(Sender: TObject; var Key: Char);
     procedure SpeedButton2Click(Sender: TObject);
@@ -164,11 +160,7 @@ type
     procedure Historicos1Click(Sender: TObject);
     procedure AnexosDoVendedor1Click(Sender: TObject);
     procedure DBEdit27Enter(Sender: TObject);
-    procedure DBEdit27Exit(Sender: TObject);
-    procedure DBEdit27KeyDown(Sender: TObject; var Key: Word;
-      Shift: TShiftState);
     procedure DBEdit27KeyPress(Sender: TObject; var Key: Char);
-    procedure PngSpeedButton2Click(Sender: TObject);
     procedure DBEdit10Change(Sender: TObject);
     procedure DBEdit11Change(Sender: TObject);
     procedure DBEdit15Change(Sender: TObject);
@@ -469,20 +461,6 @@ begin
   DM.CodigosOld:=(Sender as TDBEdit).Text;
 end;
 
-procedure TFormVendedores.DBEdit27Exit(Sender: TObject);
-begin
-  LocZapInstanciasExit(DBEdit27,DBEdit28,DM.TBVendedores);
-end;
-
-procedure TFormVendedores.DBEdit27KeyDown(Sender: TObject; var Key: Word;
-  Shift: TShiftState);
-begin
-  if (not (ssCTRL in Shift)) and (Key=VK_RETURN) then
-  Perform(WM_NEXTDLGCTL,0,0);
-  if (ssCTRL in Shift) and (Key=VK_RETURN) then //CTRL + ENTER.
-  PngSpeedButton2.Click;
-end;
-
 procedure TFormVendedores.DBEdit27KeyPress(Sender: TObject; var Key: Char);
 begin
   if Key=#8 then DM.CodigosOld:='';
@@ -573,11 +551,6 @@ begin
   end;
   FormEmailsContasLoc.Free;
   FormEmailsContasLoc:=nil;
-end;
-
-procedure TFormVendedores.PngSpeedButton2Click(Sender: TObject);
-begin
-  LocZapInstanciasBotao(DBEdit27,DBEdit28,DM.TBVendedores);
 end;
 
 initialization

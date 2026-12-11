@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.07 - Ao visualizar o usuario, lista as empresas em que ele esta (op listar de admin/usuariosempresas), com link para a manutencao.
 import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -57,6 +59,7 @@ function Usuarios() {
     const [ foneMask1, setFoneMask1 ] = useState('(99) 99999-999?9');
     const [ modalSenha, setModalSenha ] = useState({ show: false, codigo: '', nome: '' });
     const [ novaSenha, setNovaSenha ] = useState({ USU_PASSWORD: '' });
+    const [ empresas, setEmpresas ] = useState([]);   // empresas do usuario visualizado
 
     async function listar(nPagina,bFinal,bLimpar) {
         if (!bFinal) {
@@ -249,8 +252,25 @@ function Usuarios() {
 
     async function visualizar(codigo) {
         getRegistro(codigo);
+        listarEmpresas(codigo);
         setDisableFields(true);
         setOperacao('visualizar');
+    }
+
+    // empresas em que o usuario esta (USUEMP), so para consulta: a manutencao fica em /admin/usuariosempresas.
+    async function listarEmpresas(codigo) {
+        setEmpresas([]);
+        if (!codigo) return;
+        const formData = new FormData();
+        formData.set('op','listar');
+        formData.set('USE_USUARIO',codigo);
+        try {
+            const response = await Api.post('admin/usuariosempresas',formData);
+            if (response.data.erro==='S') throw response;
+            setEmpresas(response.data.msg ?? []);
+        } catch (error) {
+            tratarCatch('Usuarios empresas',error,logout);
+        }
     }
 
     function abrirModalSenha(item) {
@@ -421,6 +441,27 @@ function Usuarios() {
                         <PettFieldText size="col-lg-6 col-md-6 col-sm-12" label="AVATAR" name="USU_AVATAR" value={usuario.USU_AVATAR} set={setUsuario} readOnly={disableFields} disabled={disableFields} upper={false}/>
                         <PettFieldText size="col-lg-6 col-md-6 col-sm-12" label="HASH" name="USU_HASH" value={usuario.USU_HASH} set={setUsuario} readOnly disabled/>
                     </div>
+
+                    <PettIf condicional={operacao==="visualizar"}>
+                        <div className="d-flex align-items-center gap-2 mt-3 mb-1">
+                            <span className="fw-bold">Empresas do usuário</span>
+                            <Link to={'/admin/usuariosempresas/'+usuario.USU_CODIGO} title="Empresas do Usuário"><PettIcon name="small_business"/></Link>
+                        </div>
+                        <PettIf condicional={empresas.length===0}>
+                            <div className="small">Este usuário não está em nenhuma empresa.</div>
+                        </PettIf>
+                        <PettIf condicional={empresas.length>0}>
+                            <PettGrid listagem={empresas}>
+                                <PettColumn field="USE_EMPRESA" header="Empresa" sortable></PettColumn>
+                                <PettColumn field="EMP_NOME" header="Nome Empresa" sortable></PettColumn>
+                                <PettColumn field="EMP_STATUS" header="Status Emp" body={(row) => row.EMP_STATUS==='A' ? <span className="badge bg-success">ATIVA</span> : <span className="badge bg-danger">INATIVA</span>} align="center" alignHeader="center"></PettColumn>
+                                <PettColumn field="USE_ACESSO" header="Acesso" body={(row) => row.USE_ACESSO==='S' ? <span className="badge bg-success">SIM</span> : <span className="badge bg-danger">NÃO</span>} align="center" alignHeader="center"></PettColumn>
+                                <PettColumn field="USE_FIRENET" header="Login no Firenet"></PettColumn>
+                                <PettColumn field="USE_VENDEDOR" header="Vendedor"></PettColumn>
+                                <PettColumn field="VEN_NOME" header="Nome Vendedor"></PettColumn>
+                            </PettGrid>
+                        </PettIf>
+                    </PettIf>
                 </PettIf>
             </ColunaCentral>
         </PettIf>

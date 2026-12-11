@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - op=relatorio: relatorio NaturezasFast (copiado do Firenet), todos os registros, em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Naturezas;
 
 interface
@@ -171,6 +172,7 @@ var
   NAT_CODIGO: Integer;
   NAT_DESCRICAO: String;
 begin
+  Usuario:=nil;
   try
     NAT_CODIGO:=SoNumeros(Req.ContentFields.Field('NAT_CODIGO').AsString);
     NAT_DESCRICAO:=San(Req.ContentFields.Field('NAT_DESCRICAO').AsString);
@@ -219,6 +221,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -227,6 +230,7 @@ var
   NAT_CODIGO: Integer;
   NAT_DESCRICAO: String;
 begin
+  Usuario:=nil;
   try
     NAT_CODIGO:=SoNumeros(Req.ContentFields.Field('NAT_CODIGO').AsString);
     NAT_DESCRICAO:=San(Req.ContentFields.Field('NAT_DESCRICAO').AsString);
@@ -274,6 +278,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.07 - Reset confere o captcha (Cloudflare Turnstile, campo captcha) antes de gerar a senha nova (unit Turnstile).
 unit Usuario.Reset;
 
 interface
@@ -12,7 +14,7 @@ const
   PrefixLog='USUARIO.RESET: ';
 
 implementation
-uses Funcoes, Imagens.Utils, Usuario.Login, Vcl.StdCtrls, Vcl.Forms;
+uses Funcoes, Imagens.Utils, Usuario.Login, Vcl.StdCtrls, Vcl.Forms, Turnstile;
 
 procedure RegistrarRotas;
 begin
@@ -56,6 +58,7 @@ var Retorno, Usuario: TJSONObject;
   RetEmail, USU_EMAIL, NovaSenha: String;
 begin
   try
+    ConferirCaptcha(Req,'reset');
     USU_EMAIL:=San(Req.ContentFields.Field('email').AsString);
     FormMain.Logar(PrefixLog+'(reset) '+USU_EMAIL);
 

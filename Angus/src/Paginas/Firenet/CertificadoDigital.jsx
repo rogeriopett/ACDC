@@ -1,7 +1,9 @@
 //Atualizacoes:
 //2026.11.30 - Criada: certificado digital (A1, .pfx) da empresa, guardado na base dela pelo Phill (rota firenet/certificado).
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
 import { useContext, useEffect, useState } from 'react';
 
+import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldPass } from 'pett-componentes';
@@ -122,15 +124,15 @@ function CertificadoDigital() {
                 </PettFieldGroup>
 
                 <PettIf condicional={!temTabela}>
-                    <div className="alert alert-warning">
+                    <PettAlert variant="orange" className="mb-3">
                         A base desta empresa ainda não tem a tabela de certificados. Atualize o Firenet (versão 408 da base) e volte a esta tela.
-                    </div>
+                    </PettAlert>
                 </PettIf>
 
                 <PettIf condicional={temTabela && !existe}>
-                    <div className="alert alert-info">
+                    <PettAlert variant="blue" className="mb-3">
                         Nenhum certificado digital enviado. Use <b>Enviar certificado</b> para enviar o arquivo .pfx (certificado A1) e a senha dele.
-                    </div>
+                    </PettAlert>
                 </PettIf>
 
                 <PettIf condicional={existe}>

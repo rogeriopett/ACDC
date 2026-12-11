@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.MetasConfig;
 
 interface
@@ -153,6 +154,7 @@ var
   MTG_CODIGO: Integer;
   MTG_FIM, MTG_INICIO, MTG_PORCENTAGEM: Extended;
 begin
+  Usuario:=nil;
   try
     MTG_CODIGO     :=Req.ContentFields.Field('MTG_CODIGO').AsInteger;
     MTG_FIM        :=Req.ContentFields.Field('MTG_FIM').AsExtended;
@@ -190,6 +192,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

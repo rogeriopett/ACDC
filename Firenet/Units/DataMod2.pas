@@ -107,7 +107,7 @@ type
     DSSegurosEndossos: TDataSource;
     DSOdontogramas: TDataSource;
     DSOdontogramasOpcoes: TDataSource;
-    DSZapInstancias: TDataSource;
+    DSZapConversas: TDataSource;
     DSZapMensagens: TDataSource;
     QYMensagensNovas: TFDQuery;
     TBAcoes: TFDQuery;
@@ -2410,43 +2410,8 @@ type
     TBVeiculosVendaVEV_VALORVENDIDO: TFMTBCDField;
     TBVeiculosVendaVEV_VEICULO: TIntegerField;
     TBVeiculosVendaVEV_VENDEDOR: TIntegerField;
-    TBZapInstancias: TFDQuery;
-    TBZapInstanciasZIN_CLIENTTOKEN: TStringField;
-    TBZapInstanciasZIN_CODIGO: TIntegerField;
-    TBZapInstanciasZIN_DTATUALIZACAO: TDateField;
-    TBZapInstanciasZIN_DTCADASTRO: TDateField;
-    TBZapInstanciasZIN_HRATUALIZACAO: TTimeField;
-    TBZapInstanciasZIN_HRCADASTRO: TTimeField;
-    TBZapInstanciasZIN_INSTANCIAID: TStringField;
-    TBZapInstanciasZIN_INSTANCIATOKEN: TStringField;
-    TBZapInstanciasZIN_NOME: TStringField;
-    TBZapInstanciasZIN_NUMERO: TStringField;
-    TBZapInstanciasZIN_STATUS: TStringField;
-    TBZapInstanciasZIN_USUARIO: TStringField;
-    TBZapInstanciasZIN_WEBHOOKTOKEN: TStringField;
+    TBZapConversas: TFDQuery;
     TBZapMensagens: TFDQuery;
-    TBZapMensagensVEN_NOME: TStringField;
-    TBZapMensagensZAM_ARQUIVO: TBlobField;
-    TBZapMensagensZAM_ARQUIVONOME: TStringField;
-    TBZapMensagensZAM_CODIGO: TIntegerField;
-    TBZapMensagensZAM_CONTEUDO: TStringField;
-    TBZapMensagensZAM_DESTINO: TStringField;
-    TBZapMensagensZAM_DTATUALIZACAO: TDateField;
-    TBZapMensagensZAM_DTCADASTRO: TDateField;
-    TBZapMensagensZAM_DTENVIO: TDateField;
-    TBZapMensagensZAM_DTSTATUSWPP: TDateField;
-    TBZapMensagensZAM_HRATUALIZACAO: TTimeField;
-    TBZapMensagensZAM_HRCADASTRO: TTimeField;
-    TBZapMensagensZAM_HRENVIO: TTimeField;
-    TBZapMensagensZAM_HRSTATUSWPP: TTimeField;
-    TBZapMensagensZAM_MESSAGEID: TStringField;
-    TBZapMensagensZAM_STATUS: TStringField;
-    TBZapMensagensZAM_STATUSWPP: TStringField;
-    TBZapMensagensZAM_USUARIO: TStringField;
-    TBZapMensagensZAM_VENDEDOR: TIntegerField;
-    TBZapMensagensZAM_ZAAPID: TStringField;
-    TBZapMensagensZAM_ZAPINSTANCIA: TIntegerField;
-    TBZapMensagensZIN_NOME: TStringField;
     TRAcoes: TFDTransaction;
     TRAssuntos: TFDTransaction;
     TRAtendimentos: TFDTransaction;
@@ -2543,7 +2508,7 @@ type
     TRVeiculos: TFDTransaction;
     TRVeiculosCliente: TFDTransaction;
     TRVeiculosVenda: TFDTransaction;
-    TRZapInstancias: TFDTransaction;
+    TRZapConversas: TFDTransaction;
     TRZapMensagens: TFDTransaction;
     UPAcoes: TFDUpdateSQL;
     UPAssuntos: TFDUpdateSQL;
@@ -2640,9 +2605,35 @@ type
     UPVeiculos: TFDUpdateSQL;
     UPVeiculosCliente: TFDUpdateSQL;
     UPVeiculosVenda: TFDUpdateSQL;
-    UPZapInstancias: TFDUpdateSQL;
+    UPZapConversas: TFDUpdateSQL;
     UPZapMensagens: TFDUpdateSQL;
     TBIasminLogsIAL_EXPLICACAO: TMemoField;
+    TBZapConversasZAC_CLIENTE: TIntegerField;
+    TBZapConversasZAC_CODIGO: TIntegerField;
+    TBZapConversasZAC_DTATUALIZACAO: TDateField;
+    TBZapConversasZAC_DTCADASTRO: TDateField;
+    TBZapConversasZAC_DTULTIMA: TSQLTimeStampField;
+    TBZapConversasZAC_JID: TStringField;
+    TBZapConversasZAC_NAOLIDAS: TIntegerField;
+    TBZapConversasZAC_NOME: TStringField;
+    TBZapConversasZAC_NUMERO: TStringField;
+    TBZapConversasZAC_STATUS: TStringField;
+    TBZapConversasZAC_ULTIMA: TStringField;
+    TBZapConversasZAC_USUARIO: TStringField;
+    TBZapConversasZAC_VENDEDOR: TIntegerField;
+    TBZapMensagensZAM_ARQUIVO: TStringField;
+    TBZapMensagensZAM_CODIGO: TIntegerField;
+    TBZapMensagensZAM_CONVERSA: TIntegerField;
+    TBZapMensagensZAM_DATAHORA: TSQLTimeStampField;
+    TBZapMensagensZAM_DIRECAO: TStringField;
+    TBZapMensagensZAM_IDWHATS: TStringField;
+    TBZapMensagensZAM_MIMETYPE: TStringField;
+    TBZapMensagensZAM_STATUS: TStringField;
+    TBZapMensagensZAM_TELEVENDAS: TIntegerField;
+    TBZapMensagensZAM_TEXTO: TBlobField;
+    TBZapMensagensZAM_TIPO: TStringField;
+    TBZapMensagensZAM_USUARIO: TStringField;
+    TBZapMensagensZAM_VENDEDOR: TIntegerField;
     procedure DataModuleCreate(Sender: TObject);
     procedure DSAcoesStateChange(Sender: TObject);
     procedure DSAssuntosDataChange(Sender: TObject; Field: TField);
@@ -3053,11 +3044,6 @@ type
     procedure TBVeiculosVendaBeforePost(DataSet: TDataSet);
     procedure TBConsultasAfterPost(DataSet: TDataSet);
     procedure TBMdfeDescarregaAfterPost(DataSet: TDataSet);
-    procedure TBZapInstanciasAfterInsert(DataSet: TDataSet);
-    procedure TBZapInstanciasBeforeEdit(DataSet: TDataSet);
-    procedure TBZapInstanciasBeforeInsert(DataSet: TDataSet);
-    procedure TBZapInstanciasBeforePost(DataSet: TDataSet);
-    procedure DSZapInstanciasStateChange(Sender: TObject);
     procedure DSZapMensagensStateChange(Sender: TObject);
     procedure TBZapMensagensAfterInsert(DataSet: TDataSet);
     procedure TBZapMensagensBeforeEdit(DataSet: TDataSet);
@@ -3103,7 +3089,7 @@ uses DataMod, Funcoes1, FuncoesFirenet, CTe_Util_TLB, MDFe_Util_TLB, Classeso, M
   MsHtml, Mdfe, Gnre, CTeCampos, CTeCCe, Markups, Medicoes, Evolucoes, Medicamentos,
   Receituarios, Mensalidades, Prontuarios, ExamesTipos, Consultas, DeliveryDetalhes,
   SegurosTipos, Seguros, OdontogramasOpcoes, Odontogramas, Data.SqlTimSt,
-  ZapInstancias, ZapMensagens;
+  ZapMensagens;
 {$R *.dfm}
 
 procedure TDM2.DataModuleCreate(Sender: TObject);
@@ -11554,84 +11540,19 @@ end;
 {$ENDREGION}
 
 //##############################################################################
-// ZAP INSTANCIAS                                                             //
+// ZAP MENSAGENS                                                              //
 //##############################################################################
-{$REGION 'TABELA ZAPINSTANCIAS'}
-procedure TDM2.TBZapInstanciasAfterInsert(DataSet: TDataSet);
-begin
-  TBZapInstanciasZIN_DTCADASTRO.Value:=DM.ServerDate;
-  TBZapInstanciasZIN_HRCADASTRO.Value:=DM.ServerTime;
-  TBZapInstanciasZIN_STATUS.Value:='A';
-end;
-
-procedure TDM2.TBZapInstanciasBeforeEdit(DataSet: TDataSet);
-begin
-  if FormZapInstancias<>nil then
-  FormMain.SetFields(FormZapInstancias,True);
-end;
-
-procedure TDM2.TBZapInstanciasBeforeInsert(DataSet: TDataSet);
-begin
-  if FormZapInstancias<>nil then
-  begin
-    FormMain.SetFields(FormZapInstancias,True);
-    FormZapInstancias.DBEdit2.SetFocus;
-  end;
-end;
-
-procedure TDM2.TBZapInstanciasBeforePost(DataSet: TDataSet);
-begin
-  TBZapInstanciasZIN_DTATUALIZACAO.Value:=DM.ServerDate;
-  TBZapInstanciasZIN_HRATUALIZACAO.Value:=DM.ServerTime;
-  TBZapInstanciasZIN_USUARIO.Value:=DM.UsuarioLogin;
-end;
-
-procedure TDM2.DSZapInstanciasStateChange(Sender: TObject);
-begin
-  if TBZapInstancias.State in [dsInsert, dsEdit] then
-  begin
-    if FormZapInstancias<>nil then
-    begin
-      //FormZapInstancias.GerarWebHookToken1.Enabled:=False;
-      //FormZapInstancias.GerarWebHookToken1Button.Enabled:=False;
-      FormZapInstancias.Localizar1.Enabled:=False;
-      FormZapInstancias.Localizar1Button.Enabled:=False;
-      FormZapInstancias.Relatorios2.Enabled:=False;
-      FormZapInstancias.Relatorios2Button.Enabled:=False;
-    end;
-  end else
-  begin
-    if FormZapInstancias<>nil then
-    begin
-      //FormZapInstancias.GerarWebHookToken1.Enabled:=True;
-      //FormZapInstancias.GerarWebHookToken1Button.Enabled:=True;
-      FormZapInstancias.Localizar1.Enabled:=True;
-      FormZapInstancias.Localizar1Button.Enabled:=True;
-      FormZapInstancias.Relatorios2.Enabled:=True;
-      FormZapInstancias.Relatorios2Button.Enabled:=True;
-      //...
-      FormMain.DesabilitarControles(FormZapInstancias);
-      FormMain.SetFields(FormZapInstancias,False);
-    end;
-  end;
-end;
-{$ENDREGION}
-
 procedure TDM2.TBZapMensagensAfterInsert(DataSet: TDataSet);
 begin
-  DM.TBVendedores.Close;
-  DM.TBVendedores.ParamByName('codigo').AsInteger:=DM.UsuarioVendedor;
-  DM.TBVendedores.Open;
-
-//  TBZapInstancias.Close;
-//  TBZapInstancias.ParamByName('codigo').AsInteger:=DM.TBVendedoresVEN_ZAPINSTANCIA.Value;
-//  TBZapInstancias.Open;
-
-  TBZapMensagensZAM_DTCADASTRO.Value:=DM.ServerDate;
-  TBZapMensagensZAM_HRCADASTRO.Value:=DM.ServerTime;
-  TBZapMensagensZAM_STATUS.Value:='P';
-  TBZapMensagensZAM_VENDEDOR.Value:=DM.UsuarioVendedor;
-  TBZapMensagensZAM_ZAPINSTANCIA.Value:=DM.TBVendedoresVEN_ZAPINSTANCIA.Value;
+//  DM.TBVendedores.Close;
+//  DM.TBVendedores.ParamByName('codigo').AsInteger:=DM.UsuarioVendedor;
+//  DM.TBVendedores.Open;
+//
+//  TBZapMensagensZAM_DTCADASTRO.Value:=DM.ServerDate;
+//  TBZapMensagensZAM_HRCADASTRO.Value:=DM.ServerTime;
+//  TBZapMensagensZAM_STATUS.Value:='P';
+//  TBZapMensagensZAM_VENDEDOR.Value:=DM.UsuarioVendedor;
+//  TBZapMensagensZAM_ZAPINSTANCIA.Value:=DM.TBVendedoresVEN_ZAPINSTANCIA.Value;
 end;
 
 procedure TDM2.TBZapMensagensBeforeEdit(DataSet: TDataSet);
@@ -11651,35 +11572,35 @@ end;
 
 procedure TDM2.TBZapMensagensBeforePost(DataSet: TDataSet);
 begin
-  TBZapMensagensZAM_DTATUALIZACAO.Value:=DM.ServerDate;
-  TBZapMensagensZAM_HRATUALIZACAO.Value:=DM.ServerTime;
-  TBZapMensagensZAM_USUARIO.Value:=DM.UsuarioLogin;
+//  TBZapMensagensZAM_DTATUALIZACAO.Value:=DM.ServerDate;
+//  TBZapMensagensZAM_HRATUALIZACAO.Value:=DM.ServerTime;
+//  TBZapMensagensZAM_USUARIO.Value:=DM.UsuarioLogin;
 end;
 
 procedure TDM2.DSZapMensagensStateChange(Sender: TObject);
 begin
-  if TBZapMensagens.State in [dsInsert, dsEdit] then
-  begin
-    if FormZapMensagens<>nil then
-    begin
-      FormZapMensagens.Localizar1.Enabled:=False;
-      FormZapMensagens.Localizar1Button.Enabled:=False;
-      FormZapMensagens.Relatorios2.Enabled:=False;
-      FormZapMensagens.Relatorios2Button.Enabled:=False;
-    end;
-  end else
-  begin
-    if FormZapMensagens<>nil then
-    begin
-      FormZapMensagens.Localizar1.Enabled:=True;
-      FormZapMensagens.Localizar1Button.Enabled:=True;
-      FormZapMensagens.Relatorios2.Enabled:=True;
-      FormZapMensagens.Relatorios2Button.Enabled:=True;
-      //...
-      FormMain.DesabilitarControles(FormZapMensagens);
-      FormMain.SetFields(FormZapMensagens,False);
-    end;
-  end;
+//  if TBZapMensagens.State in [dsInsert, dsEdit] then
+//  begin
+//    if FormZapMensagens<>nil then
+//    begin
+//      FormZapMensagens.Localizar1.Enabled:=False;
+//      FormZapMensagens.Localizar1Button.Enabled:=False;
+//      FormZapMensagens.Relatorios2.Enabled:=False;
+//      FormZapMensagens.Relatorios2Button.Enabled:=False;
+//    end;
+//  end else
+//  begin
+//    if FormZapMensagens<>nil then
+//    begin
+//      FormZapMensagens.Localizar1.Enabled:=True;
+//      FormZapMensagens.Localizar1Button.Enabled:=True;
+//      FormZapMensagens.Relatorios2.Enabled:=True;
+//      FormZapMensagens.Relatorios2Button.Enabled:=True;
+//      //...
+//      FormMain.DesabilitarControles(FormZapMensagens);
+//      FormMain.SetFields(FormZapMensagens,False);
+//    end;
+//  end;
 end;
 
 

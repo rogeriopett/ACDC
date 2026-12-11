@@ -1,3 +1,7 @@
+//Atualizacoes:
+//2026.12.08 - InserirFoto: cada volta do laco usa o seu arquivo (Files[I]); antes gravava sempre o primeiro.
+//2026.12.08 - InserirFoto: libera o usuario do GetUserFromToken e tira o TJSONObject criado a cada chamada sem uso.
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Produtos;
 
 interface
@@ -249,6 +253,7 @@ var
   Descricao: String;
   Codigo, Produto: Integer;
 begin
+  Usuario:=nil;
   try
     Codigo   :=Req.ContentFields.Field('codigo').AsInteger;
     Produto  :=Req.ContentFields.Field('produto').AsInteger;
@@ -295,15 +300,17 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function InserirFoto(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 var
-  Retorno, Registro, Usuario: TJSONObject;
+  Retorno, Usuario: TJSONObject;
   Arquivo, ArquivoExt, PastaProduto, PastaH, PastaL: String;
   PRO_CODIGO, I: Integer;
   MS: TMemoryStream;
 begin
+  Usuario:=nil;
   try
     PRO_CODIGO:=Req.ContentFields.Field('PRO_CODIGO').AsInteger;
 
@@ -326,11 +333,9 @@ begin
     DM.TBParametros.Open;
     PastaProduto:=AT(PRO_CODIGO.ToString,'0',8,taRight);
 
-    Registro:=TJSONObject.Create;
-
     for I:=0 to Req.RawWebRequest.Files.Count-1 do
     begin
-      ArquivoExt:=LowerCase(ExtractFileExt(Req.RawWebRequest.Files[0].FileName));
+      ArquivoExt:=LowerCase(ExtractFileExt(Req.RawWebRequest.Files[I].FileName));
       if (ArquivoExt<>'.jpg') and (ArquivoExt<>'.jpeg') then
       raise Exception.Create('O arquivo deve ser no formato .JPG');
 
@@ -360,7 +365,7 @@ begin
 
       MS:=TMemorySTream.Create;
       try
-        MS.LoadFromStream(Req.RawWebRequest.Files[0].Stream);
+        MS.LoadFromStream(Req.RawWebRequest.Files[I].Stream);
         MS.Position := 0;
         MS.SaveToFile(TPath.Combine(PastaH, Arquivo));
         MS.SaveToFile(TPath.Combine(PastaL, Arquivo));
@@ -375,7 +380,6 @@ begin
       if FileExists(TPath.Combine(PastaL, Arquivo)) then
       ResizeImage(TPath.Combine(PastaL, Arquivo), DM.TBParametrosPAR_LOWWIDTH.Value);
 
-      //gistro.AddPair(
     end;
 
     Retorno:=TJSONObject.Create;
@@ -396,6 +400,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function ExcluirFoto(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

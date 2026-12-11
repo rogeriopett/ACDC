@@ -2632,12 +2632,11 @@ begin
     begin
       DM.QYAux.Close;
       DM.QYAux.SQL.Clear;
-      DM.QYAux.SQL.Add('update VENDASITENS set VEI_VALORCOMISSAO=:comissao where VEI_CODIGO=:codigo');
+      DM.QYAux.SQL.Add('update VENDASITENS set VEI_VALORCOMISSAO=:comissao where VEI_VENDA=:codigo');
       DM.QYAux.ParamByName('comissao').AsCurrency:=0;
-      DM.QYAux.ParamByName('codigo').AsInteger:=DM.TBVendasItensVEI_CODIGO.Value;
+      DM.QYAux.ParamByName('codigo').AsInteger:=DM.TBVendasVED_CODIGO.Value;
       DM.QYAux.ExecSQL;
 
-      DM.TBVendasItens.EnableControls;
       DM.QYAux.Close;
       DM.QYAux.SQL.Clear;
       DM.QYAux.SQL.Add('update VENDAS set VED_TOTALCOMISSAO=:comissao where VED_CODIGO=:codigo');

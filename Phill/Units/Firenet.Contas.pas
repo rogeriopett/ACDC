@@ -1,6 +1,9 @@
 //Atualizacoes:
 //2026.11.28 - op=relatorio: relatorio ContasFast (copiado do Firenet), todos os registros, em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
+//2026.12.01 - Certificado da API do banco (Inter): ops certificadoapi (.crt e .key em PEM) e removercertificadoapi; o visualizar devolve CERTIFICADOAPI (S/N/X).
+//2026.12.01 - Mensagens do certificado da API sem citar so o internet banking: o Sicoob usa o certificado A1 da empresa em PEM.
 unit Firenet.Contas;
 
 interface
@@ -18,23 +21,29 @@ function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Localizar(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Combo(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 function Relatorio(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function CertificadoAPI(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+function RemoverCertificadoAPI(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
 
 const
   PrefixLog='FIRENET.CONTAS: ';
   Campos='CON_AGENCIA, CON_AGENCIADIGITO, CON_CODIGO, CON_CONTA, CON_CONTADIGITO, CON_DTATUALIZACAO, CON_DTCADASTRO, CON_NOME, CON_SALDO, CON_STATUS, CON_USUARIO';
 
 implementation
-uses Acessos, Funcoes, ContasFast;
+uses System.Classes, Data.DB, Acessos, Funcoes, BoletosComum, ContasFast;
+
+function SituacaoCertificadoAPI(DM: TDMFirenet; Conta: Integer): String; forward;
 
 procedure RegistrarRotas;
 begin
   THorse.AddCallback(FormMain.Privado()).Post('/firenet/contas', VerificarOperacao);
   //controle de acessos (Acessos.pas). Livres: listar, localizar e as leituras usadas por outras telas.
-  RegistrarFuncao('firenet/contas','visualizar','Contas','Visualizar');
-  RegistrarFuncao('firenet/contas','atualizar', 'Contas','Editar');
-  RegistrarFuncao('firenet/contas','inserir',   'Contas','Incluir');
-  RegistrarFuncao('firenet/contas','excluir',   'Contas','Excluir');
-  RegistrarFuncao('firenet/contas','relatorio', 'Contas','Imprimir');
+  RegistrarFuncao('firenet/contas','visualizar',           'Contas','Visualizar');
+  RegistrarFuncao('firenet/contas','atualizar',            'Contas','Editar');
+  RegistrarFuncao('firenet/contas','inserir',              'Contas','Incluir');
+  RegistrarFuncao('firenet/contas','excluir',              'Contas','Excluir');
+  RegistrarFuncao('firenet/contas','relatorio',            'Contas','Imprimir');
+  RegistrarFuncao('firenet/contas','certificadoapi',       'Contas','Enviar certificado da API do banco');
+  RegistrarFuncao('firenet/contas','removercertificadoapi','Contas','Remover certificado da API do banco');
   FormMain.Logar(PrefixLog+'Registrou rotas.');
 end;
 
@@ -66,6 +75,8 @@ begin
       if Operacao='localizar'  then Res.Send( Localizar(DM,Req)  ).Status(200) else
       if Operacao='combo'      then Res.Send( Combo(DM,Req)      ).Status(200) else
       if Operacao='relatorio'  then Res.Send( Relatorio(DM,Req)  ).Status(200) else
+      if Operacao='certificadoapi'        then Res.Send( CertificadoAPI(DM,Req)        ).Status(200) else
+      if Operacao='removercertificadoapi' then Res.Send( RemoverCertificadoAPI(DM,Req) ).Status(200) else
       begin
         FormMain.Logar(PrefixLog+'sem op.');
         raise Exception.Create('Recurso não encontrado.');
@@ -147,6 +158,7 @@ begin
     raise Exception.Create('Registro não encontrado.');
 
     Registro:=DM.TBContas.ToJSONObject;
+    Registro.AddPair('CERTIFICADOAPI',SituacaoCertificadoAPI(DM,CON_CODIGO)); //S, N ou X (base sem os campos).
     Retorno:=TJSONObject.Create;
     Retorno.AddPair('erro','N');
     Retorno.AddPair('msg',Registro);
@@ -172,6 +184,7 @@ var
   CON_AGENCIA, CON_NOME, CON_STATUS: String;
   CON_AGENCIADIGITO, CON_BANCO, CON_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     CON_AGENCIA       :=San(Req.ContentFields.Field('CON_AGENCIA').AsString);
     CON_AGENCIADIGITO :=SoNumeros(Req.ContentFields.Field('CON_AGENCIADIGITO').AsString);
@@ -248,6 +261,7 @@ begin
     DM.TBContas.Post;
 
     Registro:=DM.TBContas.ToJSONObject;
+    Registro.AddPair('CERTIFICADOAPI',SituacaoCertificadoAPI(DM,CON_CODIGO)); //S, N ou X (base sem os campos).
     Retorno:=TJSONObject.Create;
     Retorno.AddPair('erro','N');
     Retorno.AddPair('msg',Registro);
@@ -263,6 +277,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -271,6 +286,7 @@ var
   CON_AGENCIA, CON_NOME, CON_STATUS: String;
   CON_AGENCIADIGITO, CON_BANCO: Integer;
 begin
+  Usuario:=nil;
   try
     CON_AGENCIA       :=San(Req.ContentFields.Field('CON_AGENCIA').AsString);
     CON_AGENCIADIGITO :=SoNumeros(Req.ContentFields.Field('CON_AGENCIADIGITO').AsString);
@@ -359,6 +375,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -448,8 +465,10 @@ begin
     DM.Query1.Close;
     DM.Query1.SQL.Clear;
     if Todos then
-    DM.Query1.SQL.Add('select ''TODAS'' as "VALUE", ''TODAS'' as "LABEL", 0 as SORTORDER from RDB$DATABASE union '+
-      'select cast(CON_CODIGO as varchar(15)) as "VALUE", CON_NOME as "LABEL", 1 as SORTORDER from CONTAS order by 3, 2') else
+    DM.Query1.SQL.Add(
+      'select ''TODAS'' as "VALUE", ''TODAS'' as "LABEL", 0 as SORTORDER from RDB$DATABASE union '+
+      'select cast(CON_CODIGO as varchar(15)) as "VALUE", CON_NOME as "LABEL", 1 as SORTORDER from CONTAS order by 3, 2'
+    ) else
     DM.Query1.SQL.Add('select cast(CON_CODIGO as varchar(15)) as "VALUE", CON_NOME as "LABEL" from CONTAS order by CON_NOME');
     DM.Query1.Open;
 
@@ -470,6 +489,160 @@ begin
       Result:=Retorno;
     end;
   end;
+end;
+
+//###### CERTIFICADO DA API DO BANCO #######
+
+function CertificadoAPI(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+//recebe o certificado (CRT) e a chave privada (KEY) da integracao com a API do banco (Inter e Sicoob), os dois em PEM, e grava em
+//CON_CERTIFICADOCRT e CON_CERTIFICADOKEY. Os arquivos nunca voltam para o front: o visualizar so diz se a conta tem (CERTIFICADOAPI).
+const TamanhoMaximo=65536;
+var
+  Usuario: TJSONObject;
+  CRT, KEY: TStream;
+  CON_CODIGO, I: Integer;
+  ConteudoCRT, ConteudoKEY: String;
+
+  function LerTexto(Stream: TStream): String;
+  var Dados: TBytes;
+  begin
+    SetLength(Dados,Stream.Size);
+    Stream.Position:=0;
+    if Stream.Size>0 then Stream.ReadBuffer(Dados[0],Stream.Size);
+    Stream.Position:=0;
+    Result:=TEncoding.ANSI.GetString(Dados);
+  end;
+
+begin
+  Usuario:=nil;
+  try
+    CON_CODIGO:=SoNumeros(Req.ContentFields.Field('CON_CODIGO').AsString);
+    if CON_CODIGO=0 then
+    raise Exception.Create('Código não informado');
+
+    if not ColunasCertificadoAPI(DM) then
+    raise Exception.Create('A base desta empresa ainda não tem os campos do certificado da API (CON_CERTIFICADOCRT e CON_CERTIFICADOKEY). Atualize o Firenet.');
+
+    CRT:=nil;
+    KEY:=nil;
+    for I:=0 to Req.RawWebRequest.Files.Count-1 do
+    begin
+      if SameText(Req.RawWebRequest.Files[I].FieldName,'CRT') then CRT:=Req.RawWebRequest.Files[I].Stream else
+      if SameText(Req.RawWebRequest.Files[I].FieldName,'KEY') then KEY:=Req.RawWebRequest.Files[I].Stream;
+    end;
+    if (CRT=nil) or (CRT.Size=0) then
+    raise Exception.Create('Selecione o arquivo do certificado (.crt).');
+    if (KEY=nil) or (KEY.Size=0) then
+    raise Exception.Create('Selecione o arquivo da chave privada (.key).');
+    if (CRT.Size>TamanhoMaximo) or (KEY.Size>TamanhoMaximo) then
+    raise Exception.Create('Arquivo muito grande para um certificado.');
+
+    ConteudoCRT:=LerTexto(CRT);
+    ConteudoKEY:=LerTexto(KEY);
+    if Pos('-----BEGIN CERTIFICATE-----',ConteudoCRT)=0 then
+    raise Exception.Create('O arquivo do certificado não está no formato PEM (-----BEGIN CERTIFICATE-----).');
+    if Pos('PRIVATE KEY-----',ConteudoKEY)=0 then
+    raise Exception.Create('O arquivo da chave não está no formato PEM (-----BEGIN PRIVATE KEY-----).');
+    if Pos('ENCRYPTED',ConteudoKEY)>0 then
+    raise Exception.Create('A chave privada está protegida por senha. Envie a chave sem senha.');
+
+    Usuario:=GetUserFromToken(Req);
+
+    FormMain.Logar(PrefixLog+'(certificadoapi) '+CON_CODIGO.ToString);
+
+    DM.TBContas.Close;
+    DM.TBContas.ParamByName('codigo').AsInteger:=CON_CODIGO;
+    DM.TBContas.Open;
+    if DM.TBContas.IsEmpty then
+    raise Exception.Create('Registro não encontrado.');
+    DM.TBContas.Close;
+
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add(
+      'update CONTAS set CON_CERTIFICADOCRT=:crt, CON_CERTIFICADOKEY=:chave, CON_USUARIO=:usuario, '+
+      'CON_DTATUALIZACAO=:data, CON_HRATUALIZACAO=:hora where CON_CODIGO=:codigo'
+    );
+    CRT.Position:=0;
+    KEY.Position:=0;
+    DM.Query1.ParamByName('crt').LoadFromStream(CRT,ftBlob);
+    DM.Query1.ParamByName('chave').LoadFromStream(KEY,ftBlob);
+    DM.Query1.ParamByName('usuario').AsString:=Usuario.GetValue<String>('USU_APELIDO');
+    DM.Query1.ParamByName('data').AsDate:=Date;
+    DM.Query1.ParamByName('hora').AsTime:=Time;
+    DM.Query1.ParamByName('codigo').AsInteger:=CON_CODIGO;
+    DM.Query1.ExecSQL;
+
+    Result:=Visualizar(DM,Req);
+
+  except on ex:Exception do
+    begin
+      Result:=TJSONObject.Create;
+      Result.AddPair('erro','S');
+      Result.AddPair('token','valido');
+      Result.AddPair('msg',ex.Message);
+    end;
+  end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
+end;
+
+function RemoverCertificadoAPI(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
+var
+  Usuario: TJSONObject;
+  CON_CODIGO: Integer;
+begin
+  Usuario:=nil;
+  try
+    CON_CODIGO:=SoNumeros(Req.ContentFields.Field('CON_CODIGO').AsString);
+    if CON_CODIGO=0 then
+    raise Exception.Create('Código não informado');
+    if not ColunasCertificadoAPI(DM) then
+    raise Exception.Create('A base desta empresa ainda não tem os campos do certificado da API (CON_CERTIFICADOCRT e CON_CERTIFICADOKEY). Atualize o Firenet.');
+
+    Usuario:=GetUserFromToken(Req);
+
+    FormMain.Logar(PrefixLog+'(removercertificadoapi) '+CON_CODIGO.ToString);
+
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add(
+      'update CONTAS set CON_CERTIFICADOCRT=null, CON_CERTIFICADOKEY=null, CON_USUARIO=:usuario, '+
+      'CON_DTATUALIZACAO=:data, CON_HRATUALIZACAO=:hora where CON_CODIGO=:codigo'
+    );
+    DM.Query1.ParamByName('usuario').AsString:=Usuario.GetValue<String>('USU_APELIDO');
+    DM.Query1.ParamByName('data').AsDate:=Date;
+    DM.Query1.ParamByName('hora').AsTime:=Time;
+    DM.Query1.ParamByName('codigo').AsInteger:=CON_CODIGO;
+    DM.Query1.ExecSQL;
+
+    Result:=Visualizar(DM,Req);
+
+  except on ex:Exception do
+    begin
+      Result:=TJSONObject.Create;
+      Result.AddPair('erro','S');
+      Result.AddPair('token','valido');
+      Result.AddPair('msg',ex.Message);
+    end;
+  end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
+end;
+
+function SituacaoCertificadoAPI(DM: TDMFirenet; Conta: Integer): String;
+//S = tem o certificado e a chave da API do banco; N = falta algum; X = a base ainda nao tem os campos.
+begin
+  if not ColunasCertificadoAPI(DM) then Exit('X');
+  DM.Query1.Close;
+  DM.Query1.SQL.Clear;
+  DM.Query1.SQL.Add(
+    'select case when CON_CERTIFICADOCRT is not null and CON_CERTIFICADOKEY is not null then ''S'' else ''N'' end '+
+    'from CONTAS where CON_CODIGO=:codigo'
+  );
+  DM.Query1.ParamByName('codigo').AsInteger:=Conta;
+  DM.Query1.Open;
+  Result:=DM.Query1.Fields[0].AsString;
+  if Result='' then Result:='N';
+  DM.Query1.Close;
 end;
 
 //###### RELATORIOS #######

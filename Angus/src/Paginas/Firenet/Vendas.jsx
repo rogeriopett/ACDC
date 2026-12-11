@@ -9,7 +9,13 @@
 //2026.12.02 - Botoes Imprimir (menu Imprimir do Firenet, op imprimir) e Relatorios (VendasRel, ops rel01..rel31).
 //2026.12.02 - Botao Enviar: pedido ou orcamento em PDF por WhatsApp (WhatsAppEnviar, op enviarvenda) ou por e-mail (EmailsEnviar com o PDF anexado).
 //2026.12.04 - Gerar NFe: depois de gerar, abre a NF-e (/nfes/:id); com o VED_NFE preenchido, so abre a nota (botao "Abrir NFe").
-import React, { useContext, useEffect, useState } from 'react';
+//2026.12.07 - Opcoes: Atualizar o Valor Unitario dos Itens (op atualizarvalores, pela tabela de preco da capa).
+//2026.12.07 - Opcoes: Importar Arquivo XML (pedido em aberto): o usuario escolhe o XML no computador e o VendasImportarXML faz o resto.
+//2026.12.07 - Opcoes: Localizar a venda no contas a receber e na movimentacao do estoque (NfesMovimentos, ops receber e estoque).
+//2026.12.07 - Opcoes: Alterar Tipo de Receita (ReceitasLoc + op alterarreceita), como o AlterarTipoDeReceita1Click do FormVendas.
+//2026.12.07 - Botao Atualizar Itens (pedido em aberto): AtualizarItens com a op atualizaritens (FormVendasAlterarProdutos do Firenet).
+//2026.12.09 - Botoes Reordenar e Excluir Todos dos itens (pedido em aberto; ops reordenaritens e excluiritens), como na NF-e.
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
@@ -34,6 +40,7 @@ import { useLocalizar, CLIENTES, CONDICOES, FORNECEDORES, NATUREZAS, VENDEDORES 
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
+import AtualizarItens from './AtualizarItens';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
 import ClientesLoc from '../../Componentes/Localizadores/ClientesLoc';
@@ -43,8 +50,11 @@ import EmailsEnviar from './EmailsEnviar';
 import FornecedoresLoc from '../../Componentes/Localizadores/FornecedoresLoc';
 import Loading from '../../Componentes/Loading';
 import NaturezasLoc from '../../Componentes/Localizadores/NaturezasLoc';
+import NfesMovimentos from './NfesMovimentos';
+import ReceitasLoc from '../../Componentes/Localizadores/ReceitasLoc';
 import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
+import VendasImportarXML from './VendasImportarXML';
 import VendasItens from './VendasItens';
 import VendasRel from './VendasRel';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
@@ -394,6 +404,11 @@ function Vendas() {
     const [ showTransportadorasLoc, setShowTransportadorasLoc ] = useState(false);
     const [ showItem, setShowItem ] = useState(false);
     const [ showRelatorios, setShowRelatorios ] = useState(false);
+    const [ showAtualizarItens, setShowAtualizarItens ] = useState(false);
+    const [ showReceitasLoc, setShowReceitasLoc ] = useState(false);
+    const [ movimentos, setMovimentos ] = useState('');   // 'receber' ou 'estoque' (NfesMovimentos aberto)
+    const [ arquivoXml, setArquivoXml ] = useState(null); // arquivo escolhido em Importar Arquivo XML (abre o VendasImportarXML)
+    const inputXml = useRef(null);
     const [ envioWhatsApp, setEnvioWhatsApp ] = useState(null); // TIPO (PEDIDO/ORCAMENTO) do envio por WhatsApp aberto
     const [ envioEmail, setEnvioEmail ] = useState(null);       // { arquivo } do envio por e-mail aberto
     const { imprimir } = useRelatorio('firenet/vendas', 'Vendas imprimir');
@@ -498,6 +513,8 @@ function Vendas() {
     // menu Comissao do Firenet: valem para qualquer status do pedido.
     const recalcularComissao = () => executarOpcao('recalcularcomissao','Recalcular comissão?','Deseja recalcular a comissão dessa venda?','Comissão recalculada.');
     const cancelarComissao   = () => executarOpcao('cancelarcomissao','Cancelar comissão?','Deseja cancelar a comissão dessa venda?','Comissão cancelada.');
+    // AtualizarOValorUnitarioDosItens1Click do Firenet: preco dos itens pela tabela da capa (pedido em aberto).
+    const atualizarValores   = () => executarOpcao('atualizarvalores','Atualizar valores unitários?','Deseja atualizar os valores unitários de todos os itens?','Valores unitários atualizados.');
 
     // Alterna o campo Mov. Estoque (op=movestoque) ou Mov. Financeiro (op=movfinanceiro) do pedido em aberto, como no Firenet.
     async function alterarMovimentacao(op, campo, rotulo) {
@@ -540,6 +557,26 @@ function Vendas() {
         }
     }
 
+    // AlterarTipoDeReceita1Click do Firenet: troca a receita das contas a receber do pedido (pela nota, NF-e ou o proprio pedido).
+    async function receitasLocClose(data) {
+        setShowReceitasLoc(false);
+        if (data.LOC!==true) return;
+        const confirmou = await PettMensagem.confirmar('Alterar tipo de receita?','Deseja alterar o tipo de receita desta venda para '+data.REC_DESCRICAO+'?');
+        if (!confirmou) return;
+        const formData = new FormData();
+        formData.set('op','alterarreceita');
+        formData.set('empresa',empresaSelecionada.value);
+        formData.set('VED_CODIGO',venda.VED_CODIGO);
+        formData.set('REC_CODIGO',data.REC_CODIGO);
+        try {
+            const response = await Api.post('firenet/vendas',formData);
+            if (response.data.erro==='S') throw response;
+            PettMensagem.sucesso('Tipo de receita alterada!',response.data.msg);
+        } catch (error) {
+            tratarCatch('Vendas alterarreceita',error,logout);
+        }
+    }
+
     const aberto = venda.VED_STATUS==='A';
     const menuOpcoes = [
         { rotulo: 'Alterar Campo Movimentação Estoque',    onClick: () => alterarMovimentacao('movestoque','VED_MOVIMENTAESTOQUE','Mov. Estoque'),          disabled: !aberto },
@@ -550,7 +587,51 @@ function Vendas() {
         { divisor: true },
         { rotulo: 'Recalcular Comissão',                   onClick: recalcularComissao },
         { rotulo: 'Cancelar Comissão',                     onClick: cancelarComissao },
+        { divisor: true },
+        { rotulo: 'Alterar Tipo de Receita',               onClick: () => setShowReceitasLoc(true), disabled: aberto || venda.VED_STATUS==='I' || venda.VED_MOVIMENTAFINANCEIRO==='N' },
+        { divisor: true },
+        { rotulo: 'Localizar a Venda no Contas a Receber',          onClick: () => setMovimentos('receber'), disabled: aberto || venda.VED_STATUS==='I' },
+        { rotulo: 'Localizar a Venda na Movimentação do Estoque',   onClick: () => setMovimentos('estoque'), disabled: aberto || venda.VED_STATUS==='I' },
+        { divisor: true },
+        { rotulo: 'Atualizar o Valor Unitário dos Itens',  onClick: atualizarValores, disabled: !aberto },
+        { rotulo: 'Importar Arquivo XML',                  onClick: () => inputXml.current?.click(), disabled: !aberto },
     ];
+
+    // ImportarArquivoXML1Click do Firenet: o XML vem do computador do usuario (nao do servidor).
+    function escolherXml(e) {
+        const arquivo = e.target.files?.[0];
+        e.target.value = '';   // permite escolher o mesmo arquivo de novo
+        if (arquivo) setArquivoXml(arquivo);
+    }
+
+    function importarXmlClose(dados, aviso) {
+        setArquivoXml(null);
+        if (!dados) return;
+        setVenda(dados);
+        setVendaItens(dados.ITENS || []);
+        setListagem(prev => prev.map(item => item.VED_CODIGO===dados.VED_CODIGO ? { ...item, VED_VALORTOTAL: dados.VED_VALORTOTAL } : item));
+        if (aviso && aviso.indexOf('mas existem') >= 0) PettMensagem.aviso('Atenção!', aviso);
+        else PettMensagem.sucesso('Yessss!', aviso || 'Atualização feita com sucesso.');
+    }
+
+    // Reordenar e Excluir todos os itens (ops reordenaritens e excluiritens): devolvem a venda (visualizar).
+    async function funcoesItens(op, pergunta) {
+        if (!await PettMensagem.confirmar('Itens do pedido', pergunta)) return;
+        const formData = new FormData();
+        formData.set('op', op);
+        formData.set('empresa', empresaSelecionada.value);
+        formData.set('VED_CODIGO', venda.VED_CODIGO);
+        try {
+            const response = await Api.post('firenet/vendas', formData);
+            if (response.data.erro === 'S') throw response;
+            const dados = response.data.msg;
+            setVenda(dados);
+            setVendaItens(dados.ITENS || []);
+            setListagem(prev => prev.map(item => item.VED_CODIGO===dados.VED_CODIGO ? { ...item, VED_VALORTOTAL: dados.VED_VALORTOTAL } : item));
+        } catch (error) {
+            tratarCatch('Vendas ' + op, error, logout);
+        }
+    }
 
     // menu Imprimir do FormVendas do Firenet (op imprimir de firenet/vendas, TIPO). As etiquetas PPLB (impressora termica),
     // a ordem de separacao por NFs e o contrato (modelo .rtf local) nao foram portados.
@@ -681,13 +762,13 @@ function Vendas() {
             <PettButton caption="Localizar"       icone="search"      click={hListagem}                                                            condicional={operacao==="visualizar"}/>
             <PettButton caption="Novo"            icone="plus"        click={novo}                                                                 condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Editar"          icone="pencil"      click={hEditar}                                                              condicional={operacao==="visualizar" && venda.VED_STATUS==="A"}/>
-            <PettButton caption={Number(venda.VED_NFE) > 0 ? "Abrir NFe" : "Gerar NFe"} icone="flash_green" click={ () => gerarNFe({codigo: venda.VED_CODIGO, nome: venda.VED_NOME, nfe: venda.VED_NFE}) } condicional={operacao==="visualizar" && (venda.VED_STATUS==="A" || Number(venda.VED_NFE) > 0)}/>
+            <PettButton caption="Imprimir"        icone="print"       menu={menuImprimir}                                                          condicional={operacao==="visualizar"}/>
+            <PettButton caption="Relatórios"      icone="print"       click={() => setShowRelatorios(true)}                                        condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Duplicar"        icone="copy"        click={duplicar}                                                             condicional={operacao==="visualizar"}/>
+            <PettButton caption={Number(venda.VED_NFE) > 0 ? "Abrir NFe" : "Gerar NFe"} icone="flash_green" click={ () => gerarNFe({codigo: venda.VED_CODIGO, nome: venda.VED_NOME, nfe: venda.VED_NFE}) } condicional={operacao==="visualizar" && (venda.VED_STATUS==="A" || Number(venda.VED_NFE) > 0)}/>
             <PettButton caption="Inutilizar"      icone="flash_red"   click={inutilizar}                                                           condicional={operacao==="visualizar" && venda.VED_STATUS==="A"}/>
             <PettButton caption="Opções"          icone="menu"        menu={menuOpcoes}                                                            condicional={operacao==="visualizar"}/>
-            <PettButton caption="Imprimir"        icone="print"       menu={menuImprimir}                                                          condicional={operacao==="visualizar"}/>
             <PettButton caption="Enviar"          icone="paper_plane" menu={menuEnviar}                                                            condicional={operacao==="visualizar"}/>
-            <PettButton caption="Relatórios"      icone="print"       click={() => setShowRelatorios(true)}                                        condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Salvar"         icone="checkmark"   click={hSalvar}                                                              condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"        icone="cancel"      click={cancelarInsercao}                                                     condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"        icone="cancel"      click={cancelarEdicao}                                                       condicional={operacao==="atualizar"}/>
@@ -789,7 +870,14 @@ function Vendas() {
 
                             <div className="box mb-1">
                                 <PettIf condicional={operacao==="visualizar" && venda.VED_STATUS==="A"}>
-                                    <PettButton caption="Inserir Item" icone="plus" click={novoItem} />
+                                    <div className="d-flex flex-wrap gap-1">
+                                        <PettButton caption="Inserir Item" icone="plus" click={novoItem} />
+                                        <PettButton caption="Atualizar Itens" icone="synchronize" click={() => setShowAtualizarItens(true)} condicional={vendaItens.length > 0}/>
+                                        <PettButton caption="Reordenar" icone="numbers" condicional={vendaItens.length > 0}
+                                            click={() => funcoesItens('reordenaritens', 'Renumerar a sequência dos itens pela ordem de inclusão?')}/>
+                                        <PettButton caption="Excluir Todos" icone="trash_can" condicional={vendaItens.length > 0}
+                                            click={() => funcoesItens('excluiritens', 'Eliminar todos os itens deste pedido?')}/>
+                                    </div>
                                 </PettIf>
                                 <PettIf condicional={operacao==="visualizar" && venda.VED_STATUS!=="A"}>
                                     <span className="ms-2">Este pedido não está em aberto.</span>
@@ -1037,6 +1125,25 @@ function Vendas() {
         <VendasItens showModal={showItem} onCloseModal={itemClose} venda={venda} item={vendaItem} />
         <PettIf condicional={showRelatorios}>
             <VendasRel showModal={showRelatorios} onCloseModal={() => setShowRelatorios(false)}/>
+        </PettIf>
+        <ReceitasLoc showModal={showReceitasLoc} onCloseModal={receitasLocClose}/>
+        <input type="file" ref={inputXml} accept=".xml,text/xml,application/xml" className="d-none" onChange={escolherXml}/>
+        <PettIf condicional={!!arquivoXml}>
+            <VendasImportarXML showModal={!!arquivoXml} arquivo={arquivoXml} venda={venda.VED_CODIGO} onCloseModal={importarXmlClose}/>
+        </PettIf>
+        <PettIf condicional={movimentos!==''}>
+            <NfesMovimentos showModal={movimentos!==''} onCloseModal={() => setMovimentos('')} tipo={movimentos}
+                endpoint="firenet/vendas" chave={{ VED_CODIGO: venda.VED_CODIGO }} documento={'do pedido ' + venda.VED_CODIGO}/>
+        </PettIf>
+        <PettIf condicional={showAtualizarItens}>
+            <AtualizarItens showModal={showAtualizarItens} endpoint="firenet/vendas" chave={{ VED_CODIGO: venda.VED_CODIGO }} itens={vendaItens} prefixo="VEI_"
+                onCloseModal={(dados) => {
+                    setShowAtualizarItens(false);
+                    if (!dados) return;
+                    setVenda(dados);
+                    setVendaItens(dados.ITENS || []);
+                    setListagem(prev => prev.map(item => item.VED_CODIGO===dados.VED_CODIGO ? { ...item, VED_VALORTOTAL: dados.VED_VALORTOTAL } : item));
+                }}/>
         </PettIf>
         <PettIf condicional={!!envioWhatsApp}>
             <WhatsAppEnviar showModal={!!envioWhatsApp} titulo={'Enviar o ' + nomeDocumento(envioWhatsApp) + ' por WhatsApp'} cliente={venda.VED_CLIENTE}

@@ -961,7 +961,7 @@ begin
           if Edit14.Text<>'' then Where:=Where+' and PRO_FAMILIA='+QuotedStr(Edit13.Text);
           if Edit4.Text <>'' then Where:=Where+' and PRO_GRUPO='+QuotedStr(Edit3.Text);
           if Edit8.Text <>'' then Where:=Where+' and PRO_MARCA='+QuotedStr(Edit7.Text);
-          if Edit12.Text<>'' then Where:=Where+' and PCO_FORNECEDOR='+QuotedStr(Edit11.Text);
+          if Edit12.Text<>'' then Where:=Where+' and PRO_FORNECEDOR='+QuotedStr(Edit11.Text);
           if Edit10.Text<>'' then Where:=Where+' and PRO_UNIDADE='+QuotedStr(Edit9.Text);
           if ComboBox1.Text='ATIVOS' then Where:=Where+' and PRO_STATUS=''A''' else
           if ComboBox1.Text='INATIVOS' then Where:=Where+' and PRO_STATUS=''I''';
@@ -1343,11 +1343,11 @@ begin
         end;
     19: begin
           {$REGION 'Produtos vs Produtos Reais.'}
-          if Edit14.Text<>'' then Where:=Where+' and PRO_FAMILIA='+QuotedStr(Edit13.Text);
-          if Edit4.Text <>'' then Where:=Where+' and PRO_GRUPO='+QuotedStr(Edit3.Text);
-          if Edit8.Text <>'' then Where:=Where+' and PRO_MARCA='+QuotedStr(Edit7.Text);
-          if Edit12.Text<>'' then Where:=Where+' and PCO_FORNECEDOR='+QuotedStr(Edit11.Text);
-          if Edit10.Text<>'' then Where:=Where+' and PRO_UNIDADE='+QuotedStr(Edit9.Text);
+          if Edit14.Text<>'' then Where:=Where+' and A.PRO_FAMILIA='+QuotedStr(Edit13.Text);
+          if Edit4.Text <>'' then Where:=Where+' and A.PRO_GRUPO='+QuotedStr(Edit3.Text);
+          if Edit8.Text <>'' then Where:=Where+' and A.PRO_MARCA='+QuotedStr(Edit7.Text);
+          if Edit12.Text<>'' then Where:=Where+' and A.PRO_FORNECEDOR='+QuotedStr(Edit11.Text);
+          if Edit10.Text<>'' then Where:=Where+' and A.PRO_UNIDADE='+QuotedStr(Edit9.Text);
           if ComboBox1.Text='ATIVOS' then Where:=Where+' and PRO_STATUS=''A''' else
           if ComboBox1.Text='INATIVOS' then Where:=Where+' and PRO_STATUS=''I''';
           if ComboBox4.Text='PRODUTO' then Where:=Where+' and PRO_TIPO=''P''' else
@@ -1695,7 +1695,7 @@ begin
           ComboBox5.Enabled:=False; //mostrar qtde zero.
           Edit1.Enabled:=False;  SpeedButton9.Enabled:=False; //produto.
           Edit3.Enabled:=True;   SpeedButton1.Enabled:=True;  //grupo.
-          Edit5.Enabled:=False;  SpeedButton2.Enabled:=False; //almoxarifado.
+          Edit5.Enabled:=True;   SpeedButton2.Enabled:=True; //almoxarifado.
           Edit7.Enabled:=True;   SpeedButton3.Enabled:=True;  //marca.
           Edit9.Enabled:=True;   PngSpeedButton1.Enabled:=True; //unidade.
           Edit11.Enabled:=True;  PngSpeedButton2.Enabled:=True; //fornecedor.
@@ -1713,7 +1713,7 @@ begin
           ComboBox5.Enabled:=False; //mostrar qtde zero.
           Edit1.Enabled:=False;  SpeedButton9.Enabled:=False; //produto.
           Edit3.Enabled:=True;   SpeedButton1.Enabled:=True;  //grupo.
-          Edit5.Enabled:=False;  SpeedButton2.Enabled:=False; //almoxarifado.
+          Edit5.Enabled:=True;   SpeedButton2.Enabled:=True; //almoxarifado.
           Edit7.Enabled:=True;   SpeedButton3.Enabled:=True;  //marca.
           Edit9.Enabled:=True;   PngSpeedButton1.Enabled:=True; //unidade.
           Edit11.Enabled:=True;  PngSpeedButton2.Enabled:=True; //fornecedor.
@@ -1731,7 +1731,7 @@ begin
           ComboBox5.Enabled:=False; //mostrar qtde zero.
           Edit1.Enabled:=False;  SpeedButton9.Enabled:=False; //produto.
           Edit3.Enabled:=True;   SpeedButton1.Enabled:=True;  //grupo.
-          Edit5.Enabled:=False;  SpeedButton2.Enabled:=False; //almoxarifado.
+          Edit5.Enabled:=True;   SpeedButton2.Enabled:=True; //almoxarifado.
           Edit7.Enabled:=True;   SpeedButton3.Enabled:=True;  //marca.
           Edit9.Enabled:=True;   PngSpeedButton1.Enabled:=True; //unidade.
           Edit11.Enabled:=True;  PngSpeedButton2.Enabled:=True; //fornecedor.
@@ -1749,7 +1749,7 @@ begin
           ComboBox5.Enabled:=False; //mostrar qtde zero.
           Edit1.Enabled:=False;  SpeedButton9.Enabled:=False; //produto.
           Edit3.Enabled:=True;   SpeedButton1.Enabled:=True;  //grupo.
-          Edit5.Enabled:=False;  SpeedButton2.Enabled:=False; //almoxarifado.
+          Edit5.Enabled:=True;   SpeedButton2.Enabled:=True; //almoxarifado.
           Edit7.Enabled:=True;   SpeedButton3.Enabled:=True;  //marca.
           Edit9.Enabled:=True;   PngSpeedButton1.Enabled:=True; //unidade.
           Edit11.Enabled:=True;  PngSpeedButton2.Enabled:=True; //fornecedor.
@@ -1767,7 +1767,7 @@ begin
           ComboBox5.Enabled:=False; //mostrar qtde zero.
           Edit1.Enabled:=False;  SpeedButton9.Enabled:=False; //produto.
           Edit3.Enabled:=True;   SpeedButton1.Enabled:=True;  //grupo.
-          Edit5.Enabled:=False;  SpeedButton2.Enabled:=False; //almoxarifado.
+          Edit5.Enabled:=True;   SpeedButton2.Enabled:=True;  //almoxarifado.
           Edit7.Enabled:=True;   SpeedButton3.Enabled:=True;  //marca.
           Edit9.Enabled:=True;   PngSpeedButton1.Enabled:=True; //unidade.
           Edit11.Enabled:=True;  PngSpeedButton2.Enabled:=True; //fornecedor.
@@ -1785,7 +1785,7 @@ begin
           ComboBox5.Enabled:=False; //mostrar qtde zero.
           Edit1.Enabled:=False;  SpeedButton9.Enabled:=False; //produto.
           Edit3.Enabled:=True;   SpeedButton1.Enabled:=True;  //grupo.
-          Edit5.Enabled:=False;  SpeedButton2.Enabled:=False; //almoxarifado.
+          Edit5.Enabled:=True;   SpeedButton2.Enabled:=True;  //almoxarifado.
           Edit7.Enabled:=True;   SpeedButton3.Enabled:=True;  //marca.
           Edit9.Enabled:=True;   PngSpeedButton1.Enabled:=True; //unidade.
           Edit11.Enabled:=True;  PngSpeedButton2.Enabled:=True; //fornecedor.

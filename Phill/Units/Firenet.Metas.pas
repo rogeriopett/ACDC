@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.29 - Relatorios do MetasRel do Firenet (rel01..rel02, MetasFast), em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Metas;
 
 interface
@@ -191,6 +192,7 @@ var
   MET_DTINICIO, MET_DTFIM: TDate;
   MET_METAVALOR: Extended;
 begin
+  Usuario:=nil;
   try
     MET_CODIGO    :=Req.ContentFields.Field('MET_CODIGO').AsInteger;
     MET_VENDEDOR  :=Req.ContentFields.Field('MET_VENDEDOR').AsInteger;
@@ -254,6 +256,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -263,6 +266,7 @@ var
   MET_DTINICIO, MET_DTFIM: TDate;
   MET_METAVALOR: Extended;
 begin
+  Usuario:=nil;
   try
     MET_VENDEDOR :=Req.ContentFields.Field('MET_VENDEDOR').AsInteger;
     MET_DTINICIO :=Req.ContentFields.Field('MET_DTINICIO').AsDate;
@@ -324,6 +328,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

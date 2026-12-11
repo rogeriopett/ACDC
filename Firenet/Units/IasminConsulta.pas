@@ -426,7 +426,7 @@ begin
     FAvisoConexao := '';
   end else
     // Sem usuário de leitura: usa o usuário do ERP, protegido apenas pela
-    // transação somente leitura e pelo validador. Configure o IA_LEITURA.
+    // transação somente leitura e pelo validador. Configure o IASMIN.
     FAvisoConexao := ' | ATENÇÃO: usuário somente leitura não configurado';
   FDConexao.Connected := True;
   try

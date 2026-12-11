@@ -208,7 +208,7 @@ begin
           FormBoletosFast.QY04.ParamByName('datafinal').AsDate:=StrToDate(MaskEdit2.Text,FS);
           FormBoletosFast.QY04.Open;
           FormBoletosFast.QY04a.Open;
-          FormBoletosFast.frxReport4.Variables['TITULO']:=QuotedStr('Boletos por Cliente com Itens');
+          FormBoletosFast.frxReport4.Variables['TITULO']:=QuotedStr('Boletos por Conta com Itens');
           FormBoletosFast.frxReport4.Variables['USUARIO']:=QuotedStr(DM.UsuarioLogin);
           FormBoletosFast.frxReport4.Variables['HEADER1']:=QuotedStr(DM.TBEmpresaEMP_NOME.Value);
           FormBoletosFast.frxReport4.Variables['HEADER2']:=QuotedStr(DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);

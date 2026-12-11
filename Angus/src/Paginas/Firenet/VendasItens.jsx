@@ -1,6 +1,13 @@
 //Atualizacoes:
 //2026.11.30 - Abas IBS/CBS e IS (reforma tributaria), como no FormVendasItens do Firenet; ao trocar o produto, aplica a regra fiscal dele (op regrafiscal); imports na ordem padrao.
 //2026.11.30 - Botao "Aplicar outra regra fiscal" na aba IBS/CBS (RegrasFiscaisLoc + op regrafiscal com RGF_CODIGO).
+//2026.12.07 - Valor unitario do produto pela tabela de preco da capa (VED_TABELAPRECO, que vem do cliente: V = preco de venda, 1 a 6 = tabelas).
+//2026.12.09 - Topo no layout do item da NF-e: duas colunas (blocos Produto e Fiscal e pedido do cliente a esquerda, Quantidade e valores a
+//             direita, com o total do item destacado; ItensModal.css) e o titulo "Item n do pedido x" / "Incluir item no pedido x".
+//             O LOTE e um campo de texto (abria o localizador de cidades).
+//2026.12.09 - Escolher o produto nao apaga mais o almoxarifado (o mapa copiava o PRO_ALMOXARIFADO, que nao existe) e o item novo vem
+//             com o almoxarifado padrao (PAR_ALMOXARIFADOPADRAO e descricao, op parametros), no lugar do '1' fixo.
+//2026.12.09 - Item novo com quantidade 1,000 (o padrao era o texto '1', que o PettFieldFloat mostrava como 0,001).
 import { useContext, useEffect, useRef, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -35,6 +42,7 @@ import ProdutosLoc from '../../Componentes/Localizadores/ProdutosLoc';
 import RegrasFiscaisLoc from '../../Componentes/Localizadores/RegrasFiscaisLoc';
 import { selectOrigem, selectDesoneracao, selectIndicadorIss, selectIntermedio, selectModalidade, selectModalidadeST, selectSimNao, selectViaTransporte } from '../../Combox';
 import { tratarCatch } from '../../Funcoes';
+import './ItensModal.css';
 
 const mapaAlmoxarifados = { VEI_ALMOXARIFADO: 'ALM_CODIGO', ALM_DESCRICAO: 'ALM_DESCRICAO' };
 const mapaBeneficios    = { VEI_BENEFICIO: 'BEN_CODIGO' };
@@ -62,7 +70,6 @@ const mapaProdutos      = {
     VEI_ALIQISS: 'PRO_ALIQISS',
     VEI_ALIQPIS: 'PRO_ALIQPIS',
     VEI_ALIQPISST: 'PRO_ALIQPISST',
-    VEI_ALMOXARIFADO: 'PRO_ALMOXARIFADO',
     VEI_CEST: 'PRO_CEST',
     VEI_CLASSFISCAL: 'PRO_CLASSFISCAL',
     VEI_CODIGOBARRAS: 'PRO_CODIGOBARRAS',
@@ -121,7 +128,7 @@ const vazio = {
     VEI_ALIQISS: '0',
     VEI_ALIQPIS: '0',
     VEI_ALIQPISST: '0',
-    VEI_ALMOXARIFADO: '1',
+    VEI_ALMOXARIFADO: '',
     VEI_BASECOFINS: '0',
     VEI_BASECOFINSST: '0',
     VEI_BASEICMS: '0',
@@ -194,7 +201,7 @@ const vazio = {
     VEI_PROCESSOISS: '',
     VEI_PRODUTO: '',
     VEI_PRODUTOREAL: '',
-    VEI_QUANTIDADE: '1',
+    VEI_QUANTIDADE: 1,   // numero: texto o PettFieldFloat le como digitos (com 3 casas, '1' vira 0,001)
     VEI_QUANTIDADETROCA: '0',
     VEI_SEQUENCIA: '',
     VEI_SERVICOISS: '',
@@ -501,14 +508,19 @@ function VendasItens(props) {
         if (data.LOC===true) buscarRegraFiscal({ RGF_CODIGO: data.RGF_CODIGO });
     }
 
+    // tabela de preco da capa (VED_TABELAPRECO, copiada do cliente pelo Phill): V = preco de venda, 1 a 6 = tabelas 1 a 6 do produto.
+    const tabelaPreco = String(venda?.VED_TABELAPRECO ?? '').trim();
+    const campoPreco = ['1','2','3','4','5','6'].includes(tabelaPreco) ? 'PRO_PRECO' + tabelaPreco : 'PRO_PRECOVENDA';
+    const mapaProdutosCliente = { ...mapaProdutos, VEI_VALORUNIT: campoPreco };
+
     async function produtoBlur(e) {
         const codigo = e.target.value;
-        await localizar(PRODUTOS, codigo, setVendaItemModal, mapaProdutos);
+        await localizar(PRODUTOS, codigo, setVendaItemModal, mapaProdutosCliente);
         aplicarRegraFiscal(codigo);
     }
 
     function produtosLocClose(data) {
-        selecionar(data, setVendaItemModal, mapaProdutos);
+        selecionar(data, setVendaItemModal, mapaProdutosCliente);
         setShowProdutosLoc(false);
         if (data.LOC===true) aplicarRegraFiscal(data.PRO_CODIGO);
     }
@@ -538,49 +550,112 @@ function VendasItens(props) {
             venda.VED_STATUS==="A" ? editar(chave) : visualizar(chave);
         } else {
             inserir({ VEI_CFOP: venda.VED_CFOP, VEI_VENDA: venda.VED_CODIGO });
+            almoxarifadoPadrao();
         }
         //eslint-disable-next-line
     },[item]);
 
+    // item novo: almoxarifado padrao dos parametros (PAR_ALMOXARIFADOPADRAO), como o AfterInsert da TBVendasItens do Firenet.
+    async function almoxarifadoPadrao() {
+        const formData = new FormData();
+        formData.set('op', 'parametros');
+        formData.set('empresa', empresaSelecionada.value);
+        try {
+            const response = await Api.post('firenet/vendas', formData);
+            if (response.data.erro === 'S') throw response;
+            const p = response.data.msg ?? {};
+            setVendaItemModal(prev => (String(prev.VEI_CODIGO ?? '') === '' && !prev.VEI_ALMOXARIFADO)
+                ? { ...prev, VEI_ALMOXARIFADO: String(p.PAR_ALMOXARIFADOPADRAO ?? ''), ALM_DESCRICAO: p.ALM_DESCRICAO ?? '' }
+                : prev);
+        } catch (error) {
+            tratarCatch('VendasItens parametros', error, logout);
+        }
+    }
+
+    const tituloItem = String(vendaItemModal?.VEI_CODIGO ?? '') !== ''
+        ? 'Item ' + (vendaItemModal.VEI_SEQUENCIA ?? '') + ' do pedido ' + venda.VED_CODIGO
+        : 'Incluir item no pedido ' + venda.VED_CODIGO;
+
     return <>
         <PettIf condicional={vendaItemModal} >
-            <PettModal show={showModal} title="Item do Pedido..." size="xl" fechar={false}>
-                <div className="row g-1 mb-3">
-                    <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="CÓDIGO" name="VEI_CODIGO" value={vendaItemModal.VEI_CODIGO} readOnly disabled/>
-                    <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="VENDA" name="VEI_VENDA" value={vendaItemModal.VEI_VENDA} readOnly disabled/>
-                    <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="PEDIDO CLIENTE" name="VEI_PEDIDOCLIENTE" value={vendaItemModal.VEI_PEDIDOCLIENTE} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-3 col-md-3 col-sm-3" label="ITEM PEDIDO CLIENTE" name="VEI_PEDIDOCLIENTEITEM" value={vendaItemModal.VEI_PEDIDOCLIENTEITEM} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="PRODUTO" name="VEI_PRODUTO" value={vendaItemModal.VEI_PRODUTO} set={setVendaItemModal} onClick={() => setShowProdutosLoc(true)} onBlur={produtoBlur} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="NOME PRODUTO" name="VEI_DESCRICAO" value={vendaItemModal.VEI_DESCRICAO} readOnly disabled/>
-                    <PettFieldText size="col-lg-6 col-md-6 col-sm-12" label="COMPLEMENTO" name="VEI_COMPLEMENTO" value={vendaItemModal.VEI_COMPLEMENTO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="CÓDIGO FAB." name="VEI_CODIGOFAB" value={vendaItemModal.VEI_CODIGOFAB} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="CÓDIGO BARRAS" name="VEI_CODIGOBARRAS" value={vendaItemModal.VEI_CODIGOBARRAS} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="COMPOSTO" name="PRO_COMPOSTO" value={vendaItemModal.PRO_COMPOSTO} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="UNIDADE" name="VEI_UNIDADE" value={vendaItemModal.VEI_UNIDADE} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="ESTOQUE ATUAL" name="PRO_ESTOQUEATUAL" value={vendaItemModal.PRO_ESTOQUEATUAL} readOnly disabled/>
-                    <PettFieldLoc size="col-lg-2 col-md-3 col-sm-4" label="LOTE" name="VEI_LOTE" value={vendaItemModal.VEI_LOTE} set={setVendaItemModal} onClick={() => setShowCidadesLoc(true)} readOnly disabled={disableFields}/>
-                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="CFOP" name="VEI_CFOP" value={vendaItemModal.VEI_CFOP} set={setVendaItemModal} onClick={() => setShowNaturezasLoc(true)} onBlur={(e) => localizar(NATUREZAS, e.target.value, setVendaItemModal, mapaNaturezas)} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="DESCRIÇÃO CFOP" name="NAT_DESCRICAO" value={vendaItemModal.NAT_DESCRICAO} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="TIPO PRODUTO" name="VEI_TIPO" value={vendaItemModal.VEI_TIPO} readOnly disabled/>
-                    <PettFieldFloat size="col-lg-2 col-md-2 col-sm-4" label="PESO" name="VEI_PESO" value={vendaItemModal.VEI_PESO} set={setVendaItemModal} minDigits={3} maxDigits={3} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="CÓD. CEST" name="VEI_CEST" value={vendaItemModal.VEI_CEST} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldLoc size="col-lg-2 col-md-3 col-sm-4" label="BENEFÍCIO" name="VEI_BENEFICIO" value={vendaItemModal.VEI_BENEFICIO} set={setVendaItemModal} onClick={() => setShowBeneficiosLoc(true)} readOnly disabled={disableFields}/>
-                    <PettFieldFloat size="col-lg-2 col-md-2 col-sm-4" label="QUANTIDADE" name="VEI_QUANTIDADE" value={vendaItemModal.VEI_QUANTIDADE} set={setVendaItemModal} minDigits={3} maxDigits={3} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR UNITÁRIO" name="VEI_VALORUNIT" value={vendaItemModal.VEI_VALORUNIT} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR FRETE" name="VEI_VALORFRETE" value={vendaItemModal.VEI_VALORFRETE} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR SEGURO" name="VEI_VALORSEGURO" value={vendaItemModal.VEI_VALORSEGURO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR ACESSÓRIAS" name="VEI_VALORACESSORIAS" value={vendaItemModal.VEI_VALORACESSORIAS} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="TOTAL BRUTO" name="VEI_VALORTOTALBRUTO" value={vendaItemModal.VEI_VALORTOTALBRUTO} readOnly disabled/>
-                    <PettFieldFloat size="col-lg-2 col-md-2 col-sm-4" label="% DESCONTO" name="VEI_DESCPORC" value={vendaItemModal.VEI_DESCPORC} set={setVendaItemModal} minDigits={2} maxDigits={2} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR DESCONTO" name="VEI_DESCVALOR" value={vendaItemModal.VEI_DESCVALOR} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR COMISSÃO" name="VEI_VALORCOMISSAO" value={vendaItemModal.VEI_VALORCOMISSAO} readOnly disabled/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR TRIBUTOS" name="VEI_VALORTRIBUTOS" value={vendaItemModal.VEI_VALORTRIBUTOS} readOnly disabled/>
-                    <PettFieldMoney size="col-lg-2 col-md-3 col-sm-4" label="VALOR TOTAL" name="VEI_VALORTOTAL" value={vendaItemModal.VEI_VALORTOTAL} readOnly disabled/>
-                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-12" label="CLASS. FISCAL" name="VEI_CLASSFISCAL" value={vendaItemModal.VEI_CLASSFISCAL} set={setVendaItemModal} onClick={() => setShowClassFiscalLoc(true)} onBlur={(e) => localizar(CLASSFISCAL, e.target.value, setVendaItemModal, mapaClassFiscal)} readOnly={disableFields} disabled={disableFields} mask="99999999"/>
-                    <PettFieldText size="col-lg-4 col-md-4 col-sm-12" label="DESCRIÇÃO CLASS. FISCAL" name="CLF_DESCRICAO" value={vendaItemModal.CLF_DESCRICAO} readOnly disabled/>
-                    <PettFieldText size="col-lg-2 col-md-2 col-sm-4" label="EXCEÇÃO" name="VEI_EXCECAO" value={vendaItemModal.VEI_EXCECAO} readOnly disabled/>
-                    <PettFieldLoc size="col-lg-2 col-md-2 col-sm-4" label="ALMOXARIFADO" name="VEI_ALMOXARIFADO" value={vendaItemModal.VEI_ALMOXARIFADO} set={setVendaItemModal} onClick={() => setShowAlmoxarifadosLoc(true)} onBlur={(e) => localizar(ALMOXARIFADOS, e.target.value, setVendaItemModal, mapaAlmoxarifados)} readOnly={disableFields} disabled={disableFields}/>
-                    <PettFieldText size="col-lg-4 col-md-4 col-sm-4" label="ALMOXARIFADO" name="ALM_DESCRICAO" value={vendaItemModal.ALM_DESCRICAO} set={setVendaItemModal} readOnly disabled/>
+            <PettModal show={showModal} title={tituloItem} size="xl" fechar={false}>
+                <div className="row g-2 mb-3">
+                    <div className="col-lg-8 col-12 d-flex flex-column gap-2">
+                        <div className="item-bloco">
+                            <div className="item-secao">Produto</div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldLoc size="col-md-3 col-4" label="PRODUTO" name="VEI_PRODUTO" value={vendaItemModal.VEI_PRODUTO} set={setVendaItemModal} onClick={() => setShowProdutosLoc(true)} onBlur={produtoBlur} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-9 col-8" label="NOME PRODUTO" name="VEI_DESCRICAO" value={vendaItemModal.VEI_DESCRICAO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldText size="col-12" label="COMPLEMENTO" name="VEI_COMPLEMENTO" value={vendaItemModal.VEI_COMPLEMENTO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldText size="col-md-3 col-6" label="CÓDIGO FAB." name="VEI_CODIGOFAB" value={vendaItemModal.VEI_CODIGOFAB} readOnly disabled/>
+                                <PettFieldText size="col-md-3 col-6" label="CÓDIGO BARRAS" name="VEI_CODIGOBARRAS" value={vendaItemModal.VEI_CODIGOBARRAS} readOnly disabled/>
+                                <PettFieldText size="col-md-2 col-4" label="UNIDADE" name="VEI_UNIDADE" value={vendaItemModal.VEI_UNIDADE} readOnly disabled/>
+                                <PettFieldText size="col-md-2 col-4" label="TIPO" name="VEI_TIPO" value={vendaItemModal.VEI_TIPO} readOnly disabled/>
+                                <PettFieldText size="col-md-2 col-4" label="COMPOSTO" name="PRO_COMPOSTO" value={vendaItemModal.PRO_COMPOSTO==='S' ? 'SIM' : vendaItemModal.PRO_COMPOSTO==='N' ? 'NÃO' : vendaItemModal.PRO_COMPOSTO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldLoc size="col-md-3 col-4" label="ALMOXARIFADO" name="VEI_ALMOXARIFADO" value={vendaItemModal.VEI_ALMOXARIFADO} set={setVendaItemModal} onClick={() => setShowAlmoxarifadosLoc(true)} onBlur={(e) => localizar(ALMOXARIFADOS, e.target.value, setVendaItemModal, mapaAlmoxarifados)} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-6 col-8" label="DESCRIÇÃO ALMOXARIFADO" name="ALM_DESCRICAO" value={vendaItemModal.ALM_DESCRICAO} readOnly disabled/>
+                                <PettFieldText size="col-md-3 col-12" label="ESTOQUE ATUAL" name="PRO_ESTOQUEATUAL" value={vendaItemModal.PRO_ESTOQUEATUAL} readOnly disabled/>
+                            </div>
+                            <div className="row g-1">
+                                <PettFieldText size="col-md-4 col-4" label="LOTE" name="VEI_LOTE" value={vendaItemModal.VEI_LOTE} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldFloat size="col-md-4 col-4" label="PESO" name="VEI_PESO" value={vendaItemModal.VEI_PESO} set={setVendaItemModal} minDigits={3} maxDigits={3} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-4 col-4" label="CÓD. CEST" name="VEI_CEST" value={vendaItemModal.VEI_CEST} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                        </div>
+
+                        <div className="item-bloco">
+                            <div className="item-secao">Fiscal e pedido do cliente</div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldLoc size="col-md-3 col-4" label="CFOP" name="VEI_CFOP" value={vendaItemModal.VEI_CFOP} set={setVendaItemModal} onClick={() => setShowNaturezasLoc(true)} onBlur={(e) => localizar(NATUREZAS, e.target.value, setVendaItemModal, mapaNaturezas)} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-9 col-8" label="DESCRIÇÃO CFOP" name="NAT_DESCRICAO" value={vendaItemModal.NAT_DESCRICAO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldLoc size="col-md-3 col-4" label="CLASS. FISCAL" name="VEI_CLASSFISCAL" value={vendaItemModal.VEI_CLASSFISCAL} set={setVendaItemModal} onClick={() => setShowClassFiscalLoc(true)} onBlur={(e) => localizar(CLASSFISCAL, e.target.value, setVendaItemModal, mapaClassFiscal)} readOnly={disableFields} disabled={disableFields} mask="99999999"/>
+                                <PettFieldText size="col-md-7 col-8" label="DESCRIÇÃO CLASS. FISCAL" name="CLF_DESCRICAO" value={vendaItemModal.CLF_DESCRICAO} readOnly disabled/>
+                                <PettFieldText size="col-md-2 col-12" label="EXCEÇÃO" name="VEI_EXCECAO" value={vendaItemModal.VEI_EXCECAO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1">
+                                <PettFieldLoc size="col-md-4 col-12" label="BENEFÍCIO" name="VEI_BENEFICIO" value={vendaItemModal.VEI_BENEFICIO} set={setVendaItemModal} onClick={() => setShowBeneficiosLoc(true)} readOnly disabled={disableFields}/>
+                                <PettFieldText size="col-md-4 col-6" label="PEDIDO CLIENTE" name="VEI_PEDIDOCLIENTE" value={vendaItemModal.VEI_PEDIDOCLIENTE} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldText size="col-md-4 col-6" label="ITEM PEDIDO CLIENTE" name="VEI_PEDIDOCLIENTEITEM" value={vendaItemModal.VEI_PEDIDOCLIENTEITEM} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-4 col-12">
+                        <div className="item-bloco h-100">
+                            <div className="item-secao">Quantidade e valores</div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldFloat size="col-6" label="QUANTIDADE" name="VEI_QUANTIDADE" value={vendaItemModal.VEI_QUANTIDADE} set={setVendaItemModal} minDigits={3} maxDigits={3} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMoney size="col-6" label="VALOR UNITÁRIO" name="VEI_VALORUNIT" value={vendaItemModal.VEI_VALORUNIT} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldFloat size="col-6" label="% DESCONTO" name="VEI_DESCPORC" value={vendaItemModal.VEI_DESCPORC} set={setVendaItemModal} minDigits={2} maxDigits={2} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMoney size="col-6" label="VALOR DESCONTO" name="VEI_DESCVALOR" value={vendaItemModal.VEI_DESCVALOR} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldMoney size="col-6" label="VALOR FRETE" name="VEI_VALORFRETE" value={vendaItemModal.VEI_VALORFRETE} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMoney size="col-6" label="VALOR SEGURO" name="VEI_VALORSEGURO" value={vendaItemModal.VEI_VALORSEGURO} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldMoney size="col-6" label="VALOR ACESSÓRIAS" name="VEI_VALORACESSORIAS" value={vendaItemModal.VEI_VALORACESSORIAS} set={setVendaItemModal} readOnly={disableFields} disabled={disableFields}/>
+                                <PettFieldMoney size="col-6" label="VALOR COMISSÃO" name="VEI_VALORCOMISSAO" value={vendaItemModal.VEI_VALORCOMISSAO} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 mb-1">
+                                <PettFieldMoney size="col-6" label="TOTAL BRUTO" name="VEI_VALORTOTALBRUTO" value={vendaItemModal.VEI_VALORTOTALBRUTO} readOnly disabled/>
+                                <PettFieldMoney size="col-6" label="VALOR TRIBUTOS" name="VEI_VALORTRIBUTOS" value={vendaItemModal.VEI_VALORTRIBUTOS} readOnly disabled/>
+                            </div>
+                            <div className="row g-1 item-total">
+                                <PettFieldMoney size="col-12" label="VALOR TOTAL DO ITEM" name="VEI_VALORTOTAL" value={vendaItemModal.VEI_VALORTOTAL} inputClass="fw-bold" readOnly disabled/>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <PettTab>

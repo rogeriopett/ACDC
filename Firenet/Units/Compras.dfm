@@ -2642,7 +2642,7 @@ object FormCompras: TFormCompras
     Top = 31
     Width = 819
     Height = 391
-    ActivePage = TabSheet4
+    ActivePage = TabSheet5
     Align = alClient
     TabOrder = 1
     OnChange = PageControl1Change
@@ -4641,7 +4641,7 @@ object FormCompras: TFormCompras
         Tag = 10
         Left = 112
         Top = 8
-        Width = 129
+        Width = 185
         Height = 21
         Style = csDropDownList
         DataField = 'COM_FRETE'
@@ -4651,6 +4651,8 @@ object FormCompras: TFormCompras
           '0 - EMITENTE'
           '1 - DEST/REM'
           '2 - TERCEIROS'
+          '3 - REMETENTE (PROPRIO)'
+          '4 - DESTINATARIO (PROPRIO)'
           '9 - SEM FRETE')
         TabOrder = 0
       end

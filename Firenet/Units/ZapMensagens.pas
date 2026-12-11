@@ -60,7 +60,6 @@ type
     Label8: TLabel;
     DBEdit9: TDBEdit;
     Label9: TLabel;
-    DBEdit10: TDBEdit;
     Label10: TLabel;
     DBEdit11: TDBEdit;
     Label11: TLabel;
@@ -68,10 +67,6 @@ type
     Label12: TLabel;
     DBEdit31: TDBEdit;
     DBEdit32: TDBEdit;
-    PngSpeedButton1: TPngSpeedButton;
-    Label13: TLabel;
-    DBEdit12: TDBEdit;
-    DBEdit13: TDBEdit;
     DBMemo1: TDBMemo;
     Label14: TLabel;
     DBEdit14: TDBEdit;
@@ -84,15 +79,10 @@ type
     procedure FormShow(Sender: TObject);
     procedure DBEdit31Enter(Sender: TObject);
     procedure DBEdit31Exit(Sender: TObject);
-    procedure DBEdit31KeyDown(Sender: TObject; var Key: Word;
-      Shift: TShiftState);
+    procedure DBEdit31KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure DBEdit31KeyPress(Sender: TObject; var Key: Char);
     procedure SpeedButton9Click(Sender: TObject);
-    procedure PngSpeedButton1Click(Sender: TObject);
     procedure DBEdit12Enter(Sender: TObject);
-    procedure DBEdit12Exit(Sender: TObject);
-    procedure DBEdit12KeyDown(Sender: TObject; var Key: Word;
-      Shift: TShiftState);
     procedure DBEdit12KeyPress(Sender: TObject; var Key: Char);
   private
     { Private declarations }
@@ -117,20 +107,6 @@ begin
   DM.CodigosOld:=(Sender as TDBEdit).Text;
 end;
 
-procedure TFormZapMensagens.DBEdit12Exit(Sender: TObject);
-begin
-  LocZapInstanciasExit(DBEdit31,DBEdit32,DM2.TBZapMensagens);
-end;
-
-procedure TFormZapMensagens.DBEdit12KeyDown(Sender: TObject; var Key: Word;
-  Shift: TShiftState);
-begin
-  if (not (ssCTRL in Shift)) and (Key=VK_RETURN) then
-  Perform(WM_NEXTDLGCTL,0,0);
-  if (ssCTRL in Shift) and (Key=VK_RETURN) then //CTRL + ENTER.
-  PngSpeedButton1.Click;
-end;
-
 procedure TFormZapMensagens.DBEdit12KeyPress(Sender: TObject; var Key: Char);
 begin
   if Key=#8 then DM.CodigosOld:='';
@@ -146,8 +122,7 @@ begin
   LocVendedoresExit(DBEdit31,DBEdit32,nil,DM2.TBZapMensagens);
 end;
 
-procedure TFormZapMensagens.DBEdit31KeyDown(Sender: TObject; var Key: Word;
-  Shift: TShiftState);
+procedure TFormZapMensagens.DBEdit31KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   if (not (ssCTRL in Shift)) and (Key=VK_RETURN) then
   Perform(WM_NEXTDLGCTL,0,0);
@@ -202,11 +177,6 @@ begin
   FormZapMensagensLoc:=nil;
 end;
 
-procedure TFormZapMensagens.PngSpeedButton1Click(Sender: TObject);
-begin
-  LocZapInstanciasBotao(DBEdit12,DBEdit13,DM2.TBZapMensagens);
-end;
-
 procedure TFormZapMensagens.Relatorios2Click(Sender: TObject);
 begin
   MessageDlg('Ainda não disponível.',mtInformation,[mbOk],0);
@@ -224,3 +194,4 @@ finalization
   UnRegisterClass(TFormZapMensagens);
 
 end.
+

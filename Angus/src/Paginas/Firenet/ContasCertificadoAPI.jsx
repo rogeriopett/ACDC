@@ -4,8 +4,10 @@
 //2026.12.01 - Texto de ajuda tambem para o Sicoob (certificado A1 da empresa em PEM) e aceita .cer.
 //2026.12.01 - Texto de ajuda do Sicredi e do Banco do Brasil (certificado opcional).
 //2026.12.01 - Texto de ajuda do Santander, Itau, Bradesco e C6 (certificado obrigatorio).
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
 import { useContext, useState } from 'react';
 
+import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettFile } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
@@ -66,15 +68,15 @@ function ContasCertificadoAPI(props) {
     return (
         <PettModal show={showModal} title={'Certificado da API do Banco - '+(conta?.CON_NOME ?? '')} size="md" fechar={false}>
             <PettIf condicional={situacao==='X'}>
-                <div className="alert alert-warning">
+                <PettAlert variant="orange" className="mb-3">
                     A base desta empresa ainda não tem os campos do certificado da API (CON_CERTIFICADOCRT e CON_CERTIFICADOKEY). Atualize o Firenet.
-                </div>
+                </PettAlert>
             </PettIf>
             <PettIf condicional={situacao==='S'}>
-                <div className="alert alert-success">Esta conta já tem o certificado e a chave da API. Envie de novo só para trocar.</div>
+                <PettAlert variant="green" className="mb-3">Esta conta já tem o certificado e a chave da API. Envie de novo só para trocar.</PettAlert>
             </PettIf>
             <PettIf condicional={situacao!=='S' && situacao!=='X'}>
-                <div className="alert alert-info">Esta conta ainda não tem o certificado da API.</div>
+                <PettAlert variant="blue" className="mb-3">Esta conta ainda não tem o certificado da API.</PettAlert>
             </PettIf>
 
             <div className="row g-1 mb-1">

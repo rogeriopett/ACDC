@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Contatos;
 
 interface
@@ -161,6 +162,7 @@ var
   CTT_CLIENTE, CTT_CODIGO: Integer;
   CTT_NOME: String;
 begin
+  Usuario:=nil;
   try
     CTT_CLIENTE:=Req.ContentFields.Field('CTT_CLIENTE').AsInteger;
     CTT_CODIGO :=Req.ContentFields.Field('CTT_CODIGO').AsInteger;
@@ -206,6 +208,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -213,6 +216,7 @@ var
   Retorno, Usuario: TJSONObject;
   CTT_NOME: String;
 begin
+  Usuario:=nil;
   try
     CTT_NOME:=San(Req.ContentFields.Field('CTT_NOME').AsString);
 
@@ -252,6 +256,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

@@ -25,7 +25,7 @@ object FormNfe: TFormNfe
     Top = 76
     Width = 819
     Height = 446
-    ActivePage = TabSheet2
+    ActivePage = TabSheet5
     Align = alClient
     TabOrder = 0
     OnChange = PageControl1Change
@@ -3002,7 +3002,7 @@ object FormNfe: TFormNfe
         Tag = 10
         Left = 112
         Top = 8
-        Width = 129
+        Width = 185
         Height = 21
         Style = csDropDownList
         DataField = 'NFE_FRETE'
@@ -3012,6 +3012,8 @@ object FormNfe: TFormNfe
           '0 - EMITENTE'
           '1 - DEST/REM'
           '2 - TERCEIROS'
+          '3 - REMETENTE (PROPRIO)'
+          '4 - DESTINATARIO (PROPRIO)'
           '9 - SEM FRETE')
         TabOrder = 0
       end
@@ -6305,12 +6307,14 @@ object FormNfe: TFormNfe
             Expanded = False
             FieldName = 'NFR_ANOMES'
             Title.Caption = 'Ano/M'#234's'
+            Width = 64
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NFR_MODELO'
             Title.Caption = 'Modelo'
+            Width = 64
             Visible = True
           end
           item
@@ -6335,18 +6339,21 @@ object FormNfe: TFormNfe
             Expanded = False
             FieldName = 'NFR_CNPJEMITENTE'
             Title.Caption = 'CNPJ Emit.'
+            Width = 64
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NFR_CPFEMITENTE'
             Title.Caption = 'CPF Emit.'
+            Width = 64
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NFR_IEEMITENTE'
             Title.Caption = 'IE Emit.'
+            Width = 64
             Visible = True
           end>
       end
@@ -15834,7 +15841,7 @@ object FormNfe: TFormNfe
           58F1A9941B45E3DA0000000049454E44AE426082}
       end>
     PngOptions = [pngBlendOnDisabled, pngGrayscaleOnDisabled]
-    Left = 588
+    Left = 596
     Top = 119
     Bitmap = {}
   end

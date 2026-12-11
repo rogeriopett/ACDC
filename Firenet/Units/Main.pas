@@ -332,6 +332,8 @@ type
     N10: TMenuItem;
     DemonstrativoDoResultadoDoExercicio1: TMenuItem;
     DemonstrativoDoResultadoDoExercicio1Button: TToolButton;
+    CertificadoDigital1: TMenuItem;
+    CertificadoDigital1Button: TToolButton;
     procedure Agrupadores1Click(Sender: TObject);
     procedure Ajuda1Click(Sender: TObject);
     procedure Aliquotas1Click(Sender: TObject);
@@ -491,12 +493,12 @@ type
     procedure RegrasFiscais1Click(Sender: TObject);
     procedure GeraoArquivosFCI1Click(Sender: TObject);
     procedure NomenclaturaBrasileiraDeServicos1Click(Sender: TObject);
-    procedure InstanciasWhatsApp1Click(Sender: TObject);
     procedure AjustarCamposdeTelefone1Click(Sender: TObject);
     procedure WhatsAppMensagens1Click(Sender: TObject);
     procedure IAsmin1Click(Sender: TObject);
     procedure FormResize(Sender: TObject);
     procedure DemonstrativoDoResultadoDoExercicio1Click(Sender: TObject);
+    procedure CertificadoDigital1Click(Sender: TObject);
   private
     procedure HandleShortcuts(var Msg: TMsg; var Handled: Boolean);
     { Private declarations }
@@ -539,7 +541,7 @@ uses Registry, IniFiles, DataMod, DataMod2, Login, Usuarios, Empresa, Sobre,
   Metas, Beneficios, Manifestacoes, VendasLoc, Equipamentos, EnderecosBuscaCEP,
   Dashboard, MetasMinhas, Checklists, NfceCaixa, Temas, Nfce, ConsultarPlaca,
   Cst, ClassTrib, CreditoPresumido, Logomarca, RegrasFiscais, Fci, Nbs,
-  ZapInstancias, ZapMensagens, IasminConsulta, Dre;
+  ZapMensagens, IasminConsulta, Dre, Certificados;
 {$R *.DFM}
 
 //##############################################################################
@@ -1078,6 +1080,14 @@ begin
   FormCalendario.ShowModal;
   FormCalendario.Free;
   FormCalendario:=nil;
+end;
+
+procedure TFormMain.CertificadoDigital1Click(Sender: TObject);
+begin
+  Application.CreateForm(TFormCertificados, FormCertificados);
+  FormCertificados.ShowModal;
+  FormCertificados.Free;
+  FormCertificados:=nil;
 end;
 
 procedure TFormMain.Parametros1Click(Sender: TObject);
@@ -3170,14 +3180,6 @@ begin
     ExecutarArquivo(DM.TBParametrosPAR_LOCALATUALIZACOES.Value+'\flexdocs\'+ArquivoNFEUtil,P);
   end else
   MessageDlg('O arquivo '+ArquivoNFEUtil+' não foi encontrado em '+DM.TBParametrosPAR_LOCALATUALIZACOES.Value+'\flexdocs\',mtError,[mbOk],0);
-end;
-
-procedure TFormMain.InstanciasWhatsApp1Click(Sender: TObject);
-begin
-  Application.CreateForm(TFormZapInstancias, FormZapInstancias);
-  FormZapInstancias.ShowModal;
-  FormZapInstancias.Free;
-  FormZapInstancias:=nil;
 end;
 
 procedure TFormMain.Imoveis1Click(Sender: TObject);

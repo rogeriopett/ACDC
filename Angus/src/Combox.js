@@ -5,6 +5,8 @@
 //2026.12.01 - Opcoes do boleto (itens dos DBComboBox do FormBoletos): selectAceite, selectMoraTipo, selectMultaTipo, selectProtestoTipo, selectDescontoBoleto e selectStatusBoletos.
 //2026.12.03 - Opcoes da NF-e (itens dos DBComboBox do FormNfe): selectFinalidadeNfe, selectTipoEmissaoNfe e selectIntermediador.
 //2026.12.04 - selectFrete: opcoes 3 - REMETENTE (PROPRIO) e 4 - DESTINATARIO (PROPRIO), como no Firenet.
+//2026.12.10 - selectMeioPagamento igual ao DBComboBox8 do FormCondicoes (05, 17 e 19 com o texto do Firenet; 20, 21 e 22 novos); selectTipoIntegracao e selectTipoPagamento.
+//2026.12.11 - Opcoes da NFS-e (itens dos DBComboBox do FormNfse): selectCstIss, selectRetencaoIss, selectRetencaoRespIss, selectFinalidadeNfse e selectGovernamentalOpNfse.
 export const selectSimNao = [
     { value: "S", label: "SIM" },
     { value: "N", label: "NÃO" }
@@ -291,16 +293,19 @@ export const selectMeioPagamento = [
     { value: "02 - CHEQUE", label: "02 - CHEQUE" },
     { value: "03 - CARTAO DE CREDITO", label: "03 - CARTAO DE CREDITO" },
     { value: "04 - CARTAO DE DEBITO", label: "04 - CARTAO DE DEBITO" },
-    { value: "05 - CARTAO LOJA", label: "05 - CARTAO LOJA" },
+    { value: "05 - CARTAO DA LOJA", label: "05 - CARTAO DA LOJA" },
     { value: "10 - VALE ALIMENTACAO", label: "10 - VALE ALIMENTACAO" },
     { value: "11 - VALE REFEICAO", label: "11 - VALE REFEICAO" },
     { value: "12 - VALE PRESENTE", label: "12 - VALE PRESENTE" },
     { value: "13 - VALE COMBUSTIVEL", label: "13 - VALE COMBUSTIVEL" },
     { value: "15 - BOLETO BANCARIO", label: "15 - BOLETO BANCARIO" },
     { value: "16 - DEPOSITO BANCARIO", label: "16 - DEPOSITO BANCARIO" },
-    { value: "17 - PAGAMENTO INSTANTANEO (PIX)", label: "17 - PAGAMENTO INSTANTANEO (PIX)" },
+    { value: "17 - PAGAMENTO INSTANTANEO (PIX) DINAMICO", label: "17 - PAGAMENTO INSTANTANEO (PIX) DINAMICO" },
     { value: "18 - TRANSFERENCIA BANCARIA, CARTEIRA DIGITAL", label: "18 - TRANSFERENCIA BANCARIA, CARTEIRA DIGITAL" },
-    { value: "19 - PROG. FIDELIDADE, CASHBACK, CREDITO VIRTUAL", label: "19 - PROG. FIDELIDADE, CASHBACK, CREDITO VIRTUAL" },
+    { value: "19 - PROG FIDELIDADE, CASHBACK, CREDITO VIRTUAL", label: "19 - PROG FIDELIDADE, CASHBACK, CREDITO VIRTUAL" },
+    { value: "20 - PAGAMENTO INSTANTANEO (PIX) ESTATICO", label: "20 - PAGAMENTO INSTANTANEO (PIX) ESTATICO" },
+    { value: "21 - CREDITO EM LOJA", label: "21 - CREDITO EM LOJA" },
+    { value: "22 - PAGAMENTO ELETRONICO NAO INFORMADO", label: "22 - PAGAMENTO ELETRONICO NAO INFORMADO" },
     { value: "90 - SEM PAGAMENTO", label: "90 - SEM PAGAMENTO" },
     { value: "99 - OUTROS", label: "99 - OUTROS" },
 ];
@@ -486,6 +491,19 @@ export const selectTipoItem = [
     { value: "99 - OUTROS", label: "99 - OUTROS" },
 ];
 
+// condicoes de pagamento: CPG_TIPOINTEGRACAO e CPG_TIPOPAGAMENTO (DBComboBox9/10 do FormCondicoes).
+export const selectTipoIntegracao = [
+    { value: "0 - NAO INFORMAR", label: "0 - NAO INFORMAR" },
+    { value: "1 - PAGAMENTO INTEGRADO", label: "1 - PAGAMENTO INTEGRADO" },
+    { value: "2 - PAGAMENTO NAO INTEGRADO", label: "2 - PAGAMENTO NAO INTEGRADO" },
+];
+
+export const selectTipoPagamento = [
+    { value: "0 - PAGAMENTO A VISTA", label: "0 - PAGAMENTO A VISTA" },
+    { value: "1 - PAGAMENTO A PRAZO", label: "1 - PAGAMENTO A PRAZO" },
+    { value: "2 - OUTROS", label: "2 - OUTROS" },
+];
+
 export const selectTipoOperacao = [
     { value: "1 - OPERACAO INTERNA", label: "1 - OPERACAO INTERNA" },
     { value: "2 - OPERACAO INTERESTADUAL", label: "2 - OPERACAO INTERESTADUAL" },
@@ -531,4 +549,42 @@ export const selectTipoEmissaoNfe = [
 export const selectIntermediador = [
     { value: "0 - OPERACAO SEM INTERMEDIADOR", label: "0 - OPERACAO SEM INTERMEDIADOR" },
     { value: "1 - OPERACAO EM SITE OU PLATAFORMA DE TERCEIROS", label: "1 - OPERACAO EM SITE OU PLATAFORMA DE TERCEIROS" },
+];
+
+// NFS-e: itens dos DBComboBox do FormNfse do Firenet.
+export const selectCstIss = [
+    { value: "1 - TRIBUTACAO NO MUNICIPIO", label: "1 - TRIBUTACAO NO MUNICIPIO" },
+    { value: "2 - TRIBUTACAO FORA DO MUNICIPIO", label: "2 - TRIBUTACAO FORA DO MUNICIPIO" },
+    { value: "3 - ISENCAO", label: "3 - ISENCAO" },
+    { value: "4 - EXPORTACAO", label: "4 - EXPORTACAO" },
+    { value: "5 - IMUNE", label: "5 - IMUNE" },
+    { value: "6 - EXIGIBILIDADE SUSPENSA POR DECISAO JUDICIAL", label: "6 - EXIGIBILIDADE SUSPENSA POR DECISAO JUDICIAL" },
+    { value: "7 - EXIGIBILIDADE SUSPENSA POR PROC. ADMINISTRATIVO", label: "7 - EXIGIBILIDADE SUSPENSA POR PROC. ADMINISTRATIVO" },
+    { value: "8 - ISS FIXO", label: "8 - ISS FIXO" },
+];
+
+export const selectRetencaoIss = [
+    { value: "N - NORMAL", label: "N - NORMAL" },
+    { value: "R - RETENCAO", label: "R - RETENCAO" },
+    { value: "S - SUBSTITUICAO TRIBUTARIA", label: "S - SUBSTITUICAO TRIBUTARIA" },
+];
+
+export const selectRetencaoRespIss = [
+    { value: "0 - TOMADOR", label: "0 - TOMADOR" },
+    { value: "1 - PRESTADOR", label: "1 - PRESTADOR" },
+    { value: "2 - INTERMEDIARIO", label: "2 - INTERMEDIARIO" },
+    { value: "3 - NENHUM", label: "3 - NENHUM" },
+];
+
+export const selectFinalidadeNfse = [
+    { value: "0 - NFS-E REGULAR", label: "0 - NFS-E REGULAR" },
+];
+
+// tipo de operacao com ente governamental da NFS-e (o da NF-e/venda tem outras opcoes).
+export const selectGovernamentalOpNfse = [
+    { value: "0 - NENHUM", label: "0 - NENHUM" },
+    { value: "1 - FORNECIMENTO COM PAGAMENTO POSTERIOR", label: "1 - FORNECIMENTO COM PAGAMENTO POSTERIOR" },
+    { value: "2 - RECEBIMENTO DE PAGAMENTO COM FORNECIMENTO JA REALIZADO", label: "2 - RECEBIMENTO DE PAGAMENTO COM FORNECIMENTO JA REALIZADO" },
+    { value: "3 - FORNECIMENTO COM PAGAMENTO JA REALIZADO", label: "3 - FORNECIMENTO COM PAGAMENTO JA REALIZADO" },
+    { value: "4 - RECEBIMENTO DO PAGAMENTO COM FORNECIMENTO POSTERIOR", label: "4 - RECEBIMENTO DO PAGAMENTO COM FORNECIMENTO POSTERIOR" },
 ];

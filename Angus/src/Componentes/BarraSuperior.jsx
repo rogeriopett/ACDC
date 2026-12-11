@@ -1,8 +1,10 @@
-import { useContext, useState } from 'react';
+//Atualizacoes:
+//2026.12.10 - Busca de telas: botão da lupa e Ctrl+K (o BuscaTelas fica aqui, presente em todas as telas).
+import { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { PettAvatar } from 'pett-componentes';
-import { PettButton} from 'pett-componentes';
+import { PettButton } from 'pett-componentes';
 import { PettMensagem } from 'pett-componentes';
 import { PettMenuBar } from 'pett-componentes';
 import { PettMenuSlider } from 'pett-componentes';
@@ -11,6 +13,7 @@ import { PettTopBar } from 'pett-componentes';
 
 import { AuthContext } from '../Contextos/Auth';
 import { useMenu } from '../Contextos/Menu';
+import BuscaTelas from './BuscaTelas';
 import Configuracoes from './Configuracoes';
 import Logomarca from './Logomarca';
 import Logo from "../Imagens/logo_runtime_dark.svg";
@@ -29,8 +32,21 @@ function AvatarConfig({ usuario, mostrarNome, onClick }) {
 
 function BarraSuperior() {
     const { logado, empresaSelecionada, logout, usuario } = useContext(AuthContext);
-    const { menuData } = useMenu();
+    const { menuData, abrirBusca } = useMenu();
     const [ configAberto, setConfigAberto ] = useState(false);
+
+    //Ctrl+K (Cmd+K no Mac) abre a busca de telas.
+    useEffect(() => {
+        if (logado !== true) return;
+        const tecla = (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                abrirBusca();
+            }
+        };
+        window.addEventListener('keydown', tecla);
+        return () => window.removeEventListener('keydown', tecla);
+    }, [logado, abrirBusca]);
 
     async function sair() {
         const confirmou = await PettMensagem.confirmar('Confirma','Quer sair do sistema?');
@@ -50,6 +66,8 @@ function BarraSuperior() {
 
             direita={({ colapsado }) => (
                 <div className="d-flex align-items-center gap-3">
+                    {logado === true && <PettButton icone="search" click={abrirBusca} />}
+
                     {!colapsado && <span className="text-nowrap font-roboto">{empresaSelecionada.label}</span>}
 
                     {logado === true && <AvatarConfig usuario={usuario} mostrarNome={!colapsado} onClick={abrirConfig} />}
@@ -87,7 +105,9 @@ function BarraSuperior() {
 
         {/* O painel de configurações fica fora da barra: ele não tem botão próprio, quem abre é o avatar. */}
         <Configuracoes show={configAberto} onShow={abrirConfig} onHide={() => setConfigAberto(false)} />
-    
+
+        {logado === true && <BuscaTelas />}
+
 
        {/* <PettTopBar
             layout={{

@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.10 - MEN_MODULO (modulo do item; 0/vazio = de todas as empresas) na listagem, nos filhos, no inserir e no atualizar.
 unit Admin.Menus;
 
 interface
@@ -18,7 +20,7 @@ function OrdenarFilhos(DM: TDMAngus; Tipo: String; Filhos: TJSONArray; Pai: Inte
 
 const
   PrefixLog='ADMIN.MENU: ';
-  Campos='MEN_BLOCO, MEN_CODIGO, MEN_DESCRICAO, MEN_DROP, MEN_ICONE, MEN_LINK, MEN_MENUTITLE, MEN_ORDEM, MEN_PAI, MEN_ROOT, MEN_TARGET, MEN_TIPO, MEN_UNIDADE, MEN_VISIBLE';
+  Campos='MEN_BLOCO, MEN_CODIGO, MEN_DESCRICAO, MEN_DROP, MEN_ICONE, MEN_LINK, MEN_MENUTITLE, MEN_ORDEM, MEN_PAI, MEN_ROOT, MEN_TARGET, MEN_TIPO, MEN_UNIDADE, MEN_VISIBLE, MEN_MODULO';
 
 implementation
 uses Funcoes, BCrypt;
@@ -173,6 +175,9 @@ begin
     DM.TBMenusMEN_TIPO.Value:=San(Req.ContentFields.Field('MEN_TIPO').AsString);
     DM.TBMenusMEN_UNIDADE.Value:=Req.ContentFields.Field('MEN_UNIDADE').AsInteger;
     DM.TBMenusMEN_VISIBLE.Value:=San(Req.ContentFields.Field('MEN_VISIBLE').AsString);
+    if SoNumeros(Req.ContentFields.Field('MEN_MODULO').AsString)=0 then
+    DM.TBMenusMEN_MODULO.Clear else
+    DM.TBMenusMEN_MODULO.Value:=SoNumeros(Req.ContentFields.Field('MEN_MODULO').AsString);
     DM.TBMenus.Post;
 
     Registro:=DM.TBMenus.ToJSONObject;
@@ -233,6 +238,9 @@ begin
     DM.TBMenusMEN_TIPO.Value:=San(Req.ContentFields.Field('MEN_TIPO').AsString);
     DM.TBMenusMEN_UNIDADE.Value:=MEN_UNIDADE;
     DM.TBMenusMEN_VISIBLE.Value:=MEN_VISIBLE;
+    if SoNumeros(Req.ContentFields.Field('MEN_MODULO').AsString)=0 then
+    DM.TBMenusMEN_MODULO.Clear else
+    DM.TBMenusMEN_MODULO.Value:=SoNumeros(Req.ContentFields.Field('MEN_MODULO').AsString);
     DM.TBMenus.Post;
 
     DM.TBMenus.Edit;
@@ -306,7 +314,7 @@ begin
     Query.Connection:=DM.FDConnection1;
     Query.Close;
     Query.SQL.Clear;
-    Query.SQL.Add('select MEN_CODIGO, MEN_DESCRICAO, MEN_DROP, MEN_ICONE, MEN_LINK, MEN_MENUTITLE, MEN_PAI, MEN_TARGET, MEN_VISIBLE from MENU where MEN_PAI=:pai and MEN_TIPO=:tipo order by MEN_ORDEM');
+    Query.SQL.Add('select MEN_CODIGO, MEN_DESCRICAO, MEN_DROP, MEN_ICONE, MEN_LINK, MEN_MENUTITLE, MEN_PAI, MEN_TARGET, MEN_VISIBLE, MEN_MODULO from MENU where MEN_PAI=:pai and MEN_TIPO=:tipo order by MEN_ORDEM');
     Query.ParamByName('pai').AsInteger:=MenuPai;
     Query.ParamByName('tipo').AsString:=Tipo;
     Query.Open;

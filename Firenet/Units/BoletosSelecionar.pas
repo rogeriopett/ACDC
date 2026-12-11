@@ -226,9 +226,6 @@ begin
   DM2.TBAssuntos.Close;
   DM2.TBAssuntos.ParamByName('codigo').AsInteger:=DM.TBParametrosPAR_BOLETOSZAPASSUNTO.Value;
   DM2.TBAssuntos.Open;
-  DM2.TBZapInstancias.Close;
-  DM2.TBZapInstancias.ParamByName('codigo').AsInteger:=DM.TBVendedoresVEN_ZAPINSTANCIA.Value;
-  DM2.TBZapInstancias.Open;
 
   try
     //substitui as palavras-chave no texto padrão.

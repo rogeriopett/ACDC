@@ -4,8 +4,10 @@
 //2026.11.30 - Texto da configuracao: o usuario de leitura e o IASMIN (antes citava IA_LEITURA).
 //2026.11.30 - Configuracao sem usuario/senha de leitura (sempre IASMIN); chave da API em texto, carregada do servidor.
 //2026.11.30 - Resultado: cabecalho das colunas numericas e de moeda alinhado a direita, como os valores.
+//2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
 import { useContext, useEffect, useMemo, useState } from 'react';
 
+import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
@@ -261,7 +263,7 @@ function Iasmin() {
                         <PettFieldTextArea size="col-12" label="SQL GERADO (PODE SER EDITADO E EXECUTADO)" name="SQL" value={consulta.SQL} set={setConsulta} rows={6} font="font-monospace" quebrarLinha={false} readOnly={ocupado}/>
                     </div>
                     <PettIf condicional={!!erroSQL}>
-                        <div className="alert alert-danger mt-2 mb-0" style={{ whiteSpace: 'pre-wrap' }}>{erroSQL}</div>
+                        <PettAlert variant="red" className="mt-2" style={{ whiteSpace: 'pre-wrap' }}>{erroSQL}</PettAlert>
                     </PettIf>
                     <div className="small text-muted mt-2">{status}</div>
                     <Loading status={ocupado}/>
@@ -316,7 +318,7 @@ function Iasmin() {
                     As consultas rodam sempre com o usuário de leitura IASMIN: use <b>Criar usuário de leitura</b> uma vez em cada empresa e de novo quando a base ganhar tabelas.
                 </div>
                 <PettIf condicional={!!infoConfig?.PENDENCIA}>
-                    <div className="col-12 alert alert-warning mt-2 mb-0">{infoConfig?.PENDENCIA}</div>
+                    <PettAlert variant="orange" className="col-12 mt-2">{infoConfig?.PENDENCIA}</PettAlert>
                 </PettIf>
             </div>
             <PettModal.Footer>

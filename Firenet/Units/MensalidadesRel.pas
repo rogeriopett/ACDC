@@ -272,7 +272,7 @@ begin
           FormMensalidadesFast.QY02.ParamByName('datainicial').AsDate:=StrToDate(MaskEdit1.Text,FS);
           FormMensalidadesFast.QY02.ParamByName('datafinal').AsDate:=StrToDate(MaskEdit2.Text,FS);
           FormMensalidadesFast.QY02.Open;
-          FormMensalidadesFast.frxReport2.Variables['TITULO']:=QuotedStr('Mensalidades por receita.');
+          FormMensalidadesFast.frxReport2.Variables['TITULO']:=QuotedStr('Mensalidades por período.');
           FormMensalidadesFast.frxReport2.Variables['USUARIO']:=QuotedStr(DM.UsuarioLogin);
           FormMensalidadesFast.frxReport2.Variables['HEADER1']:=QuotedStr(DM.TBEmpresaEMP_NOME.Value);
           FormMensalidadesFast.frxReport2.Variables['HEADER2']:=QuotedStr(DM.TBEmpresaEMP_FONE1.Value+' - '+DM.TBEmpresaEMP_EMAIL.Value);

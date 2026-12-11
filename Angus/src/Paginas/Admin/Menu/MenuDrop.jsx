@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.10 - Campo MÓDULO (MEN_MODULO): o item, e os filhos dele, so aparece nas empresas com o modulo habilitado. Vazio = todas.
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -26,6 +28,7 @@ function MenuDrop() {
     const [ pesquisa, setPesquisa ] = useState({ MEN_CODIGO: '', MEN_DESCRICAO: '', MEN_UNIDADE: '', MEN_TIPO: '1' });
     const [ blocos, setBlocos ] = useState([]);
     const [ unidades, setUnidades ] = useState([]);
+    const [ modulos, setModulos ] = useState([{ value: '0', label: 'NENHUM (TODAS AS EMPRESAS)' }]);
     const [ unidadeSelecionada, setUnidadeSelecionada ] = useState({ MEN_UNIDADE: '' });
     const [ inicializado, setInicializado ] = useState(false);
     const arvoreRef = useRef(null);
@@ -36,6 +39,7 @@ function MenuDrop() {
         MEN_ICONE: '',
         MEN_LINK: '',
         MEN_MENUTITLE: 'N',
+        MEN_MODULO: 0,
         MEN_PAI: 0,
         MEN_ORDEM: 0,
         MEN_TARGET: '_self',
@@ -106,9 +110,33 @@ function MenuDrop() {
         }
     },[]);
 
+    const getModulos = useCallback(async () => {
+        const formData = new FormData();
+        formData.set('op','listar');
+        formData.set('STATUS','A');
+        try {
+            const response = await Api.post('admin/modulos',formData);
+            if (response.data.erro==='S') throw response;
+            setModulos([
+                { value: '0', label: 'NENHUM (TODAS AS EMPRESAS)' },
+                ...(response.data.msg || []).map(m => ({ value: String(m.MOD_CODIGO), label: m.MOD_CODIGO+' - '+m.MOD_DESCRICAO })),
+            ]);
+        } catch (error) {
+            tratarCatch('MenuDrop getModulos',error,logout);
+        }
+    },[]);
+
+    // nome do modulo do item, para mostrar na arvore.
+    const nomeModulo = (codigo) => {
+        if (!codigo) return '';
+        const modulo = modulos.find(m => m.value === String(codigo));
+        return modulo ? modulo.label : String(codigo);
+    };
+
     useEffect(() => {
         getBlocos();
         getUnidades();
+        getModulos();
     },[]);
     
     useEffect(() => {
@@ -159,7 +187,8 @@ function MenuDrop() {
                     <PettFieldDrop size="col-lg-2 col-md-2 col-sm-12" label="VISÍVEL" name="MEN_VISIBLE" value={menu.MEN_VISIBLE} set={setMenu} readOnly={disableFields} disabled={disableFields} options={selectSimNao}/>
                     <PettFieldText size="col-lg-2 col-md-3 col-sm-12" label="ICONE" name="MEN_ICONE" value={menu.MEN_ICONE} set={setMenu} readOnly={disableFields} disabled={disableFields} upper={false}/>
                     <PettFieldDrop size="col-lg-2 col-md-2 col-sm-12" label="UNIDADE" name="MEN_UNIDADE" value={String(menu.MEN_UNIDADE)} set={setMenu} readOnly disabled options={unidades} optionLabel="UNI_DESCRICAO" optionValue="UNI_CODIGO"/>
-                    <PettFieldText size="col-lg-2 col-md-3 col-sm-12" label="CÓDIGO" name="MEN_CODIGO" value={String(menu.MEN_CODIGO)} set={setMenu} readOnly disabled/>             
+                    <PettFieldDrop size="col-lg-3 col-md-3 col-sm-12" label="MÓDULO" name="MEN_MODULO" value={String(menu.MEN_MODULO || 0)} set={setMenu} readOnly={disableFields} disabled={disableFields} options={modulos}/>
+                    <PettFieldText size="col-lg-2 col-md-3 col-sm-12" label="CÓDIGO" name="MEN_CODIGO" value={String(menu.MEN_CODIGO)} set={setMenu} readOnly disabled/>
                 </div>
             </PettIf>
 
@@ -183,6 +212,9 @@ function MenuDrop() {
                             <Link to="" onClick={ () => visualizar(String(item.MEN_CODIGO)) }><PettIcon name="pencil" className="mx-1"/></Link>
                             <Link to="" onClick={ () => hExcluirRow(item) }><PettIcon name="trash" className="me-2"/></Link>
                             {item.MEN_CODIGO+' - '+item.MEN_DESCRICAO}
+                            <PettIf condicional={!!item.MEN_MODULO}>
+                                <span className="badge bg-secondary ms-2">{nomeModulo(item.MEN_MODULO)}</span>
+                            </PettIf>
                         </div>
                     )}
                 />

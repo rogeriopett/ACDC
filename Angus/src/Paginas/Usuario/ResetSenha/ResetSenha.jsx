@@ -1,4 +1,8 @@
-import { useState } from 'react';
+//Atualizacoes:
+//2026.12.07 - Captcha pelo Cloudflare Turnstile (VITE_TURNSTILE), no lugar do reCAPTCHA. O token vai para o Phill (campo captcha),
+//             que confere na Cloudflare; com erro, a verificacao e refeita e o botao volta a ficar disponivel (antes ficava
+//             em "Solicitando nova senha..." quando a requisicao falhava).
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { PettButton } from 'pett-componentes';
@@ -8,11 +12,12 @@ import { PettIf } from 'pett-componentes';
 
 import Api from '../../../Api';
 import Logomarca from '../../../Componentes/Logomarca';
-import Logo from "../../../Imagens/logo_runtime_color.svg";
 import { tratarCatch } from '../../../Funcoes';
+import Logo from "../../../Imagens/logo_runtime_color.svg";
 import './ResetSenha.css';
 
 function ResetSenha() {
+    const captcha = useRef(null);
     const [ dadosReset, setDadosReset ] = useState({email: ''});
     const [ msg, setMsg ] = useState('');
     const [ token, setToken ] = useState('');
@@ -23,27 +28,28 @@ function ResetSenha() {
         var formData = new FormData();
         formData.set('op','resetar');
         formData.set('email',dadosReset.email ?? '');
+        formData.set('captcha',token);
         try {
             const response = await Api.post('usuario/reset',formData);
-            setResetando(false);
             if (response.data.erro==='S') throw response;
             setDadosReset({email: ''});
             setMsg(response.data.msg);
         } catch (error) {
             tratarCatch('ResetSenha resetar',error,null);
+            // o token do Turnstile so vale uma vez: pede a verificacao de novo.
+            setToken('');
+            captcha.current?.resetar();
+        } finally {
+            setResetando(false);
         }
     }
 
     return <>
         <div className="d-flex align-items-center text-center form-senha-container">
             <div className="form-senha w-100">
-                {/* <div className="row"> */}
-
                 <Link to={import.meta.env.VITE_URL_SITE} >
                     <Logomarca src={Logo} />
-                    {/* <img src={Logo} style={{maxWidth: '230px'}} className=""/> */}
                 </Link>
-                {/* </div> */}
                 <div className="row mt-3 gx-1 ">
                     <h6 className="text-light">Resetar Senha</h6>
                     <PettIf condicional={msg !== ""}>
@@ -54,7 +60,7 @@ function ResetSenha() {
                         <div className="col-lg-12 col-md-12 col-sm-12 my-3">
                             <PettFieldText size="col-12" label="INFORME O EMAIL DE CADASTRO" name="email" value={dadosReset.email} set={setDadosReset} upper={false} required autoFocus={true}/>
                         </div>
-                        <PettCaptcha size="col-md-12 mb-3 d-flex justify-content-center" provedor="recaptcha" chave={import.meta.env.VITE_CAPTCHA} tema="dark" onChange={setToken}/>
+                        <PettCaptcha ref={captcha} size="col-md-12 mb-3 d-flex justify-content-center" provedor="turnstile" chave={import.meta.env.VITE_TURNSTILE} acao="reset" tema="dark" onChange={setToken}/>
                     </PettIf>
                 </div>
 

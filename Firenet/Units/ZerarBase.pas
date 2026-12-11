@@ -409,7 +409,7 @@ begin
       // -  VENDEDORESHIST                                                    //
       // -  VENDEDORESHISTTIPOS                                               //
       // X  VERSAO                                                            //
-      // -  ZAPINSTANCIAS                                                     //
+      // -  ZAPCONVERSAS                                                      //
       // -  ZAPMENSAGENS                                                      //
       //----------------------------------------------------------------------//
       Screen.Cursor:=crHourGlass;
@@ -551,7 +551,7 @@ begin
       Label1.Caption:='Vendas Itens';              Application.ProcessMessages; Sql('delete from VENDASITENS;');         Sql('set generator GEN_VENDASITENS to 0;');         ProgressBar1.StepIt;
       Label1.Caption:='Vendas';                    Application.ProcessMessages; Sql('delete from VENDAS;');              Sql('set generator GEN_VENDAS to 0;');              ProgressBar1.StepIt;
       Label1.Caption:='Zap Mensagens';             Application.ProcessMessages; Sql('delete from ZAPMENSAGENS;');        Sql('set generator GEN_ZAPMENSAGENS to 0;');        ProgressBar1.StepIt;
-      Label1.Caption:='Zap Instancias';            Application.ProcessMessages; Sql('delete from ZAPINSTANCIAS;');       Sql('set generator GEN_ZAPINSTANCIAS to 0;');       ProgressBar1.StepIt;
+      Label1.Caption:='Zap Conversas';             Application.ProcessMessages; Sql('delete from ZAPCONVERSAS;');        Sql('set generator GEN_ZAPCONVERSAS to 0;');        ProgressBar1.StepIt;
 
       Label1.Caption:='Ações Tipos';               Application.ProcessMessages; Sql('delete from ACOES;');               Sql('set generator GEN_ACOES to 0;');               ProgressBar1.StepIt;
       Label1.Caption:='Almoxarifados';             Application.ProcessMessages; Sql('delete from ALMOXARIFADOS;');       Sql('set generator GEN_ALMOXARIFADOS to 0;');       ProgressBar1.StepIt;

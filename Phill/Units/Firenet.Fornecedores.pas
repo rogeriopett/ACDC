@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.29 - Relatorios do FornecedoresRel do Firenet (rel01 e rel02, FornecedoresFast), em PDF base64.
 //2026.11.29 - Controle de acessos: funcoes registradas no RegistrarRotas (RegistrarFuncao); listar e localizar ficam livres.
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Fornecedores;
 
 interface
@@ -187,6 +188,7 @@ var
   FOR_CODIGO: Integer;
   FOR_NOME: String;
 begin
+  Usuario:=nil;
   try
     FOR_CODIGO:=Req.ContentFields.Field('FOR_CODIGO').AsInteger;
     FOR_NOME:=Trim(San(Req.ContentFields.Field('FOR_NOME').AsString));
@@ -266,6 +268,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -273,6 +276,7 @@ var
   Retorno, Usuario: TJSONObject;
   FOR_NOME: String;
 begin
+  Usuario:=nil;
   try
     FOR_NOME:=San(Req.ContentFields.Field('FOR_NOME').AsString);
 
@@ -346,6 +350,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

@@ -2,6 +2,28 @@
 //2026.11.29 - Rota /firenet/televendas (Firenet.Televendas).
 //2026.11.29 - Controle de acessos: o Privado chama Acessos.VerificarAcesso depois de validar o token, e o IniciarServidor sincroniza a FUNCOES.
 //2026.11.29 - Rotas /admin/acessos e /admin/perfis (Admin.Acessos e Admin.Perfis).
+//2026.11.30 - Rotas /firenet/regrasfiscais, /firenet/classtrib e /firenet/creditopres (Firenet.RegrasFiscais, Firenet.ClassTrib e Firenet.CreditoPres).
+//2026.11.30 - Rota /firenet/cst (Firenet.Cst).
+//2026.11.30 - Rota /firenet/certificado (Firenet.Certificado).
+//2026.11.30 - Rota /firenet/etiquetas (Firenet.Etiquetas).
+//2026.11.30 - Rota /firenet/iasmin (Firenet.Iasmin, consultas com IA).
+//2026.12.01 - Rota /firenet/mensalidades (Firenet.Mensalidades).
+//2026.12.01 - Rota /firenet/boletos (Firenet.Boletos).
+//2026.12.01 - Rota /firenet/boletosapi (Firenet.BoletosAPI): API dos bancos (Inter).
+//2026.12.01 - Rota /firenet/whatsapp (Firenet.WhatsApp): WhatsApp das empresas pelo Bon (Evolution API).
+//2026.12.02 - Rotas /firenet/assuntos e /firenet/emails (Firenet.Assuntos e Firenet.Emails): modelos e historico de e-mails.
+//2026.12.02 - Rota publica /bon/webhook (Bon.Webhook): mensagens do WhatsApp das empresas para o atendimento.
+//2026.12.02 - Rota /firenet/atendimento (Firenet.Atendimento): atendimento pelo WhatsApp da empresa.
+//2026.12.03 - Rota /firenet/zaprespostas (Firenet.ZapRespostas): respostas prontas do atendimento pelo WhatsApp.
+//2026.12.01 - Botão Testar SSL: confere se o Indy carrega as DLLs do OpenSSL (libeay32/ssleay32) usadas pela API dos bancos.
+//2026.12.07 - Rotas /firenet/nfecce e /firenet/nfeinutilizadas (Firenet.NfeCCe e Firenet.NfeInutilizadas): cartas de correcao e
+//             inutilizacao de faixa da NF-e.
+//2026.12.07 - Rota /firenet/dre (Firenet.Dre): DRE gerencial.
+//2026.12.10 - Rota /admin/modulos (Admin.Modulos).
+//2026.12.10 - Rota /firenet/dashboard (Firenet.Dashboard): dashboard geral e do vendedor.
+//2026.12.11 - Rota /firenet/nfses (Firenet.Nfses): NFS-e, port do FormNfse do Firenet.
+//2026.12.11 - Rota /firenet/nfces (Firenet.Nfces): NFC-e, consulta (port do FormNfce do Firenet).
+//2026.12.11 - Rota /firenet/caixanfce (Firenet.CaixaNfce): frente de caixa da NFC-e (port do FormNfceCaixa do Firenet).
 unit Main;
 
 interface
@@ -21,7 +43,6 @@ type
     CheckBox1: TCheckBox;
     CheckBox2: TCheckBox;
     CheckBox3: TCheckBox;
-    BitBtn6: TBitBtn;
     MainMenu1: TMainMenu;
     Arquivo1: TMenuItem;
     Arquivo2: TMenuItem;
@@ -42,9 +63,10 @@ type
     PngSpeedButton4: TPngSpeedButton;
     PngSpeedButton5: TPngSpeedButton;
     Panel2: TPanel;
-    Button1: TButton;
+    PngSpeedButton6: TPngSpeedButton;
+    TestarSSL1: TMenuItem;
+    CheckBox4: TCheckBox;
     procedure FormCreate(Sender: TObject);
-    procedure BitBtn6Click(Sender: TObject);
     procedure InstalarNFEUTIL1Click(Sender: TObject);
     procedure ConsultarStatusdoServio1Click(Sender: TObject);
     procedure VersoNFEUTIL1Click(Sender: TObject);
@@ -53,7 +75,7 @@ type
     procedure LimparLogs1Click(Sender: TObject);
     procedure PararServidor1Click(Sender: TObject);
     procedure IniciarServidor1Click(Sender: TObject);
-    procedure Button1Click(Sender: TObject);
+    procedure TestarSSL1Click(Sender: TObject);
   private
     { Private declarations }
     procedure SetCORS(Req: THorseRequest; Res: THorseResponse; Next: TProc);
@@ -105,7 +127,8 @@ var
   PASTA_TEMP: String;
 
 implementation
-uses IniFiles, Horse.Jhonson, Horse.CORS, Horse.Request, System.JSON, DataModAngus, Acessos, Admin.Acessos, Admin.Perfis, Admin.Usuarios, Usuario.Login,
+uses IniFiles, Horse.Jhonson, Horse.CORS, Horse.Request, System.JSON, DataModAngus, Acessos, Admin.Acessos,
+  Admin.Perfis, Admin.Modulos, Admin.Usuarios, Usuario.Login,
   Root.Menu, Firenet.Aliquotas, Usuario.Empresas, Firenet.Agrupadores, Usuario.Profile, Usuario.Reset,
   Firenet.Receitas, Firenet.Despesas, Firenet.Bancos, Firenet.Almoxarifados,
   Firenet.Atividades, Firenet.Beneficios, Firenet.Cidades, Firenet.Convenios, Firenet.Familias,
@@ -119,9 +142,13 @@ uses IniFiles, Horse.Jhonson, Horse.CORS, Horse.Request, System.JSON, DataModAng
   Firenet.Estoque, Firenet.Produtos, Firenet.Recibos, Admin.Menus,
   Admin.Unidades, Admin.Blocos, Admin.Empresas, Admin.EmpresasUsuarios,
   Admin.UsuariosEmpresas, Admin.Parametros, Firenet.Empresa, Root.Arquivos, Root.Unidades,
-  Parametros, Firenet.Vendas, NFe_Util_2G_TLB, Funcoes, Firenet.Nfes,
+  Parametros, Firenet.Vendas, NFe_Util_2G_TLB, Funcoes, Firenet.Nfes, Firenet.Nfses, Firenet.Nfces, Firenet.CaixaNfce,
   System.UITypes, Firenet.Metas, Firenet.MetasConfig, Usuario.Cadastro,
-  Firenet.Paises, Firenet.Televendas;
+  Firenet.Paises, Firenet.Televendas, Firenet.RegrasFiscais, Firenet.ClassTrib, Firenet.CreditoPres, Firenet.Cst,
+  Firenet.Certificado, Firenet.Etiquetas, Firenet.Iasmin, Firenet.Mensalidades, Firenet.Boletos, Firenet.BoletosAPI,
+  Firenet.WhatsApp, Bon.Webhook, Firenet.Atendimento, Firenet.ZapRespostas, Firenet.Assuntos, Firenet.Emails,
+  Firenet.NfeCCe, Firenet.NfeInutilizadas, Firenet.Dre, Firenet.Dashboard,
+  IdSSLOpenSSL, IdSSLOpenSSLHeaders;
 
 {$R *.dfm}
 
@@ -250,44 +277,6 @@ begin
   Next; // Continuar com o fluxo de execução
 end;
 
-procedure TFormMain.BitBtn6Click(Sender: TObject);
-var
-  CabMsg, DadosMsg, RetWS, MsgResultado, Proxy: Widestring;
-  I: Integer;
-  U: NFe_Util_2G_Interface;
-begin
-  CabMsg:='';
-  DadosMsg:='';
-  RetWS:='';
-  MsgResultado:='';
-  U:=CoUtil.Create;
-  Proxy:='';
-  //if DM.TBParametrosPAR_PROXY.Value='S' then
-  //Proxy:=DM.TBParametrosPAR_PROXYENDERECO.Value+':'+IntToStr(DM.TBParametrosPAR_PROXYPORTA.Value);
-  I:=U.ConsultaStatus2G('SVRS',
-                        'SC',
-                        1,
-                        'ARQUIVO|c:\runtime\certificados\certificadogp2025vini0909.pfx|senha',
-                        '4.00',
-                        DadosMsg,
-                        RetWS,
-                        MsgResultado,
-                        Proxy,
-                        '',
-                        '');
-  MessageDlg('Consulta status retornou: '+#13#10+MsgResultado, mtInformation, [mbOk], 0);
-  Memo1.Lines.Add(RetWs);
-  U:=nil;
-end;
-
-procedure TFormMain.Button1Click(Sender: TObject);
-var BaseUrl, ZapId, ZapToken: String;
-begin
-  BaseUrl:='https://api.z-api.io';
-  ZapId:='3F2F8BAB060771B066559A008E843F94';
-  ZapToken:='9BB86AE56B84B7655AFE5C55';
-end;
-
 procedure TFormMain.ConsultarStatusdoServio1Click(Sender: TObject);
 var
   CabMsg, DadosMsg, RetWS, MsgResultado, Proxy: Widestring;
@@ -318,6 +307,39 @@ begin
   U:=nil;
 end;
 
+procedure TFormMain.TestarSSL1Click(Sender: TObject);
+// Testa se o Indy consegue carregar as DLLs do OpenSSL (libeay32.dll e ssleay32.dll, OpenSSL 1.0.2),
+// usadas pela API dos bancos (BoletosAPIInter). Mostra se cada DLL está na pasta do Phill e de onde foi carregada.
+  function Situacao(const Dll: String): String;
+  var H: HMODULE;
+      Caminho: array[0..MAX_PATH] of Char;
+  begin
+    if FileExists(ExtractFilePath(Application.ExeName)+Dll) then
+    Result:='existe na pasta do Phill' else
+    Result:='NÃO existe na pasta do Phill';
+    H:=GetModuleHandle(PChar(Dll));
+    if H<>0 then
+    begin
+      FillChar(Caminho, SizeOf(Caminho), 0);
+      GetModuleFileName(H, Caminho, MAX_PATH);
+      Result:=Result+'; carregada de '+String(Caminho);
+    end else
+    Result:=Result+'; não carregada';
+  end;
+var Ok: Boolean;
+    Texto: String;
+begin
+  Ok:=IdSSLOpenSSL.LoadOpenSSLLibrary;
+  if Ok then
+  Texto:='OpenSSL carregado com sucesso.'+#13#10+'Versão: '+OpenSSLVersion+#13#10 else
+  Texto:='Não foi possível carregar o OpenSSL.'+#13#10+'Falhou: '+WhichFailedToLoad+#13#10;
+  Texto:=Texto+'libeay32.dll: '+Situacao('libeay32.dll')+#13#10+'ssleay32.dll: '+Situacao('ssleay32.dll');
+  Memo1.Lines.Add(DateToStr(Date)+' '+TimeToStr(Time)+' - Teste do OpenSSL'+#13#10+Texto);
+  if Ok then
+  MessageDlg(Texto, mtInformation, [mbOk], 0) else
+  MessageDlg(Texto, mtError, [mbOk], 0);
+end;
+
 procedure TFormMain.Finalizar1Click(Sender: TObject);
 begin
   Application.Terminate;
@@ -331,7 +353,7 @@ begin
   CheckBox2.Checked:=MOSTRAR_LOGS='S';
   CheckBox3.Checked:=EXCLUIR_TEMP='S';
   FormatSettings.ShortDateFormat:='dd/mm/yyyy';
-//  FormMain.Caption:='Phill Server - Versão: '+versa
+  FormMain.Caption:=Application.Title+' - Versão: '+FileVersion(Application.ExeName);
 
   if CheckBox1.Checked then IniciarServidor1.Click;
 end;
@@ -365,6 +387,7 @@ begin
   Admin.Empresas.RegistrarRotas;
   Admin.EmpresasUsuarios.RegistrarRotas;
   Admin.Menus.RegistrarRotas;
+  Admin.Modulos.RegistrarRotas;
   Admin.Parametros.RegistrarRotas;
   Admin.Perfis.RegistrarRotas;
   Admin.Unidades.RegistrarRotas;
@@ -406,6 +429,13 @@ begin
   Firenet.Motivos.RegistrarRotas;
   Firenet.Naturezas.RegistrarRotas;
   Firenet.Nfes.RegistrarRotas;
+  Firenet.Nfses.RegistrarRotas;
+  Firenet.Nfces.RegistrarRotas;
+  Firenet.CaixaNfce.RegistrarRotas;
+  Firenet.NfeCCe.RegistrarRotas;
+  Firenet.NfeInutilizadas.RegistrarRotas;
+  Firenet.Dre.RegistrarRotas;
+  Firenet.Dashboard.RegistrarRotas;
   Firenet.Pagar.RegistrarRotas;
   Firenet.Paises.RegistrarRotas;
   Firenet.Piscofins.RegistrarRotas;
@@ -416,6 +446,22 @@ begin
   Firenet.TabelaPrecos.RegistrarRotas;
   Firenet.Taxas.RegistrarRotas;
   Firenet.Televendas.RegistrarRotas;
+  Firenet.RegrasFiscais.RegistrarRotas;
+  Firenet.ClassTrib.RegistrarRotas;
+  Firenet.CreditoPres.RegistrarRotas;
+  Firenet.Cst.RegistrarRotas;
+  Firenet.Certificado.RegistrarRotas;
+  Firenet.Etiquetas.RegistrarRotas;
+  Firenet.Iasmin.RegistrarRotas;
+  Firenet.Mensalidades.RegistrarRotas;
+  Firenet.Boletos.RegistrarRotas;
+  Firenet.BoletosAPI.RegistrarRotas;
+  Firenet.WhatsApp.RegistrarRotas;
+  Bon.Webhook.RegistrarRotas;
+  Firenet.Atendimento.RegistrarRotas;
+  Firenet.ZapRespostas.RegistrarRotas;
+  Firenet.Assuntos.RegistrarRotas;
+  Firenet.Emails.RegistrarRotas;
   Firenet.Unidades.RegistrarRotas;
   Firenet.Vendas.RegistrarRotas;
   Firenet.Vendedores.RegistrarRotas;
@@ -451,7 +497,7 @@ begin
     DM.TBParametros.Close;
     DM.TBParametros.ParamByName('codigo').AsInteger:=1;
     DM.TBParametros.Open;
-    showmessage(DM.TBParametrosPAR_FLEXDOCSPASTA.Value+'\'+DM.TBParametrosPAR_FLEXDOCSNFE.Value);
+    Showmessage(DM.TBParametrosPAR_FLEXDOCSPASTA.Value+'\'+DM.TBParametrosPAR_FLEXDOCSNFE.Value);
 
     if FileExists(DM.TBParametrosPAR_FLEXDOCSPASTA.Value+'\'+DM.TBParametrosPAR_FLEXDOCSNFE.Value) then
     begin

@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.11.30 - Libera o objeto do GetUserFromToken depois do uso (vazava memoria a cada chamada).
 unit Usuario.Login;
 
 interface
@@ -140,6 +142,7 @@ begin
     DM.Query1.SQL.Clear;
     DM.Query1.SQL.Add('select * from USUARIOS where USU_CODIGO=:codigo');
     DM.Query1.ParamByName('codigo').AsInteger:=Usuario.GetValue<Integer>('USU_CODIGO');
+    FreeAndNil(Usuario); //objeto do GetUserFromToken; a variavel e reaproveitada abaixo para o usuario da resposta.
     DM.Query1.Open;
 
     //Token com o payload = avatar, codigo, login, nome, status, admin, gestor

@@ -2,6 +2,7 @@
 //2026.11.23 - Representante (VED_REPRESENTANTE) e comissoes do representante na venda; VEI_COMISSAO/VEI_COMISSAOREP pelo PAR_COMISSAOPOR (V = da capa), como no Firenet; ICM_CALCULACREDITOSN do item pelo CST do produto.
 //2026.11.19 - Logo do pedido (PDF) pelo CarregarLogoSVGFast (EMP_LOGOSVG), no lugar do logo_empresa_120x60.jpg.
 //2026.11.18 - Filtro de datas do listar lido com .AsDate (aaaa-mm-dd, formato do PettFieldDate do Brian) no lugar do StrToDate (dd/mm/aaaa).
+//2026.12.08 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
 unit Firenet.Vendas;
 
 interface
@@ -107,6 +108,7 @@ var
   Retorno, Usuario: TJSONObject;
   DataInicial, DataFinal: TDate;
 begin
+  Usuario:=nil;
   try
     Pagina     :=SoNumeros(Req.ContentFields.Field('pagina').AsString);
     Status     :=San(Req.ContentFields.Field('status').AsString);
@@ -163,6 +165,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function ListarConferencia(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -324,6 +327,7 @@ var
   VED_DESCRICAO, VED_STATUS, VED_TIPO: String;
   VED_VALOR: Extended;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO:=Req.ContentFields.Field('VED_CODIGO').AsInteger;
     VED_CONDICAO:=Req.ContentFields.Field('VED_CONDICAO').AsInteger;
@@ -369,6 +373,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Inserir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -378,6 +383,7 @@ var
   VED_FORMAPAGTO: String;
   VED_VALOR: Extended;
 begin
+  Usuario:=nil;
   try
     VED_CLIENTE:=Req.ContentFields.Field('VED_CLIENTE').AsInteger;
     VED_CONDICAO:=Req.ContentFields.Field('VED_CONDICAO').AsInteger;
@@ -454,6 +460,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -572,6 +579,7 @@ var
   Retorno, Usuario: TJSONObject;
   VED_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
 
@@ -606,6 +614,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function FecharVenda(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -613,6 +622,7 @@ var
   Retorno, Usuario: TJSONObject;
   VED_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
 
@@ -652,6 +662,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Conferido(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -659,6 +670,7 @@ var
   Retorno, Usuario: TJSONObject;
   VED_CODIGO: Integer;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
 
@@ -695,6 +707,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function EnviarPorEmail(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -703,6 +716,7 @@ var
   VED_CODIGO: Integer;
   Arquivo, CLI_EMAIL: String;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO:=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
     CLI_EMAIL:=San(Req.ContentFields.Field('CLI_EMAIL').AsString);
@@ -744,6 +758,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function ImprimirPedidoDeVendaFast(DM: TDMFirenet; Titulo, ArquivoPDF, Usuario: String): Boolean;
@@ -1043,6 +1058,7 @@ var
   ALTERAR_VALOR_UNITARIO, DESCONTO_EM_VALOR: Boolean;
   Aux: Extended;
 begin
+  Usuario:=nil;
   try
     VED_CODIGO            :=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
     VEI_CODIGO            :=SoNumeros(Req.ContentFields.Field('VEI_CODIGO').AsString);
@@ -1267,6 +1283,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function InserirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;
@@ -1277,6 +1294,7 @@ var
   ALTERAR_VALOR_UNITARIO, DESCONTO_EM_VALOR: Boolean;
   Aux: Extended;
 begin
+  Usuario:=nil;
   try
     VEI_PRODUTO           :=SoNumeros(Req.ContentFields.Field('VEI_PRODUTO').AsString);
     VED_CODIGO            :=SoNumeros(Req.ContentFields.Field('VED_CODIGO').AsString);
@@ -1566,6 +1584,7 @@ begin
       Result:=Retorno;
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function ExcluirItem(DM: TDMFirenet; Req: THorseRequest): TJSONObject;

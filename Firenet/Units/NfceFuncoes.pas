@@ -420,7 +420,7 @@ begin
           ValorParcela:=Decimais(ValorParcela,2);
           ValorParcelaSemDesconto:=Decimais(ValorParcelaSemDesconto,2);
           SomaParcelas:=SomaParcelas+ValorParcela;
-          SomaParcelasSemDesconto:=SomaParcelasSemDesconto+ValorParcela;
+          SomaParcelasSemDesconto:=SomaParcelasSemDesconto+ValorParcelaSemDesconto;
           {$ENDREGION}
 
           {$REGION 'verifica valor ultima parcela'}
@@ -463,7 +463,7 @@ begin
               DM.TBCondicoesCPG_FORMAPAGTO.Value,
               'NFCE-'+IntToStr(DM.TBNfceNFC_CODIGO.Value)+'/'+AlignText(IntToStr(ParcelaAtual),'0',2,taRight),
               IntToStr(DM.TBNfceNFC_VENDA.Value),
-              'LANCAMENTO AUTOMATICO NFCE-'+DM.TBNfeNFE_CODIGO.Value.ToString,
+              'LANCAMENTO AUTOMATICO NFCE-'+DM.TBNfceNFC_CODIGO.Value.ToString,
               'A',
               '',
               '',

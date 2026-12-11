@@ -1,3 +1,9 @@
+//Atualizacoes:
+//2026.11.30 - Libera o objeto do GetUserFromToken no fim das funcoes que o usam (vazava memoria a cada chamada).
+//2026.11.30 - Libera o objeto do GetUserFromToken depois do uso (vazava memoria a cada chamada).
+//2026.12.07 - Inserir refeito: empresa ja cadastrada (mesmo CNPJ) inclui o usuario com acesso pendente e avisa o responsavel da
+//             empresa (EMP_RESPONSAVEL) por e-mail; o Commit da Query2 sem a transacao iniciada dava erro depois de gravar, e o
+//             ramo da empresa existente nao devolvia resposta. Devolve a listagem com o aviso.
 unit Usuario.Empresas;
 
 interface
@@ -18,6 +24,9 @@ const
 
 implementation
 uses Funcoes;
+
+procedure IncluirUsuarioEmpresa(DM: TDMAngus; Empresa, Usuario: Integer); forward;
+procedure AvisarResponsavel(DM: TDMAngus; Empresa, Usuario: Integer); forward;
 
 procedure RegistrarRotas;
 begin
@@ -59,13 +68,16 @@ function Listar(DM: TDMAngus; Req: THorseRequest): TJSONObject;
 var Usuario, Retorno: TJSONObject;
 begin
   Usuario:=GetUserFromToken(Req);
+  try
+    FormMain.Logar(PrefixLog+'(listar) USU_CODIGO: '+Usuario.GetValue<String>('USU_CODIGO'));
 
-  FormMain.Logar(PrefixLog+'(listar) USU_CODIGO: '+Usuario.GetValue<String>('USU_CODIGO'));
-
-  DM.Query1.Close;
-  DM.Query1.SQL.Clear;
-  DM.Query1.SQL.Add('select * from USUEMP left join EMPRESAS on USE_EMPRESA=EMP_CODIGO where USE_USUARIO=:codigo order by EMP_NOME');
-  DM.Query1.ParamByName('codigo').AsInteger:=Usuario.GetValue<Integer>('USU_CODIGO');
+    DM.Query1.Close;
+    DM.Query1.SQL.Clear;
+    DM.Query1.SQL.Add('select * from USUEMP left join EMPRESAS on USE_EMPRESA=EMP_CODIGO where USE_USUARIO=:codigo order by EMP_NOME');
+    DM.Query1.ParamByName('codigo').AsInteger:=Usuario.GetValue<Integer>('USU_CODIGO');
+  finally
+    FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
+  end;
   DM.Query1.Open;
   DM.Query1.FetchAll;
 
@@ -168,10 +180,15 @@ begin
 end;
 
 function Inserir(DM: TDMAngus; Req: THorseRequest): TJSONObject;
+//empresa nova: cadastra com status N e o usuario como responsavel (acesso pendente) e avisa a Runtime. Empresa que ja existe (mesmo
+//CNPJ): inclui o usuario nela com o acesso pendente (USE_ACESSO='P') e avisa o responsavel da empresa (EMP_RESPONSAVEL) por e-mail.
+//Devolve a listagem das empresas do usuario (Listar) com o aviso em "aviso".
 var
-  EMP_CNPJ, EMP_FONE1, EMP_NOME: String;
-  Retorno, Usuario: TJSONObject;
+  EMP_CNPJ, EMP_FONE1, EMP_NOME, Situacao, Aviso: String;
+  EMP_CODIGO, USU_CODIGO: Integer;
+  Usuario: TJSONObject;
 begin
+  Usuario:=nil;
   try
     EMP_CNPJ :=FormatarCPFCNPJ(Req.ContentFields.Field('EMP_CNPJ').AsString);
     EMP_FONE1:=FormatarFone(Req.ContentFields.Field('EMP_FONE1').AsString);
@@ -186,49 +203,43 @@ begin
 
     FormMain.Logar(PrefixLog+'(inserir): '+EMP_CNPJ);
     Usuario:=GetUserFromToken(Req);
+    USU_CODIGO:=Usuario.GetValue<Integer>('USU_CODIGO');
 
-    {$REGION 'empresa já está cadastrada como cliente da Runtime?'}
     DM.Query1.Close;
-    DM.Query1.SQL.Clear;
-    DM.Query1.SQL.Add('select * from EMPRESAS where EMP_CNPJ=:cnpj');
+    DM.Query1.SQL.Text:='select EMP_CODIGO, EMP_NOME from EMPRESAS where EMP_CNPJ=:cnpj';
     DM.Query1.ParamByName('cnpj').AsString:=EMP_CNPJ;
     DM.Query1.Open;
-    if not DM.Query1.IsEmpty then
+    EMP_CODIGO:=DM.Query1.FieldByName('EMP_CODIGO').AsInteger;
+    if EMP_CODIGO<>0 then EMP_NOME:=DM.Query1.FieldByName('EMP_NOME').AsString;
+    DM.Query1.Close;
+
+    if EMP_CODIGO<>0 then
+    {$REGION 'empresa ja cadastrada no Angus: pede acesso ao responsavel'}
     begin
+      DM.Query1.SQL.Text:='select USE_ACESSO from USUEMP where USE_USUARIO=:usuario and USE_EMPRESA=:empresa';
+      DM.Query1.ParamByName('usuario').AsInteger:=USU_CODIGO;
+      DM.Query1.ParamByName('empresa').AsInteger:=EMP_CODIGO;
+      DM.Query1.Open;
+      Situacao:=DM.Query1.FieldByName('USE_ACESSO').AsString;
+      if not DM.Query1.IsEmpty then
+      begin
+        DM.Query1.Close;
+        if Situacao='P' then
+        raise Exception.Create('Você já pediu acesso a esta empresa. Aguarde a liberação pelo responsável.') else
+        raise Exception.Create('Esta empresa já está na sua lista.');
+      end;
+      DM.Query1.Close;
 
-      DM.Query2.Close;
-      DM.Query2.SQL.Clear;
-      DM.Query2.SQL.Add('select count(*) as QTDE from USUEMP left join EMPRESAS on USE_EMPRESA=EMP_CODIGO where USE_USUARIO=:usuario and USE_EMPRESA=:empresa');
-      DM.Query2.ParamByName('usuario').AsInteger:=Usuario.GetValue<Integer>('USU_CODIGO');
-      DM.Query2.ParamByName('empresa').AsInteger:=DM.Query1.FieldByName('EMP_CODIGO').AsInteger;
-      DM.Query2.Open;
-      if DM.Query2.FieldByName('QTDE').AsInteger > 0 then
-      raise Exception.Create('Empresa já cadastrada.');
-
-      DM.Query2.Close;
-      DM.Query2.SQL.Clear;
-      DM.Query2.SQL.Add('insert into USUEMP (USE_EMPRESA, USE_USUARIO, USE_ACESSO) values (:EMP_CODIGO, :USU_CODIGO, :USE_ACESSO)');
-      DM.Query2.ParamByName('EMP_CODIGO').AsInteger:=DM.Query1.FieldByName('EMP_CODIGO').AsInteger;
-      DM.query2.ParamByName('USU_CODIGO').AsInteger:=Usuario.GetValue<Integer>('USU_CODIGO');
-      DM.Query2.ParamByName('USE_ACESSO').AsString:='P'; //acesso pendente.
-      DM.Query2.ExecSQL;
-      DM.TRQuery2.Commit;
-
-      Retorno:=TJSONObject.Create;
-      Retorno.AddPair('erro','N');
-      Retorno.AddPair('msg','A empresa foi cadastrada, mas seu acesso ainda está pendente de liberação.');
-
-      //enviar email para rogerio@pett.com.br
-      EnviarEmailAngus(DM,'rogerio@pett.com.br','','Liberar acesso de usuario para empresa já cadastrada no Angus.',
-        'Empresa: '+DM.Query1.FieldByName('EMP_CODIGO').AsString+' - '+DM.Query1.FieldByName('EMP_NOME').AsString+'<br/><br/>'+
-        'Usuário: '+Usuario.GetValue<String>('USU_CODIGO')+' - '+Usuario.GetValue<String>('USU_NOME')+'<br/><br/>'
-      );
-
+      IncluirUsuarioEmpresa(DM,EMP_CODIGO,USU_CODIGO);
+      AvisarResponsavel(DM,EMP_CODIGO,USU_CODIGO);
+      Aviso:='A empresa '+EMP_NOME+' já está cadastrada no sistema. Seu pedido de acesso foi enviado ao responsável por ela e '+
+             'fica pendente até ser liberado.';
     end else
     {$ENDREGION}
 
-    {$REGION 'empresa ainda não cadastrada na Runtime.'}
+    {$REGION 'empresa ainda nao cadastrada: cria e avisa a Runtime'}
     begin
+      DM.TBEmpresas.Close;
       DM.TBEmpresas.Open;
       DM.TBEmpresas.Insert;
       DM.TBEmpresasEMP_API.Value:='';
@@ -241,50 +252,111 @@ begin
       DM.TBEmpresasEMP_HRATUALIZACAO.Value:=Time;
       DM.TBEmpresasEMP_HRCADASTRO.Value:=Time;
       DM.TBEmpresasEMP_NOME.Value:=EMP_NOME;
-      DM.TBEmpresasEMP_RESPONSAVEL.Value:=Usuario.GetValue<Integer>('USU_CODIGO');
+      DM.TBEmpresasEMP_RESPONSAVEL.Value:=USU_CODIGO;
       DM.TBEmpresasEMP_STATUS.Value:='N'; //nova.
       DM.TBEmpresas.Post;
+      EMP_CODIGO:=DM.TBEmpresasEMP_CODIGO.Value;
 
       DM.TBEmpresas.Edit;
-      DM.TBEmpresasEMP_HASH.Value:=THashMD5.GetHashString('EMP_'+DM.TBEmpresasEMP_CODIGO.Value.ToString);
+      DM.TBEmpresasEMP_HASH.Value:=THashMD5.GetHashString('EMP_'+EMP_CODIGO.ToString);
       DM.TBEmpresas.Post;
-
-      //cadastra a empresa para o usuario com acesso pendente.
-      DM.Query2.Close;
-      DM.Query2.SQL.Clear;
-      DM.Query2.SQL.Add('insert into USUEMP (USE_EMPRESA, USE_USUARIO, USE_ACESSO) values (:EMP_CODIGO, :USU_CODIGO, :USE_ACESSO)');
-      DM.Query2.ParamByName('EMP_CODIGO').AsInteger:=DM.TBEmpresasEMP_CODIGO.Value;
-      DM.query2.ParamByName('USU_CODIGO').AsInteger:=Usuario.GetValue<Integer>('USU_CODIGO');
-      DM.Query2.ParamByName('USE_ACESSO').AsString:='P'; //acesso pendente.
-      DM.TRQuery2.StartTransaction;
-      DM.Query2.ExecSQL;
-      DM.TRQuery2.Commit;
-
       DM.TBEmpresas.Close;
 
-      //enviar email para rogerio@pett.com.br
-      EnviarEmailAngus(DM,'rogerio@pett.com.br','','Nova empresa cadastrada no Angus.',
-        'Empresa: '+DM.TBEmpresasEMP_CODIGO.Value.ToString+' - '+DM.TBEmpresasEMP_NOME.Value+'<br/><br/>'+
-        'Usuário: '+Usuario.GetValue<String>('USU_CODIGO')+' - '+Usuario.GetValue<String>('USU_NOME')+'<br/><br/>'
-      );
+      IncluirUsuarioEmpresa(DM,EMP_CODIGO,USU_CODIGO);
 
-      Result:=Listar(DM,Req);
+      //o e-mail nao interrompe o cadastro: a empresa ja foi gravada.
+      try
+        EnviarEmailAngus(DM,'rogerio@pett.com.br','','Nova empresa cadastrada no Angus.',
+          'Empresa: '+EMP_CODIGO.ToString+' - '+EMP_NOME+'<br/><br/>'+
+          'Usuário: '+USU_CODIGO.ToString+' - '+Usuario.GetValue<String>('USU_NOME','')+'<br/><br/>');
+      except on ex:Exception do
+        FormMain.Logar(PrefixLog+'(inserir) e-mail da empresa nova: '+ex.Message);
+      end;
+      Aviso:='Empresa cadastrada. Ela fica em processo de criação até ser liberada pela Runtime.';
     end;
     {$ENDREGION}
+
+    FreeAndNil(Usuario);
+    Result:=Listar(DM,Req);
+    Result.AddPair('aviso',Aviso);
+
   except on ex:exception do
     begin
-      Retorno:=TJSONObject.Create;
-      Retorno.AddPair('erro','S');
-      Retorno.AddPair('token','valido');
-      Retorno.AddPair('msg',ex.Message);
-      Result:=Retorno;
+      FormMain.Logar(PrefixLog+'(inserir) exception: '+ex.Message);
+      Result:=TJSONObject.Create;
+      Result.AddPair('erro','S');
+      Result.AddPair('token','valido');
+      Result.AddPair('msg',ex.Message);
     end;
   end;
+  FreeAndNil(Usuario); //o GetUserFromToken cria um objeto novo a cada chamada.
 end;
 
 function Excluir(DM: TDMAngus; Req: THorseRequest): TJSONObject;
 begin
   //ainda nao disponível.
+end;
+
+//###### AUXILIARES #######
+
+procedure IncluirUsuarioEmpresa(DM: TDMAngus; Empresa, Usuario: Integer);
+//vinculo usuario x empresa com o acesso pendente (P), numa transacao propria da Query2 (antes o Commit era chamado sem a transacao
+//ter sido iniciada, e dava erro depois de gravar).
+begin
+  DM.Query2.Close;
+  DM.Query2.SQL.Text:='insert into USUEMP (USE_EMPRESA, USE_USUARIO, USE_ACESSO) values (:empresa, :usuario, ''P'')';
+  DM.Query2.ParamByName('empresa').AsInteger:=Empresa;
+  DM.Query2.ParamByName('usuario').AsInteger:=Usuario;
+  if DM.TRQuery2.Active then DM.TRQuery2.Commit;
+  DM.TRQuery2.StartTransaction;
+  try
+    DM.Query2.ExecSQL;
+    DM.TRQuery2.Commit;
+  except
+    DM.TRQuery2.Rollback;
+    raise;
+  end;
+end;
+
+procedure AvisarResponsavel(DM: TDMAngus; Empresa, Usuario: Integer);
+//e-mail ao responsavel da empresa (EMP_RESPONSAVEL) com o pedido de acesso do usuario novo. Sem responsavel com e-mail, avisa a
+//Runtime, como antes. Erro no envio so vai para o log (o pedido ja foi gravado).
+var
+  Para, NomeEmpresa, NomeResponsavel, NomeUsuario, EmailUsuario: String;
+begin
+  try
+    DM.Query1.Close;
+    DM.Query1.SQL.Text:='select EMP_NOME, USU_NOME, USU_EMAIL from EMPRESAS left join USUARIOS on EMP_RESPONSAVEL=USU_CODIGO '+
+                        'where EMP_CODIGO=:empresa';
+    DM.Query1.ParamByName('empresa').AsInteger:=Empresa;
+    DM.Query1.Open;
+    NomeEmpresa:=DM.Query1.FieldByName('EMP_NOME').AsString;
+    NomeResponsavel:=DM.Query1.FieldByName('USU_NOME').AsString;
+    Para:=Trim(DM.Query1.FieldByName('USU_EMAIL').AsString);
+    DM.Query1.Close;
+
+    DM.Query1.SQL.Text:='select USU_NOME, USU_EMAIL from USUARIOS where USU_CODIGO=:usuario';
+    DM.Query1.ParamByName('usuario').AsInteger:=Usuario;
+    DM.Query1.Open;
+    NomeUsuario:=DM.Query1.FieldByName('USU_NOME').AsString;
+    EmailUsuario:=DM.Query1.FieldByName('USU_EMAIL').AsString;
+    DM.Query1.Close;
+
+    if Para='' then
+    begin
+      FormMain.Logar(PrefixLog+'(inserir) empresa '+Empresa.ToString+' sem responsavel com e-mail: aviso para a Runtime.');
+      Para:='rogerio@pett.com.br';
+      NomeResponsavel:='Runtime';
+    end;
+
+    EnviarEmailAngus(DM,Para,'','Pedido de acesso à empresa '+NomeEmpresa,
+      'Olá, '+NomeResponsavel+'.<br/><br/>'+
+      'O usuário <b>'+NomeUsuario+'</b> ('+EmailUsuario+') pediu acesso à empresa <b>'+NomeEmpresa+'</b> no Angus.<br/><br/>'+
+      'O acesso dele fica pendente até ser liberado. Se você não conhece este usuário, não libere o acesso.<br/><br/>'+
+      'Para liberar ou recusar, entre em contato com a Runtime Sistemas.<br/><br/>');
+  except on ex:Exception do
+    FormMain.Logar(PrefixLog+'(inserir) e-mail ao responsavel: '+ex.Message);
+  end;
 end;
 
 end.
