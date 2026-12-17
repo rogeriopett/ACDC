@@ -1,3 +1,5 @@
+//Atualizacoes:
+//2026.12.16 - Logo da empresa = EMP_LOGOSVG da base (op logosvg); o envio aceita só SVG e grava na base (op logo).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -14,7 +16,7 @@ import { PettModal } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
-import BarraSuperior from '../../Componentes/BarraSuperior';
+import BarraSuperior, { atualizarLogoEmpresa, svgParaUrl } from '../../Componentes/BarraSuperior';
 import ColunaCentral from '../../Componentes/ColunaCentral';
 import Rodape from '../../Componentes/Rodape';
 import { getFoneMask, tratarCatch } from '../../Funcoes';
@@ -55,10 +57,26 @@ function EmpresaPerfil() {
     const [ operacao, setOperacao ] = useState('visualizar');
     const [ showModal, setShowModal ] = useState(false);
     const [ arquivo, setArquivo ] = useState('');
+    const [ logo, setLogo ] = useState('');
 
     useEffect(() => {
         visualizar(1);
+        lerLogo();
     },[]);
+
+    //logo SVG gravada na base da empresa (EMPRESA.EMP_LOGOSVG), a mesma dos relatórios e da barra superior.
+    async function lerLogo() {
+        const formData = new FormData();
+        formData.set('op','logosvg');
+        formData.set('empresa',empresaSelecionada.value);
+        try {
+            const response = await Api.post('firenet/empresa',formData);
+            if (response.data.erro==='S') throw response;
+            setLogo(svgParaUrl(response.data.msg));
+        } catch (error) {
+            tratarCatch('EmpresaPerfil lerLogo',error,logout);
+        }
+    }
 
     function cancelarEdicao() {
         setEmpresa(empresaOri);
@@ -140,21 +158,24 @@ function EmpresaPerfil() {
     
     async function enviarImagem() {
         if (arquivo) {
-            const imagedata = document.querySelector('input[type="file"]').files[0];
+            if (!arquivo.name.toLowerCase().endsWith('.svg')) {
+                PettMensagem.erro('Ooops!','Envie a logo em SVG.');
+                return;
+            }
             var formData = new FormData();
             formData.set('op','logo');
-            formData.set('arquivo',imagedata);
+            formData.set('arquivo',arquivo);
             formData.set('empresa',empresaSelecionada.value);
             try {
                 const response = await Api.post('firenet/empresa',formData);
                 if (response.data.erro==="S") throw response;
                 PettMensagem.sucesso('Yesss!',response.data.msg);
-                const registro = {...empresa, EMP_LOGO: response.data.logo }
-                setEmpresa(registro);
-                // setarLogo(response.data.logo);
+                setLogo(svgParaUrl(response.data.logo));
+                atualizarLogoEmpresa(empresaSelecionada.value, response.data.logo);
             } catch (error) {
                 tratarCatch('EmpresaPerfil enviarImagem',error,logout);
             }
+            setArquivo('');
             setShowModal(false);
         } else {
             PettMensagem.erro('Ooops!','Voce não selecionou nenhum arquivo');
@@ -173,9 +194,9 @@ function EmpresaPerfil() {
             <ColunaCentral left="false" right="false" className="container-fluid pt-3">
                 <div className="row mt-3">
                     <div className="col-xl-2 col-lg-3 col-md-3 col-sm-12 mb-3 d-flex justify-content-center">
-                        <img className="img-thumbnail img-fluid rounded shadow-sm" style={{maxHeight: '160px'}} src={empresa.EMP_LOGO} alt="foto" onClick={() => setShowModal(true)}/>
-                        {/* <img className="img-thumbnail img-fluid rounded shadow-sm" style={{maxHeight: '160px'}} src="http://localhost:9000/arquivo?op=logo&empresa=46819e53232d374162f174152402d196" alt="foto" onClick={() => setShowModal(true)}/> */}
-                        {/* <img className="img-thumbnail img-fluid rounded shadow-sm" style={{maxHeight: '160px'}} src="http://localhost:9000/arquivo?op=profile&f=82a38034149b57f9e42aab5d34b9c5e9.PNG" alt="foto" onClick={() => setShowModal(true)}/> */}
+                        {logo
+                            ? <img className="img-thumbnail img-fluid rounded shadow-sm" style={{maxHeight: '160px', maxWidth: '100%', cursor: 'pointer'}} src={logo} alt="Logo da empresa" title="Clique para trocar a logo" onClick={() => setShowModal(true)}/>
+                            : <PettButton caption="Enviar logo (SVG)" icone="upload_to_cloud" click={() => setShowModal(true)}/>}
                     </div>
                 </div>
 
@@ -211,7 +232,8 @@ function EmpresaPerfil() {
         <Rodape />
 
         <PettModal show={showModal} onHide={() => setShowModal(false)} title="Logo da Empresa." fechar={false} size="md" position="top">
-            <PettFile label="ARQUIVO" name="arquivo" onChange={(e) => setArquivo(e.target.files[0])}/>
+            <PettFile label="ARQUIVO SVG" name="arquivo" accept=".svg,image/svg+xml" onChange={(e) => setArquivo(e.target.files[0])}/>
+            <small className="d-block mt-2">A logo fica na base da empresa e aparece nos relatórios e na barra superior.</small>
             <PettModal.Footer>
                 <PettButton caption="Enviar" icone="upload_to_cloud" click={enviarImagem} variant="green"/>
                 <PettButton caption="Cancelar" icone="cancel" click={() => setShowModal(false)} variant="red"/>

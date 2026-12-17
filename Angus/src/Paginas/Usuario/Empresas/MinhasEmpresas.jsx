@@ -1,11 +1,16 @@
 //Atualizacoes:
 //2026.12.07 - Nova empresa: mostra o aviso do Phill (empresa criada, ou empresa ja cadastrada com o pedido de acesso enviado ao
 //             responsavel e pendente); imports na ordem padrao.
+//2026.12.16 - Campo NOME CURTO PARA IDENTIFICACAO (EMP_NOMECURTO) abaixo da razao social; a empresa escolhida leva o nomecurto.
+//2026.12.17 - CNPJ primeiro; na empresa nova e um PettFieldLoc que consulta o CNPJ (op consultarcnpj) e preenche a razao social.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
+import { PettFieldLoc } from 'pett-componentes';
 import { PettFieldMask } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
 import { PettGrid } from 'pett-componentes';
@@ -16,7 +21,7 @@ import { PettMensagem } from 'pett-componentes';
 import Api from '../../../Api';
 import { AuthContext } from '../../../Contextos/Auth';
 import ColunaCentral from '../../../Componentes/ColunaCentral';
-import { formatarDataStr2, getFoneMask, tratarCatch } from '../../../Funcoes';
+import { formatarDataStr2, getFoneMask, soNumeros, tratarCatch } from '../../../Funcoes';
 import Logo from "../../../Imagens/logo_runtime_color.svg";
 import './MinhasEmpresas.css';
 
@@ -26,6 +31,8 @@ function MinhasEmpresas() {
     //const { empresaSelecionada, usuarioEmpresas, setarEmpresa } = useContext(AuthContext);
 
     const [ carregando, setCarregando ] = useState(false);
+    const [ cnpjConsultado, setCnpjConsultado ] = useState('');
+    const [ consultandoCnpj, setConsultandoCnpj ] = useState(false);
     const [ enviando, setEnviando ] = useState(false);
     const [ listagem, setListagem ] = useState([]);
     const [ operacao, setOperacao ] = useState('inserir');
@@ -34,6 +41,7 @@ function MinhasEmpresas() {
         EMP_HASH: '',
         EMP_FONE1: '',
         EMP_NOME: '',
+        EMP_NOMECURTO: '',
     });
     
     async function listar() {
@@ -62,11 +70,13 @@ function MinhasEmpresas() {
             EMP_HASH: '',
             EMP_FONE1: '',
             EMP_NOME: '',
+        EMP_NOMECURTO: '',
         });
     }
 
     function novo() {
         registroNulo();
+        setCnpjConsultado('');
         setOperacao('inserir');
     }
 
@@ -78,6 +88,7 @@ function MinhasEmpresas() {
         formData.set('EMP_CODIGO',empresa.EMP_HASH ?? '');
         formData.set('EMP_FONE1',empresa.EMP_FONE1 ?? '');
         formData.set('EMP_NOME',empresa.EMP_NOME ?? '');
+        formData.set('EMP_NOMECURTO',empresa.EMP_NOMECURTO ?? '');
         try {
             const response = await Api.post('usuario/empresas',formData);
             if (response.data.erro==="S") throw response;
@@ -89,6 +100,35 @@ function MinhasEmpresas() {
             tratarCatch('MinhasEmpresas listar',error,logout);
         }
         setEnviando(false);
+    }
+
+    // consulta o CNPJ (op consultarcnpj, BrasilAPI pelo Phill) e preenche a razão social. Pela lupa sempre; ao sair do campo, só
+    // quando o CNPJ mudou desde a última consulta.
+    async function consultarCnpj(lupa) {
+        const cnpj = soNumeros(empresa.EMP_CNPJ);
+        if (cnpj.length!==14) {
+            if (lupa) PettMensagem.aviso('Ooopss!','Digite o CNPJ completo.');
+            return;
+        }
+        if (!lupa && cnpj===cnpjConsultado) return;
+        setCnpjConsultado(cnpj);
+        setConsultandoCnpj(true);
+        const formData = new FormData();
+        formData.set('op','consultarcnpj');
+        formData.set('EMP_CNPJ',empresa.EMP_CNPJ);
+        try {
+            const response = await Api.post('usuario/empresas',formData);
+            if (response.data.erro==='S') throw response;
+            const dados = response.data.msg;
+            setEmpresa(atual => ({ ...atual, EMP_NOME: dados.EMP_NOME || atual.EMP_NOME }));
+            if (dados.CADASTRADA==='S')
+                PettMensagem.info('Empresa já cadastrada','Esta empresa já está no sistema. Ao salvar, o seu pedido de acesso vai para o responsável por ela.');
+            else if (dados.SITUACAO && dados.SITUACAO!=='ATIVA')
+                PettMensagem.aviso('Atenção','Situação do CNPJ na Receita Federal: '+dados.SITUACAO+'.');
+        } catch (error) {
+            tratarCatch('MinhasEmpresas consultarCnpj',error,logout);
+        }
+        setConsultandoCnpj(false);
     }
 
     async function getRegistro(codigo) {
@@ -138,7 +178,8 @@ function MinhasEmpresas() {
             
             const empresaParaSelecionar = {
                 value: dados.EMP_HASH,
-                label: dados.EMP_NOME
+                label: dados.EMP_NOME,
+                nomecurto: dados.EMP_NOMECURTO || ''
             };
             setarEmpresa(empresaParaSelecionar);
 
@@ -169,13 +210,13 @@ function MinhasEmpresas() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.EMP_STATUS==='A'}>
-                    <span className="badge bg-success">ATIVA</span>
+                    <PettBadge variant="green">ATIVA</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.EMP_STATUS==='I'}>
-                    <span className="badge bg-danger">INATIVA</span>
+                    <PettBadge variant="red">INATIVA</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.EMP_STATUS==='N'}>
-                    <span className="badge bg-primary">NOVA</span>
+                    <PettBadge variant="blue">NOVA</PettBadge>
                 </PettIf>
             </React.Fragment>
         );
@@ -185,13 +226,13 @@ function MinhasEmpresas() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.USE_ACESSO==='S'}>
-                    <span className="badge bg-success">SIM</span>
+                    <PettBadge variant="green">SIM</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.USE_ACESSO==='N'}>
-                    <span className="badge bg-danger">NÃO</span>
+                    <PettBadge variant="red">NÃO</PettBadge>
                 </PettIf>                
                 <PettIf condicional={rowData.USE_ACESSO==='P'}>
-                    <span className="badge bg-warning text-dark">EM ANÁLISE</span>
+                    <PettBadge variant="yellow">EM ANÁLISE</PettBadge>
                 </PettIf>                
             </React.Fragment>
         );
@@ -204,14 +245,15 @@ function MinhasEmpresas() {
                     <a href={import.meta.env.VITE_URL_SITE}><img src={Logo} style={{maxWidth: '230px'}} className=""/></a>
                     <div className="row mt-3 g-1">
                         <h6 className="text-light mb-4">Editar Empresa</h6>
-                        <PettFieldText size="col-lg-12 col-md-12 col-sm-12" label="RAZÃO SOCIAL" name="EMP_NOME" value={empresa.EMP_NOME} set={setEmpresa} required={true} upper={false}/>
                         <PettFieldMask size="col-lg-12 col-md-12 col-sm-12" label="CNPJ" name="EMP_CNPJ" value={empresa.EMP_CNPJ} set={setEmpresa} required={true} mask="99.999.999/9999-99" readOnly disabled/>
+                        <PettFieldText size="col-lg-12 col-md-12 col-sm-12" label="RAZÃO SOCIAL" name="EMP_NOME" value={empresa.EMP_NOME} set={setEmpresa} required={true} upper={false}/>
+                        <PettFieldText size="col-lg-12 col-md-12 col-sm-12" label="NOME CURTO PARA IDENTIFICACAO" name="EMP_NOMECURTO" value={empresa.EMP_NOMECURTO} set={setEmpresa} length={50} upper={false}/>
                         <PettFieldMask size="col-lg-12 col-md-12 col-sm-12" label="FONE COM WHATSAPP" name="EMP_FONE1" value={empresa.EMP_FONE1} set={setEmpresa} required={true} mask={getFoneMask(empresa.EMP_FONE1)}/>
                     </div>
 
                     <div className="mb-5 mt-3">
                         { enviando
-                            ? <PettButton className="w-100 mb-3" caption="Verificando..." icone="wait" animado variant="green" size="lg" disabled={true}/>
+                            ? <PettButton className="w-100 mb-3" caption="Verificando..." icone="loading_white" variant="green" size="lg" disabled={true}/>
                             : <PettButton className="w-100 mb-3" caption="Salvar" icone="done_branco" click={salvar} variant="green" size="lg"/>
                         }
                         <PettButton className="w-100 mb-3" caption="Cancelar" icone="cancel_branco" click={cancelar} variant="red" size="lg"/>
@@ -226,8 +268,9 @@ function MinhasEmpresas() {
                     <a href={import.meta.env.VITE_URL_SITE}><img src={Logo} style={{maxWidth: '230px'}} className=""/></a>
                     <div className="row mt-3 g-1">
                         <h6 className="text-light mb-4">Nova Empresa</h6>
+                        <PettFieldLoc size="col-lg-12 col-md-12 col-sm-12" label="CNPJ" name="EMP_CNPJ" value={empresa.EMP_CNPJ} set={setEmpresa} mask="99.999.999/9999-99" carregando={consultandoCnpj} onClick={() => consultarCnpj(true)} onBlur={() => consultarCnpj(false)}/>
                         <PettFieldText size="col-lg-12 col-md-12 col-sm-12" label="RAZÃO SOCIAL" name="EMP_NOME" value={empresa.EMP_NOME} set={setEmpresa} required={true} upper={false}/>
-                        <PettFieldMask size="col-lg-12 col-md-12 col-sm-12" label="CNPJ" name="EMP_CNPJ" value={empresa.EMP_CNPJ} set={setEmpresa} required={true} mask="99.999.999/9999-99"/>
+                        <PettFieldText size="col-lg-12 col-md-12 col-sm-12" label="NOME CURTO PARA IDENTIFICACAO" name="EMP_NOMECURTO" value={empresa.EMP_NOMECURTO} set={setEmpresa} length={50} upper={false}/>
                         <PettFieldMask size="col-lg-12 col-md-12 col-sm-12" label="FONE COM WHATSAPP" name="EMP_FONE1" value={empresa.EMP_FONE1} set={setEmpresa} required={true} mask={getFoneMask(empresa.EMP_FONE1)}/>
                     </div>
 

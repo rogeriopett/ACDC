@@ -1,7 +1,10 @@
 //Atualizacoes:
 //2026.12.04 - Lista quando o modal abre (useEffect no showModal); antes listava ao montar a tela, mesmo com o modal fechado.
-import { useContext, useEffect, useState } from 'react';
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao filtrar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
@@ -10,31 +13,35 @@ import { PettModal } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import Sentinela from '../Sentinela';
 
 function NaturezasLoc(props) {
     const { logout } = useContext(AuthContext);
     const { listagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/naturezas', 'NaturezasLoc listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ NAT_CODIGO: '', NAT_DESCRICAO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('NaturezasLoc', { NAT_CODIGO: '', NAT_DESCRICAO: '' });
+    // grava a pesquisa (ultima pesquisa do usuario, SQLS) e lista.
+    const pesquisar = () => { gravarPesquisa(pesquisa); listar(pesquisa, true); };
     
     // Handlers que chamam os métodos do Hook passando contexto local
-    const hPesquisar = () => { listar(pesquisa, true); }
+    const hPesquisar = () => { pesquisar(); }
 
     useEffect(() => {
         // lista so quando o modal abre (montado na tela, ele ficava fechado e listava a toa).
-        if (props.showModal) listar(pesquisa, true);
+        if (props.showModal) listar(carregarPesquisa(), true);
         //eslint-disable-next-line
     },[props.showModal]);
 
     function reset() {
         const pesquisaVazia = { NAT_CODIGO: '', NAT_DESCRICAO: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
     const localizarKeyDown = (e) => {
         if (e.keyCode === 13) {
-            listar(pesquisa,true);
+            pesquisar();
         }
     } 
 
@@ -53,10 +60,10 @@ function NaturezasLoc(props) {
     const bodyEntradaSaida = (rowData) => {
         return <>
             <PettIf condicional={rowData.NAT_ENTRADASAIDA==='S'}>
-                <span className="badge bg-success">SAIDA</span>
+                <PettBadge variant="green">SAIDA</PettBadge>
             </PettIf>
             <PettIf condicional={rowData.NAT_ENTRADASAIDA==='E'}>
-                <span className="badge bg-primary">ENTRADA</span>
+                <PettBadge variant="blue">ENTRADA</PettBadge>
             </PettIf>
         </>
     }
@@ -64,10 +71,10 @@ function NaturezasLoc(props) {
     const bodyMovEstoque = (rowData) => {
         return <>
             <PettIf condicional={rowData.NAT_MOVIMENTAESTOQUE==='S'}>
-                <span className="badge bg-success">SIM</span>
+                <PettBadge variant="green">SIM</PettBadge>
             </PettIf>
             <PettIf condicional={rowData.NAT_MOVIMENTAESTOQUE==='N'}>
-                <span className="badge bg-danger">NÃO</span>
+                <PettBadge variant="red">NÃO</PettBadge>
             </PettIf>
         </>
     }
@@ -75,10 +82,10 @@ function NaturezasLoc(props) {
     const bodyMovFinanceiro = (rowData) => {
         return <>
             <PettIf condicional={rowData.NAT_MOVIMENTAFINANCEIRO==='S'}>
-                <span className="badge bg-success">SIM</span>
+                <PettBadge variant="green">SIM</PettBadge>
             </PettIf>
             <PettIf condicional={rowData.NAT_MOVIMENTAFINANCEIRO==='N'}>
-                <span className="badge bg-danger">NÃO</span>
+                <PettBadge variant="red">NÃO</PettBadge>
             </PettIf>
         </>
     }

@@ -1,9 +1,11 @@
 //Atualizacoes:
 //2026.12.10 - Criado: cadastro dos modulos do Angus (MODULOS do angus.fdb). Os itens do menu e as rotas do Phill ligados a um modulo
 //             so valem para as empresas com o modulo habilitado (Empresas > Modulos da Empresa). So o admin (Runtime) altera.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
@@ -99,10 +101,10 @@ function Modulos() {
     const bodyStatus = (registro) => (
         <React.Fragment>
             <PettIf condicional={registro.MOD_STATUS==='A'}>
-                <span className="badge bg-success">ATIVO</span>
+                <PettBadge variant="green">ATIVO</PettBadge>
             </PettIf>
             <PettIf condicional={registro.MOD_STATUS==='I'}>
-                <span className="badge bg-danger">INATIVO</span>
+                <PettBadge variant="red">INATIVO</PettBadge>
             </PettIf>
         </React.Fragment>
     );
@@ -137,7 +139,7 @@ function Modulos() {
         <PettModal show={showModulo} title={modulo.NOVO ? 'Novo Módulo' : 'Editar Módulo'} size="lg" position="top" onHide={() => setShowModulo(false)}>
             <div className="row g-1">
                 <PettFieldText size="col-3" label="CÓDIGO" name="MOD_CODIGO" value={String(modulo.MOD_CODIGO)} set={setModulo} keyfilter="int" readOnly={!modulo.NOVO} disabled={!modulo.NOVO}/>
-                <PettFieldText size="col-6" label="DESCRIÇÃO" name="MOD_DESCRICAO" value={modulo.MOD_DESCRICAO} set={setModulo} upper/>
+                <PettFieldText size="col-6" label="DESCRIÇÃO" name="MOD_DESCRICAO" value={modulo.MOD_DESCRICAO} set={setModulo} upper={false}   />
                 <PettFieldDrop size="col-3" label="STATUS" name="MOD_STATUS" value={modulo.MOD_STATUS} set={setModulo} options={selectAtivoInativo} disabled={modulo.NOVO}/>
             </div>
             <PettModal.Footer>

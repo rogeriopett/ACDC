@@ -1,7 +1,10 @@
 //Atualizacoes:
 //2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import React, { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
@@ -13,6 +16,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -29,7 +33,7 @@ function Taxas() {
     const { logout } = useContext(AuthContext);
     const { imprimir } = useRelatorio('firenet/taxas', 'Taxas imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/taxas', 'Taxas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ TAX_CODIGO: '', TAX_DESCRICAO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Taxas', { TAX_CODIGO: '', TAX_DESCRICAO: '' });
     const vazio = { TAX_CODIGO: '', TAX_DESCRICAO: '', TAX_DTCADASTRO: '', TAX_STATUS: 'A', TAX_TIPO: 'V', TAX_VALOR: '0' };
     const {
         cancelarEdicao,
@@ -52,15 +56,16 @@ function Taxas() {
     const hExcluir   = () => excluir(taxa, () => listar(pesquisa, true));
     const hEditar    = () => editar(taxa);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { TAX_CODIGO: '', TAX_DESCRICAO: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
@@ -77,10 +82,10 @@ function Taxas() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.TAX_TIPO==='V'}>
-                    <span className="badge bg-primary">VALOR</span>
+                    <PettBadge variant="blue">VALOR</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.TAX_TIPO==='P'}>
-                    <span className="badge bg-info text-dark">PORCENTAGEM</span>
+                    <PettBadge variant="teal">PORCENTAGEM</PettBadge>
                 </PettIf>
             </React.Fragment>
         );

@@ -1,6 +1,9 @@
+//Atualizacoes:
+//2026.12.17 - Badge do Bootstrap (span com className="badge") trocado pelo PettBadge.
 import { useContext, useEffect, useState } from "react";
 import { Link } from 'react-router-dom';
 
+import { PettBadge } from "pett-componentes";
 import { PettColumn } from "pett-componentes";
 import { PettGrid } from "pett-componentes";
 import { PettIcon } from "pett-componentes";
@@ -41,7 +44,7 @@ function ListagemArquivos(props) {
         
     const opcoesRegistro = (rowData) => {
         return <>
-            <span className="btn badge bg-info text-black" style={{cursor: 'pointer'}} onClick={() => {navigator.clipboard.writeText(rowData.pasta+rowData.nome)}}>Copiar endereço</span>
+            <span style={{cursor: 'pointer'}} onClick={() => {navigator.clipboard.writeText(rowData.pasta+rowData.nome)}}><PettBadge variant="teal">Copiar endereço</PettBadge></span>
             <Link to="" onClick={() => excluir({ 'codigo': rowData.codigo, 'nome': rowData.nome })} title="Excluir"><PettIcon name="waste"/></Link>
         </>
     } 

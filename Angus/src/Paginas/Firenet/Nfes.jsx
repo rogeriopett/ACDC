@@ -38,6 +38,10 @@
 //             excluiritens, como o menu Itens do FormNfe) e a quantidade total ao lado (o Total Quantidade do Firenet).
 //2026.12.09 - Reordenar e Excluir Todos em dois botoes, no lugar do menu Itens.
 //2026.12.10 - Aviso de ambiente de homologacao (PAR_TIPOAMBIENTE da op parametros, buscada ao abrir a tela; 1 = producao, 2 = homologacao).
+//2026.12.15 - Imprimir: etiqueta para embalagem do pedido da nota na impressora de etiquetas (op etiquetapplb), pelo Rocker.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS); o Limpar
+//             volta o periodo do mes atual sem recarregar a pagina.
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -62,6 +66,7 @@ import { PettTabPanel } from 'pett-componentes';
 
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CLIENTES, CONDICOES, FORNECEDORES, NATUREZAS, VENDEDORES  } from '../../Hooks/useLocalizar';
 import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
 import AtualizarItens from './AtualizarItens';
@@ -86,6 +91,7 @@ import EmailsEnviar from './EmailsEnviar';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
 import WhatsAppEnviar from '../../Componentes/WhatsAppEnviar';
 import ZiparDFE from '../../Componentes/ZiparDFE';
+import { imprimirEtiquetasPPLB } from '../../Rocker';
 import { selectDiaVencimento, selectFinalidadeNfe, selectFormaPagamento, selectFrete, selectGovernamental, selectGovernamentalOp, selectIntermediador, selectNotaCredito, selectNotaDebito, selectStatusVendas, selectTipoAtendimento, selectTipoConsumidor, selectTipoEmissaoNfe, selectTipoOperacao } from '../../Combox.js';
 import { base64ParaBytes, baixarBase64, pdfViewer, primeiroDiaMes, ultimoDiaMes, formatarDataStr, formatarDataStr2, formatarMoeda, tratarCatch, formatarDataFb, hoje, formatarMoedaStr } from '../../Funcoes';
 
@@ -108,8 +114,7 @@ function Nfes() {
     const [ final, setFinal ] = useState(false);
     const [ erro, setErro ] = useState(false);
     const [ disableFields, setDisableFields ] = useState(true);
-    const [ pesquisa, setPesquisa ] = useState({
-        // campo: 'CLI_NOME',
+    const pesquisaVazia = {
         datainicial: formatarDataFb(primeiroDiaMes()),
         datafinal: formatarDataFb(ultimoDiaMes()),
         NFE_CLIENTE: '',
@@ -117,7 +122,8 @@ function Nfes() {
         NFE_NOME: '',
         NFE_PEDIDOCLIENTE: '',
         NFE_STATUS: 'T',
-    });
+    };
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Nfes', pesquisaVazia);
     const [ nfeOri, setNfeOri ] = useState({});
     const [ nfe, setNfe ] = useState({
         NFE_CLIENTE: '',
@@ -155,7 +161,8 @@ function Nfes() {
     const [ showGerarBoletos, setShowGerarBoletos ] = useState(false);
     const [ homologacao, setHomologacao ] = useState(false); // PAR_TIPOAMBIENTE = 2
 
-    async function listar(nPagina,bFinal,bLimpar) {
+    // p: filtros da pesquisa (a ultima pesquisa salva, ao abrir a tela; senao, a da tela).
+    async function listar(nPagina,bFinal,bLimpar,p = pesquisa) {
         if (!bFinal) {
             setCarregando(true);    
             const novaPagina=nPagina+1;
@@ -164,13 +171,13 @@ function Nfes() {
             formData.set('op', 'listar');
             formData.set('pagina', novaPagina);
             formData.set('empresa', empresaSelecionada.value);
-            formData.set('datainicial', formatarDataFb(pesquisa.datainicial));
-            formData.set('datafinal', formatarDataFb(pesquisa.datafinal));
-            formData.set('NFE_CLIENTE', pesquisa.NFE_CLIENTE);
-            formData.set('NFE_NOME', pesquisa.NFE_NOME);
-            formData.set('NFE_CODIGO', pesquisa.NFE_CODIGO);
-            formData.set('NFE_PEDIDOCLIENTE', pesquisa.NFE_PEDIDOCLIENTE);
-            formData.set('NFE_STATUS', pesquisa.NFE_STATUS);
+            formData.set('datainicial', formatarDataFb(p.datainicial));
+            formData.set('datafinal', formatarDataFb(p.datafinal));
+            formData.set('NFE_CLIENTE', p.NFE_CLIENTE);
+            formData.set('NFE_NOME', p.NFE_NOME);
+            formData.set('NFE_CODIGO', p.NFE_CODIGO);
+            formData.set('NFE_PEDIDOCLIENTE', p.NFE_PEDIDOCLIENTE);
+            formData.set('NFE_STATUS', p.NFE_STATUS);
             try {
                 const response = await Api.post('firenet/nfes',formData);
                 if (response.data.erro==='N') {
@@ -213,7 +220,12 @@ function Nfes() {
 
     // /nfes/:id abre a nota direto (Gerar/Abrir NFe de Vendas).
     useEffect(() => {
-        if (Number(id) > 0) visualizar(id); else setOperacao('');
+        if (Number(id) > 0) visualizar(id);
+        else {
+            setOperacao('listar');
+            setCarregando(true); // mostra o carregando (e segura o Sentinela) enquanto le a ultima pesquisa
+            carregarPesquisa().then((p) => listar(0,false,true,p));
+        }
     },[id]);
 
     // ambiente da NF-e (PAR_TIPOAMBIENTE, como o Phill le no envio: o primeiro caractere; 1 = producao, 2 = homologacao).
@@ -430,11 +442,19 @@ function Nfes() {
         setListagem([]);
         setPagina(0);
         setFinal(false);
+        gravarPesquisa(pesquisa);
         listar(0,false,true);
     };
 
+    // Limpar: volta a pesquisa padrao (mes atual), grava e lista.
     function reset() {
-        window.location.reload();
+        setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
+        setOperacao('listar');
+        setListagem([]);
+        setPagina(0);
+        setFinal(false);
+        listar(0,false,true,pesquisaVazia);
     };
 
     async function getRegistro(codigo) {
@@ -950,6 +970,21 @@ function Nfes() {
         }
     }
 
+    // etiqueta para embalagem do pedido de venda da nota (EtiquetaParaEmbalagem1Click do FormNfe): pelo Rocker.
+    async function etiquetaEmbalagem() {
+        if (!await PettMensagem.confirmar('Etiquetas', 'Imprimir etiqueta para embalagem?')) return;
+        PettMensagem.carregando('Processando...', 'Imprimindo as etiquetas...');
+        try {
+            const total = await imprimirEtiquetasPPLB('firenet/nfes', { empresa: empresaSelecionada.value, NFE_CODIGO: nfe.NFE_CODIGO });
+            PettMensagem.fechar();
+            PettMensagem.sucesso('Yessss!', total + (total===1 ? ' etiqueta enviada' : ' etiquetas enviadas') + ' para a impressora.');
+        } catch (error) {
+            PettMensagem.fechar();
+            if (error instanceof Error) PettMensagem.erro('Ah não!', error.message);
+            else tratarCatch('Nfes etiquetapplb', error, logout);
+        }
+    }
+
     async function baixarZip() {
         PettMensagem.carregando('Processando...', 'Gerando o ZIP dos XMLs...');
         try {
@@ -1069,22 +1104,24 @@ function Nfes() {
     const menuImprimir = [
         { rotulo: 'DANFE', onClick: () => danfe(false) },
         { rotulo: 'Baixar PDF do DANFE', onClick: () => danfe(true) },
+        { divisor: true },
+        { rotulo: 'Etiqueta para Embalagem (impressora de etiquetas)', onClick: etiquetaEmbalagem, disabled: !nfe.NFE_VENDA },
     ];
 
     const bodyStatus = (rowData) => {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.NFE_STATUS==='A'}>
-                    <span className="badge bg-primary">ABERTO</span>
+                    <PettBadge variant="blue">ABERTO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.NFE_STATUS==='F'}>
-                    <span className="badge bg-success">FINALIZADO</span>
+                    <PettBadge variant="green">FINALIZADO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.NFE_STATUS==='C'}>
-                    <span className="badge bg-danger">CANCELADO</span>
+                    <PettBadge variant="red">CANCELADO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.NFE_STATUS==='I'}>
-                    <span className="badge bg-warning">INUTILIZADO</span>
+                    <PettBadge variant="yellow">INUTILIZADO</PettBadge>
                 </PettIf>
             </React.Fragment>
         );
@@ -1128,26 +1165,26 @@ function Nfes() {
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Pedido: <span className="fw-bold">{nfe.NFE_VENDA}</span></div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Emissão: <span className="fw-bold">{formatarDataStr(nfe.NFE_DTEMISSAO)}</span></div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Status:&nbsp;
-                            <PettIf condicional={nfe.NFE_STATUS==='A'}><span className="badge bg-primary">ABERTO</span></PettIf>
-                            <PettIf condicional={nfe.NFE_STATUS==='C'}><span className="badge bg-danger">CANCELADO</span></PettIf>
-                            <PettIf condicional={nfe.NFE_STATUS==='F'}><span className="badge bg-success">FINALIZADO</span></PettIf>
-                            <PettIf condicional={nfe.NFE_STATUS==='I'}><span className="badge bg-warning">INUTILIZADO</span></PettIf>
+                            <PettIf condicional={nfe.NFE_STATUS==='A'}><PettBadge variant="blue">ABERTO</PettBadge></PettIf>
+                            <PettIf condicional={nfe.NFE_STATUS==='C'}><PettBadge variant="red">CANCELADO</PettBadge></PettIf>
+                            <PettIf condicional={nfe.NFE_STATUS==='F'}><PettBadge variant="green">FINALIZADO</PettBadge></PettIf>
+                            <PettIf condicional={nfe.NFE_STATUS==='I'}><PettBadge variant="yellow">INUTILIZADO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Entrada/Saída:&nbsp;
-                            <PettIf condicional={nfe.NFE_ENTRADASAIDA==='E'}><span className="badge bg-primary">ENTRADA</span></PettIf>
-                            <PettIf condicional={nfe.NFE_ENTRADASAIDA==='S'}><span className="badge bg-success">SAÍDA</span></PettIf>
+                            <PettIf condicional={nfe.NFE_ENTRADASAIDA==='E'}><PettBadge variant="blue">ENTRADA</PettBadge></PettIf>
+                            <PettIf condicional={nfe.NFE_ENTRADASAIDA==='S'}><PettBadge variant="green">SAÍDA</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Mov. Estoque:&nbsp;
-                            <PettIf condicional={nfe.NFE_MOVIMENTAESTOQUE==='S'}><span className="badge bg-success">SIM</span></PettIf>
-                            <PettIf condicional={nfe.NFE_MOVIMENTAESTOQUE==='N'}><span className="badge bg-danger">NÃO</span></PettIf>
+                            <PettIf condicional={nfe.NFE_MOVIMENTAESTOQUE==='S'}><PettBadge variant="green">SIM</PettBadge></PettIf>
+                            <PettIf condicional={nfe.NFE_MOVIMENTAESTOQUE==='N'}><PettBadge variant="red">NÃO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Mov. Financeiro:&nbsp;
-                            <PettIf condicional={nfe.NFE_MOVIMENTAFINANCEIRO==='S'}><span className="badge bg-success">SIM</span></PettIf>
-                            <PettIf condicional={nfe.NFE_MOVIMENTAFINANCEIRO==='N'}><span className="badge bg-danger">NÃO</span></PettIf>
+                            <PettIf condicional={nfe.NFE_MOVIMENTAFINANCEIRO==='S'}><PettBadge variant="green">SIM</PettBadge></PettIf>
+                            <PettIf condicional={nfe.NFE_MOVIMENTAFINANCEIRO==='N'}><PettBadge variant="red">NÃO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Modo Manual:&nbsp;
-                            <PettIf condicional={nfe.NFE_MANUAL==='S'}><span className="badge bg-danger">SIM</span></PettIf>
-                            <PettIf condicional={nfe.NFE_MANUAL==='N'}><span className="badge bg-success">NÃO</span></PettIf>
+                            <PettIf condicional={nfe.NFE_MANUAL==='S'}><PettBadge variant="red">SIM</PettBadge></PettIf>
+                            <PettIf condicional={nfe.NFE_MANUAL==='N'}><PettBadge variant="green">NÃO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Qtde CCe: <span className="fw-bold">{nfe.NFE_TOTALCCE}</span></div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Tabela: <span className="fw-bold">{nfe.NFE_TABELAPRECO}</span></div>

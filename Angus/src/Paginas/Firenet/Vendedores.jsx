@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -21,6 +22,7 @@ import { PettMensagem } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -42,7 +44,7 @@ function Vendedores() {
     const { imprimir } = useRelatorio('firenet/vendedores', 'Vendedores imprimir');
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/vendedores', 'Vendedores listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ VEN_CODIGO: '', VEN_EMAIL: '', VEN_NOME: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Vendedores', { VEN_CODIGO: '', VEN_EMAIL: '', VEN_NOME: '' });
     const formatarDadosFB = (dados) => {
         return {
             ...dados,
@@ -111,7 +113,7 @@ function Vendedores() {
     const hExcluir   = () => excluir(vendedor, () => listar(pesquisa, true));
     const hEditar    = () => editar(vendedor);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     const [ showEmailsContasLoc, setShowEmailsContasLoc ] = useState(false);
     
@@ -121,12 +123,13 @@ function Vendedores() {
     ];
    
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { VEN_CODIGO: '', VEN_EMAIL: '', VEN_NOME: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

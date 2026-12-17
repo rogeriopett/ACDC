@@ -1,9 +1,12 @@
 //Atualizacoes:
 //2026.11.29 - Botao Relatorios (EstoqueRel: os 4 relatorios de movimentacao do Firenet, rel01..rel04 do Phill); imports na ordem padrao.
 //2026.12.04 - Rota /estoque/:id abre direto a movimentacao (usada pelo Localizar na movimentacao do estoque da NF-e).
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import React, { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -19,6 +22,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, ALMOXARIFADOS, CLIENTES, FORNECEDORES, PRODUTOS, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AlmoxarifadosLoc from '../../Componentes/Localizadores/AlmoxarifadosLoc';
@@ -48,7 +52,7 @@ function Estoque() {
     const { id } = useParams();
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/estoque', 'Estoque listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Estoque', {
         datainicial: formatarDataFb(primeiroDiaMesPassado()),
         datafinal: formatarDataFb(ultimoDiaMesSeguinte()),
         EST_PRODUTO: '',
@@ -114,11 +118,11 @@ function Estoque() {
     // const hExcluir   = () => excluir(estoque, () => listar(pesquisa, true));
     // const hEditar    = () => editar(estoque);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     // /estoque/:id abre a movimentação direto (Localizar na movimentação do estoque da NF-e).
     useEffect(() => {
-        if (Number(id) > 0) visualizar(id); else listar(pesquisa, true);
+        if (Number(id) > 0) visualizar(id); else listar(carregarPesquisa(), true);
     },[id]);
 
     function reset() {
@@ -131,6 +135,7 @@ function Estoque() {
             PRO_NOME: '',
         };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
@@ -150,10 +155,10 @@ function Estoque() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.EST_TRANSACAO==='E'}>
-                    <span className="badge bg-warning text-dark">ENTRADA</span>
+                    <PettBadge variant="yellow">ENTRADA</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.EST_TRANSACAO==='S'}>
-                    <span className="badge bg-primary">SAÍDA</span>
+                    <PettBadge variant="blue">SAÍDA</PettBadge>
                 </PettIf>                
             </React.Fragment>
         );

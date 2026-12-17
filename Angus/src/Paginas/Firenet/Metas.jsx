@@ -1,8 +1,11 @@
 //Atualizacoes:
 //2026.11.29 - Botao Relatorios (MetasRel: os 2 relatorios de metas do Firenet, rel01/rel02 do Phill); imports na ordem padrao.
 //2026.11.29 - Meta atingida com o PettProgressBar (corExcedente acima de 100%); o vendedor (localizar e VendedoresLoc) volta a trazer comissao, tipo e salario base pelo mapaVendedores; removidas vendedoresLocalizar/vendedoresLocClose, que nao eram usadas.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -19,6 +22,7 @@ import { PettProgressBar } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -46,7 +50,7 @@ function Metas() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/metas', 'Metas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ MET_CODIGO: '', MET_STATUS: 'T', MET_VENDEDOR: '', VEN_NOME: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Metas', { MET_CODIGO: '', MET_STATUS: 'T', MET_VENDEDOR: '', VEN_NOME: '' });
     const vazio = { 
         MET_CODIGO: '',
         MET_COMISSAO: 0,
@@ -89,15 +93,16 @@ function Metas() {
     const hExcluir   = () => excluir(meta, () => listar(pesquisa, true));
     const hEditar    = () => editar(meta);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { MET_CODIGO: '', MET_STATUS: 'T', MET_VENDEDOR: '', VEN_NOME: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
@@ -123,10 +128,10 @@ function Metas() {
     const bodyStatus = (rowData) => {
         return <>
             <PettIf condicional={rowData.MET_STATUS==='A'}>
-                <span className="badge bg-primary">ABERTA</span>
+                <PettBadge variant="blue">ABERTA</PettBadge>
             </PettIf>
             <PettIf condicional={rowData.MET_STATUS==='B'}>
-                <span className="badge bg-success">BAIXADA</span>
+                <PettBadge variant="green">BAIXADA</PettBadge>
             </PettIf>
         </>
     }

@@ -5,6 +5,7 @@
 //2026.11.29 - CLI_PASSWORD fora do registro (a senha so muda pelo Alterar Senha, e o Phill nao devolve mais o hash).
 //2026.12.02 - Opcoes: Conversas no WhatsApp (abre o Atendimento com as conversas do cliente).
 //2026.12.04 - Conversas no WhatsApp abre a rota /atendimentos (era /atendimento).
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -28,6 +29,7 @@ import { PettModal } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, ATIVIDADES, CONDICOES, FORNECEDORES, LOCAIS, MAILINGS, TAXAS, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtividadesLoc from '../../Componentes/Localizadores/AtividadesLoc';
@@ -64,7 +66,7 @@ function Clientes() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/clientes', 'Clientes listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ CLI_CNPJ: '', CLI_CODIGO: '', CLI_CONTATO: '', CLI_CPF: '', CLI_EMAIL: '', CLI_NOME: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Clientes', { CLI_CNPJ: '', CLI_CODIGO: '', CLI_CONTATO: '', CLI_CPF: '', CLI_EMAIL: '', CLI_NOME: '' });
     const [ valoresPadrao, setValoresPadrao ] = useState({});
     const formatarDadosFB = (dados) => {
         return {
@@ -198,7 +200,7 @@ function Clientes() {
     const hExcluir   = () => excluir(cliente, () => listar(pesquisa, true));
     const hEditar    = () => editar(cliente);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     const [ showAtividadesLoc, setShowAtividadesLoc ] = useState(false);
     const [ showCondicoesLoc, setShowCondicoesLoc ] = useState(false);
@@ -252,7 +254,7 @@ function Clientes() {
     ];
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
         getValoresPadrao();
     },[]);
 
@@ -287,6 +289,7 @@ function Clientes() {
     function reset() {
         const pesquisaVazia = { CLI_CNPJ: '', CLI_CODIGO: '', CLI_CONTATO: '', CLI_CPF: '', CLI_EMAIL: '', CLI_NOME: '', };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

@@ -6,6 +6,7 @@
 //             Relatorios (NfsesRel), Enviar por e-mail (email + EmailsEnviar) e os menus Prefeitura (buscar NFS-e, informar protocolo,
 //             cancelar, inutilizar), XML (arquivos, ZIP, associar XML baixado), Funcoes (duplicar, novo lote, mov. financeiro, contas a
 //             receber, excluir) e Utilitarios (zipar XMLs do mes). O retorno da prefeitura e o log aparecem numa janela.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
@@ -30,6 +31,7 @@ import { PettTabPanel } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CLIENTES, CONDICOES, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import { useVendedorUsuario } from '../../Hooks/useVendedorUsuario';
@@ -159,7 +161,7 @@ function Nfses() {
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/nfses', 'Nfses listar', logout);
     const { vendedor } = useVendedorUsuario();
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Nfses', pesquisaVazia);
     const [ itens, setItens ] = useState([]);
     const [ itemModal, setItemModal ] = useState(null);     // { NSI_CODIGO } com o NfsesItens aberto ('' = incluir)
     const [ parametros, setParametros ] = useState({});     // op parametros (padroes da nota e do item, ambiente)
@@ -196,11 +198,11 @@ function Nfses() {
     const hSalvar    = () => salvar(listagem, setListagem);
     const hEditar    = () => editar(nfse);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(filtros(pesquisa), true); };
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(filtros(pesquisa), true); };
 
     // /nfses/:id abre a nota direto; senao, a listagem.
     useEffect(() => {
-        if (Number(id) > 0) visualizar({ NFS_CODIGO: id }); else listar(filtros(pesquisa), true);
+        if (Number(id) > 0) visualizar({ NFS_CODIGO: id }); else listar(carregarPesquisa().then(filtros), true);
         //eslint-disable-next-line
     },[id]);
 
@@ -225,6 +227,7 @@ function Nfses() {
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(filtros(pesquisaVazia), true);
     }
 

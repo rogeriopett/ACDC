@@ -1,4 +1,6 @@
-import { useContext, useEffect, useState } from 'react';
+//Atualizacoes:
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -10,6 +12,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -23,7 +26,7 @@ import { formatarDataStr, formatarDataStr2  } from '../../Funcoes';
 function Beneficios() {
     const { logout } = useContext(AuthContext);
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/beneficios', 'Beneficios listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ BEN_CODIGO: '', BEN_DESCRICAO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Beneficios', { BEN_CODIGO: '', BEN_DESCRICAO: '' });
     const vazio = { BEN_CODIGO: '', BEN_CALCULACREDITOSN: 'N', BEN_DESCRICAO: '', BEN_DTCADASTRO: '' };
     
     const {
@@ -47,7 +50,7 @@ function Beneficios() {
     const hExcluir   = () => excluir(beneficio, () => listar(pesquisa, true));
     const hEditar    = () => editar(beneficio.BEN_CODIGO);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     const selectTipo = [
         { value: "CREDITO PRESUMIDO", label: "CREDITO PRESUMIDO" },
@@ -59,12 +62,13 @@ function Beneficios() {
     ];
 
     useEffect(() => {
-        listar(pesquisa, true);
+        listar(carregarPesquisa(), true);
     },[]);
 
     function reset() {
         const pesquisaVazia = { BEN_CODIGO: '', BEN_DESCRICAO: '' }
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

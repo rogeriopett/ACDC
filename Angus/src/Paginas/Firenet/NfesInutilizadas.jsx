@@ -2,8 +2,11 @@
 //2026.12.07 - Criada: inutilizacao de faixa de numeros de NF-e (FormNfeInutilizadas do Firenet, rota firenet/nfeinutilizadas):
 //             cadastro da faixa (ano, modelo, serie, numeros e justificativa), localizar (filtros do FormNfeInutilizadasLoc) e
 //             Inutilizar na SEFAZ. A faixa protocolada nao pode mais ser alterada nem excluida.
-import { useContext, useEffect, useState } from 'react';
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -17,6 +20,7 @@ import { PettMensagem } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -39,7 +43,7 @@ const pesquisaVazia = { NIN_CODIGO: '', NUMERO: '', NIN_JUSTIFICATIVA: '', NIN_P
 function NfesInutilizadas() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem(ENDPOINT, 'NfesInutilizadas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('NfesInutilizadas', pesquisaVazia);
     const vazio = { NIN_CODIGO: '', NIN_ANO: '', NIN_MODELO: 55, NIN_SERIE: 1, NIN_NUMINICIAL: '', NIN_NUMFINAL: '', NIN_JUSTIFICATIVA: '',
                     NIN_PROTOCOLO: '', NIN_PROTOCOLODH: '', NIN_DTCADASTRO: '' };
 
@@ -63,17 +67,18 @@ function NfesInutilizadas() {
     const hExcluir   = () => excluir(faixa, () => listar(pesquisa, true));
     const hEditar    = () => editar(faixa);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
     // AfterInsert do Firenet: ano atual, modelo 55 e serie 1.
     const hInserir   = () => inserir({ NIN_ANO: String(new Date().getFullYear()) });
 
     useEffect(() => {
-        listar(pesquisa, true);
+        listar(carregarPesquisa(), true);
         //eslint-disable-next-line
     },[]);
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     }
 
@@ -168,7 +173,7 @@ function NfesInutilizadas() {
                     <PettColumn field="NIN_NUMINICIAL" header="Inicial" align="right" alignHeader="right"></PettColumn>
                     <PettColumn field="NIN_NUMFINAL" header="Final" align="right" alignHeader="right"></PettColumn>
                     <PettColumn field="NIN_JUSTIFICATIVA" header="Justificativa"></PettColumn>
-                    <PettColumn field="NIN_PROTOCOLO" header="Protocolo" body={(row) => row.NIN_PROTOCOLO ? row.NIN_PROTOCOLO : <span className="badge bg-warning text-dark">NÃO INUTILIZADA</span>} align="center" alignHeader="center"></PettColumn>
+                    <PettColumn field="NIN_PROTOCOLO" header="Protocolo" body={(row) => row.NIN_PROTOCOLO ? row.NIN_PROTOCOLO : <PettBadge variant="yellow">NÃO INUTILIZADA</PettBadge>} align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="NIN_USUARIO" header="Atualizado Por"></PettColumn>
                 </PettGrid>
                 <Sentinela onIntersect={() => carregarMais(operacao, pesquisa)} carregando={carregando} final={final} length={listagem.length} erro={erro}/>

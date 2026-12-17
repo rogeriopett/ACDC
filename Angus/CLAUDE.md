@@ -59,7 +59,8 @@ Use [src/Paginas/Firenet/Marcas.jsx](src/Paginas/Firenet/Marcas.jsx) como refer�
   - Exemplos no próprio hook: valores padrão e `transformarDados` em `Clientes.jsx`; tela com itens em `Condicoes.jsx` e `Vendas.jsx`.
 - Layout: `<BarraSuperior/>`, depois `<BarraOpcoes titulo linkBack>` com `PettButton`s usando `condicional={operacao===...}` + `<AtualizadoPor/>`, depois `<ColunaCentral>` com o formulário (`PettIf` por operação) ou com a pesquisa + `PettGrid`, e por fim `<Rodape/>`.
 - Linhas de campos: cada uma em `<div className="row g-1 mb-1">`. Quando os campos não completam as 12 colunas e a tela tem várias rows, o `mb-1` deixa o espaço vertical igual ao horizontal.
-- Campos: `<PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="RÓTULO" name="XXX_CAMPO" value={reg.XXX_CAMPO} set={setReg} readOnly={disableFields} disabled={disableFields}/>`. Labels em MAIÚSCULAS.
+- Campos: `<PettFieldText size="col-lg-2 col-md-3 col-sm-6" label="RÓTULO" name="XXX_CAMPO" value={reg.XXX_CAMPO} set={setReg} readOnly={disableFields} disabled={disableFields}/>`. Labels em MAIÚSCULAS. Cada campo é escrito direto com o `PettField*`, sem funções auxiliares que renderizam campos.
+- Opções de `PettFieldDrop`: lista no `Combox.js` com o nome `select` + nome do campo (`selectSimNao`, `selectAmbientes`, `selectComissaoPor`, `selectFusos`). Confira antes se já existe uma com os mesmos valores.
 - Confirmações e mensagens: `PettMensagem.confirmar/sucesso/erro/carregando/fechar`. Para entrada de dados extra (ex.: nova senha), use um `PettModal` com os `PettField*`. Exemplo: troca de senha em `Paginas/Admin/Usuarios.jsx`.
 
 ### Relatórios (Imprimir)
@@ -69,7 +70,9 @@ Use [src/Paginas/Firenet/Marcas.jsx](src/Paginas/Firenet/Marcas.jsx) como refer�
 
 ### Localizadores
 
-Os `Componentes/Localizadores/XxxLoc.jsx` são `PettModal`s com filtro + `PettGrid` e usam `useListagem`. Eles ficam montados na tela mesmo fechados, por isso só listam quando o modal abre: `useEffect(() => { if (props.showModal) listar(pesquisa, true); }, [props.showModal])` (desde 2026-12-04; antes cada localizador listava ao montar a tela). Eles devolvem o resultado por `props.onCloseModal({ LOC: true, ...item })` ou `onCloseModal({ LOC: false })` ao cancelar. Siga o padrão de `MarcasLoc.jsx`.
+Os `Componentes/Localizadores/XxxLoc.jsx` são `PettModal`s com filtro + `PettGrid` e usam `useListagem`. Eles ficam montados na tela mesmo fechados, por isso só listam quando o modal abre: `useEffect(() => { if (props.showModal) listar(pesquisa, true); }, [props.showModal])` (desde 2026-12-04; antes cada localizador listava ao montar a tela). Eles devolvem o resultado por `props.onCloseModal({ LOC: true, ...item })` ou `onCloseModal({ LOC: false })` ao cancelar. Siga o padrão de `MarcasLoc.jsx`. A pesquisa é a do hook `usePesquisaSalva('XxxLoc', pesquisaVazia)` (desde 2026-12-17): ao abrir, `carregarPesquisa().then((filtros) => listar(filtros, true))` traz a última pesquisa do usuário naquela empresa; o Filtrar/Enter chama `pesquisar()` (grava e lista) e o Limpar grava a pesquisa vazia. Chaves que dependem de prop (ex.: `TUR_STATUS` do `TurmasLoc`) vão no terceiro parâmetro, `ignorar`.
+
+As telas com listagem (`Paginas/Firenet/*`) usam o mesmo hook com o nome da tela (`usePesquisaSalva('Clientes', pesquisaVazia)`): ao abrir (sem `:id`), listam com a última pesquisa, datas inclusive; o Pesquisar grava; o Limpar volta a pesquisa vazia (com o período padrão, quando houver) e grava. O `hExcluir` e as relistagens depois de salvar não gravam. Ficaram de fora o `Atendimentos`, a `ConsultasAgenda`, o `ProdutosComposicaoArvore` e as telas do Admin/Menu (angus.fdb, sem base de empresa).
 
 ### BarraOpcoes
 

@@ -1,8 +1,10 @@
 //Atualizacoes:
 //2026.12.07 - Criado: importar arquivo XML de NF-e no pedido de venda (FormVendasImportarXML do Firenet, ops xmlabrir, xmlassociar,
 //             xmlcadastrar e xmlatualizar de firenet/vendas). O arquivo vem do computador do usuario e vai junto em cada op.
+//2026.12.17 - Badge do Bootstrap (span com className="badge") trocado pelo PettBadge.
 import { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
@@ -92,7 +94,7 @@ function VendasImportarXML(props) {
 
     const itens = xml?.ITENS ?? [];
     const semProduto = itens.some(i => !i.CODIGOLOCAL);
-    const badge = (ok, texto) => <span className={'badge ' + (ok ? 'bg-success' : 'bg-danger')}>{texto}</span>;
+    const badge = (ok, texto) => <PettBadge variant={ok ? 'green' : 'red'} contador={false}>{texto}</PettBadge>;
 
     return <>
         <PettModal show={showModal} title="Importar arquivo XML" fechar={false} size="xl">

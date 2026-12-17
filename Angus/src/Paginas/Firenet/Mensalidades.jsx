@@ -2,6 +2,7 @@
 //2026.12.01 - Criada a partir do FormMensalidades do Firenet (rota firenet/mensalidades do Phill), com os relatorios do MensalidadesRel. Gerar contas a receber/boletos fica para depois.
 //2026.12.01 - Coluna Status da listagem com PettSwitch para ativar/inativar (op alterarstatus).
 //2026.12.01 - Botao Gerar: abre o MensalidadesGerar (pre-visualizacao das mensalidades do mes).
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -17,6 +18,7 @@ import { PettSwitch } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CLIENTES, CONTAS, RECEITAS } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -81,7 +83,7 @@ function Mensalidades() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/mensalidades', 'Mensalidades listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Mensalidades', pesquisaVazia);
     const [ showClientesLoc, setShowClientesLoc ] = useState(false);
     const [ showContasLoc, setShowContasLoc ] = useState(false);
     const [ showReceitasLoc, setShowReceitasLoc ] = useState(false);
@@ -109,14 +111,15 @@ function Mensalidades() {
     const hExcluir   = () => excluir(mensalidade, () => listar(pesquisa, true));
     const hEditar    = () => editar(mensalidade);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);
+        listar(carregarPesquisa(), true);
     },[]);
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

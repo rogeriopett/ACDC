@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.29 - Criado: funcoes liberadas de um perfil de acesso (o perfil e aplicado ao usuario em Acessos do Usuario).
+//2026.12.17 - Voltar para a empresa (/admin/empresas/:id), onde ficaram os perfis da empresa.
 import { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
@@ -78,7 +79,7 @@ function PerfisAcessos() {
 
     return <>
         <BarraSuperior />
-        <BarraOpcoes titulo="Funções do Perfil" linkBack={perfil.PER_EMPRESA ? '/admin/empresasperfis/'+perfil.PER_EMPRESA : '/admin/empresas'}>
+        <BarraOpcoes titulo="Funções do Perfil" linkBack={perfil.PER_EMPRESA ? '/admin/empresas/'+perfil.PER_EMPRESA : '/admin/empresas'}>
             <PettButton caption="Liberar Tudo"  icone="checkmark" click={() => todos('S')}/>
             <PettButton caption="Bloquear Tudo" icone="cancel"    click={() => todos('N')}/>
         </BarraOpcoes>

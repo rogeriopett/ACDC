@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
-import { useContext, useEffect, useState } from 'react';
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -10,6 +11,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -25,7 +27,7 @@ function Marcas() {
     const { logout } = useContext(AuthContext);
     const { imprimir } = useRelatorio('firenet/marcas', 'Marcas imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/marcas', 'Marcas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ MAR_CODIGO: '', MAR_DESCRICAO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Marcas', { MAR_CODIGO: '', MAR_DESCRICAO: '' });
     const vazio = { MAR_CODIGO: '', MAR_DESCRICAO: '', MAR_DTCADASTRO: '' };
     
     const {
@@ -49,15 +51,16 @@ function Marcas() {
     const hExcluir   = () => excluir(marca, () => listar(pesquisa, true));
     const hEditar    = () => editar(marca);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { MAR_CODIGO: '', MAR_DESCRICAO: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

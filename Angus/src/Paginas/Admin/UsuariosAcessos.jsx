@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.29 - Criado: acessos do usuario numa empresa (controle de acessos do Phill por rota + op): liberar/bloquear tudo, copiar de outro usuario e aplicar perfil.
 //2026.11.29 - Voltar para Usuarios da Empresa quando aberto de la (?origem=empresa).
+//2026.12.17 - ?origem=empresa volta para a empresa (/admin/empresas/:id), onde ficaram os usuarios da empresa.
 import { useContext, useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 
@@ -23,8 +24,8 @@ import { tratarCatch } from '../../Funcoes';
 function UsuariosAcessos() {
     const { usuario_id, empresa_id } = useParams();
     const [ searchParams ] = useSearchParams();
-    // volta para a tela de onde veio: Usuarios da Empresa (?origem=empresa) ou Empresas do Usuario.
-    const linkVoltar = searchParams.get('origem') === 'empresa' ? '/admin/empresasusuarios/'+empresa_id : '/admin/usuariosempresas/'+usuario_id;
+    // volta para a tela de onde veio: a empresa (?origem=empresa) ou Empresas do Usuario.
+    const linkVoltar = searchParams.get('origem') === 'empresa' ? '/admin/empresas/'+empresa_id : '/admin/usuariosempresas/'+usuario_id;
     const { logout } = useContext(AuthContext);
     const [ listagem, setListagem ] = useState([]);
     const [ carregando, setCarregando ] = useState(true);

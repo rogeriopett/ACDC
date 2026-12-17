@@ -2,6 +2,7 @@
 //2026.12.02 - Revisada com o FormEmailsContas do Firenet: a senha nao volta do Phill (em branco mantem a atual), padroes do
 //             AfterInsert (confirmacao N, timeout 20000, SSL e TLS S), assinatura em HTML (PettEditor), botao Enviar teste
 //             (op testar) e imports na ordem do padrao.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -18,6 +19,7 @@ import { PettModal } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -77,7 +79,7 @@ const transformarDados = (dados) => ({
 function EmailsContas() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/emailscontas', 'EmailsContas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('EmailsContas', pesquisaVazia);
     const [ teste, setTeste ] = useState(null); // { DESTINATARIO } com o modal aberto.
     const [ testando, setTestando ] = useState(false);
 
@@ -102,15 +104,16 @@ function EmailsContas() {
     const hExcluir   = () => excluir(emailsConta, () => listar(pesquisa, true));
     const hEditar    = () => editar(emailsConta);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);
+        listar(carregarPesquisa(), true);
         //eslint-disable-next-line
     },[]);
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

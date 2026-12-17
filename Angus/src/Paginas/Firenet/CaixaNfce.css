@@ -1,5 +1,13 @@
 /* Atualizacoes:
-   2026.12.11 - Criado: layout da frente de caixa da NFC-e (CaixaNfce.jsx), so com as variaveis --pett-* dos temas. */
+   2026.12.11 - Criado: layout da frente de caixa da NFC-e (CaixaNfce.jsx), so com as variaveis --pett-* dos temas.
+   2026.12.14 - Painel da direita: total em destaque (cor do tema, quantidade de itens), dados em duas colunas e teclas com icone,
+                a tecla (kbd).
+   2026.12.15 - Botao ⋮ do menu do item menor (caixa-menupop), para nao aumentar a altura da linha da grade.
+   2026.12.15 - Lista de itens em cartoes (caixa-lista/caixa-item) no lugar do PettGrid: ultimo item realcado com a cor do tema e
+                entrada animada; o cartao com o menu aberto fica marcado.
+   2026.12.15 - Borda esquerda dos cartoes igual as outras (o realce do ultimo e uma sombra interna), cabecalho da lista fixo e ⋮ maior.
+   2026.12.17 - Validade do certificado digital abaixo das teclas, fora do card (caixa-certificado).
+   2026.12.17 - Logo da empresa abaixo do CAIXA LIVRE (caixa-logo), com ate 500 px de largura. */
 
 .caixa {
     min-height: 100vh;
@@ -55,6 +63,40 @@
     gap: 10px;
 }
 
+/* logo da empresa com o caixa livre: ate 500 px, sem passar da largura da lista. */
+.caixa-logo {
+    display: flex;
+    justify-content: center;
+    padding: 0 16px 40px;
+}
+
+.caixa-logo img {
+    width: 500px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* validade do certificado: texto solto, sem o card dos outros blocos do painel. */
+.caixa-painel > .caixa-certificado {
+    background: none;
+    border: none;
+    padding: 0 4px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--pett-color-text-muted);
+}
+
+.caixa-painel > .caixa-certificado-vencendo {
+    color: var(--pett-btn-orange);
+    font-weight: 600;
+}
+
+.caixa-painel > .caixa-certificado-vencido {
+    color: var(--pett-btn-red);
+    font-weight: 600;
+}
+
 .caixa-livre {
     text-align: center;
     font-size: 2.5rem;
@@ -73,20 +115,92 @@
     font-weight: 600;
 }
 
+.caixa-total {
+    border-left: 4px solid var(--pett-color-accent) !important;
+}
+
+.caixa-total-cabecalho {
+    display: flex;
+    justify-content: space-between;
+}
+
 .caixa-total-valor {
     font-size: 3rem;
     font-weight: 700;
     line-height: 1.1;
+    text-align: right;
+    color: var(--pett-color-accent);
+    font-variant-numeric: tabular-nums;
 }
 
+.caixa-total-ajustes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: var(--pett-color-text-muted);
+}
+
+/* cupom, cliente e vendedor: rotulo e valor em duas colunas. */
+.caixa-dados {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: baseline;
+}
+
+.caixa-dados > span:nth-child(even) {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* teclas de atalho: icone, tecla (kbd) e texto; o F7 e o F10 ocupam a linha inteira. */
 .caixa-teclas {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px;
+    gap: 6px;
 }
 
-.caixa-teclas > :last-child {
+.caixa-teclas .caixa-tecla {
+    width: 100%;
+    min-height: 46px;
+    justify-content: flex-start;
+    gap: 8px;
+    text-align: left;
+}
+
+.caixa-teclas .caixa-tecla-larga,
+.caixa-teclas .caixa-tecla-pagamento {
     grid-column: 1 / -1;
+}
+
+.caixa-teclas .caixa-tecla-pagamento {
+    min-height: 64px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.caixa-tecla kbd {
+    display: inline-block;
+    min-width: 34px;
+    padding: 1px 5px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    opacity: 0.75;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: none;
+}
+
+.caixa-tecla-pagamento kbd {
+    font-size: 0.9rem;
 }
 
 .caixa-pagamento-total {
@@ -114,4 +228,126 @@
     .caixa-itens {
         max-height: none;
     }
+}
+
+/* botao ⋮ do menu do item: sem o minimo de 36px do pacote, a linha fica com a altura do texto. */
+.caixa-menupop.pett-menupop-gatilho {
+    min-width: 0;
+    min-height: 0;
+    padding: 4px 8px;
+    line-height: 1;
+}
+
+.caixa-menupop .pett-menupop-pontos {
+    font-size: 1.5rem;
+}
+
+/* lista dos itens do cupom: um cartao por item. */
+/* cabecalho fixo no topo da area dos itens (o top negativo cobre o padding de 10px da caixa-itens). */
+.caixa-lista-cabecalho {
+    position: sticky;
+    top: -10px;
+    z-index: 2;
+    margin-top: -10px;
+    background: var(--pett-color-bg);
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 4px 8px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pett-color-text-muted);
+}
+
+.caixa-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.caixa-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--pett-color-border);
+    border-radius: var(--pett-radius);
+    background: color-mix(in srgb, var(--pett-color-text) 3%, transparent);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    animation: caixa-item-entrada 0.25s ease-out;
+}
+
+.caixa-item:hover,
+.caixa-item-menu {
+    background: color-mix(in srgb, var(--pett-color-text) 8%, transparent);
+}
+
+.caixa-item-ultimo {
+    box-shadow: inset 3px 0 0 var(--pett-color-accent);
+    background: color-mix(in srgb, var(--pett-color-accent) 10%, transparent);
+}
+
+.caixa-item-ultimo:hover {
+    background: color-mix(in srgb, var(--pett-color-accent) 16%, transparent);
+}
+
+@keyframes caixa-item-entrada {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.caixa-item-seq {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--pett-color-text-muted);
+    background: color-mix(in srgb, var(--pett-color-text) 8%, transparent);
+    font-variant-numeric: tabular-nums;
+}
+
+.caixa-item-ultimo .caixa-item-seq {
+    color: var(--pett-color-accent);
+    background: color-mix(in srgb, var(--pett-color-accent) 18%, transparent);
+}
+
+.caixa-item-descricao {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.caixa-item-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 0.78rem;
+    color: var(--pett-color-text-muted);
+}
+
+.caixa-item-valores {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.caixa-item-total {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.caixa-item-unitario {
+    font-size: 0.8rem;
+    color: var(--pett-color-text-muted);
 }

@@ -46,14 +46,14 @@ function Sentinela({ onIntersect, carregando, final, length, erro }) {
             </div>
         </PettIf>
         <PettIf condicional={ length === 0 && carregando === false && erro === false}>
-            <div className="container limit-width topspace-50 d-flex justify-content-center align-items-center flex-column">
+            <div className="container limit-width d-flex justify-content-center align-items-center flex-column">
                 <PettIcon name="shocked" size="150"/>
                 <p className="lead">Nenhum registro encontrado!</p>
                 <span>Atualize ou revise os filtros de pesquisa utilizados.</span>
             </div>
         </PettIf> 
         <PettIf condicional={erro===true}>
-            <div className="container limit-width topspace-50 d-flex justify-content-center align-items-center flex-column">
+            <div className="container limit-width d-flex justify-content-center align-items-center flex-column">
                 <PettIcon name="error" size="150"/>
                 <p className="lead">Não foi possível buscar os dados!</p>
             </div>                    

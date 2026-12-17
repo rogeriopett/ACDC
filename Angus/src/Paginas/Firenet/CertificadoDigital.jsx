@@ -1,9 +1,11 @@
 //Atualizacoes:
 //2026.11.30 - Criada: certificado digital (A1, .pfx) da empresa, guardado na base dela pelo Phill (rota firenet/certificado).
 //2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import { useContext, useEffect, useState } from 'react';
 
 import { PettAlert } from 'pett-componentes';
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldPass } from 'pett-componentes';
@@ -34,9 +36,9 @@ const formatarDocumento = (doc) => {
 
 // situacao pela quantidade de dias ate o vencimento.
 const situacao = (dias) => {
-    if (dias < 0)   return <span className="badge bg-danger">VENCIDO HÁ {Math.abs(dias)} DIA(S)</span>;
-    if (dias <= 30) return <span className="badge bg-warning text-dark">VENCE EM {dias} DIA(S)</span>;
-    return <span className="badge bg-success">VÁLIDO ({dias} DIAS)</span>;
+    if (dias < 0)   return <PettBadge variant="red">VENCIDO HÁ {Math.abs(dias)} DIA(S)</PettBadge>;
+    if (dias <= 30) return <PettBadge variant="yellow">VENCE EM {dias} DIA(S)</PettBadge>;
+    return <PettBadge variant="green">VÁLIDO ({dias} DIAS)</PettBadge>;
 };
 
 function CertificadoDigital() {

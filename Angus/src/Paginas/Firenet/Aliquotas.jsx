@@ -1,4 +1,6 @@
-import { useContext, useEffect, useState } from 'react';
+//Atualizacoes:
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -9,6 +11,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useTabela } from '../../Hooks/useTabela';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
 import BarraSuperior from '../../Componentes/BarraSuperior';
@@ -20,7 +23,7 @@ import Sentinela from '../../Componentes/Sentinela';
 function Aliquotas() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/aliquotas', 'Aliquotas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ ALI_ESTADO: '', ALI_NOMEESTADO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Aliquotas', { ALI_ESTADO: '', ALI_NOMEESTADO: '' });
     const vazio = {
         ALI_ALIQFCP: '',
         ALI_ALIQFCPST: '',
@@ -56,10 +59,10 @@ function Aliquotas() {
     // const hExcluir   = () => excluir(agrupador, () => listar(pesquisa, true));
     const hEditar    = () => editar(aliquota);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     // function reset() {

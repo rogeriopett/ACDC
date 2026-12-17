@@ -1,8 +1,10 @@
 //Atualizacoes:
 //2026.12.10 - Campo MÓDULO (MEN_MODULO): o item, e os filhos dele, so aparece nas empresas com o modulo habilitado. Vazio = todas.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
@@ -213,7 +215,7 @@ function MenuDrop() {
                             <Link to="" onClick={ () => hExcluirRow(item) }><PettIcon name="trash" className="me-2"/></Link>
                             {item.MEN_CODIGO+' - '+item.MEN_DESCRICAO}
                             <PettIf condicional={!!item.MEN_MODULO}>
-                                <span className="badge bg-secondary ms-2">{nomeModulo(item.MEN_MODULO)}</span>
+                                <PettBadge variant="gray" className="ms-2">{nomeModulo(item.MEN_MODULO)}</PettBadge>
                             </PettIf>
                         </div>
                     )}

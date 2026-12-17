@@ -1,5 +1,8 @@
+//Atualizacoes:
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import React from "react";
 
+import { PettBadge } from "pett-componentes";
 import { PettIf } from "pett-componentes";
 import { PettMensagem } from "pett-componentes";
 
@@ -230,10 +233,10 @@ export const formatarAtivoInativo = (rowData,campo) => {
     return (
         <React.Fragment>
             <PettIf condicional={rowData[campo]==='A'}>
-                <span className="badge bg-success">ATIVO</span>
+                <PettBadge variant="green">ATIVO</PettBadge>
             </PettIf>
             <PettIf condicional={rowData[campo]==='I'}>
-                <span className="badge bg-danger">INATIVO</span>
+                <PettBadge variant="red">INATIVO</PettBadge>
             </PettIf>                
         </React.Fragment>
     );
@@ -243,10 +246,10 @@ export const formatarSimNao = (rowData,campo) => {
     return (
         <React.Fragment>
             <PettIf condicional={rowData[campo]==='S'}>
-                <span className="badge bg-success">SIM</span>
+                <PettBadge variant="green">SIM</PettBadge>
             </PettIf>
             <PettIf condicional={rowData[campo]==='N'}>
-                <span className="badge bg-danger">NÃO</span>
+                <PettBadge variant="red">NÃO</PettBadge>
             </PettIf>                
         </React.Fragment>
     );

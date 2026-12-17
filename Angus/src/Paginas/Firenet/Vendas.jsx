@@ -15,9 +15,13 @@
 //2026.12.07 - Opcoes: Alterar Tipo de Receita (ReceitasLoc + op alterarreceita), como o AlterarTipoDeReceita1Click do FormVendas.
 //2026.12.07 - Botao Atualizar Itens (pedido em aberto): AtualizarItens com a op atualizaritens (FormVendasAlterarProdutos do Firenet).
 //2026.12.09 - Botoes Reordenar e Excluir Todos dos itens (pedido em aberto; ops reordenaritens e excluiritens), como na NF-e.
+//2026.12.15 - Imprimir: etiquetas para embalagem e conferencia na impressora de etiquetas (op etiquetapplb), pelo Rocker.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -36,6 +40,7 @@ import { PettTabPanel } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CLIENTES, CONDICOES, FORNECEDORES, NATUREZAS, VENDEDORES  } from '../../Hooks/useLocalizar';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
@@ -59,6 +64,7 @@ import VendasItens from './VendasItens';
 import VendasRel from './VendasRel';
 import VendedoresLoc from '../../Componentes/Localizadores/VendedoresLoc';
 import WhatsAppEnviar from '../../Componentes/WhatsAppEnviar';
+import { imprimirEtiquetasPPLB } from '../../Rocker';
 import { selectDiaVencimento, selectFormaPagamento, selectFrete, selectGovernamental, selectGovernamentalOp, selectNotaCredito, selectNotaDebito, selectStatusVendas, selectTipoAtendimento, selectTipoConsumidor, selectTipoOperacao } from '../../Combox.js';
 import { primeiroDiaMes, ultimoDiaMes, formatarDataStr, formatarDataStr2, formatarMoeda, tratarCatch, formatarDataFb, hoje, formatarMoedaStr } from '../../Funcoes';
 
@@ -364,7 +370,7 @@ function Vendas() {
     const navigate = useNavigate();
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/vendas', 'Vendas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Vendas', pesquisaVazia);
     const [ vendaItem, setVendaItem ] = useState({
         VEI_CODIGO: '',
     });
@@ -393,7 +399,7 @@ function Vendas() {
     const hSalvar    = () => salvar(listagem, setListagem);
     const hEditar    = () => editar(venda);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(filtros(pesquisa), true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(filtros(pesquisa), true); }
 
     const [ showClientesLoc, setShowClientesLoc ] = useState(false);
     const [ showCondicoesLoc, setShowCondicoesLoc ] = useState(false);
@@ -414,11 +420,12 @@ function Vendas() {
     const { imprimir } = useRelatorio('firenet/vendas', 'Vendas imprimir');
 
     useEffect(() => {
-        listar(filtros(pesquisa), true);
+        listar(carregarPesquisa().then(filtros), true);
     },[]);
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(filtros(pesquisaVazia), true);
     };
 
@@ -633,9 +640,25 @@ function Vendas() {
         }
     }
 
-    // menu Imprimir do FormVendas do Firenet (op imprimir de firenet/vendas, TIPO). As etiquetas PPLB (impressora termica),
-    // a ordem de separacao por NFs e o contrato (modelo .rtf local) nao foram portados.
+    // menu Imprimir do FormVendas do Firenet (op imprimir de firenet/vendas, TIPO). A ordem de separacao por NFs e o
+    // contrato (modelo .rtf local) nao foram portados.
     const imprimirPedido = (tipo) => imprimir({ op: 'imprimir', VED_CODIGO: venda.VED_CODIGO, TIPO: tipo });
+
+    // etiquetas da impressora de etiquetas (EtiquetaParaEmbalagem1Click/EtiquetaParaConferencia1Click): pelo Rocker.
+    async function etiquetaPPLB(tipo) {
+        const pergunta = tipo==='EMBALAGEM' ? 'Imprimir etiqueta para embalagem?' : 'Imprimir etiqueta de conferência?';
+        if (!await PettMensagem.confirmar('Etiquetas', pergunta)) return;
+        PettMensagem.carregando('Processando...', 'Imprimindo as etiquetas...');
+        try {
+            const total = await imprimirEtiquetasPPLB('firenet/vendas', { empresa: empresaSelecionada.value, VED_CODIGO: venda.VED_CODIGO, TIPO: tipo });
+            PettMensagem.fechar();
+            PettMensagem.sucesso('Yessss!', total + (total===1 ? ' etiqueta enviada' : ' etiquetas enviadas') + ' para a impressora.');
+        } catch (error) {
+            PettMensagem.fechar();
+            if (error instanceof Error) PettMensagem.erro('Ah não!', error.message);
+            else tratarCatch('Vendas etiquetapplb', error, logout);
+        }
+    }
     const menuImprimir = [
         { rotulo: 'Pedido de Vendas',                        onClick: () => imprimirPedido('PEDIDO') },
         { rotulo: 'Pedido de Vendas A5',                     onClick: () => imprimirPedido('A5') },
@@ -644,6 +667,9 @@ function Vendas() {
         { divisor: true },
         { rotulo: 'Ordem de Separação',                      onClick: () => imprimirPedido('SEPARACAO') },
         { rotulo: 'Etiqueta para Embalagem Modelo 2',        onClick: () => imprimirPedido('ETIQUETA') },
+        { divisor: true },
+        { rotulo: 'Etiqueta para Embalagem (impressora de etiquetas)', onClick: () => etiquetaPPLB('EMBALAGEM') },
+        { rotulo: 'Etiqueta para Conferência (impressora de etiquetas)', onClick: () => etiquetaPPLB('CONFERENCIA') },
     ];
 
     const nomeDocumento = (tipo) => (tipo==='ORCAMENTO' ? 'orçamento' : 'pedido') + ' ' + venda.VED_CODIGO;
@@ -741,16 +767,16 @@ function Vendas() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.VED_STATUS==='A'}>
-                    <span className="badge bg-primary">ABERTO</span>
+                    <PettBadge variant="blue">ABERTO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.VED_STATUS==='F'}>
-                    <span className="badge bg-success">FINALIZADO</span>
+                    <PettBadge variant="green">FINALIZADO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.VED_STATUS==='C'}>
-                    <span className="badge bg-danger">CANCELADO</span>
+                    <PettBadge variant="red">CANCELADO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.VED_STATUS==='I'}>
-                    <span className="badge bg-warning">INUTILIZADO</span>
+                    <PettBadge variant="yellow">INUTILIZADO</PettBadge>
                 </PettIf>
             </React.Fragment>
         );
@@ -795,38 +821,38 @@ function Vendas() {
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Produção: <span className="fw-bold">{venda.VED_PRODUCAO}</span></div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Emissão: <span className="fw-bold">{formatarDataStr(venda.VED_DTEMISSAO)}</span></div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">DAV:&nbsp;
-                            <PettIf condicional={venda.VED_DAV==='S'}><span className="badge bg-primary">SIM</span></PettIf>
-                            <PettIf condicional={venda.VED_DAV==='N'}><span className="badge bg-danger">NÃO</span></PettIf>
+                            <PettIf condicional={venda.VED_DAV==='S'}><PettBadge variant="blue">SIM</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_DAV==='N'}><PettBadge variant="red">NÃO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Status:&nbsp;
-                            <PettIf condicional={venda.VED_STATUS==='A'}><span className="badge bg-primary">ABERTO</span></PettIf>
-                            <PettIf condicional={venda.VED_STATUS==='C'}><span className="badge bg-danger">CANCELADO</span></PettIf>
-                            <PettIf condicional={venda.VED_STATUS==='F'}><span className="badge bg-success">FINALIZADO</span></PettIf>
-                            <PettIf condicional={venda.VED_STATUS==='I'}><span className="badge bg-warning">INUTILIZADO</span></PettIf>
+                            <PettIf condicional={venda.VED_STATUS==='A'}><PettBadge variant="blue">ABERTO</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_STATUS==='C'}><PettBadge variant="red">CANCELADO</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_STATUS==='F'}><PettBadge variant="green">FINALIZADO</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_STATUS==='I'}><PettBadge variant="yellow">INUTILIZADO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Entrada/Saída:&nbsp;
-                            <PettIf condicional={venda.VED_ENTRADASAIDA==='E'}><span className="badge bg-primary">ENTRADA</span></PettIf>
-                            <PettIf condicional={venda.VED_ENTRADASAIDA==='S'}><span className="badge bg-success">SAÍDA</span></PettIf>
+                            <PettIf condicional={venda.VED_ENTRADASAIDA==='E'}><PettBadge variant="blue">ENTRADA</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_ENTRADASAIDA==='S'}><PettBadge variant="green">SAÍDA</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Entregue:&nbsp;
-                            <PettIf condicional={venda.VED_ENTREGUE==='S'}><span className="badge bg-success">SIM</span></PettIf>
-                            <PettIf condicional={venda.VED_ENTREGUE==='N'}><span className="badge bg-danger">NÃO</span></PettIf>
+                            <PettIf condicional={venda.VED_ENTREGUE==='S'}><PettBadge variant="green">SIM</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_ENTREGUE==='N'}><PettBadge variant="red">NÃO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Mov. Estoque:&nbsp;
-                            <PettIf condicional={venda.VED_MOVIMENTAESTOQUE==='S'}><span className="badge bg-success">SIM</span></PettIf>
-                            <PettIf condicional={venda.VED_MOVIMENTAESTOQUE==='N'}><span className="badge bg-danger">NÃO</span></PettIf>
+                            <PettIf condicional={venda.VED_MOVIMENTAESTOQUE==='S'}><PettBadge variant="green">SIM</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_MOVIMENTAESTOQUE==='N'}><PettBadge variant="red">NÃO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Mov. Financeiro:&nbsp;
-                            <PettIf condicional={venda.VED_MOVIMENTAFINANCEIRO==='S'}><span className="badge bg-success">SIM</span></PettIf>
-                            <PettIf condicional={venda.VED_MOVIMENTAFINANCEIRO==='N'}><span className="badge bg-danger">NÃO</span></PettIf>
+                            <PettIf condicional={venda.VED_MOVIMENTAFINANCEIRO==='S'}><PettBadge variant="green">SIM</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_MOVIMENTAFINANCEIRO==='N'}><PettBadge variant="red">NÃO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Via Internet:&nbsp;
-                            <PettIf condicional={venda.VED_VIAINTERNET==='S'}><span className="badge bg-success">SIM</span></PettIf>
-                            <PettIf condicional={venda.VED_VIAINTERNET==='N'}><span className="badge bg-danger">NÃO</span></PettIf>
+                            <PettIf condicional={venda.VED_VIAINTERNET==='S'}><PettBadge variant="green">SIM</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_VIAINTERNET==='N'}><PettBadge variant="red">NÃO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Via Internet Status:&nbsp;
-                            <PettIf condicional={venda.VED_VIAINTERNETSTATUS==='A'}><span className="badge bg-primary">ABERTO</span></PettIf>
-                            <PettIf condicional={venda.VED_VIAINTERNETSTATUS==='F'}><span className="badge bg-success">FINALIZADO</span></PettIf>
+                            <PettIf condicional={venda.VED_VIAINTERNETSTATUS==='A'}><PettBadge variant="blue">ABERTO</PettBadge></PettIf>
+                            <PettIf condicional={venda.VED_VIAINTERNETSTATUS==='F'}><PettBadge variant="green">FINALIZADO</PettBadge></PettIf>
                         </div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Valor Total: <span className="fw-bold text-primary">{formatarMoedaStr(venda.VED_VALORTOTAL)}</span></div>
                         <div className="col-lg-2 col-md-4 col-sm-6 fs-6">Valor Total RTC: <span className="fw-bold text-primary">{formatarMoedaStr(venda.VED_VALORTOTALRTC)}</span></div>
@@ -886,7 +912,7 @@ function Vendas() {
                                     <span className="ms-2">Salve ou Cancele as alterações antes de inserir/alterar itens</span>
                                 </PettIf>
                             </div>
-                            <PettGrid className="mt-4" listagem={vendaItens} rowSelect={onRowSelectItem}>
+                            <PettGrid className="mt-2" listagem={vendaItens} rowSelect={onRowSelectItem}>
                                 <PettColumn field="VEI_CODIGO" header="Código"></PettColumn>
                                 <PettColumn field="VEI_VENDA" header="Venda"></PettColumn>
                                 <PettColumn field="VEI_SEQUENCIA" header="Seq" align="right" alignHeader="right"></PettColumn>

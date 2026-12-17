@@ -1,8 +1,10 @@
 //Atualizacoes:
 //2026.12.02 - Criado: localizador dos vendedores da base de uma empresa, para o admin ligar o usuario ao vendedor (USUEMP.USE_VENDEDOR).
 //             Usa a op vendedores de admin/usuariosempresas (ate 50, pelo codigo ou parte do nome).
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
@@ -57,8 +59,8 @@ function VendedoresEmpresaLoc(props) {
     }
 
     const bodyStatus = (rowData) => rowData.VEN_STATUS === 'I'
-        ? <span className="badge bg-danger">INATIVO</span>
-        : <span className="badge bg-success">ATIVO</span>;
+        ? <PettBadge variant="red">INATIVO</PettBadge>
+        : <PettBadge variant="green">ATIVO</PettBadge>;
 
     return (
         <PettModal show={showModal} title="Localizar Vendedores da Empresa..." size="lg" fechar={false}>

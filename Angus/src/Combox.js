@@ -7,6 +7,17 @@
 //2026.12.04 - selectFrete: opcoes 3 - REMETENTE (PROPRIO) e 4 - DESTINATARIO (PROPRIO), como no Firenet.
 //2026.12.10 - selectMeioPagamento igual ao DBComboBox8 do FormCondicoes (05, 17 e 19 com o texto do Firenet; 20, 21 e 22 novos); selectTipoIntegracao e selectTipoPagamento.
 //2026.12.11 - Opcoes da NFS-e (itens dos DBComboBox do FormNfse): selectCstIss, selectRetencaoIss, selectRetencaoRespIss, selectFinalidadeNfse e selectGovernamentalOpNfse.
+//2026.12.15 - Opcoes dos parametros da empresa (itens dos DBComboBox do FormParametros): selectAmbientes, selectHoras, selectFusos, selectVersaoNfe,
+//             selectVersaoCte, selectVersaoMdfe, selectValorPorcentagem, selectBoletoPadrao, selectGnreReceita, selectTipoDanfce, selectLibSsl,
+//             selectLibCrypt, selectLibHttp, selectLibXmlSign, selectProvedorNfse, selectVersaoNfse, selectServicosPrint, selectComissaoPor,
+//             selectTabelaPreco, selectCodigoExpresso e selectVenderComposto.
+//2026.12.15 - Opcoes das turmas (FormTurmas/FormTurmasData/FormTurmasAlunos): selectStatusTurma, selectTipoCalendario e selectStatusMatricula.
+//2026.12.16 - Opcoes das matriculas (FormMatriculas): selectStatusMatricula com todos os status (C cancelada e T transferida),
+//             selectSimNaoIndefinido (aprovado e tipo de pagamento), selectTipoAluno e selectTipoMatricula.
+//2026.12.16 - Opcoes das frotas (FormFrotas): selectTipoPropriedade, selectTipoVeiculo, selectTipoRodado, selectTipoCarroceria e selectTipoProprietario.
+//2026.12.16 - Opcoes do CT-e (FormConhecimentos, FormConhecimentosNotas e FormConhecimentosCarga): selectTipoEmissaoCte, selectFinalidadeCte,
+//             selectTipoServicoCte, selectModalCte, selectFormaPagtoServico, selectPagoPor, selectEntregaData, selectEntregaHora, selectSeguroCte,
+//             selectTomadorCte, selectLotacao, selectAereoTarifaClasse, selectTipoNotaCte, selectTipoOutrosCte e selectUnidadeMedidaCte.
 export const selectSimNao = [
     { value: "S", label: "SIM" },
     { value: "N", label: "NÃO" }
@@ -587,4 +598,274 @@ export const selectGovernamentalOpNfse = [
     { value: "2 - RECEBIMENTO DE PAGAMENTO COM FORNECIMENTO JA REALIZADO", label: "2 - RECEBIMENTO DE PAGAMENTO COM FORNECIMENTO JA REALIZADO" },
     { value: "3 - FORNECIMENTO COM PAGAMENTO JA REALIZADO", label: "3 - FORNECIMENTO COM PAGAMENTO JA REALIZADO" },
     { value: "4 - RECEBIMENTO DO PAGAMENTO COM FORNECIMENTO POSTERIOR", label: "4 - RECEBIMENTO DO PAGAMENTO COM FORNECIMENTO POSTERIOR" },
+];
+
+// Parametros da empresa: itens dos DBComboBox do FormParametros do Firenet.
+const opcoes = (lista) => lista.map(item => ({ value: item, label: item }));
+
+export const selectAmbientes = [
+    { value: "1", label: "1 - PRODUÇÃO" },
+    { value: "2", label: "2 - HOMOLOGAÇÃO" },
+];
+
+export const selectHoras = opcoes(Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}:00:00`));
+
+export const selectFusos = opcoes(['-12:00','-11:00','-10:00','-09:00','-08:00','-07:00','-06:00','-05:00','-04:30','-04:00','-03:30','-03:00',
+    '-02:00','-01:00','+01:00','+02:00','+03:00','+03:30','+04:00','+04:30','+05:00','+05:30','+05:45','+06:00','+06:30','+07:00','+08:00',
+    '+09:00','+09:30','+10:00','+11:00','+12:00','+13:00']);
+
+export const selectVersaoNfe = opcoes(['4.00']);
+
+export const selectVersaoCte = opcoes(['1.00','1.01','1.03','1.04','1.07','2.00','3.00','4.00']);
+
+export const selectVersaoMdfe = opcoes(['1.00','3.00']);
+
+export const selectValorPorcentagem = [
+    { value: "V", label: "V - VALOR" },
+    { value: "P", label: "P - PORCENTAGEM" },
+];
+
+export const selectBoletoPadrao = opcoes(['BOLETO PADRAO','BOLETO COM RECIBO DE ENTREGA']);
+
+export const selectGnreReceita = opcoes([
+    '100013 - ICMS COMUNICACAO',
+    '100021 - ICMS ENERGIA ELETRICA',
+    '100030 - ICMS TRANSPORTE',
+    '100048 - ICMS SUBSTITUICAO TRIBUTARIA POR APURACAO',
+    '100056 - ICMS IMPORTACAO',
+    '100064 - ICMS AUTUACAO FISCAL',
+    '100072 - ICMS PARCELAMENTO',
+    '100099 - ICMS SUBSTITUICAO TRIBUTARIA POR OPERACAO',
+    '100102 - ICMS CONSUMIDOR FINAL NAO CONTRIBUINTE OUTRA UF POR OPERACAO',
+    '100110 - ICMS CONSUMIDOR FINAL NAO CONTRIBUINTE OUTRA UF POR APURACAO',
+    '150010 - ICMS DIVIDA ATIVA',
+    '500011 - MULTA POR INFRACAO A OBRIGACAO ACESSORIA',
+    '600016 - TAXA',
+]);
+
+export const selectTipoDanfce = opcoes(['ACBRPOSPRINTER','FASTREPORT']);
+
+export const selectLibSsl = opcoes(['libNone','libOpenSSL','libCapicom','libCapicomDelphiSoap','libWinCrypt','libCustom']);
+
+export const selectLibCrypt = opcoes(['cryNone','cryOpenSSL','cryCapicom','cryWinCrypt']);
+
+export const selectLibHttp = opcoes(['httpNone','httpWinINet','httpWinHttp','httpOpenSSL','httpIndy']);
+
+export const selectLibXmlSign = opcoes(['xsNone','xsXmlSec','xsMsXml','xsMsXmlCapicom','xsLibXml2']);
+
+export const selectProvedorNfse = opcoes(['proAbaco','proABase','proActcon','proAdm','proADPM','proAEG','proAgili','proAssessorPublico','proAsten',
+    'proBauhaus','proBetha','proBHISS','proCenti','proCIGA','proCitta','proConam','proContass','proCoplan','proCTA','proCTAConsult','proDataSmart',
+    'proDBSeller','proDeISS','proDesenvolve','proDigifred','proDSF','proeGoverneISS','proeISS','proEL','proEloTech','proEquiplano','proeReceita',
+    'proEtherium','proFacundo','proFGMaiss','profintelISS','proFiorilli','proFisco','proFISSLex','proFuturize','proGeisWeb','progeNFe','proGestaoISS',
+    'proGiap','proGinfes','proGiss','proGovBR','proGovDigital','proGoverna','proHorus','proiiBrasil','proInfisc','proIntertec','proIPM','proIsaneto',
+    'proISSBarueri','proISSCamacari','proISSCambe','proISSCuritiba','proISSDigital','proISSDSF','proISSe','proISSFortaleza','proISSGoiania',
+    'proISSIntel','proISSJoinville','proISSLegal','proISSLencois','proISSNatal','proISSNet','proISSPortoVelho','proISSRecife','proISSRio',
+    'proISSSalvador','proISSSaoPaulo','proISSSJP','proISSVitoria','proLexsom','proLibre','proLink3','proMegaSoft','proMetropolisWeb','proMitra',
+    'proModernizacaoPublica','proNEAInformatica','proNenhum','proNFSeBrasil','proNotaInteligente','proPadraoNacional','proPrescon','proPriMax',
+    'proProdata','proPRODAUB','proPronim','proPublica','proPublicSoft','proRLZ','proSaatri','proSafeWeb','proSH3','proSiam','proSiapNet',
+    'proSiappa','proSiapSistemas','proSiat','proSigCorp','proSigep','proSigISS','proSigISSWeb','proSilTecnologia','proSimple','proSimplISS',
+    'proSintese','proSisPMJP','proSistemas4R','proSmarAPD','proSoftPlan','proSpeedGov','proSSInformatica','proSudoeste','proSysISS','proSystemPro',
+    'proTcheInfo','proTecnos','proThema','proTinus','proTiplan','proTributus','proVersaTecnologia','proVirtual','proWebFisco','proWebISS']);
+
+export const selectVersaoNfse = opcoes(['1.00','1.01','1.02','1.03','2.00','2.01','2.02','2.03','2.04']);
+
+export const selectServicosPrint = opcoes(['A5 RETRATO','A5 PAISAGEM','A5 PAISAGEM 2 VIAS','A4 RETRATO','MATRICIAL']);
+
+export const selectComissaoPor = [
+    { value: "V", label: "V - VENDEDOR" },
+    { value: "P", label: "P - PRODUTO" },
+];
+
+export const selectTabelaPreco = [
+    { value: "V", label: "V - PREÇO DE VENDA" },
+    ...opcoes(['1','2','3','4','5','6']),
+];
+
+export const selectCodigoExpresso = opcoes(['SISTEMA','FABRICANTE','BARRAS']);
+
+export const selectVenderComposto = [
+    { value: "S", label: "SIM" },
+    { value: "N", label: "NÃO" },
+    { value: "P", label: "PERGUNTAR" },
+];
+
+export const selectStatusTurma = [
+    { value: "A", label: "ABERTA" },
+    { value: "B", label: "BAIXADA" },
+];
+
+export const selectTipoCalendario = [
+    { value: "NORMAL", label: "NORMAL" },
+    { value: "COMPENSADA", label: "COMPENSADA" },
+    { value: "FERIADO", label: "FERIADO" },
+    { value: "OUTRO", label: "OUTRO" },
+];
+
+export const selectStatusMatricula = [
+    { value: "A", label: "ABERTA" },
+    { value: "B", label: "BAIXADA" },
+    { value: "C", label: "CANCELADA" },
+    { value: "D", label: "DESISTENTE" },
+    { value: "P", label: "PRÉ-MATRÍCULA" },
+    { value: "T", label: "TRANSFERIDA" },
+];
+
+export const selectSimNaoIndefinido = [
+    { value: "S", label: "SIM" },
+    { value: "N", label: "NÃO" },
+    { value: "I", label: "INDEFINIDO" },
+];
+
+export const selectTipoAluno = [
+    { value: "A", label: "ALUNO" },
+    { value: "B", label: "BOLSISTA" },
+    { value: "V", label: "VIP" },
+];
+
+export const selectTipoMatricula = [
+    { value: "M", label: "MATRÍCULA" },
+    { value: "R", label: "REMATRÍCULA" },
+];
+
+export const selectTipoPropriedade = [
+    { value: "P - PROPRIO", label: "P - PROPRIO" },
+    { value: "T - TERCEIRO", label: "T - TERCEIRO" },
+];
+
+export const selectTipoVeiculo = [
+    { value: "0 - TRACAO", label: "0 - TRACAO" },
+    { value: "1 - REBOQUE", label: "1 - REBOQUE" },
+];
+
+export const selectTipoRodado = [
+    { value: "00 - NAO APLICAVEL", label: "00 - NAO APLICAVEL" },
+    { value: "01 - TRUCK", label: "01 - TRUCK" },
+    { value: "02 - TOCO", label: "02 - TOCO" },
+    { value: "03 - CAVALO MECANICO", label: "03 - CAVALO MECANICO" },
+    { value: "04 - VAN", label: "04 - VAN" },
+    { value: "05 - UTILITARIO", label: "05 - UTILITARIO" },
+    { value: "06 - OUTROS", label: "06 - OUTROS" },
+];
+
+export const selectTipoCarroceria = [
+    { value: "00 - NAO APLICAVEL", label: "00 - NAO APLICAVEL" },
+    { value: "01 - ABERTA", label: "01 - ABERTA" },
+    { value: "02 - FECHADA/BAU", label: "02 - FECHADA/BAU" },
+    { value: "03 - GRANELERA", label: "03 - GRANELERA" },
+    { value: "04 - PORTA CONTAINER", label: "04 - PORTA CONTAINER" },
+    { value: "05 - SIDER", label: "05 - SIDER" },
+];
+
+export const selectTipoProprietario = [
+    { value: "0 - TAC AGREGADO", label: "0 - TAC AGREGADO" },
+    { value: "1 - TAC INDEPENDENTE", label: "1 - TAC INDEPENDENTE" },
+    { value: "2 - OUTROS", label: "2 - OUTROS" },
+];
+
+export const selectTipoEmissaoCte = [
+    { value: "1 - NORMAL", label: "1 - NORMAL" },
+    { value: "2 - CONTINGENCIA", label: "2 - CONTINGENCIA" },
+    { value: "4 - EPEC", label: "4 - EPEC" },
+    { value: "5 - CONTINGENCIA FSDA;", label: "5 - CONTINGENCIA FSDA;" },
+    { value: "7 - AUTORIZACAO PELA SVC-RS", label: "7 - AUTORIZACAO PELA SVC-RS" },
+    { value: "8 - AUTORIZACAO PELA SVC-SP", label: "8 - AUTORIZACAO PELA SVC-SP" },
+];
+
+export const selectFinalidadeCte = [
+    { value: "0 - CTE NORMAL", label: "0 - CTE NORMAL" },
+    { value: "1 - CTE DE COMPLEM. DE VALORES", label: "1 - CTE DE COMPLEM. DE VALORES" },
+    { value: "2 - CTE DE ANULACAO DE VALORES", label: "2 - CTE DE ANULACAO DE VALORES" },
+    { value: "3 - CTE SUBSTITUTO", label: "3 - CTE SUBSTITUTO" },
+];
+
+export const selectTipoServicoCte = [
+    { value: "0 - NORMAL", label: "0 - NORMAL" },
+    { value: "1 - SUBCONTRATACAO", label: "1 - SUBCONTRATACAO" },
+    { value: "2 - REDESPACHO", label: "2 - REDESPACHO" },
+    { value: "3 - REDESPACHO INTERMEDIARIO", label: "3 - REDESPACHO INTERMEDIARIO" },
+    { value: "4 - SERVICO VINCULADO A MULTIMODAL", label: "4 - SERVICO VINCULADO A MULTIMODAL" },
+];
+
+export const selectModalCte = [
+    { value: "01 - RODOVIARIO", label: "01 - RODOVIARIO" },
+    { value: "02 - AEREO", label: "02 - AEREO" },
+    { value: "03 - AQUAVIARIO", label: "03 - AQUAVIARIO" },
+    { value: "04 - FERROVIARIO", label: "04 - FERROVIARIO" },
+    { value: "05 - DUTOVIARIO", label: "05 - DUTOVIARIO" },
+    { value: "06 - MULTIMODAL", label: "06 - MULTIMODAL" },
+];
+
+export const selectFormaPagtoServico = [
+    { value: "0 - PAGO", label: "0 - PAGO" },
+    { value: "1 - A PAGAR", label: "1 - A PAGAR" },
+    { value: "2 - OUTROS", label: "2 - OUTROS" },
+];
+
+export const selectPagoPor = [
+    { value: "R", label: "REMETENTE" },
+    { value: "D", label: "DESTINATÁRIO" },
+];
+
+export const selectEntregaData = [
+    { value: "0 - SEM DATA DEFINIDA", label: "0 - SEM DATA DEFINIDA" },
+    { value: "1 - NA DATA", label: "1 - NA DATA" },
+    { value: "2 - ATE A DATA", label: "2 - ATE A DATA" },
+    { value: "3 - A PARTIR DA DATA", label: "3 - A PARTIR DA DATA" },
+    { value: "4 - NO PERIODO", label: "4 - NO PERIODO" },
+];
+
+export const selectEntregaHora = [
+    { value: "0 - SEM HORA DEFINIDA", label: "0 - SEM HORA DEFINIDA" },
+    { value: "1 - NO HORARIO", label: "1 - NO HORARIO" },
+    { value: "2 - ATE O HORARIO", label: "2 - ATE O HORARIO" },
+    { value: "3 - A PARTIR DO HORARIO", label: "3 - A PARTIR DO HORARIO" },
+    { value: "4 - NO PERIODO", label: "4 - NO PERIODO" },
+];
+
+export const selectSeguroCte = [
+    { value: "0 - REMETENTE", label: "0 - REMETENTE" },
+    { value: "1 - EXPEDIDOR", label: "1 - EXPEDIDOR" },
+    { value: "2 - RECEBEDOR", label: "2 - RECEBEDOR" },
+    { value: "3 - DESTINATARIO", label: "3 - DESTINATARIO" },
+    { value: "4 - EMITENTE DO CTE", label: "4 - EMITENTE DO CTE" },
+    { value: "5 - TOMADOR", label: "5 - TOMADOR" },
+];
+
+export const selectTomadorCte = [
+    { value: "0 - REMETENTE", label: "0 - REMETENTE" },
+    { value: "1 - EXPEDIDOR", label: "1 - EXPEDIDOR" },
+    { value: "2 - RECEBEDOR", label: "2 - RECEBEDOR" },
+    { value: "3 - DESTINATARIO", label: "3 - DESTINATARIO" },
+    { value: "4 - OUTROS", label: "4 - OUTROS" },
+];
+
+export const selectLotacao = [
+    { value: "0 - NAO", label: "0 - NAO" },
+    { value: "1 - SIM", label: "1 - SIM" },
+];
+
+export const selectAereoTarifaClasse = [
+    { value: "M - TARIFA MINIMA", label: "M - TARIFA MINIMA" },
+    { value: "G - TARIFA GERAL", label: "G - TARIFA GERAL" },
+    { value: "E - TARIFA ESPECIFICA", label: "E - TARIFA ESPECIFICA" },
+];
+
+export const selectTipoNotaCte = [
+    { value: "1 - NOTA FISCAL", label: "1 - NOTA FISCAL" },
+    { value: "2 - NOTA FISCAL ELETRONICA", label: "2 - NOTA FISCAL ELETRONICA" },
+    { value: "3 - OUTROS", label: "3 - OUTROS" },
+];
+
+export const selectTipoOutrosCte = [
+    { value: "00 - DECLARACAO", label: "00 - DECLARACAO" },
+    { value: "99 - OUTROS", label: "99 - OUTROS" },
+];
+
+export const selectUnidadeMedidaCte = [
+    { value: "00 - M3", label: "00 - M3" },
+    { value: "01 - KG", label: "01 - KG" },
+    { value: "02 - TON", label: "02 - TON" },
+    { value: "03 - UNIDADE", label: "03 - UNIDADE" },
+    { value: "04 - LITROS", label: "04 - LITROS" },
+    { value: "05 - MMBTU", label: "05 - MMBTU" },
 ];

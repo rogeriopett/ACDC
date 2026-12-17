@@ -2,6 +2,7 @@
 //2026.11.29 - Botao Relatorios com menu (os 2 relatorios do CondicoesRel do Firenet, rel01/rel02 do Phill); imports na ordem padrao.
 //2026.12.10 - Campos do FormCondicoes do Firenet: % desconto, tipo de pagamento, tipo de integracao, somente dias uteis e padrao na NFCe;
 //             padroes do novo como o AfterInsert da TBCondicoes; botao Padrao NFCe (op padrao); campos reorganizados.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -17,6 +18,7 @@ import { PettMensagem } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CONTAS } from '../../Hooks/useLocalizar';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
@@ -45,7 +47,7 @@ function Condicoes() {
         { rotulo: 'Condições de pagamentos analítico', onClick: () => imprimir({ op: 'rel01' }) },
         { rotulo: 'Condições de pagamentos sintético', onClick: () => imprimir({ op: 'rel02' }) },
     ];
-    const [ pesquisa, setPesquisa ] = useState({ CPG_CODIGO: '', CPG_DESCRICAO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Condicoes', { CPG_CODIGO: '', CPG_DESCRICAO: '' });
     // padroes do AfterInsert da TBCondicoes do Firenet.
     const vazio = {
         CPG_BAIXARPRIMEIRAPARC: 'S',
@@ -101,7 +103,7 @@ function Condicoes() {
     const hExcluir   = () => excluir(condicao, () => listar(pesquisa, true));
     const hEditar    = () => editar(condicao);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     const [ operacaoItem, setOperacaoItem ] = useState('inserir');
     const [ condicaoItem, setCondicaoItem ] = useState({
@@ -115,12 +117,13 @@ function Condicoes() {
     const [ showContasLoc, setShowContasLoc ] = useState(false);
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { CPG_CODIGO: '', CPG_DESCRICAO: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
         
@@ -239,7 +242,7 @@ function Condicoes() {
                             <span className="ms-2">Salve ou Cancele as alterações antes de inserir/alterar itens</span>
                         </PettIf>
                     </div>
-                    <PettGrid className="mt-4" listagem={condicaoItens} rowSelect={onRowSelectItem}>
+                    <PettGrid className="mt-2" listagem={condicaoItens} rowSelect={onRowSelectItem}>
                         <PettColumn field="CPI_CODIGO" header="Código" sortable ></PettColumn>
                         <PettColumn field="CPI_CONDICAO" header="Condição" sortable ></PettColumn>
                         <PettColumn field="CPI_DIAS" header="Dias" sortable ></PettColumn>

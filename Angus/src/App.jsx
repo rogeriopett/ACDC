@@ -21,13 +21,24 @@
 //2026.12.11 - Rotas /nfses e /nfses/:id (Nfses: NFS-e, port do FormNfse do Firenet).
 //2026.12.11 - Rotas /nfces e /nfces/:id (Nfces: NFC-e, consulta, port do FormNfce do Firenet).
 //2026.12.11 - Rota /caixanfce (CaixaNfce: frente de caixa da NFC-e, port do FormNfceCaixa do Firenet).
+//2026.12.14 - Rotas /nfcescontingencias (NfcesContingencias) e /nfcesinutilizadas (NfcesInutilizadas: inutilizacao de faixa de NFC-e).
+//2026.12.15 - Rota /parametros (ParametrosFirenet: parametros da empresa, parte do FormParametros do Firenet).
+//2026.12.15 - Rotas /feriados (Feriados), /cursos (Cursos) e /avaliacoestipos (AvaliacoesTipos).
+//2026.12.15 - Rota /turmas (Turmas, com as chamadas e os conteudos do calendario).
+//2026.12.16 - Rota /matriculas (Matriculas).
+//2026.12.16 - Rotas com key = empresa selecionada: trocar de empresa remonta as telas, sem recarregar a pagina.
+//2026.12.16 - Rota /frotas (Frotas).
+//2026.12.16 - Rotas /ctes e /ctes/:id (Ctes) e /ctesinutilizados (CtesInutilizados).
+//2026.12.17 - Rota /admin/empresas/:id; /admin/empresasusuarios/:empresa_id removida (os usuarios da empresa ficam na tela Empresas).
+//2026.12.17 - Rotas /admin/empresasperfis/:empresa_id e /admin/empresasmodulos/:empresa_id removidas (perfis e modulos na tela Empresas).
+import { useContext } from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import { PettMensagemProvider } from 'pett-componentes';
 
 //contextos.
 import { TemaProvider } from './Contextos/Temas';
-import { AuthProvider } from './Contextos/Auth';
+import { AuthContext, AuthProvider } from './Contextos/Auth';
 import { MenuProvider } from './Contextos/Menu';
 import { UnidadeProvider } from './Contextos/Unidades';
 
@@ -58,6 +69,7 @@ import Bancos from './Paginas/Firenet/Bancos';
 import Beneficios from './Paginas/Firenet/Beneficios';
 import Caixa from './Paginas/Firenet/Caixa';
 import CertificadoDigital from './Paginas/Firenet/CertificadoDigital';
+import ParametrosFirenet from './Paginas/Firenet/ParametrosFirenet';
 import Classfiscal from './Paginas/Firenet/Classfiscal';
 import ClassTrib from './Paginas/Firenet/ClassTrib';
 import Clientes from './Paginas/Firenet/Clientes';
@@ -68,6 +80,12 @@ import Contas from './Paginas/Firenet/Contas';
 import Convenios from './Paginas/Firenet/Convenios';
 import CreditoPresumido from './Paginas/Firenet/CreditoPresumido';
 import Cst from './Paginas/Firenet/Cst';
+import Feriados from './Paginas/Firenet/Feriados';
+import Cursos from './Paginas/Firenet/Cursos';
+import Ctes from './Paginas/Firenet/Ctes';
+import CtesInutilizados from './Paginas/Firenet/CtesInutilizados';
+import Frotas from './Paginas/Firenet/Frotas';
+import AvaliacoesTipos from './Paginas/Firenet/AvaliacoesTipos';
 import Despesas from './Paginas/Firenet/Despesas';
 import Assuntos from './Paginas/Firenet/Assuntos';
 import Atendimentos from './Paginas/Firenet/Atendimentos';
@@ -91,6 +109,7 @@ import Locais from './Paginas/Firenet/Locais';
 import Mailings from './Paginas/Firenet/Mailings';
 import Marcas from './Paginas/Firenet/Marcas';
 import Markups from './Paginas/Firenet/Markups';
+import Matriculas from './Paginas/Firenet/Matriculas';
 import Mensalidades from './Paginas/Firenet/Mensalidades';
 import WhatsApp from './Paginas/Firenet/WhatsApp';
 import Metas from './Paginas/Firenet/Metas';
@@ -101,6 +120,8 @@ import NfesInutilizadas from './Paginas/Firenet/NfesInutilizadas';
 import Nfses from './Paginas/Firenet/Nfses';
 import Nfces from './Paginas/Firenet/Nfces';
 import CaixaNfce from './Paginas/Firenet/CaixaNfce';
+import NfcesContingencias from './Paginas/Firenet/NfcesContingencias';
+import NfcesInutilizadas from './Paginas/Firenet/NfcesInutilizadas';
 import Dre from './Paginas/Firenet/Dre';
 import Dashboard from './Paginas/Firenet/Dashboard';
 import Pagar from './Paginas/Firenet/Pagar';
@@ -114,6 +135,7 @@ import RegrasFiscais from './Paginas/Firenet/RegrasFiscais';
 import TabelaPrecos from './Paginas/Firenet/TabelaPrecos';
 import Taxas from './Paginas/Firenet/Taxas';
 import Televendas from './Paginas/Firenet/Televendas';
+import Turmas from './Paginas/Firenet/Turmas';
 import CaixaTransferencias from './Paginas/Firenet/CaixaTransferencias';
 import Unidades from './Paginas/Firenet/Unidades';
 import Vendas from './Paginas/Firenet/Vendas';
@@ -122,9 +144,6 @@ import Vias from './Paginas/Firenet/Vias';
 
 //paginas do admin.
 import Empresas from './Paginas/Admin/Empresas';
-import EmpresasModulos from './Paginas/Admin/EmpresasModulos';
-import EmpresasPerfis from './Paginas/Admin/EmpresasPerfis';
-import EmpresasUsuarios from './Paginas/Admin/EmpresasUsuarios';
 import MenuAdmin from './Paginas/Admin/Menu/MenuAdmin';
 import MenuDrop from './Paginas/Admin/Menu/MenuDrop';
 import MenuGestor from './Paginas/Admin/Menu/MenuGestor';
@@ -200,9 +219,11 @@ function App() {
     
     // Criamos um subcomponente interno para usar o hook useMenu
     const AppContent = () => {
+        //a key troca com a empresa: todas as telas remontam e buscam os dados da nova empresa (sem window.location.reload).
+        const { empresaSelecionada } = useContext(AuthContext);
         return (
             <>
-                <Routes>
+                <Routes key={empresaSelecionada?.value || ''}>
                     <Route exact path='/' element={<Privado><Empresa><Principal /></Empresa></Privado>} /> 
                     <Route exact path='/login' element={<Login />} /> 
                     <Route exact path='/alterarsenha' element={<Privado><AlterarSenha /></Privado>} /> 
@@ -224,6 +245,7 @@ function App() {
                     <Route exact path='/caixatransferencias' element={<Privado><Empresa><CaixaTransferencias /></Empresa></Privado>} /> 
                     <Route exact path='/classificacoesfiscais' element={<Privado><Empresa><Classfiscal /></Empresa></Privado>} /> 
                     <Route exact path='/certificadodigital' element={<Privado><Empresa><CertificadoDigital /></Empresa></Privado>} />
+                    <Route exact path='/parametros' element={<Privado><Empresa><ParametrosFirenet /></Empresa></Privado>} />
                     <Route exact path='/classtrib' element={<Privado><Empresa><ClassTrib /></Empresa></Privado>} />
                     <Route exact path='/clientes' element={<Privado><Empresa><Clientes /></Empresa></Privado>} />
                     <Route exact path='/condicoes' element={<Privado><Empresa><Condicoes /></Empresa></Privado>} /> 
@@ -233,6 +255,15 @@ function App() {
                     <Route exact path='/convenios' element={<Privado><Empresa><Convenios /></Empresa></Privado>} />
                     <Route exact path='/creditopresumido' element={<Privado><Empresa><CreditoPresumido /></Empresa></Privado>} />
                     <Route exact path='/cst' element={<Privado><Empresa><Cst /></Empresa></Privado>} />
+                    <Route exact path='/feriados' element={<Privado><Empresa><Feriados /></Empresa></Privado>} />
+                    <Route exact path='/cursos' element={<Privado><Empresa><Cursos /></Empresa></Privado>} />
+                    <Route exact path='/frotas' element={<Privado><Empresa><Frotas /></Empresa></Privado>} />
+                    <Route exact path='/ctes' element={<Privado><Empresa><Ctes /></Empresa></Privado>} />
+                    <Route exact path='/ctes/:id' element={<Privado><Empresa><Ctes /></Empresa></Privado>} />
+                    <Route exact path='/ctesinutilizados' element={<Privado><Empresa><CtesInutilizados /></Empresa></Privado>} />
+                    <Route exact path='/avaliacoestipos' element={<Privado><Empresa><AvaliacoesTipos /></Empresa></Privado>} />
+                    <Route exact path='/turmas' element={<Privado><Empresa><Turmas /></Empresa></Privado>} />
+                    <Route exact path='/matriculas' element={<Privado><Empresa><Matriculas /></Empresa></Privado>} />
                     <Route exact path='/despesas' element={<Privado><Empresa><Despesas /></Empresa></Privado>} /> 
                     <Route exact path='/emailscontas' element={<Privado><Empresa><EmailsContas /></Empresa></Privado>} />
                     <Route exact path='/assuntos' element={<Privado><Empresa><Assuntos /></Empresa></Privado>} />
@@ -270,6 +301,8 @@ function App() {
                     <Route exact path='/nfces' element={<Privado><Empresa><Nfces /></Empresa></Privado>} />
                     <Route exact path='/nfces/:id' element={<Privado><Empresa><Nfces /></Empresa></Privado>} />
                     <Route exact path='/caixanfce' element={<Privado><Empresa><CaixaNfce /></Empresa></Privado>} />
+                    <Route exact path='/nfcescontingencias' element={<Privado><Empresa><NfcesContingencias /></Empresa></Privado>} />
+                    <Route exact path='/nfcesinutilizadas' element={<Privado><Empresa><NfcesInutilizadas /></Empresa></Privado>} />
                     <Route exact path='/dre' element={<Privado><Empresa><Dre /></Empresa></Privado>} />
                     <Route exact path='/dashboard' element={<Privado><Empresa><Dashboard /></Empresa></Privado>} />
                     <Route exact path='/pagar' element={<Privado><Empresa><Pagar /></Empresa></Privado>} /> 
@@ -290,11 +323,9 @@ function App() {
                     <Route exact path='/vias' element={<Privado><Empresa><Vias /></Empresa></Privado>} />                             
                     
                     {/* Páginas do admin. */}
-                    <Route exact path='/admin/empresas' element={<Privado><Admin><Empresas /></Admin></Privado>} /> 
-                    <Route exact path='/admin/empresasperfis/:empresa_id' element={<Privado><Admin><EmpresasPerfis /></Admin></Privado>} />
-                    <Route exact path='/admin/empresasmodulos/:empresa_id' element={<Privado><Admin><EmpresasModulos /></Admin></Privado>} />
+                    <Route exact path='/admin/empresas' element={<Privado><Admin><Empresas /></Admin></Privado>} />
+                    <Route exact path='/admin/empresas/:id' element={<Privado><Admin><Empresas /></Admin></Privado>} />
                     <Route exact path='/admin/modulos' element={<Privado><Admin><Modulos /></Admin></Privado>} />
-                    <Route exact path='/admin/empresasusuarios/:empresa_id' element={<Privado><Admin><EmpresasUsuarios /></Admin></Privado>} />
                     <Route exact path='/admin/menuadmin' element={<Privado><Admin><MenuAdmin /></Admin></Privado>} /> 
                     <Route exact path='/admin/menudrop' element={<Privado><Admin><MenuDrop /></Admin></Privado>} /> 
                     <Route exact path='/admin/menugestor' element={<Privado><Admin><MenuGestor /></Admin></Privado>} /> 

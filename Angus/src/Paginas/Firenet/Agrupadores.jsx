@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.29 - Botao Relatorios com menu (os 3 relatorios do AgrupadoresRel do Firenet, rel01..rel03 do Phill).
-import { useContext, useEffect, useState } from 'react';
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -10,6 +11,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -32,7 +34,7 @@ function Agrupadores() {
         { rotulo: 'Agrupadores e receitas', onClick: () => imprimir({ op: 'rel02' }) },
         { rotulo: 'Agrupadores e despesas', onClick: () => imprimir({ op: 'rel03' }) },
     ];
-    const [ pesquisa, setPesquisa ] = useState({ AGR_CODIGO: '', AGR_DESCRICAO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Agrupadores', { AGR_CODIGO: '', AGR_DESCRICAO: '' });
     const vazio = { AGR_CODIGO: '', AGR_DESCRICAO: '', AGR_DTCADASTRO: '' }
     const {
         cancelarEdicao,
@@ -55,15 +57,16 @@ function Agrupadores() {
     const hExcluir   = () => excluir(agrupador, () => listar(pesquisa, true));
     const hEditar    = () => editar(agrupador);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { AGR_CODIGO: '', AGR_DESCRICAO: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

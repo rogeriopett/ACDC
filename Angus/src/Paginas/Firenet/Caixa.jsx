@@ -1,5 +1,9 @@
+//Atualizacoes:
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import React, { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -13,6 +17,7 @@ import { PettIf } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
 import BarraOpcoes from '../../Componentes/BarraOpcoes.jsx';
@@ -38,7 +43,7 @@ function Caixa() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/caixa', 'Caixa listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Caixa', {
         datainicial: formatarDataFb(primeiroDiaMesPassado()),
         datafinal: formatarDataFb(ultimoDiaMesSeguinte()),
         CAI_CLIENTE: '',
@@ -94,7 +99,7 @@ function Caixa() {
     // const hExcluir   = () => excluir(caixa, () => listar(pesquisa, true));
     // const hEditar    = () => editar(caixa.CAI_CODIGO);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     const [ selectContas, setSelectContas ] = useState([]);
     const [ showClientesLoc, setShowClientesLoc ] = useState(false);
@@ -103,7 +108,7 @@ function Caixa() {
     const [ showVendedoresLoc, setShowVendedoresLoc ] = useState(false);
     
     useEffect(() => {
-        listar(pesquisa, true);
+        listar(carregarPesquisa(), true);
         getContas();
     },[]);
 
@@ -119,6 +124,7 @@ function Caixa() {
             CAI_VALOR: '',
         }
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
@@ -144,10 +150,10 @@ function Caixa() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.CAI_ENTRADASAIDA==='E'}>
-                    <span className="badge bg-success">ENTRADA</span>
+                    <PettBadge variant="green">ENTRADA</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.CAI_ENTRADASAIDA==='S'}>
-                    <span className="badge bg-danger">SAÍDA</span>
+                    <PettBadge variant="red">SAÍDA</PettBadge>
                 </PettIf>                
             </React.Fragment>
         );

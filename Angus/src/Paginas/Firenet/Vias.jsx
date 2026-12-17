@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
-import { useContext, useEffect, useState } from 'react';
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -11,6 +12,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -27,7 +29,7 @@ function Vias() {
     const { logout } = useContext(AuthContext);
     const { imprimir } = useRelatorio('firenet/vias', 'Vias imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/vias', 'Vias listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ VIA_CODIGO: '', VIA_DESCRICAO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Vias', { VIA_CODIGO: '', VIA_DESCRICAO: '' });
     const vazio = { VIA_CODIGO: '', VIA_DESCRICAO: '', VIA_DTCADASTRO: '', VIA_STATUS: 'A' };
 
     const {
@@ -51,15 +53,16 @@ function Vias() {
     const hExcluir   = () => excluir(via, () => listar(pesquisa, true));
     const hEditar    = () => editar(via);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { VIA_CODIGO: '', VIA_DESCRICAO: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

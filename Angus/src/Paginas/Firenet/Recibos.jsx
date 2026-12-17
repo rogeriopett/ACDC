@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.29 - Botao Relatorios (RecibosRel: recibos emitidos no periodo, rel01 do Phill); imports na ordem padrao.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 import extenso from 'extenso';
 
@@ -14,6 +15,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -29,7 +31,7 @@ import { primeiroDiaMesPassado, ultimoDiaMesSeguinte, formatarDataFb, formatarDa
 function Recibos() {
     const { logout } = useContext(AuthContext);
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/recibos', 'Recibos listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Recibos', {
         datainicial: formatarDataFb(primeiroDiaMesPassado()),
         datafinal: formatarDataFb(ultimoDiaMesSeguinte()),
         RCB_CNOME: '',
@@ -92,10 +94,10 @@ function Recibos() {
     const hExcluir   = () => excluir(recibo, () => listar(pesquisa, true));
     const hEditar    = () => editar(recibo);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
@@ -108,6 +110,7 @@ function Recibos() {
             RCB_SNOME: '',
         };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

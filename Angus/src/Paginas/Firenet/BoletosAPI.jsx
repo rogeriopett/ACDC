@@ -12,10 +12,12 @@
 //2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
 //2026.12.09 - Parametros ?conta=&nome=&codigos= (Gerar Boletos da NF-e): abre na conta, com os boletos cadastrados hoje e os gerados ja
 //             marcados, como o Firenet abria o FormBoletosAPIRegistro depois de gerar.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { PettAlert } from 'pett-componentes';
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -68,17 +70,17 @@ const selectNaoRegistrados = [
 
 // cores do DBGrid3DrawColumnCell do Firenet: aberto, baixado e cancelado.
 const statusBoleto = (status) => {
-    if (status==='A') return <span className="badge bg-primary">ABERTO</span>;
-    if (status==='B') return <span className="badge bg-success">BAIXADO</span>;
-    if (status==='C') return <span className="badge bg-danger">CANCELADO</span>;
+    if (status==='A') return <PettBadge variant="blue">ABERTO</PettBadge>;
+    if (status==='B') return <PettBadge variant="green">BAIXADO</PettBadge>;
+    if (status==='C') return <PettBadge variant="red">CANCELADO</PettBadge>;
     return status ?? '';
 };
 
 // S = tem o Pix do banco; P = enviado, aguardando o banco (Inter); N = nao registrado.
 const registrado = (valor) => {
-    if (valor==='S') return <span className="badge bg-success">SIM</span>;
-    if (valor==='P') return <span className="badge bg-warning text-dark">PENDENTE</span>;
-    return <span className="badge bg-secondary">NÃO</span>;
+    if (valor==='S') return <PettBadge variant="green">SIM</PettBadge>;
+    if (valor==='P') return <PettBadge variant="yellow">PENDENTE</PettBadge>;
+    return <PettBadge variant="gray">NÃO</PettBadge>;
 };
 
 function BoletosAPI() {

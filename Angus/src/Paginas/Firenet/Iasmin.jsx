@@ -5,7 +5,11 @@
 //2026.11.30 - Configuracao sem usuario/senha de leitura (sempre IASMIN); chave da API em texto, carregada do servidor.
 //2026.11.30 - Resultado: cabecalho das colunas numericas e de moeda alinhado a direita, como os valores.
 //2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
-import { useContext, useEffect, useMemo, useState } from 'react';
+//2026.12.16 - Pergunta pela URL (?pergunta=, vinda da pagina inicial): preenche e consulta ao abrir.
+//2026.12.16 - SQL gerado fora da tela: botao Ver SQL abre um modal com o SQL (editavel) e o Executar.
+//2026.12.16 - Pergunta da URL consultada uma vez so (o StrictMode roda o efeito duas vezes e gravava dois historicos).
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
@@ -84,7 +88,10 @@ function Iasmin() {
     const [ status, setStatus ] = useState('Pronto.');
     const [ ocupado, setOcupado ] = useState(false);
     const [ showConfig, setShowConfig ] = useState(false);
+    const [ showSql, setShowSql ] = useState(false);
     const [ config, setConfig ] = useState(configVazia);
+    const [ searchParams, setSearchParams ] = useSearchParams();
+    const perguntaUrlLida = useRef(false);
     const [ infoConfig, setInfoConfig ] = useState(null);   // opcoes dos combos, chave/senha informadas e pendencia
 
     async function chamar(op, extras = {}) {
@@ -98,7 +105,15 @@ function Iasmin() {
     }
 
     useEffect(() => {
-        listarHistorico(filtroHistorico, true);
+        // pergunta vinda da pagina inicial: sai da URL (para nao repetir ao recarregar) e ja consulta.
+        const inicial = (searchParams.get('pergunta') || '').trim();
+        if (inicial && !perguntaUrlLida.current) {
+            perguntaUrlLida.current = true;
+            setSearchParams({}, { replace: true });
+            setConsulta(prev => ({ ...prev, PERGUNTA: inicial }));
+            perguntar(inicial);
+        } else if (!inicial)
+            listarHistorico(filtroHistorico, true);
         //eslint-disable-next-line
     },[]);
 
@@ -111,8 +126,8 @@ function Iasmin() {
         return partes.join(' | ') || 'Pronto.';
     }
 
-    async function perguntar() {
-        const pergunta = consulta.PERGUNTA.trim();
+    async function perguntar(texto) {
+        const pergunta = (typeof texto === 'string' ? texto : consulta.PERGUNTA).trim();
         if (!pergunta || ocupado) return;
         setOcupado(true);
         setStatus('Consultando a IA...');
@@ -146,6 +161,7 @@ function Iasmin() {
             setConsulta(prev => ({ ...prev, SQL: dados.SQL }));
             setResultado(dados.RESULTADO);
             setStatus(montarStatus(dados, ''));
+            setShowSql(false);
         } catch (error) {
             setResultado(null);
             setStatus('Erro.');
@@ -247,7 +263,7 @@ function Iasmin() {
         <BarraSuperior />
         <BarraOpcoes titulo="IAsmin - Consultas com IA" linkBack="/">
             <PettButton caption={ocupado ? 'Consultando...' : 'Perguntar'} icone={ocupado ? 'loading_white' : 'search'} animado={ocupado} click={perguntar} disabled={ocupado}/>
-            <PettButton caption="Executar SQL" icone="play_circled" click={executar} disabled={ocupado}/>
+            <PettButton caption="Ver SQL" icone="eye" click={() => setShowSql(true)} disabled={ocupado}/>
             <PettButton caption="Exportar CSV" icone="download1" click={() => exportarCsv(resultado)} disabled={ocupado || !resultado?.LINHAS?.length}/>
             <PettButton caption="Configuração" icone="gear" click={abrirConfig} disabled={ocupado}/>
         </BarraOpcoes>
@@ -260,12 +276,11 @@ function Iasmin() {
                         <PettIf condicional={explicacao!==''}>
                             <div className="col-12 small mt-1">{explicacao}</div>
                         </PettIf>
-                        <PettFieldTextArea size="col-12" label="SQL GERADO (PODE SER EDITADO E EXECUTADO)" name="SQL" value={consulta.SQL} set={setConsulta} rows={6} font="font-monospace" quebrarLinha={false} readOnly={ocupado}/>
                     </div>
                     <PettIf condicional={!!erroSQL}>
                         <PettAlert variant="red" className="mt-2" style={{ whiteSpace: 'pre-wrap' }}>{erroSQL}</PettAlert>
                     </PettIf>
-                    <div className="small text-muted mt-2">{status}</div>
+                    <div className="small mt-4">{status}</div>
                     <Loading status={ocupado}/>
                     <PettIf condicional={!ocupado && !!resultado}>
                         <PettGrid className="mt-2" listagem={linhasGrid} emptyMessage="Nenhuma linha." stripedRows resizableColumns scrollHeight="60vh">
@@ -297,6 +312,22 @@ function Iasmin() {
             </PettTab>
         </ColunaCentral>
         <Rodape />
+
+        {/* SQL gerado pela IA: pode ser editado e executado de novo (sem chamar a IA). */}
+        <PettModal show={showSql} title="SQL gerado" size="lg" fechar={false}>
+            <div className="row g-1">
+                <PettFieldTextArea size="col-12" label="SQL (PODE SER EDITADO E EXECUTADO)" name="SQL" value={consulta.SQL} set={setConsulta} rows={14} font="font-monospace" quebrarLinha={false} readOnly={ocupado}/>
+            </div>
+            <PettIf condicional={!!erroSQL}>
+                <PettAlert variant="red" className="mt-2" style={{ whiteSpace: 'pre-wrap' }}>{erroSQL}</PettAlert>
+            </PettIf>
+            <PettModal.Footer>
+                <div className="w-100 d-flex justify-content-end gap-1">
+                    <PettButton caption={ocupado ? 'Executando...' : 'Executar'} icone={ocupado ? 'loading_white' : 'play_circled'} animado={ocupado} click={executar} disabled={ocupado || !consulta.SQL.trim()}/>
+                    <PettButton caption="Fechar" icone="cancel" click={() => setShowSql(false)} disabled={ocupado}/>
+                </div>
+            </PettModal.Footer>
+        </PettModal>
 
         <PettModal show={showConfig} title="Configuração da IA" size="lg" fechar={false}>
             <div className="row g-1">

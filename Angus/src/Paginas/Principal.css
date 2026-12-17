@@ -1,5 +1,6 @@
 /* Atualizacoes:
-   2026.12.10 - Criado: pagina inicial (cartoes do dia, favoritos, recentes e todas as telas). So variaveis do tema. */
+   2026.12.10 - Criado: pagina inicial (cartoes do dia, favoritos, recentes e todas as telas). So variaveis do tema.
+   2026.12.16 - Caixa da IAsmin no cabecalho. */
 
 .inicio-cabecalho h1 {
     margin: 0;
@@ -15,6 +16,30 @@
 
 .inicio-subtitulo::first-letter {
     text-transform: uppercase;
+}
+
+/* IAsmin no cabecalho */
+.inicio-iasmin {
+    flex: 1 1 420px;
+    max-width: 640px;
+    padding: 8px 10px;
+    border: 1px solid var(--pett-color-border);
+    border-left: 3px solid var(--pett-color-accent);
+    border-radius: var(--pett-radius, 6px);
+    background: rgba(var(--pett-accent-rgb), .05);
+}
+
+.inicio-iasmin-titulo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    color: var(--pett-color-text-muted);
+    font-size: .85rem;
+}
+
+.inicio-iasmin-titulo strong {
+    color: var(--pett-color-text);
 }
 
 .inicio-secao {

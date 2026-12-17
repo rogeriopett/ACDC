@@ -2,8 +2,9 @@
 //2026.12.10 - Refeita: avisos e cartoes do dia (op inicio de /firenet/dashboard), favoritos (USUARIOSFAVORITOS), recentes
 //             e todas as telas do menu da empresa por grupo (antes eram 24 atalhos fixos, fora dos modulos e dos acessos).
 //2026.12.10 - Icone so pelo MEN_ICONE do menu (saiu o mapa link -> icone do IconesTelas.js).
+//2026.12.16 - Caixa da IAsmin no cabecalho: a pergunta abre a tela /iasmin ja consultando (?pergunta=).
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import { PettAlert } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
@@ -55,6 +56,14 @@ function Principal() {
     const [ carregando, setCarregando ] = useState(true);
     const [ erro, setErro ] = useState('');
     const [ filtro, setFiltro ] = useState('');
+    const [ pergunta, setPergunta ] = useState('');
+    const navigate = useNavigate();
+
+    // a pergunta vai para a tela da IAsmin, que consulta ao abrir; sem pergunta, so abre a tela.
+    function perguntarIasmin() {
+        const texto = pergunta.trim();
+        navigate(texto ? '/iasmin?pergunta=' + encodeURIComponent(texto) : '/iasmin');
+    }
 
     const carregar = useCallback(async () => {
         setCarregando(true);
@@ -108,9 +117,24 @@ function Principal() {
         </BarraOpcoes>
 
         <div className="container inicio py-3">
-            <div className="inicio-cabecalho mb-3">
-                <h1>{saudacao()}{primeiroNome ? ', ' + primeiroNome : ''}</h1>
-                <div className="inicio-subtitulo">{hoje} · {empresaSelecionada.label}</div>
+            <div className="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+                <div className="inicio-cabecalho">
+                    <h1>{saudacao()}{primeiroNome ? ', ' + primeiroNome : ''}</h1>
+                    <div className="inicio-subtitulo">{hoje} · {empresaSelecionada.label}</div>
+                </div>
+
+                {/* IAsmin: consultas aos dados da empresa com inteligencia artificial */}
+                <div className="inicio-iasmin">
+                    <div className="inicio-iasmin-titulo">
+                        <PettIcon name="intelligence" size="18"/>
+                        <span><strong>IAsmin</strong> · pergunte sobre os dados da empresa</span>
+                    </div>
+                    <div className="d-flex gap-1">
+                        <PettFieldSearch size="flex-grow-1" name="pergunta" value={pergunta} onChange={setPergunta} upper={false}
+                            placeholder="Ex.: quais os 10 clientes que mais compraram este ano?" onKeyDown={(e) => { if (e.key === 'Enter') perguntarIasmin(); }}/>
+                        <PettButton caption="Perguntar" icone="AI" click={perguntarIasmin}/>
+                    </div>
+                </div>
             </div>
 
             {/* avisos */}

@@ -4,9 +4,12 @@
 //2026.12.02 - Vendedor do usuario (useVendedorUsuario): padrao do atendimento novo (op parametros) e do reagendar sem vendedor no filtro.
 //2026.12.02 - Opcoes: Conversas no WhatsApp (abre o Atendimento com as conversas do cliente; o que for enviado fica ligado ao atendimento).
 //2026.12.04 - Conversas no WhatsApp abre a rota /atendimentos (era /atendimento).
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -24,6 +27,7 @@ import { PettMensagem } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, MOTIVOS, VENDEDORES, VIAS } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import { useVendedorUsuario } from '../../Hooks/useVendedorUsuario';
@@ -97,10 +101,10 @@ const ajustarHoras = (dados) => ({ ...dados, TEV_HORAPROX: formatarHora(dados.TE
 
 const bodyStatus = (rowData) => <>
     <PettIf condicional={rowData.TEV_STATUS==='A'}>
-        <span className="badge bg-primary">ABERTO</span>
+        <PettBadge variant="blue">ABERTO</PettBadge>
     </PettIf>
     <PettIf condicional={rowData.TEV_STATUS==='B'}>
-        <span className="badge bg-success">BAIXADO</span>
+        <PettBadge variant="green">BAIXADO</PettBadge>
     </PettIf>
 </>
 
@@ -113,7 +117,7 @@ function Televendas() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem(ENDPOINT, 'Televendas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Televendas', pesquisaVazia);
     const [ cliente, setCliente ] = useState(null);
     const [ ligacoes, setLigacoes ] = useState(null);
     const [ showClientesLoc, setShowClientesLoc ] = useState(false);
@@ -151,11 +155,11 @@ function Televendas() {
     const hExcluir   = () => excluir(televenda, () => { setCliente(null); listar(pesquisa, true); });
     const hEditar    = () => editar(televenda);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
     const hCancelarInsercao = () => { cancelarInsercao(); setCliente(null); };
 
     useEffect(() => {
-        listar(pesquisa, true);
+        listar(carregarPesquisa(), true);
     },[]);
 
     // barra de status do Firenet: ligacoes do vendedor na data do proximo contato.
@@ -181,6 +185,7 @@ function Televendas() {
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

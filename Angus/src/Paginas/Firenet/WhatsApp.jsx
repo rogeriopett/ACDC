@@ -4,9 +4,11 @@
 //2026.12.07 - Conectar manda RECRIAR=S no primeiro pedido: o Phill apaga e cria de novo a instancia, para o numero novo nao herdar os
 //             chats, contatos e o perfil do numero anterior.
 //2026.12.09 - Avisos no PettAlert do pacote (antes div com as classes alert do Bootstrap).
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import { useContext, useEffect, useRef, useState } from 'react';
 
 import { PettAlert } from 'pett-componentes';
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettFieldGroup } from 'pett-componentes';
 import { PettFieldText } from 'pett-componentes';
@@ -27,10 +29,10 @@ import { tratarCatch } from '../../Funcoes';
 const ENDPOINT = 'firenet/whatsapp';
 
 const descricaoEstado = {
-    open: <span className="badge bg-success">CONECTADO</span>,
-    connecting: <span className="badge bg-warning text-dark">AGUARDANDO A LEITURA DO QR CODE</span>,
-    close: <span className="badge bg-danger">DESCONECTADO</span>,
-    inexistente: <span className="badge bg-secondary">NÚMERO AINDA NÃO CONECTADO</span>,
+    open: <PettBadge variant="green">CONECTADO</PettBadge>,
+    connecting: <PettBadge variant="yellow">AGUARDANDO A LEITURA DO QR CODE</PettBadge>,
+    close: <PettBadge variant="red">DESCONECTADO</PettBadge>,
+    inexistente: <PettBadge variant="gray">NÚMERO AINDA NÃO CONECTADO</PettBadge>,
 };
 
 // 55 + DDD + numero -> +55 (41) 99999-9999.

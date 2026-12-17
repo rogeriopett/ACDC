@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.29 - Botao Relatorios (FornecedoresRel: os 2 relatorios de fornecedores do Firenet); imports na ordem padrao.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -18,6 +19,7 @@ import { PettMensagem } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, ATIVIDADES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtividadesLoc from '../../Componentes/Localizadores/AtividadesLoc';
@@ -38,7 +40,7 @@ function Fornecedores() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/fornecedores', 'Fornecedores listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ FOR_CNPJ: '', FOR_CODIGO: '', FOR_CONTATO: '', FOR_CPF: '', FOR_EMAIL: '', FOR_NOME: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Fornecedores', { FOR_CNPJ: '', FOR_CODIGO: '', FOR_CONTATO: '', FOR_CPF: '', FOR_EMAIL: '', FOR_NOME: '' });
     const [ valoresPadrao, setValoresPadrao ] = useState({});
     const formatarDadosFB = (dados) => {
         return {
@@ -112,10 +114,10 @@ function Fornecedores() {
     const hExcluir   = () => excluir(fornecedor, () => listar(pesquisa, true));
     const hEditar    = () => editar(fornecedor);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
         getValoresPadrao();
     },[]);
 
@@ -145,6 +147,7 @@ function Fornecedores() {
     function reset() {
         const pesquisaVazia = { FOR_CNPJ: '', FOR_CODIGO: '', FOR_CONTATO: '', FOR_CPF: '', FOR_EMAIL: '', FOR_NOME: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

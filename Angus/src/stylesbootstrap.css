@@ -1,11 +1,6 @@
 /***********************/
 /* Bootstrap           */
 /***********************/
-.badge {
-    font-family: monospace;
-    font-weight: bold;
-}
-
 .navbar {
     padding-top: 0px;
     padding-bottom: 0px;

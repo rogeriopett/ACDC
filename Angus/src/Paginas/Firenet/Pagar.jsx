@@ -1,5 +1,9 @@
+//Atualizacoes:
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import React, { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -16,6 +20,7 @@ import { PettMensagem } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
 import BarraOpcoes from '../../Componentes/BarraOpcoes.jsx';
@@ -40,7 +45,7 @@ function Pagar() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/pagar', 'Pagar listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Pagar', {
         data: 'VENCIMENTO',
         datainicial: formatarDataFb(primeiroDiaMesPassado()),
         datafinal: formatarDataFb(ultimoDiaMesSeguinte()),
@@ -117,10 +122,10 @@ function Pagar() {
     const hExcluir   = () => excluir(pagar, () => listar(pesquisa, true));
     const hEditar    = () => editar(pagar);
     // const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
@@ -134,6 +139,7 @@ function Pagar() {
             FOR_NOME: ''
         };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
@@ -206,13 +212,13 @@ function Pagar() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.PAG_STATUS==='A'}>
-                    <span className="badge bg-primary">ABERTO</span>
+                    <PettBadge variant="blue">ABERTO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.PAG_STATUS==='B'}>
-                    <span className="badge bg-success">BAIXADO</span>
+                    <PettBadge variant="green">BAIXADO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.PAG_STATUS==='C'}>
-                    <span className="badge bg-danger">CANCELADO</span>
+                    <PettBadge variant="red">CANCELADO</PettBadge>
                 </PettIf>                
             </React.Fragment>
         );

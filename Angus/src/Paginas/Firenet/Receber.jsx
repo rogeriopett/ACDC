@@ -1,8 +1,11 @@
 //Atualizacoes:
 //2026.12.04 - Rota /receber/:id abre direto a conta a receber (usada pelo Localizar no contas a receber da NF-e); imports na ordem padrao.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import React, { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -20,6 +23,7 @@ import { PettModal } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CLIENTES, CONTAS, RECEITAS, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -47,7 +51,7 @@ function Receber() {
     const { id } = useParams();
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/receber', 'Receber listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Receber', {
         data: 'VENCIMENTO',
         datainicial: formatarDataFb(primeiroDiaMesPassado()),
         datafinal: formatarDataFb(ultimoDiaMesSeguinte()),
@@ -126,11 +130,11 @@ function Receber() {
     const hExcluir   = () => excluir(receber, () => listar(pesquisa, true));
     const hEditar    = () => editar(receber);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     // /receber/:id abre a conta direto (Localizar no contas a receber da NF-e).
     useEffect(() => {
-        if (Number(id) > 0) visualizar(id); else listar(pesquisa, true);
+        if (Number(id) > 0) visualizar(id); else listar(carregarPesquisa(), true);
     },[id]);
 
     function reset() {
@@ -144,6 +148,7 @@ function Receber() {
             CLI_NOME: ''
          };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
@@ -220,13 +225,13 @@ function Receber() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.REE_STATUS==='A'}>
-                    <span className="badge bg-primary">ABERTO</span>
+                    <PettBadge variant="blue">ABERTO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.REE_STATUS==='B'}>
-                    <span className="badge bg-success">BAIXADO</span>
+                    <PettBadge variant="green">BAIXADO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.REE_STATUS==='C'}>
-                    <span className="badge bg-danger">CANCELADO</span>
+                    <PettBadge variant="red">CANCELADO</PettBadge>
                 </PettIf>                
             </React.Fragment>
         );

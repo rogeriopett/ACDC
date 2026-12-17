@@ -1,8 +1,10 @@
 //Atualizacoes:
 //2026.12.07 - Ao visualizar o usuario, lista as empresas em que ele esta (op listar de admin/usuariosempresas), com link para a manutencao.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
@@ -359,10 +361,10 @@ function Usuarios() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.USU_ADMIN==='S'}>
-                    <span className="badge bg-success">SIM</span>
+                    <PettBadge variant="green">SIM</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.USU_ADMIN==='N'}>
-                    <span className="badge bg-danger">NÃO</span>
+                    <PettBadge variant="red">NÃO</PettBadge>
                 </PettIf>
             </React.Fragment>
         );
@@ -372,10 +374,10 @@ function Usuarios() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.USU_GESTOR==='S'}>
-                    <span className="badge bg-success">SIM</span>
+                    <PettBadge variant="green">SIM</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.USU_GESTOR==='N'}>
-                    <span className="badge bg-danger">NÃO</span>
+                    <PettBadge variant="red">NÃO</PettBadge>
                 </PettIf>
             </React.Fragment>
         );
@@ -385,13 +387,13 @@ function Usuarios() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.USU_STATUS==='A'}>
-                    <span className="badge bg-success">ATIVO</span>
+                    <PettBadge variant="green">ATIVO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.USU_STATUS==='I'}>
-                    <span className="badge bg-danger">INATIVO</span>
+                    <PettBadge variant="red">INATIVO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.USU_STATUS==='C'}>
-                    <span className="badge bg-primary">CANCELADO</span>
+                    <PettBadge variant="blue">CANCELADO</PettBadge>
                 </PettIf>
             </React.Fragment>
         );
@@ -454,8 +456,8 @@ function Usuarios() {
                             <PettGrid listagem={empresas}>
                                 <PettColumn field="USE_EMPRESA" header="Empresa" sortable></PettColumn>
                                 <PettColumn field="EMP_NOME" header="Nome Empresa" sortable></PettColumn>
-                                <PettColumn field="EMP_STATUS" header="Status Emp" body={(row) => row.EMP_STATUS==='A' ? <span className="badge bg-success">ATIVA</span> : <span className="badge bg-danger">INATIVA</span>} align="center" alignHeader="center"></PettColumn>
-                                <PettColumn field="USE_ACESSO" header="Acesso" body={(row) => row.USE_ACESSO==='S' ? <span className="badge bg-success">SIM</span> : <span className="badge bg-danger">NÃO</span>} align="center" alignHeader="center"></PettColumn>
+                                <PettColumn field="EMP_STATUS" header="Status Emp" body={(row) => row.EMP_STATUS==='A' ? <PettBadge variant="green">ATIVA</PettBadge> : <PettBadge variant="red">INATIVA</PettBadge>} align="center" alignHeader="center"></PettColumn>
+                                <PettColumn field="USE_ACESSO" header="Acesso" body={(row) => row.USE_ACESSO==='S' ? <PettBadge variant="green">SIM</PettBadge> : <PettBadge variant="red">NÃO</PettBadge>} align="center" alignHeader="center"></PettColumn>
                                 <PettColumn field="USE_FIRENET" header="Login no Firenet"></PettColumn>
                                 <PettColumn field="USE_VENDEDOR" header="Vendedor"></PettColumn>
                                 <PettColumn field="VEN_NOME" header="Nome Vendedor"></PettColumn>

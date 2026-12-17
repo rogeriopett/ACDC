@@ -1,7 +1,10 @@
 //Atualizacoes:
 //2026.11.28 - Botoes Imprimir A-Z e Imprimir CFOP: relatorio do Firenet (op=relatorio no Phill, ordem alfabetica ou numerica) aberto em PDF pelo hook useRelatorio.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import React, { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDrop } from 'pett-componentes';
@@ -12,6 +15,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -28,7 +32,7 @@ function Naturezas() {
     const { logout } = useContext(AuthContext);
     const { imprimir } = useRelatorio('firenet/naturezas', 'Naturezas imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/naturezas', 'Naturezas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ NAT_CODIGO: '', NAT_DESCRICAO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Naturezas', { NAT_CODIGO: '', NAT_DESCRICAO: '' });
     const vazio = {
         NAT_CALCULACOMISSAO: 'N',
         NAT_CALCULACREDITOSN: 'N',
@@ -64,15 +68,16 @@ function Naturezas() {
     const hExcluir   = () => excluir(natureza, () => listar(pesquisa, true));
     const hEditar    = () => editar(natureza);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { NAT_CODIGO: '', NAT_DESCRICAO: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
     
@@ -89,10 +94,10 @@ function Naturezas() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.NAT_ENTRADASAIDA==='E'}>
-                    <span className="badge bg-warning text-dark">ENTRADA</span>
+                    <PettBadge variant="yellow">ENTRADA</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.NAT_ENTRADASAIDA==='S'}>
-                    <span className="badge bg-primary">SAÍDA</span>
+                    <PettBadge variant="blue">SAÍDA</PettBadge>
                 </PettIf>
             </React.Fragment>
         );

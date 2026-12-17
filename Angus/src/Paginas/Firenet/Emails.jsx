@@ -1,8 +1,11 @@
 //Atualizacoes:
 //2026.12.02 - Criada a partir do FormEmails e do FormEmailsLoc do Firenet (rota firenet/emails do Phill): historico dos e-mails
 //             enviados, visualizacao da mensagem, Novo e Reenviar (EmailsEnviar) e Excluir.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -15,6 +18,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -35,8 +39,8 @@ const selectEnviado = [
 ];
 
 const bodyEnviado = (rowData) => rowData.EMA_ENVIADO === 'S'
-    ? <span className="badge bg-success">ENVIADO</span>
-    : <span className="badge bg-danger">NÃO ENVIADO</span>;
+    ? <PettBadge variant="green">ENVIADO</PettBadge>
+    : <PettBadge variant="red">NÃO ENVIADO</PettBadge>;
 
 // texto puro vira HTML simples para a visualizacao.
 const escaparHtml = (texto) => String(texto ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
@@ -44,7 +48,7 @@ const escaparHtml = (texto) => String(texto ?? '').replace(/&/g, '&amp;').replac
 function Emails() {
     const { logout } = useContext(AuthContext);
     const { listagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/emails', 'Emails listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Emails', pesquisaVazia);
     const [ envio, setEnvio ] = useState(null); // { email } com o modal de envio aberto (email vazio = novo).
 
     const {
@@ -56,17 +60,18 @@ function Emails() {
         visualizar,
     } = useTabela('firenet/emails', {}, 'EMA_CODIGO', 'CLI_NOME');
 
-    const filtros = () => ({ ...pesquisa, datainicial: formatarDataFb(pesquisa.datainicial), datafinal: formatarDataFb(pesquisa.datafinal) });
-    const hPesquisar = () => { setOperacao('listar'); listar(filtros(), true); };
+    const filtros = (p = pesquisa) => ({ ...p, datainicial: formatarDataFb(p.datainicial), datafinal: formatarDataFb(p.datafinal) });
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(filtros(), true); };
     const hExcluir   = () => excluir(email, () => listar(filtros(), true));
 
     useEffect(() => {
-        listar(filtros(), true);
+        listar(carregarPesquisa().then(filtros), true);
         //eslint-disable-next-line
     },[]);
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

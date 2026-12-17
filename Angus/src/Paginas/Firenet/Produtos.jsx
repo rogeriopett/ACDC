@@ -21,6 +21,7 @@
 //2026.12.08 - Botao Exportar (FormProdutosExportar do Firenet): tabela de produtos em CSV/XLS pelo ProdutosExportar.
 //2026.12.08 - Botao Composicao (menu Composicao do Firenet): transformar em composto/simples, alterar a composicao (ProdutosComposicao),
 //             arvore da composicao (ProdutosComposicaoArvore) e atualizar o custo da composicao.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useRef, useState } from 'react';
 
 import { PettBadge } from 'pett-componentes';
@@ -43,6 +44,7 @@ import { PettTabPanel } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CLASSFISCAL, FAMILIAS, FORNECEDORES, GRUPOS, ICMS, IPI, ISS, MARCAS, PISCOFINS, PRODUTOS, UNIDADES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -97,7 +99,7 @@ function Produtos() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/produtos', 'Produtos listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ PRO_CODIGO: '', PRO_LOCALIZACAO: '', PRO_NOME: '', FAM_DESCRICAO: '', GRU_DESCRICAO: '', PRO_STATUS: 'A' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Produtos', { PRO_CODIGO: '', PRO_LOCALIZACAO: '', PRO_NOME: '', FAM_DESCRICAO: '', GRU_DESCRICAO: '', PRO_STATUS: 'A' });
     const [ valoresPadrao, setValoresPadrao ] = useState({});
     const [ parametrosProduto, setParametrosProduto ] = useState({}); // op parametros como veio (almoxarifado padrao, uso do markup)
     const [ acaoAtualizar, setAcaoAtualizar ] = useState('');
@@ -258,10 +260,10 @@ function Produtos() {
         if (valoresPadrao.PRO_REGRAFISCAL) buscarRegraFiscal(valoresPadrao.PRO_REGRAFISCAL);
     };
     // const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
         getValoresPadrao();
     },[]);
 
@@ -322,6 +324,7 @@ function Produtos() {
     function reset() {
         const pesquisaVazia = { PRO_CODIGO: '', PRO_LOCALIZACAO: '', PRO_NOME: '', FAM_DESCRICAO: '', GRU_DESCRICAO: '', PRO_STATUS: 'A' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

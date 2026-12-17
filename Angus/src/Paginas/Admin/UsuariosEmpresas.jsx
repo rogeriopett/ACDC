@@ -2,9 +2,11 @@
 //2026.11.29 - Link para os acessos do usuario em cada empresa (/admin/usuariosacessos).
 //2026.12.02 - Vendedor do usuario na empresa (USE_VENDEDOR, localizador VendedoresEmpresaLoc), edicao da associacao (op atualizar)
 //             e colunas de vendedor na grade.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import React, { useContext, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldLoc } from 'pett-componentes';
@@ -214,13 +216,13 @@ function UsuariosEmpresas() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.EMP_STATUS==='A'}>
-                    <span className="badge bg-success">ATIVA</span>
+                    <PettBadge variant="green">ATIVA</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.EMP_STATUS==='I'}>
-                    <span className="badge bg-primary">INATIVA</span>
+                    <PettBadge variant="blue">INATIVA</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.EMP_STATUS==='N'}>
-                    <span className="badge bg-primary">NOVA</span>
+                    <PettBadge variant="blue">NOVA</PettBadge>
                 </PettIf>
             </React.Fragment>
         );

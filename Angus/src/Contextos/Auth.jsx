@@ -1,5 +1,9 @@
+//Atualizacoes:
+//2026.12.17 - setarEmpresa: confere se a empresa ja esta na lista do usuario pelo value (EMP_HASH); comparava EMP_CODIGO, que os
+//             objetos da lista nao tem, e a empresa nova (Minhas Empresas) nunca entrava na lista.
 import { useCallback, useContext, useEffect, useState, createContext } from 'react';
 import { jwtDecode as jwt_decode } from "jwt-decode";
+
 import Api from '../Api';
 import { TemaContext } from './Temas';
 
@@ -106,9 +110,8 @@ export const AuthProvider = ({ children }) => {
         setEmpresaSelecionada(novaEmpresa);
         localStorage.setItem('empresaSelecionada', JSON.stringify(novaEmpresa));
 
-        // 2. Verifica se a empresa já existe no array do usuário (comparando pelo ID, ex: EMP_CODIGO)
-        // Ajuste o campo 'EMP_CODIGO' para a chave de identificação correta do seu objeto de empresa
-        const existe = usuario.empresas.some(e => e.EMP_CODIGO === novaEmpresa.EMP_CODIGO);
+        // 2. Verifica se a empresa já existe no array do usuário, pelo value (EMP_HASH)
+        const existe = usuario.empresas.some(e => e.value === novaEmpresa.value);
 
         if (!existe) {
             // 3. Se não existe, cria um novo estado de usuário incluindo a nova empresa

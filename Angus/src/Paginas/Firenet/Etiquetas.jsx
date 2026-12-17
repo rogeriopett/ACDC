@@ -1,6 +1,9 @@
 //Atualizacoes:
 //2026.11.30 - Criada a partir do FormEtiquetas do Firenet (rota firenet/etiquetas do Phill): comandos da impressora de etiquetas.
-import { useContext, useEffect, useState } from 'react';
+//2026.12.15 - Botao Imprimir (ImprimirEtiqueta1Click do Firenet): o ETQ_CONTEUDO vai pelo Rocker direto para a porta da impressora de
+//             etiquetas configurada nele (o Firenet gravava um .txt e o PRINT.BAT fazia TYPE arquivo > porta).
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -9,9 +12,11 @@ import { PettFieldText } from 'pett-componentes';
 import { PettFieldTextArea } from 'pett-componentes';
 import { PettGrid } from 'pett-componentes';
 import { PettIf } from 'pett-componentes';
+import { PettMensagem } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -22,6 +27,7 @@ import Rodape from '../../Componentes/Rodape';
 import Sentinela from '../../Componentes/Sentinela';
 import { selectAtivoInativo } from '../../Combox';
 import { formatarDataStr, formatarDataStr2 } from '../../Funcoes';
+import { imprimirBrutoRocker, rockerAtivo } from '../../Rocker';
 
 const statusPesquisa = [{ value: '', label: 'TODOS' }, ...selectAtivoInativo];
 
@@ -43,7 +49,7 @@ const textoStatus = (rowData) => rowData.ETQ_STATUS==='I' ? 'INATIVO' : 'ATIVO';
 function Etiquetas() {
     const { logout } = useContext(AuthContext);
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/etiquetas', 'Etiquetas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Etiquetas', pesquisaVazia);
 
     const {
         cancelarEdicao,
@@ -66,14 +72,34 @@ function Etiquetas() {
     const hExcluir   = () => excluir(etiqueta, () => listar(pesquisa, true));
     const hEditar    = () => editar(etiqueta);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);
+        listar(carregarPesquisa(), true);
     },[]);
+
+    // ImprimirEtiqueta1Click: o conteudo gravado vai direto para a impressora de etiquetas pelo Rocker.
+    async function imprimir() {
+        if (!String(etiqueta.ETQ_CONTEUDO ?? '').trim()) { PettMensagem.aviso('Ooops!', 'A etiqueta não tem conteúdo.'); return; }
+        if (!await PettMensagem.confirmar('Imprimir', 'Deseja imprimir a etiqueta ' + etiqueta.ETQ_DESCRICAO + '?')) return;
+        if (!await rockerAtivo()) {
+            PettMensagem.erro('Impressora local', 'O Rocker não está rodando nesta máquina. Abra o Rocker (agente de impressão) e configure a porta das etiquetas.');
+            return;
+        }
+        PettMensagem.carregando('Processando...', 'Imprimindo a etiqueta...');
+        try {
+            await imprimirBrutoRocker(etiqueta.ETQ_CONTEUDO);
+            PettMensagem.fechar();
+            PettMensagem.sucesso('Yessss!', 'Etiqueta enviada para a impressora.');
+        } catch (error) {
+            PettMensagem.fechar();
+            PettMensagem.erro('Impressora local', error?.message || 'O Rocker não respondeu.');
+        }
+    }
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
@@ -88,6 +114,7 @@ function Etiquetas() {
             <PettButton caption="Novo"      icone="plus"      click={inserir}          condicional={operacao==="visualizar" || operacao==="listar"}/>
             <PettButton caption="Excluir"   icone="minus"     click={hExcluir}         condicional={operacao==="visualizar"}/>
             <PettButton caption="Editar"    icone="pencil"    click={hEditar}          condicional={operacao==="visualizar"}/>
+            <PettButton caption="Imprimir"  icone="print"     click={() => imprimir()} condicional={operacao==="visualizar"}/>
             <PettButton caption="Salvar"    icone="checkmark" click={hSalvar}          condicional={operacao==="inserir" || operacao==="atualizar"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarInsercao} condicional={operacao==="inserir"}/>
             <PettButton caption="Cancelar"  icone="cancel"    click={cancelarEdicao}   condicional={operacao==="atualizar"}/>

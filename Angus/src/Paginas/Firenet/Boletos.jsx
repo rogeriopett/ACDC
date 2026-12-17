@@ -6,9 +6,12 @@
 //2026.12.08 - Botao Enviar (menu): boleto por e-mail (op email: EmailsEnviar com o PDF anexado) e por WhatsApp (op whatsapp: mensagem do
 //             PAR_BOLETOSZAPASSUNTO), como o EnviarBoletoPorEmail1Click/EnviarBoletoPorWhatsApp1Click do FormBoletos do Firenet.
 //2026.12.08 - Botao Selecionar: abre o BoletosSelecionar (FormBoletosSelecionar do Firenet: imprimir e enviar varios boletos).
+//2026.12.17 - Badge do Bootstrap (span com className="badge") trocado pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -28,6 +31,7 @@ import { PettTabPanel } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CLIENTES } from '../../Hooks/useLocalizar';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
@@ -141,10 +145,10 @@ const transformarDados = (dados) => ({
 });
 
 const textoStatus = { A: 'ABERTO', B: 'BAIXADO', C: 'CANCELADO' };
-const corStatus = { A: 'bg-primary', B: 'bg-success', C: 'bg-danger' };
+const corStatus = { A: 'blue', B: 'green', C: 'red' };
 
 const bodyStatus = (rowData) => (
-    <span className={'badge ' + (corStatus[rowData.BOL_STATUS] || 'bg-secondary')}>{textoStatus[rowData.BOL_STATUS] || rowData.BOL_STATUS}</span>
+    <PettBadge variant={corStatus[rowData.BOL_STATUS] || 'gray'}>{textoStatus[rowData.BOL_STATUS] || rowData.BOL_STATUS}</PettBadge>
 );
 
 function Boletos() {
@@ -153,7 +157,7 @@ function Boletos() {
     const { localizar, selecionar } = useLocalizar();
     const { imprimir } = useRelatorio('firenet/boletos', 'Boletos imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/boletos', 'Boletos listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Boletos', pesquisaVazia);
     const [ showClientesLoc, setShowClientesLoc ] = useState(false);
     const [ showContasLoc, setShowContasLoc ] = useState(false);
     const [ showItens, setShowItens ] = useState(false);
@@ -186,14 +190,15 @@ function Boletos() {
     const hExcluir   = () => excluir(boleto, () => listar(pesquisa, true));
     const hEditar    = () => editar(boleto);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);
+        listar(carregarPesquisa(), true);
     },[]);
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

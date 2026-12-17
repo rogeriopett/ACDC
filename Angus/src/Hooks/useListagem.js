@@ -1,3 +1,6 @@
+//Atualizacoes:
+//2026.12.17 - Trava da busca em andamento por ref (carregandoRef): com o estado, duas chamadas seguidas faziam duas buscas.
+//2026.12.17 - Os filtros do listar podem vir numa promise (a ultima pesquisa salva): o carregando liga na hora.
 import { useContext, useState, useCallback, useRef } from 'react';
 import Api from '../Api';
 import { tratarCatch } from '../Funcoes';
@@ -13,10 +16,14 @@ export const useListagem = (url, localErro, logout, paginado = true) => {
     
     const paginaRef = useRef(0);
     const finalRef = useRef(false);
+    // trava da busca em andamento: o estado 'carregando' chega atrasado (duas chamadas seguidas, como as do StrictMode, passavam).
+    const carregandoRef = useRef(false);
 
+    // filtros: objeto ou promise (ex.: listar(carregarPesquisa(), true)); com a promise, o 'carregando' ja liga antes de os filtros
+    // chegarem, e a tela mostra o carregando em vez de 'Nenhum registro encontrado'.
     const listar = useCallback(async (filtros = {}, bLimpar = false) => {
         
-        if (carregando) return;
+        if (carregandoRef.current) return;
         if (finalRef.current && !bLimpar) return;
         
         // Se não for paginado e já carregou uma vez (e não é limpeza), interrompe
@@ -24,6 +31,7 @@ export const useListagem = (url, localErro, logout, paginado = true) => {
 
         if (!bLimpar && paginaRef.current === 0 && paginado) return;
         
+        carregandoRef.current = true;
         setCarregando(true);
 
         if (bLimpar) {
@@ -31,6 +39,13 @@ export const useListagem = (url, localErro, logout, paginado = true) => {
             finalRef.current = false;
             setFinal(false);
             setListagem([]); 
+        }
+
+        let valores = {};
+        try {
+            valores = (await filtros) ?? {};
+        } catch (error) {
+            console.log('useListagem filtros ' + localErro, error);
         }
 
         const novaPagina = paginaRef.current + 1;
@@ -44,8 +59,8 @@ export const useListagem = (url, localErro, logout, paginado = true) => {
             formData.set('pagina', novaPagina);
         }
         
-        Object.keys(filtros).forEach(key => {
-            formData.set(key, filtros[key] ?? '');
+        Object.keys(valores).forEach(key => {
+            formData.set(key, valores[key] ?? '');
         });
         
         try {
@@ -82,9 +97,10 @@ export const useListagem = (url, localErro, logout, paginado = true) => {
             setErro(true);
             tratarCatch('useListagem ' + localErro, error, logout);
         } finally {
+            carregandoRef.current = false;
             setCarregando(false);
         }
-    }, [url, localErro, logout, carregando, paginado, empresaSelecionada.value, listagem.length]); 
+    }, [url, localErro, logout, paginado, empresaSelecionada.value, listagem.length]); 
 
     const carregarMais = (operacaoAtual, filtro) => {
         // Se não for paginado, o carregarMais nem deve agir

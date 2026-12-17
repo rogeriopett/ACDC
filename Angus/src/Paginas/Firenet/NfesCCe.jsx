@@ -2,8 +2,10 @@
 //2026.12.07 - Criado: cartas de correcao da NF-e (FormNfeCCe do Firenet, rota firenet/nfecce): incluir, alterar e excluir (so a
 //             carta ainda nao protocolada), enviar para a SEFAZ, imprimir as protocoladas e enviar por e-mail (EmailsEnviar com o
 //             PDF e o XML da carta anexados).
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
 import { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldTextArea } from 'pett-componentes';
@@ -148,7 +150,7 @@ function NfesCCe(props) {
                         <PettColumn field="NCC_SEQUENCIAL" header="Seq." align="center" alignHeader="center"></PettColumn>
                         <PettColumn field="NCC_DATA" header="Data" body={(row) => formatarDataStr2(row, 'NCC_DATA') + ' ' + formatarHora(row.NCC_HORA)} align="center" alignHeader="center"></PettColumn>
                         <PettColumn field="NCC_TEXTO" header="Correção"></PettColumn>
-                        <PettColumn field="NCC_PROTOCOLO" header="Protocolo" body={(row) => row.NCC_PROTOCOLO ? row.NCC_PROTOCOLO : <span className="badge bg-warning text-dark">NÃO ENVIADA</span>} align="center" alignHeader="center"></PettColumn>
+                        <PettColumn field="NCC_PROTOCOLO" header="Protocolo" body={(row) => row.NCC_PROTOCOLO ? row.NCC_PROTOCOLO : <PettBadge variant="yellow">NÃO ENVIADA</PettBadge>} align="center" alignHeader="center"></PettColumn>
                         <PettColumn field="NCC_PROTOCOLODH" header="Data/hora protocolo"></PettColumn>
                     </PettGrid>
                 </PettIf>

@@ -2,8 +2,11 @@
 //2026.11.29 - Baixar/Reabrir/Cancelar atualizam a linha da listagem; Limpar volta ao periodo inicial (hoje +-15 dias); grade do Multiplicar sem rowSelect (abria consulta inexistente); formatarDadosFB le dos dados recebidos; Reagendar nao envia mais a listagem do Multiplicar; um so botao Relatorios; imports na ordem padrao.
 //2026.12.03 - Botao Lembrete WhatsApp (consulta em aberto): manda ao cliente o lembrete com data, hora e medico pelo WhatsApp da empresa
 //             (WhatsAppEnviar, op enviartexto); a mensagem pode ser editada antes de enviar.
+//2026.12.17 - Badges do Bootstrap (span com className="badge") trocados pelo PettBadge.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import React, { useContext, useEffect, useState } from 'react';
 
+import { PettBadge } from 'pett-componentes';
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
 import { PettFieldDate } from 'pett-componentes';
@@ -20,6 +23,7 @@ import { PettModal } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CLIENTES, CONVENIOS, VENDEDORES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -71,7 +75,7 @@ function Consultas() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/consultas', 'Consultas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Consultas', {
         datainicial: formatarDataFb(hojeMenosDias(15)),
         datafinal: formatarDataFb(hojeMaisDias(15)),
         COS_CODIGO: '',
@@ -137,7 +141,7 @@ function Consultas() {
     const hExcluir   = () => excluir(consulta, () => listar(pesquisa, true));
     const hEditar    = () => editar(consulta);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     const [ listagemMultiplicacao, setListagemMultiplicacao ] = useState([]);
     const [ reagendar, setReagendar ] = useState({ COS_DATAINICIO: '', COS_DATAFIM: '', COS_HORAINICIO: '', COS_HORAFIM: '' });
@@ -175,7 +179,7 @@ function Consultas() {
     ];
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     useEffect(() => {
@@ -192,6 +196,7 @@ function Consultas() {
             VEN_NOME: '',
         };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
@@ -401,16 +406,16 @@ function Consultas() {
         return (
             <React.Fragment>
                 <PettIf condicional={rowData.COS_STATUS==='A'}>
-                    <span className="badge bg-success">ABERTO</span>
+                    <PettBadge variant="green">ABERTO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.COS_STATUS==='B'}>
-                    <span className="badge bg-primary">BAIXADO</span>
+                    <PettBadge variant="blue">BAIXADO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.COS_STATUS==='C'}>
-                    <span className="badge bg-danger">CANCELADO</span>
+                    <PettBadge variant="red">CANCELADO</PettBadge>
                 </PettIf>
                 <PettIf condicional={rowData.COS_STATUS==='R'}>
-                    <span className="badge bg-warning">REAGENDADO</span>
+                    <PettBadge variant="yellow">REAGENDADO</PettBadge>
                 </PettIf>
             </React.Fragment>
         );

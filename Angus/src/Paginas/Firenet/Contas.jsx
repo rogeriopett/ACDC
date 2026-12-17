@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
 //2026.12.01 - Botao Certificado API: envio do .crt/.key da API do banco (modal ContasCertificadoAPI). Imports na ordem padrao.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -16,6 +17,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, BANCOS } from '../../Hooks/useLocalizar';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
@@ -38,7 +40,7 @@ function Contas() {
     const { imprimir } = useRelatorio('firenet/contas', 'Contas imprimir');
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/contas', 'Contas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ CON_CODIGO: '', CON_NOME: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Contas', { CON_CODIGO: '', CON_NOME: '' });
     const vazio = {
         CON_AGENCIA: '',
         CON_AGENCIADIGITO: '',
@@ -114,15 +116,16 @@ function Contas() {
     const hExcluir   = () => excluir(conta, () => listar(pesquisa, true));
     const hEditar    = () => editar(conta);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { CON_CODIGO: '', CON_NOME: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

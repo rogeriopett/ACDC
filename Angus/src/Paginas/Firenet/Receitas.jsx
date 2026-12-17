@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -11,6 +12,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import AgrupadoresLoc from '../../Componentes/Localizadores/AgrupadoresLoc';
@@ -31,7 +33,7 @@ function Receitas() {
     const { imprimir } = useRelatorio('firenet/receitas', 'Receitas imprimir');
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/receitas', 'Receitas listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ REC_CODIGO: '', REC_DESCRICAO: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Receitas', { REC_CODIGO: '', REC_DESCRICAO: '' });
     const vazio = { REC_AGRUPADOR: 0, REC_CODIGO: '', REC_DESCRICAO: '', REC_DTCADASTRO: '', AGR_DESCRICAO: '' };
     const {
         cancelarEdicao,
@@ -54,15 +56,16 @@ function Receitas() {
     const hExcluir   = () => excluir(receita, () => listar(pesquisa, true));
     const hEditar    = () => editar(receita);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { REC_CODIGO: '', REC_DESCRICAO: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

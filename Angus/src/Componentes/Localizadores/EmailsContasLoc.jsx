@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.12.04 - Lista quando o modal abre (useEffect no showModal); antes listava ao montar a tela, mesmo com o modal fechado.
-import { useContext, useEffect, useState } from 'react';
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao filtrar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -10,32 +11,36 @@ import { PettModal } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import Sentinela from '../Sentinela';
 import { formatarAtivoInativo } from '../../Funcoes';
 
 function EmailsContasLoc(props) {
     const { logout } = useContext(AuthContext);
     const { listagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/emailscontas', 'EmailsContasLoc listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ EMC_CODIGO: '', EMC_NOME: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('EmailsContasLoc', { EMC_CODIGO: '', EMC_NOME: '' });
+    // grava a pesquisa (ultima pesquisa do usuario, SQLS) e lista.
+    const pesquisar = () => { gravarPesquisa(pesquisa); listar(pesquisa, true); };
       
     // Handlers que chamam os métodos do Hook passando contexto local
-    const hPesquisar = () => { listar(pesquisa, true); }
+    const hPesquisar = () => { pesquisar(); }
 
     useEffect(() => {
         // lista so quando o modal abre (montado na tela, ele ficava fechado e listava a toa).
-        if (props.showModal) listar(pesquisa, true);
+        if (props.showModal) listar(carregarPesquisa(), true);
         //eslint-disable-next-line
     },[props.showModal]);
 
     function reset() {
         const pesquisaVazia = { EMC_CODIGO: '', EMC_NOME: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
     const localizarKeyDown = (e) => {
         if (e.keyCode === 13) {
-            listar(pesquisa,true);
+            pesquisar();
         }
     } 
     

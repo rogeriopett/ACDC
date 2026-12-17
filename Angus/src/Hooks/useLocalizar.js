@@ -2,6 +2,11 @@
 //2026.11.29 - MOTIVOS e VIAS (tela de Televendas).
 //2026.11.30 - CLASSTRIB, CREDITOPRES e REGRASFISCAIS (cadastro de Regras Fiscais).
 //2026.12.02 - ASSUNTOS (envio de e-mails).
+//2026.12.14 - zeroValido na tabela (ICMS): o codigo 0 e localizado (CST 00); nas outras, 0 continua sendo vazio.
+//2026.12.15 - ETIQUETAS (parametros da empresa).
+//2026.12.15 - CURSOS (cadastro de Turmas).
+//2026.12.16 - TURMAS (cadastro de Matriculas).
+//2026.12.16 - FROTAS (veiculos do CT-e).
 import { useContext } from 'react';
 
 import Api from '../Api';
@@ -21,13 +26,16 @@ export const CONDICOES     = { endpoint: 'firenet/condicoes',     chave: 'CPG_CO
 export const CONTAS        = { endpoint: 'firenet/contas',        chave: 'CON_CODIGO' };
 export const CONVENIOS     = { endpoint: 'firenet/convenios',     chave: 'COV_CODIGO' };
 export const CREDITOPRES   = { endpoint: 'firenet/creditopres',   chave: 'CPR_CODIGO' };
+export const CURSOS        = { endpoint: 'firenet/cursos',        chave: 'CUR_CODIGO' };
 export const DESPESAS      = { endpoint: 'firenet/despesas',      chave: 'DES_CODIGO' };
 export const EMAILSCONTAS  = { endpoint: 'firenet/emailscontas',  chave: 'EMC_CODIGO' };
+export const ETIQUETAS     = { endpoint: 'firenet/etiquetas',     chave: 'ETQ_CODIGO' };
 export const EXAMESTIPOS   = { endpoint: 'firenet/examestipos',   chave: 'EXT_CODIGO' };
 export const FAMILIAS      = { endpoint: 'firenet/familias',      chave: 'FAM_CODIGO' };
+export const FROTAS        = { endpoint: 'firenet/frotas',        chave: 'FRO_CODIGO' };
 export const FORNECEDORES  = { endpoint: 'firenet/fornecedores',  chave: 'FOR_CODIGO' };
 export const GRUPOS        = { endpoint: 'firenet/grupos',        chave: 'GRU_CODIGO' };
-export const ICMS          = { endpoint: 'firenet/icms',          chave: 'ICM_CODIGO' };
+export const ICMS          = { endpoint: 'firenet/icms',          chave: 'ICM_CODIGO', zeroValido: true }; // CST 00
 export const IPI           = { endpoint: 'firenet/ipi',           chave: 'IPI_CODIGO' };
 export const ISS           = { endpoint: 'firenet/iss',           chave: 'ISS_CODIGO' };
 export const LOCAIS        = { endpoint: 'firenet/locais',        chave: 'LCA_CODIGO' };
@@ -41,6 +49,7 @@ export const PRODUTOS      = { endpoint: 'firenet/produtos',      chave: 'PRO_CO
 export const RECEITAS      = { endpoint: 'firenet/receitas',      chave: 'REC_CODIGO' };
 export const REGRASFISCAIS = { endpoint: 'firenet/regrasfiscais', chave: 'RGF_CODIGO' };
 export const TAXAS         = { endpoint: 'firenet/taxas',         chave: 'TAX_CODIGO' };
+export const TURMAS        = { endpoint: 'firenet/turmas',        chave: 'TUR_CODIGO' };
 export const UNIDADES      = { endpoint: 'firenet/unidades',      chave: 'UNI_CODIGO' };
 export const VENDEDORES    = { endpoint: 'firenet/vendedores',    chave: 'VEN_CODIGO' };
 export const VIAS          = { endpoint: 'firenet/vias',          chave: 'VIA_CODIGO' };
@@ -62,7 +71,9 @@ export function useLocalizar() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
 
     async function localizar(tabela, codigo, set, mapa) {
-        if (!codigo) { aplicar(set, mapa, null); return; }
+        // zeroValido: o 0 e um codigo (CST 00 do ICMS); nas outras tabelas 0 e vazio.
+        const vazio = tabela.zeroValido ? (codigo === null || codigo === undefined || String(codigo).trim() === '') : !codigo;
+        if (vazio) { aplicar(set, mapa, null); return; }
 
         const formData = new FormData();
         formData.set('op', 'localizar');

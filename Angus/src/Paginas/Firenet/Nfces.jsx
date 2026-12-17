@@ -5,8 +5,11 @@
 //             baixado), Funcoes (localizar no contas a receber e no estoque) e Utilitarios (zipar XMLs do mes). A NFC-e nasce no caixa;
 //             a emissao, o DANFCE, os relatorios, a inutilizacao e as contingencias entram nas proximas etapas.
 //2026.12.11 - Botao Imprimir: DANFCE (op danfce) na tela ou em PDF baixado.
+//2026.12.14 - Etapa 3: SEFAZ com consultar, status do servico, cancelar (NFC-e autorizada) e inutilizar (NFC-e nao enviada), com a
+//             justificativa num modal; Utilitarios com as Contingencias e a Inutilizacao de Faixa.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { PettAlert } from 'pett-componentes';
 import { PettBadge } from 'pett-componentes';
@@ -27,6 +30,7 @@ import { PettTabPanel } from 'pett-componentes';
 import Api from '../../Api';
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor.jsx';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -91,8 +95,9 @@ const documentoConsumidor = (r) => r.NFC_CNPJ || r.NFC_CPF || '';
 function Nfces() {
     const { logout, empresaSelecionada } = useContext(AuthContext);
     const { id } = useParams();
+    const navigate = useNavigate();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/nfces', 'Nfces listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('Nfces', pesquisaVazia);
     const [ itens, setItens ] = useState([]);
     const [ pagamentos, setPagamentos ] = useState([]);
     const [ logs, setLogs ] = useState([]);
@@ -103,6 +108,7 @@ function Nfces() {
     const [ movimentos, setMovimentos ] = useState('');     // 'receber' ou 'estoque' com o modal aberto
     const [ retorno, setRetorno ] = useState(null);         // { titulo, texto } da janela de texto (logs)
     const [ protocolo, setProtocolo ] = useState(null);     // { PROTOCOLO, DATAHORA } com o modal aberto
+    const [ justificativa, setJustificativa ] = useState(null); // { op: 'cancelar' | 'inutilizar', JUSTIFICATIVA } com o modal aberto
     const inputXml = useRef(null);
 
     const aposVisualizar = (dados) => {
@@ -121,11 +127,11 @@ function Nfces() {
     } = useTabela('firenet/nfces', vazio, 'NFC_CODIGO', 'NFC_NOME', undefined, aposVisualizar);
 
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(filtros(pesquisa), true); };
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(filtros(pesquisa), true); };
 
     // /nfces/:id abre a nota direto; senao, a listagem.
     useEffect(() => {
-        if (Number(id) > 0) visualizar({ NFC_CODIGO: id }); else listar(filtros(pesquisa), true);
+        if (Number(id) > 0) visualizar({ NFC_CODIGO: id }); else listar(carregarPesquisa().then(filtros), true);
         //eslint-disable-next-line
     },[id]);
 
@@ -151,6 +157,7 @@ function Nfces() {
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(filtros(pesquisaVazia), true);
     }
 
@@ -190,6 +197,30 @@ function Nfces() {
         setProtocolo(null);
         aplicarNfce(dados);
         PettMensagem.sucesso('Yessss!', 'Protocolo gravado.');
+    }
+
+    // ConsultarNFCePelaChaveDeAcesso1Click: so informa (a pendente e resolvida nas contingencias).
+    async function consultar() {
+        const dados = await executar('consultar', 'Consultando a NFC-e na SEFAZ...');
+        if (dados) setRetorno({ titulo: 'Consulta da NFC-e ' + nfce.NFC_CODIGO, texto: dados.LOG });
+    }
+
+    async function statusServico() {
+        const dados = await executar('statusservico', 'Consultando o status do serviço na SEFAZ...');
+        if (dados) setRetorno({ titulo: 'Status do serviço da NFC-e', texto: dados.LOG });
+    }
+
+    // cancelar (CancelarCupom1Click do caixa, NFC-e autorizada) e inutilizar (InutilizarNFCe1Click, NFC-e nunca enviada).
+    async function gravarJustificativa() {
+        const op = justificativa.op;
+        if (String(justificativa.JUSTIFICATIVA ?? '').trim().length < 15) { PettMensagem.aviso('Ooops!', 'A justificativa deve ter no mínimo 15 caracteres.'); return; }
+        const dados = await executar(op, op === 'cancelar' ? 'Cancelando a NFC-e na SEFAZ...' : 'Inutilizando o número na SEFAZ...',
+            { JUSTIFICATIVA: justificativa.JUSTIFICATIVA });
+        if (!dados) return;
+        setJustificativa(null);
+        aplicarNfce(dados.NFCE);
+        if (op === 'cancelar') setRetorno({ titulo: 'NFC-e ' + nfce.NFC_CODIGO + ' cancelada', texto: dados.LOG });
+        else PettMensagem.sucesso('Yessss!', dados.MENSAGEM);
     }
 
     async function danfce(baixar) {
@@ -237,9 +268,17 @@ function Nfces() {
         { rotulo: 'Baixar PDF do DANFCE', onClick: () => danfce(true) },
     ];
 
+    // inutilizar: nunca enviada (em aberto, sem protocolo e sem contingencia) ou marcada para inutilizar e ainda sem o protocolo.
+    const podeInutilizar = visualizando && ((nfce.NFC_STATUS === 'A' && !temProtocolo && (nfce.NFC_CONTINGENCIA ?? 'N') === 'N')
+        || (nfce.NFC_STATUS === 'I' && String(nfce.NFC_PROTOCOLOINUT ?? '').trim() === ''));
+
     const menuSefaz = [
+        { rotulo: 'Consultar a NFC-e na SEFAZ', onClick: consultar, disabled: !visualizando || !nfce.NFC_CHAVEACESSO },
         { rotulo: 'Informar protocolo de autorização', onClick: () => setProtocolo({ PROTOCOLO: '', DATAHORA: '' }),
           disabled: !(visualizando && nfce.NFC_STATUS !== 'F' && nfce.NFC_STATUS !== 'C' && !(nfce.NFC_STATUS === 'A' && temProtocolo)) },
+        { rotulo: 'Cancelar a NFC-e', onClick: () => setJustificativa({ op: 'cancelar', JUSTIFICATIVA: '' }),
+          disabled: !(visualizando && nfce.NFC_STATUS === 'F' && temProtocolo) },
+        { rotulo: 'Inutilizar a NFC-e', onClick: () => setJustificativa({ op: 'inutilizar', JUSTIFICATIVA: '' }), disabled: !podeInutilizar },
     ];
 
     const menuXml = [
@@ -254,6 +293,9 @@ function Nfces() {
     ];
 
     const menuUtilitarios = [
+        { rotulo: 'Contingências', onClick: () => navigate('/nfcescontingencias') },
+        { rotulo: 'Inutilização de faixa de números', onClick: () => navigate('/nfcesinutilizadas') },
+        { rotulo: 'Status do serviço na SEFAZ', onClick: statusServico },
         { rotulo: 'Zipar arquivos XML', onClick: () => setShowZipar(true) },
     ];
 
@@ -533,6 +575,23 @@ function Nfces() {
             <PettModal.Footer>
                 <div className="w-100 d-flex justify-content-end">
                     <PettButton caption="Fechar" icone="cancel" click={() => setRetorno(null)}/>
+                </div>
+            </PettModal.Footer>
+        </PettModal>
+
+        <PettModal show={!!justificativa} title={(justificativa?.op === 'cancelar' ? 'Cancelar' : 'Inutilizar') + ' a NFC-e ' + nfce.NFC_CODIGO} fechar={false} size="md">
+            <div className="row g-1">
+                <PettFieldTextArea size="col-12" label="JUSTIFICATIVA (MÍNIMO 15 CARACTERES)" name="JUSTIFICATIVA" value={justificativa?.JUSTIFICATIVA ?? ''} set={setJustificativa} rows={3} maxLength={255}/>
+            </div>
+            <div className="small mt-2">
+                {justificativa?.op === 'cancelar'
+                    ? 'O cancelamento é enviado para a SEFAZ (em geral, até 30 minutos depois da autorização). Depois, o estoque volta, as contas a receber são canceladas (as já pagas saem do fluxo de caixa) e o pedido de venda, se houver, é cancelado.'
+                    : 'O número é inutilizado na SEFAZ e a NFC-e fica inutilizada. Se ela veio de um pedido (DAV) e ainda estava em aberto, o pedido volta para aberto.'}
+            </div>
+            <PettModal.Footer>
+                <div className="w-100 d-flex justify-content-end gap-1">
+                    <PettButton caption={justificativa?.op === 'cancelar' ? 'Cancelar na SEFAZ' : 'Inutilizar na SEFAZ'} icone="checkmark" click={gravarJustificativa}/>
+                    <PettButton caption="Fechar" icone="cancel" click={() => setJustificativa(null)}/>
                 </div>
             </PettModal.Footer>
         </PettModal>

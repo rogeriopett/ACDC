@@ -1,6 +1,7 @@
 //Atualizacoes:
 //2026.11.28 - Botao Imprimir: relatorio do Firenet (op=relatorio no Phill, todos os registros) aberto em PDF pelo hook useRelatorio.
-import { useContext, useEffect, useState } from 'react';
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
+import { useContext, useEffect } from 'react';
 
 import { PettButton } from 'pett-componentes';
 import { PettColumn } from 'pett-componentes';
@@ -13,6 +14,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useRelatorio } from '../../Hooks/useRelatorio';
 import { useTabela } from '../../Hooks/useTabela';
 import BarraOpcoes from '../../Componentes/BarraOpcoes';
@@ -29,7 +31,7 @@ function ExamesTipos() {
     const { logout } = useContext(AuthContext);
     const { imprimir } = useRelatorio('firenet/examestipos', 'ExamesTipos imprimir');
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/examestipos', 'ExamesTipos listar', logout);
-    const [ pesquisa, setPesquisa ] = useState({ EXT_CODIGO: '', EXT_DESCRICAO: '', EXT_SIGLA: '' });
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('ExamesTipos', { EXT_CODIGO: '', EXT_DESCRICAO: '', EXT_SIGLA: '' });
     const vazio = {
         EXT_CODIGO2: '',
         EXT_CODIGO: '',
@@ -63,15 +65,16 @@ function ExamesTipos() {
     const hExcluir   = () => excluir(exameTipo, () => listar(pesquisa, true));
     const hEditar    = () => editar(exameTipo);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);  
+        listar(carregarPesquisa(), true);  
     },[]);
 
     function reset() {
         const pesquisaVazia = { EXT_CODIGO: '', EXT_DESCRICAO: '', EXT_SIGLA: '' };
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 

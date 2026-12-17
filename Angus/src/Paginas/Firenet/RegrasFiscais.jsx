@@ -1,5 +1,6 @@
 //Atualizacoes:
 //2026.11.30 - Criada a partir do FormRegrasFiscais do Firenet (rota firenet/regrasfiscais do Phill): regra, classificacoes tributarias (IBS/CBS e IS) e credito presumido.
+//2026.12.17 - Abre com a ultima pesquisa do usuario e grava a pesquisa ao pesquisar e ao limpar (usePesquisaSalva, tabela SQLS).
 import { useContext, useEffect, useState } from 'react';
 
 import { PettButton } from 'pett-componentes';
@@ -14,6 +15,7 @@ import { PettIf } from 'pett-componentes';
 
 import { AuthContext } from '../../Contextos/Auth';
 import { useListagem } from '../../Hooks/useListagem';
+import { usePesquisaSalva } from '../../Hooks/usePesquisaSalva';
 import { useLocalizar, CLASSTRIB, CREDITOPRES } from '../../Hooks/useLocalizar';
 import { useTabela } from '../../Hooks/useTabela';
 import AtualizadoPor from '../../Componentes/AtualizadoPor';
@@ -74,7 +76,7 @@ function RegrasFiscais() {
     const { logout } = useContext(AuthContext);
     const { localizar, selecionar } = useLocalizar();
     const { listagem, setListagem, carregando, carregarMais, final, listar, erro } = useListagem('firenet/regrasfiscais', 'RegrasFiscais listar', logout);
-    const [ pesquisa, setPesquisa ] = useState(pesquisaVazia);
+    const { pesquisa, setPesquisa, carregarPesquisa, gravarPesquisa } = usePesquisaSalva('RegrasFiscais', pesquisaVazia);
     // o ClassTribLoc serve para as duas classificacoes (IBS/CBS e IS).
     const [ destinoClassTrib, setDestinoClassTrib ] = useState('');
     const [ showCreditoPresLoc, setShowCreditoPresLoc ] = useState(false);
@@ -100,14 +102,15 @@ function RegrasFiscais() {
     const hExcluir   = () => excluir(regra, () => listar(pesquisa, true));
     const hEditar    = () => editar(regra);
     const hListagem  = () => setOperacao('listar');
-    const hPesquisar = () => { setOperacao('listar'); listar(pesquisa, true); }
+    const hPesquisar = () => { setOperacao('listar'); gravarPesquisa(pesquisa); listar(pesquisa, true); }
 
     useEffect(() => {
-        listar(pesquisa, true);
+        listar(carregarPesquisa(), true);
     },[]);
 
     function reset() {
         setPesquisa(pesquisaVazia);
+        gravarPesquisa(pesquisaVazia);
         listar(pesquisaVazia, true);
     };
 
