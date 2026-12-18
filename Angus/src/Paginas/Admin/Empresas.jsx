@@ -541,7 +541,7 @@ function Empresas() {
                     <PettColumn field="USU_NOME" header="Responsável" sortable ></PettColumn>
                     <PettColumn field="EMP_STATUS" header="Status" body={bodyStatus} align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="EMP_BASEDADOS" header="Base de Dados"></PettColumn>
-                    <PettColumn field="EMP_VERSAOBASE" header="Versão da Base" sortable align="center" alignHeader="center"></PettColumn>
+                    <PettColumn field="EMP_VERSAOBASE" header="Base" sortable align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="EMP_DTCADASTRO" header="Cadastro" body={(rowData) => formatarDataStr2(rowData,'EMP_DTCADASTRO')} sortable align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="EMP_DTATUALIZACAO" header="Atualização" body={(rowData) => formatarDataStr2(rowData,'EMP_DTATUALIZACAO')} sortable align="center" alignHeader="center"></PettColumn>
                     <PettColumn field="EMP_HASH" header="Hash" body={bodyHash}></PettColumn>

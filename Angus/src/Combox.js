@@ -18,6 +18,10 @@
 //2026.12.16 - Opcoes do CT-e (FormConhecimentos, FormConhecimentosNotas e FormConhecimentosCarga): selectTipoEmissaoCte, selectFinalidadeCte,
 //             selectTipoServicoCte, selectModalCte, selectFormaPagtoServico, selectPagoPor, selectEntregaData, selectEntregaHora, selectSeguroCte,
 //             selectTomadorCte, selectLotacao, selectAereoTarifaClasse, selectTipoNotaCte, selectTipoOutrosCte e selectUnidadeMedidaCte.
+//2026.12.18 - Opcoes dos seguros (FormSeguros e FormSegurosParcelas): selectStatusSeguro, selectOrigemSeguro e selectDiaPreferencial.
+//2026.12.18 - Opcoes das ordens de servico (FormServicos): selectStatusServico, selectAndamentoServico, selectDataServico,
+//             selectStatusServicoRel e selectStatusChecklist.
+//2026.12.18 - selectStatusChecklist com a descricao das letras (N nenhum, O ok, A alerta, D defeito) e a cor do badge.
 export const selectSimNao = [
     { value: "S", label: "SIM" },
     { value: "N", label: "NÃO" }
@@ -868,4 +872,49 @@ export const selectUnidadeMedidaCte = [
     { value: "03 - UNIDADE", label: "03 - UNIDADE" },
     { value: "04 - LITROS", label: "04 - LITROS" },
     { value: "05 - MMBTU", label: "05 - MMBTU" },
+];
+
+// status do seguro (TBSegurosAfterInsert do Firenet): P proposta, A apolice, C cancelada, I inutilizada.
+export const selectStatusSeguro = [
+    { value: "P", label: "PROPOSTA" },
+    { value: "A", label: "APÓLICE" },
+    { value: "C", label: "CANCELADA" },
+    { value: "I", label: "INUTILIZADA" },
+];
+
+export const selectOrigemSeguro = [
+    { value: "N", label: "NOVA PROPOSTA" },
+    { value: "R", label: "RENOVAÇÃO" },
+];
+
+// dia de vencimento das parcelas do seguro (DBComboBox5 do FormSeguros): 0 = a partir da emissao.
+export const selectDiaPreferencial = Array.from({ length: 29 }, (_, i) => ({ value: String(i), label: String(i) }));
+
+// ordens de servico (FormServicos do Firenet).
+export const selectStatusServico = [
+    { value: "A", label: "ABERTA" },
+    { value: "F", label: "FINALIZADA" },
+    { value: "B", label: "BAIXADA" },
+];
+
+// DBComboBox1 do FormServicos.
+export const selectAndamentoServico = opcoes(['AGUARDANDO APROVACAO','AGUARDANDO INICIO','AGUARDANDO RETIRADA','EM TRABALHO','FINALIZADA','PAUSADA']);
+
+// data usada no periodo da pesquisa e dos relatorios das ordens de servico.
+export const selectDataServico = [
+    { value: "ENTRADA", label: "ENTRADA" },
+    { value: "PREVISAO", label: "PREVISÃO" },
+    { value: "SAIDA", label: "SAÍDA" },
+    { value: "TECNICO", label: "TÉCNICO" },
+];
+
+// status dos relatorios das ordens de servico (ServicosRel).
+export const selectStatusServicoRel = opcoes(['TODAS','ABERTAS','FINALIZADAS','BAIXADAS']);
+
+// status do item do checklist da OS (PickList do FormServicosCheck). cor = variante do PettBadge nas grades.
+export const selectStatusChecklist = [
+    { value: "N", label: "NENHUM", cor: "neutral" },
+    { value: "O", label: "OK", cor: "green" },
+    { value: "A", label: "ALERTA", cor: "orange" },
+    { value: "D", label: "DEFEITO", cor: "red" },
 ];

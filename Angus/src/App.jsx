@@ -31,6 +31,10 @@
 //2026.12.16 - Rotas /ctes e /ctes/:id (Ctes) e /ctesinutilizados (CtesInutilizados).
 //2026.12.17 - Rota /admin/empresas/:id; /admin/empresasusuarios/:empresa_id removida (os usuarios da empresa ficam na tela Empresas).
 //2026.12.17 - Rotas /admin/empresasperfis/:empresa_id e /admin/empresasmodulos/:empresa_id removidas (perfis e modulos na tela Empresas).
+//2026.12.18 - Rotas /seguros, /seguros/:id (Seguros) e /segurostipos (SegurosTipos), do modulo Corretora.
+//2026.12.18 - Rotas /equipamentos e /equipamentos/:id (Equipamentos).
+//2026.12.18 - Rotas /servicos e /servicos/:id (Servicos, ordens de servico).
+//2026.12.18 - Rotas /checklists (Checklists) e /consultarplaca (ConsultarPlaca).
 import { useContext } from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -82,6 +86,11 @@ import CreditoPresumido from './Paginas/Firenet/CreditoPresumido';
 import Cst from './Paginas/Firenet/Cst';
 import Feriados from './Paginas/Firenet/Feriados';
 import Cursos from './Paginas/Firenet/Cursos';
+import Seguros from './Paginas/Firenet/Seguros';
+import SegurosTipos from './Paginas/Firenet/SegurosTipos';
+import Servicos from './Paginas/Firenet/Servicos';
+import Checklists from './Paginas/Firenet/Checklists';
+import ConsultarPlaca from './Paginas/Firenet/ConsultarPlaca';
 import Ctes from './Paginas/Firenet/Ctes';
 import CtesInutilizados from './Paginas/Firenet/CtesInutilizados';
 import Frotas from './Paginas/Firenet/Frotas';
@@ -93,6 +102,7 @@ import RespostasProntas from './Paginas/Firenet/RespostasProntas';
 import Emails from './Paginas/Firenet/Emails';
 import EmailsContas from './Paginas/Firenet/EmailsContas';
 import EmpresaPerfil from './Paginas/Firenet/EmpresaPerfil';
+import Equipamentos from './Paginas/Firenet/Equipamentos';
 import Estoque from './Paginas/Firenet/Estoque';
 import Etiquetas from './Paginas/Firenet/Etiquetas';
 import Iasmin from './Paginas/Firenet/Iasmin';
@@ -257,6 +267,13 @@ function App() {
                     <Route exact path='/cst' element={<Privado><Empresa><Cst /></Empresa></Privado>} />
                     <Route exact path='/feriados' element={<Privado><Empresa><Feriados /></Empresa></Privado>} />
                     <Route exact path='/cursos' element={<Privado><Empresa><Cursos /></Empresa></Privado>} />
+                    <Route exact path='/seguros' element={<Privado><Empresa><Seguros /></Empresa></Privado>} />
+                    <Route exact path='/seguros/:id' element={<Privado><Empresa><Seguros /></Empresa></Privado>} />
+                    <Route exact path='/segurostipos' element={<Privado><Empresa><SegurosTipos /></Empresa></Privado>} />
+                    <Route exact path='/servicos' element={<Privado><Empresa><Servicos /></Empresa></Privado>} />
+                    <Route exact path='/servicos/:id' element={<Privado><Empresa><Servicos /></Empresa></Privado>} />
+                    <Route exact path='/checklists' element={<Privado><Empresa><Checklists /></Empresa></Privado>} />
+                    <Route exact path='/consultarplaca' element={<Privado><Empresa><ConsultarPlaca /></Empresa></Privado>} />
                     <Route exact path='/frotas' element={<Privado><Empresa><Frotas /></Empresa></Privado>} />
                     <Route exact path='/ctes' element={<Privado><Empresa><Ctes /></Empresa></Privado>} />
                     <Route exact path='/ctes/:id' element={<Privado><Empresa><Ctes /></Empresa></Privado>} />
@@ -271,6 +288,8 @@ function App() {
                     <Route exact path='/respostasprontas' element={<Privado><Empresa><RespostasProntas /></Empresa></Privado>} />
                     <Route exact path='/emails' element={<Privado><Empresa><Emails /></Empresa></Privado>} />
                     <Route exact path='/empresa' element={<Privado><Empresa><EmpresaPerfil /></Empresa></Privado>} /> 
+                    <Route exact path='/equipamentos' element={<Privado><Empresa><Equipamentos /></Empresa></Privado>} />
+                    <Route exact path='/equipamentos/:id' element={<Privado><Empresa><Equipamentos /></Empresa></Privado>} />
                     <Route exact path='/estoque' element={<Privado><Empresa><Estoque /></Empresa></Privado>} />
                     <Route exact path='/estoque/:id' element={<Privado><Empresa><Estoque /></Empresa></Privado>} />
                     <Route exact path='/etiquetas' element={<Privado><Empresa><Etiquetas /></Empresa></Privado>} />

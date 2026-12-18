@@ -7,6 +7,8 @@
 //2026.12.15 - CURSOS (cadastro de Turmas).
 //2026.12.16 - TURMAS (cadastro de Matriculas).
 //2026.12.16 - FROTAS (veiculos do CT-e).
+//2026.12.18 - SEGUROSTIPOS (cadastro de Seguros).
+//2026.12.18 - EQUIPAMENTOS (localizador de equipamentos).
 import { useContext } from 'react';
 
 import Api from '../Api';
@@ -29,7 +31,8 @@ export const CREDITOPRES   = { endpoint: 'firenet/creditopres',   chave: 'CPR_CO
 export const CURSOS        = { endpoint: 'firenet/cursos',        chave: 'CUR_CODIGO' };
 export const DESPESAS      = { endpoint: 'firenet/despesas',      chave: 'DES_CODIGO' };
 export const EMAILSCONTAS  = { endpoint: 'firenet/emailscontas',  chave: 'EMC_CODIGO' };
-export const ETIQUETAS     = { endpoint: 'firenet/etiquetas',     chave: 'ETQ_CODIGO' };
+export const EQUIPAMENTOS  = { endpoint: 'firenet/equipamentos',  chave: 'EQP_CODIGO' };
+export const ETIQUETAS    = { endpoint: 'firenet/etiquetas',     chave: 'ETQ_CODIGO' };
 export const EXAMESTIPOS   = { endpoint: 'firenet/examestipos',   chave: 'EXT_CODIGO' };
 export const FAMILIAS      = { endpoint: 'firenet/familias',      chave: 'FAM_CODIGO' };
 export const FROTAS        = { endpoint: 'firenet/frotas',        chave: 'FRO_CODIGO' };
@@ -48,6 +51,7 @@ export const PISCOFINS     = { endpoint: 'firenet/piscofins',     chave: 'PIS_CO
 export const PRODUTOS      = { endpoint: 'firenet/produtos',      chave: 'PRO_CODIGO' };
 export const RECEITAS      = { endpoint: 'firenet/receitas',      chave: 'REC_CODIGO' };
 export const REGRASFISCAIS = { endpoint: 'firenet/regrasfiscais', chave: 'RGF_CODIGO' };
+export const SEGUROSTIPOS  = { endpoint: 'firenet/segurostipos',  chave: 'SGT_CODIGO' };
 export const TAXAS         = { endpoint: 'firenet/taxas',         chave: 'TAX_CODIGO' };
 export const TURMAS        = { endpoint: 'firenet/turmas',        chave: 'TUR_CODIGO' };
 export const UNIDADES      = { endpoint: 'firenet/unidades',      chave: 'UNI_CODIGO' };
